@@ -1,56 +1,5 @@
 #!/bin/bash
 
-## Root Check
-function root-check() {
-	if [[ "$EUID" -ne 0 ]]; then
-		echo "You need root access to run this script."
-		exit
-	fi
-}
-root-check
-
-## Detect Operating System
-function dist-check() {
-	if [ -e /etc/centos-release ]; then
-		DISTRO="CentOS"
-	elif [ -e /etc/redhat-release ]; then
-		DISTRO="Redhat"
-	elif [ -e /etc/debian_version ]; then
-		DISTRO=$(lsb_release -is)
-	else
-		echo "Your distribution is not supported (yet)."
-		exit
-	fi
-}
-dist-check
-
-## Install SoftEther
-function install-softether() {
-	if [ "$DISTRO" == "Ubuntu" ] || [ "$DISTRO" == "Debian" ] || [ "$DISTRO" == "Raspbian" ]; then
-		apt update -y
-		apt install wget curl git nano build-essential cmake libncurses-dev libreadline-dev libssl-dev zlib1g-dev -y
-	elif [ "$DISTRO" == "CentOS" ] || [ "$DISTRO" == "Redhat" ]; then
-		yum update -y
-		yum install epel-release -y
-		yum groupinstall "development tools" -y
-		yum install wget curl git nano cmake3 readline-devel ncurses-devel openssl-devel -y
-	fi
-
-	cd $HOME
-	rm SoftEtherVPN -rf
-	git clone https://github.com/SoftEtherVPN/SoftEtherVPN.git || exit $?
-	cd SoftEtherVPN
-	git submodule update --init --recursive
-	if [ "$DISTRO" == "CentOS" ] || [ "$DISTRO" == "Redhat" ]; then
-		sed -i.bak 's/cmake/cmake3/g' configure
-	fi
-	./configure || exit $?
-	cd build
-	make  || exit $?
-	make install || exit $?
-}
-install-softether
-
 ## Check if firewalld is exist
 function check-firewalld() {
 	if [[ $(firewall-cmd --state) ]]; then
@@ -89,6 +38,7 @@ set-firewalld-rules
 
 systemctl daemon-reload
 systemctl enable softether-vpnserver
+systemctl stop softether-vpnserver
 systemctl start softether-vpnserver
 systemctl status softether-vpnserver
 echo ""
