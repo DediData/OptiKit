@@ -45,9 +45,7 @@ function install-softether() {
 		sed -i.bak 's/cmake/cmake3/g' configure
 	fi
 	./configure || exit $?
-	mkdir tmp
-	cd tmp
-	make -C build || exit $?
+	make  || exit $?
 	make install || exit $?
 }
 install-softether
