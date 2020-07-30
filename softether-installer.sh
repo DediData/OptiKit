@@ -47,7 +47,7 @@ function install-softether() {
 	./configure || exit $?
 	mkdir tmp
 	cd tmp
-	make || exit $?
+	make -C build || exit $?
 	make install || exit $?
 }
 install-softether
