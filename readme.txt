@@ -32,6 +32,10 @@ More modules are planned. The OptiKit screen also lists the modules of the separ
 
 OptiKit is developed in the open on GitHub: https://github.com/DediData/OptiKit (source code, issues and pull requests welcome).
 
+= Source code of minified files =
+
+The admin CSS and JavaScript ship minified (`*.min.css`, `*.min.js`) with source maps. The readable source of every minified file is included in the plugin next to it (for example `assets/admin/js/admin.js` for `admin.min.js`). They are built with `tools/build-assets.sh` (esbuild) in the GitHub repository.
+
 = Settings storage =
 
 All settings live in one option, `optikit_settings`. Deleting the plugin from the Plugins screen removes it.
@@ -82,6 +86,8 @@ Use the support forum of this plugin on WordPress.org.
 * New: Disable Emojis module.
 * New: Disable XML-RPC module (whole API or pingbacks only).
 * New: a module that causes an error is turned off automatically and reported in a dismissible notice.
+* New: redesigned OptiKit screen with Modules, Settings, Pro and About & Help tabs. Each tab has its own address, loads only when first opened and keeps your unsaved input when you switch tabs. The installed versions are shown in the corner.
+* New: minified CSS and JavaScript with source maps (readable sources included; `SCRIPT_DEBUG` loads them).
 * Removed: the bundled Bootstrap and Font Awesome loaders and their settings (the old `optikit` option is deleted on update).
 
 = 1.0.0 =

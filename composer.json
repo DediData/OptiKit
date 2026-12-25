@@ -26,6 +26,8 @@
 		"lint": "find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l",
 		"phpcs": "phpcs",
 		"phpstan": "phpstan analyse --memory-limit=1G",
+		"build:assets": "tools/build-assets.sh",
+		"build:zip": "tools/build-zip.sh",
 		"check": [
 			"@lint",
 			"@phpcs",

@@ -10,6 +10,7 @@ namespace Optikit\Core;
 use Optikit\Admin\Dashboard;
 use Optikit\Admin\Notices;
 use Optikit\Admin\Rest_Controller;
+use Optikit\Admin\Tab_Registry;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -256,13 +257,23 @@ final class Plugin {
 		$this->set(
 			'rest',
 			static function ( Plugin $plugin ): Rest_Controller {
-				return new Rest_Controller( $plugin->settings(), $plugin->registry() );
+				$tabs = $plugin->get( 'tabs' );
+				assert( $tabs instanceof Tab_Registry );
+				return new Rest_Controller( $plugin->settings(), $plugin->registry(), $tabs );
+			}
+		);
+		$this->set(
+			'tabs',
+			static function ( Plugin $plugin ): Tab_Registry {
+				return new Tab_Registry( $plugin->settings(), $plugin->registry() );
 			}
 		);
 		$this->set(
 			'dashboard',
 			static function ( Plugin $plugin ): Dashboard {
-				return new Dashboard( $plugin->settings(), $plugin->registry() );
+				$tabs = $plugin->get( 'tabs' );
+				assert( $tabs instanceof Tab_Registry );
+				return new Dashboard( $plugin->registry(), $tabs );
 			}
 		);
 		$this->set(

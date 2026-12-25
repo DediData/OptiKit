@@ -22,6 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Routes:
  * - POST optikit/v1/modules/{id}             enabled (bool) and/or settings (object)
  * - POST optikit/v1/notices/{notice}/dismiss  upsell | fault-{id}
+ * - GET  optikit/v1/admin/tabs/{tab}           structured data of one screen tab (ADR-0007)
  *
  * Every route requires manage_options. Cookie-authenticated requests must send
  * the wp_rest nonce (wp.apiFetch does this), otherwise WordPress treats the
@@ -48,14 +49,23 @@ final class Rest_Controller {
 	private $registry;
 
 	/**
+	 * Tab registry.
+	 *
+	 * @var Tab_Registry
+	 */
+	private $tabs;
+
+	/**
 	 * Creates the controller.
 	 *
-	 * @param Settings $settings Settings service.
-	 * @param Registry $registry Module registry.
+	 * @param Settings     $settings Settings service.
+	 * @param Registry     $registry Module registry.
+	 * @param Tab_Registry $tabs     Tab registry.
 	 */
-	public function __construct( Settings $settings, Registry $registry ) {
+	public function __construct( Settings $settings, Registry $registry, Tab_Registry $tabs ) {
 		$this->settings = $settings;
 		$this->registry = $registry;
+		$this->tabs     = $tabs;
 	}
 
 	/**
@@ -95,6 +105,22 @@ final class Rest_Controller {
 				'permission_callback' => array( $this, 'can_manage' ),
 				'args'                => array(
 					'notice' => array(
+						'type'     => 'string',
+						'pattern'  => '^[a-z0-9-]+$',
+						'required' => true,
+					),
+				),
+			)
+		);
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/admin/tabs/(?P<tab>[a-z0-9-]+)',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'get_tab' ),
+				'permission_callback' => array( $this, 'can_manage' ),
+				'args'                => array(
+					'tab' => array(
 						'type'     => 'string',
 						'pattern'  => '^[a-z0-9-]+$',
 						'required' => true,
@@ -167,6 +193,29 @@ final class Rest_Controller {
 				'settings' => $this->settings->module_settings( $id, $schema ),
 			)
 		);
+	}
+
+	/**
+	 * Structured data of one tab of the OptiKit screen. Plain data, never markup:
+	 * the tab's script builds the DOM with safe APIs (ADR-0007).
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function get_tab( WP_REST_Request $request ) {
+		$tab  = (string) $request->get_param( 'tab' );
+		$data = $this->tabs->data( $tab );
+		if ( null === $data ) {
+			return new WP_Error( 'optikit_unknown_tab', __( 'Unknown tab.', 'optikit' ), array( 'status' => 404 ) );
+		}
+		$response = new WP_REST_Response(
+			array(
+				'tab'  => $tab,
+				'data' => $data,
+			)
+		);
+		$response->header( 'Cache-Control', 'no-store' );
+		return $response;
 	}
 
 	/**

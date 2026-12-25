@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-25T18:06:05+00:00\n"
+"POT-Creation-Date: 2026-12-25T18:49:27+00:00\n"
 "Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/optikit\n"
 "X-Domain: optikit\n"
@@ -79,94 +79,70 @@ msgstr ""
 msgid "Shows dates in the Persian (Jalali / Solar Hijri) calendar with a shortcode, with Persian or Latin digits."
 msgstr ""
 
+#: src/Admin/Dashboard.php:85
 #: src/Admin/Dashboard.php:86
-#: src/Admin/Dashboard.php:87
-#: src/Admin/Dashboard.php:216
+#: src/Admin/Dashboard.php:184
+#: src/Admin/Tabs/About_Tab.php:45
 msgid "OptiKit"
 msgstr ""
 
-#: src/Admin/Dashboard.php:109
-#: src/Admin/Dashboard.php:303
+#: src/Admin/Dashboard.php:108
+#: src/Admin/Tabs/Modules_Tab.php:55
+#: src/Admin/Tabs/Settings_Tab.php:36
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Dashboard.php:139
+#: src/Admin/Dashboard.php:151
+msgid "Loading…"
+msgstr ""
+
+#: src/Admin/Dashboard.php:152
+msgid "This tab could not be loaded."
+msgstr ""
+
+#: src/Admin/Dashboard.php:153
+msgid "Try again"
+msgstr ""
+
+#: src/Admin/Dashboard.php:154
+msgid "Refresh"
+msgstr ""
+
+#: src/Admin/Dashboard.php:155
 msgid "Saving…"
 msgstr ""
 
-#: src/Admin/Dashboard.php:140
+#: src/Admin/Dashboard.php:156
 msgid "Saved."
 msgstr ""
 
-#: src/Admin/Dashboard.php:141
-msgid "On"
-msgstr ""
-
-#: src/Admin/Dashboard.php:142
-msgid "Off"
-msgstr ""
-
-#: src/Admin/Dashboard.php:143
+#: src/Admin/Dashboard.php:157
 msgid "Could not save. Please try again."
 msgstr ""
 
-#: src/Admin/Dashboard.php:156
-msgid "Performance"
-msgstr ""
-
-#: src/Admin/Dashboard.php:157
-msgid "Security"
-msgstr ""
-
-#: src/Admin/Dashboard.php:158
-msgid "Persian & localization"
-msgstr ""
-
-#: src/Admin/Dashboard.php:159
-msgid "Utilities"
-msgstr ""
-
-#: src/Admin/Dashboard.php:190
+#: src/Admin/Dashboard.php:176
 msgid "Sorry, you are not allowed to access this page."
 msgstr ""
 
-#: src/Admin/Dashboard.php:217
-msgid "Turn the tools you need on, and leave the rest off. Modules that are off load no code."
+#: src/Admin/Dashboard.php:189
+msgid "This screen needs JavaScript."
 msgstr ""
 
-#: src/Admin/Dashboard.php:218
-msgid "This screen needs JavaScript to save changes."
+#: src/Admin/Dashboard.php:191
+msgid "OptiKit sections"
 msgstr ""
 
-#: src/Admin/Dashboard.php:261
+#: src/Admin/Dashboard.php:212
+msgid "Installed versions"
+msgstr ""
+
+#: src/Admin/Dashboard.php:238
 msgid "OptiKit Pro adds more modules, such as the Persian (Jalali) date."
 msgstr ""
 
-#: src/Admin/Dashboard.php:262
+#: src/Admin/Dashboard.php:239
+#: src/Admin/Tabs/Pro_Tab.php:75
 msgid "Learn about OptiKit Pro"
-msgstr ""
-
-#: src/Admin/Dashboard.php:286
-#: src/Admin/Dashboard.php:331
-msgid "Pro"
-msgstr ""
-
-#. translators: %s: module name.
-#: src/Admin/Dashboard.php:294
-#, php-format
-msgid "Enable %s"
-msgstr ""
-
-#: src/Admin/Dashboard.php:310
-msgid "Save settings"
-msgstr ""
-
-#: src/Admin/Dashboard.php:336
-msgid "Available in OptiKit Pro."
-msgstr ""
-
-#: src/Admin/Dashboard.php:337
-msgid "Upgrade"
 msgstr ""
 
 #. translators: %s: module name.
@@ -179,18 +155,210 @@ msgstr ""
 msgid "Your site keeps working; you can turn the module on again from the OptiKit screen."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:130
+#: src/Admin/Rest_Controller.php:156
 msgid "This module needs OptiKit Pro."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:132
+#: src/Admin/Rest_Controller.php:158
 msgid "Unknown module."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:157
+#: src/Admin/Rest_Controller.php:183
 msgid "The module reported an error and was turned off."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:188
+#: src/Admin/Rest_Controller.php:209
+msgid "Unknown tab."
+msgstr ""
+
+#: src/Admin/Rest_Controller.php:237
 msgid "Unknown notice."
+msgstr ""
+
+#: src/Admin/Tabs/About_Tab.php:34
+msgid "About & Help"
+msgstr ""
+
+#: src/Admin/Tabs/About_Tab.php:51
+msgid "OptiKit Pro"
+msgstr ""
+
+#: src/Admin/Tabs/About_Tab.php:56
+msgid "WordPress"
+msgstr ""
+
+#: src/Admin/Tabs/About_Tab.php:60
+msgid "PHP"
+msgstr ""
+
+#: src/Admin/Tabs/About_Tab.php:66
+msgid "Each tool is a module. Turn a module on in the Modules tab; a module that is off loads no code."
+msgstr ""
+
+#: src/Admin/Tabs/About_Tab.php:67
+msgid "Modules with options show a Settings link; their forms are in the Settings tab and save with their own button."
+msgstr ""
+
+#: src/Admin/Tabs/About_Tab.php:68
+msgid "If a module causes an error, OptiKit turns it off and shows a notice. Your site keeps working."
+msgstr ""
+
+#: src/Admin/Tabs/About_Tab.php:69
+msgid "Every tab has its own address, so you can bookmark it or open it in a new browser tab."
+msgstr ""
+
+#: src/Admin/Tabs/About_Tab.php:73
+msgid "Plugin page on WordPress.org"
+msgstr ""
+
+#: src/Admin/Tabs/About_Tab.php:77
+msgid "Support forum"
+msgstr ""
+
+#: src/Admin/Tabs/About_Tab.php:81
+msgid "Source code on GitHub"
+msgstr ""
+
+#: src/Admin/Tabs/About_Tab.php:86
+msgid "Versions"
+msgstr ""
+
+#: src/Admin/Tabs/About_Tab.php:87
+msgid "Component"
+msgstr ""
+
+#: src/Admin/Tabs/About_Tab.php:88
+msgid "Version"
+msgstr ""
+
+#: src/Admin/Tabs/About_Tab.php:89
+msgid "How OptiKit works"
+msgstr ""
+
+#: src/Admin/Tabs/About_Tab.php:90
+msgid "Links"
+msgstr ""
+
+#: src/Admin/Tabs/About_Tab.php:91
+#: src/Admin/Tabs/Modules_Tab.php:59
+#: src/Admin/Tabs/Pro_Tab.php:76
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: src/Admin/Tabs/Modules_Tab.php:36
+msgid "Modules"
+msgstr ""
+
+#: src/Admin/Tabs/Modules_Tab.php:50
+msgid "Turn the tools you need on and leave the rest off. Modules that are off load no code."
+msgstr ""
+
+#: src/Admin/Tabs/Modules_Tab.php:51
+msgid "Search modules"
+msgstr ""
+
+#: src/Admin/Tabs/Modules_Tab.php:52
+msgid "No module matches your search."
+msgstr ""
+
+#. translators: %s: module name.
+#: src/Admin/Tabs/Modules_Tab.php:54
+#, php-format
+msgid "Enable %s"
+msgstr ""
+
+#: src/Admin/Tabs/Modules_Tab.php:56
+#: src/Admin/Tabs/Pro_Tab.php:34
+#: src/Admin/Tabs/Settings_Tab.php:81
+msgid "Pro"
+msgstr ""
+
+#: src/Admin/Tabs/Modules_Tab.php:57
+msgid "Available in OptiKit Pro."
+msgstr ""
+
+#: src/Admin/Tabs/Modules_Tab.php:58
+msgid "Upgrade"
+msgstr ""
+
+#: src/Admin/Tabs/Modules_Tab.php:60
+#: src/Admin/Tabs/Pro_Tab.php:80
+#: src/Admin/Tabs/Settings_Tab.php:79
+msgid "On"
+msgstr ""
+
+#: src/Admin/Tabs/Modules_Tab.php:61
+#: src/Admin/Tabs/Pro_Tab.php:81
+#: src/Admin/Tabs/Settings_Tab.php:80
+msgid "Off"
+msgstr ""
+
+#. translators: %s: OptiKit Pro version.
+#: src/Admin/Tabs/Pro_Tab.php:71
+#, php-format
+msgid "OptiKit Pro %s is active"
+msgstr ""
+
+#: src/Admin/Tabs/Pro_Tab.php:72
+msgid "Pro modules are listed below and appear on the Modules tab, where you turn them on."
+msgstr ""
+
+#: src/Admin/Tabs/Pro_Tab.php:73
+msgid "Get more with OptiKit Pro"
+msgstr ""
+
+#: src/Admin/Tabs/Pro_Tab.php:74
+msgid "OptiKit Pro is a separate add-on that adds the modules below to this screen."
+msgstr ""
+
+#: src/Admin/Tabs/Pro_Tab.php:77
+msgid "Module"
+msgstr ""
+
+#: src/Admin/Tabs/Pro_Tab.php:78
+msgid "Category"
+msgstr ""
+
+#: src/Admin/Tabs/Pro_Tab.php:79
+msgid "Status"
+msgstr ""
+
+#: src/Admin/Tabs/Pro_Tab.php:82
+msgid "Locked"
+msgstr ""
+
+#: src/Admin/Tabs/Pro_Tab.php:83
+msgid "No Pro modules yet."
+msgstr ""
+
+#: src/Admin/Tabs/Settings_Tab.php:76
+msgid "Settings of each module. A module keeps its settings while it is off."
+msgstr ""
+
+#: src/Admin/Tabs/Settings_Tab.php:77
+msgid "No module has settings yet."
+msgstr ""
+
+#: src/Admin/Tabs/Settings_Tab.php:78
+msgid "Save settings"
+msgstr ""
+
+#: src/Admin/Tabs/Settings_Tab.php:82
+msgid "Please check the highlighted field."
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:132
+msgid "Performance"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:133
+msgid "Security"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:134
+msgid "Persian & localization"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:135
+msgid "Utilities"
 msgstr ""

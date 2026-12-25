@@ -10,7 +10,7 @@ Rules for every change. A PR that breaks one of them is not ready.
 
 - Every PHP file starts with `if ( ! defined( 'ABSPATH' ) ) { exit; }` (`uninstall.php` checks `WP_UNINSTALL_PLUGIN`).
 - **Output:** escape late with `esc_html`, `esc_attr`, `esc_url`, `esc_html__`, `esc_attr__`, `wp_kses*` only where HTML is required. `checked()`/`selected()` are safe.
-- **Input:** sanitize every value. Module settings only through `Settings::sanitize_value()` against the module schema (whitelisted keys, typed values, enums checked against `choices`, strings `sanitize_text_field` + length limit).
+- **Input:** sanitize every value. Module settings only through `Settings::sanitize_value()` against the module schema (whitelisted keys, typed values, enums checked against `choices`, strings `sanitize_text_field` + length limit, `format` `email`/`url` through `sanitize_email`/`esc_url_raw`).
 - **Writes:** only through REST routes with `permission_callback` `current_user_can( 'manage_options' )`. Cookie requests need the `wp_rest` nonce (`wp.apiFetch` adds it); without it WordPress treats the user as logged out. Do not add `admin-post`/AJAX handlers without capability and nonce checks.
 - Route parameters are constrained by regex (`[a-z0-9-]+`).
 - **Module loading:** free module ids are whitelisted (`Registry::CORE_MODULES`); add-on module files must be readable `.php` files without `..` inside `WP_PLUGIN_DIR`/`WPMU_PLUGIN_DIR`; classes must extend `Optikit\Core\Module`.
@@ -20,7 +20,9 @@ Rules for every change. A PR that breaks one of them is not ready.
 
 ## JavaScript
 
-- Build DOM with safe APIs only: `textContent`, `classList`, `setAttribute` with validated values. No `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval`, `new Function` or string timers.
+- Build DOM with safe APIs only: `createElement`, `textContent`, `classList`, `setAttribute` with validated values (R22, ADR-0007). No `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval`, `new Function` or string timers. The shared helper `el()` in `admin.js` validates attribute names (no `on*`) and only allows http(s) URLs in `href`/`src`/`action`.
+- The server never sends markup to scripts: tab data is plain JSON (`GET optikit/v1/admin/tabs/{tab}`, `manage_options` + nonce), and the inline config is printed with `wp_json_encode( …, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT )`.
+- Tab scripts are loaded only from URLs in the server-provided tab map (http/https).
 - Ids taken from `data-*` attributes are validated (`/^[a-z0-9-]+$/`) before they go into a REST path.
 - No jQuery on the front end (OptiKit has no front-end script at all today).
 

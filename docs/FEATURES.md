@@ -20,10 +20,15 @@ Removes the emoji detection script (front end, admin, embeds), the emoji styles 
 
 ## Core features that must keep working
 
-- OptiKit menu (top level, `manage_options`), cards grouped by category, switch saves instantly, settings panel saves, status text announced (`aria-live`).
+- OptiKit menu (top level, `manage_options`) with tabs Modules, Settings, Pro, About & Help; every tab is a real link (`admin.php?page=optikit&tab=<id>`), deep links open that tab, Back/Forward work.
+- Each tab's script and data load once, on first open; switching tabs keeps data and half-filled forms; Refresh button per tab.
+- Modules tab: cards grouped by category, search, switch saves instantly, status text announced (`aria-live`), Settings link to the module's form.
+- Settings tab: one form per module with settings, Save per form, Latin inputs `dir="ltr"`.
+- Version badge (OptiKit, and Pro when active) in the header corner.
 - Locked Pro cards (badge, description, upgrade link) while the add-on is missing; unlocked when the add-on registers the same id.
 - Dismissible Pro notice on the OptiKit screen only, remembered per user.
 - Fail-safe: a module that throws while loading or booting is turned off and reported in a dismissible notice.
 - "Settings" link on the Plugins screen.
-- RTL layout of the screen.
+- RTL layout of the screen (one stylesheet, logical properties).
+- Minified CSS/JS with source maps enqueued; sources with `SCRIPT_DEBUG`.
 - Uninstall removes `optikit_settings`, the legacy `optikit` option and the per-user dismissal meta (all sites on multisite).

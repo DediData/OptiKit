@@ -1,6 +1,6 @@
 # Architecture
 
-OptiKit free core, version 1.1.0. Decisions behind this design: ADR-0001 to ADR-0004.
+OptiKit free core, version 1.1.0. Decisions behind this design: ADR-0001 to ADR-0007.
 
 ## Request flow
 
@@ -36,6 +36,7 @@ A small container instead of a singleton per class. `optikit()` returns the plug
 | `settings` | `Core\Settings` | also `optikit()->settings()` |
 | `registry` | `Core\Registry` | also `optikit()->registry()` |
 | `rest` | `Admin\Rest_Controller` | built on `rest_api_init` only |
+| `tabs` | `Admin\Tab_Registry` | tabs of the OptiKit screen (ADR-0007); built only by the dashboard or the tab REST route |
 | `dashboard` | `Admin\Dashboard` | admin only |
 | `notices` | `Admin\Notices` | admin only |
 
@@ -76,7 +77,7 @@ return array(
 |---|---|---|
 | `bool` | `default` | `rest_sanitize_boolean` |
 | `int` | `default`, `min`, `max` | cast, clamped |
-| `string` | `default`, `max_length` (200), `dir` (`ltr` for Latin-only values) | `sanitize_text_field`, trimmed |
+| `string` | `default`, `max_length` (200), `dir` (`ltr` for Latin-only values), `format` (`email` or `url`: input type and `dir="ltr"`) | `sanitize_text_field` + length limit; `format` `email` → `sanitize_email`, `url` → `esc_url_raw` (http/https) |
 | `enum` | `choices`, `default` | must be one of `choices`, else default |
 
 Unknown keys are dropped; missing keys keep their stored value or default.
@@ -125,6 +126,7 @@ Per-user: user meta `optikit_dismissed_upsell` (Pro notice dismissed). `uninstal
 |---|---|---|
 | `POST /modules/{id}` | `enabled` (bool, optional), `settings` (object, optional) | `{ id, enabled, settings }`; 404 unknown id; 403 `optikit_pro_required` for a locked Pro module; 500 when `on_enable`/`on_disable` failed (module turned off) |
 | `POST /notices/{notice}/dismiss` | — | `notice` = `upsell` or `fault-{id}` |
+| `GET /admin/tabs/{tab}` | — | `{ tab, data }`: structured data of one screen tab (plain values, no markup; `Cache-Control: no-store`); 404 `optikit_unknown_tab` |
 
 Every route: `permission_callback` = `current_user_can( 'manage_options' )`. Cookie-authenticated calls need the `wp_rest` nonce (sent by `wp.apiFetch`).
 
@@ -138,10 +140,20 @@ Every route: `permission_callback` = `current_user_can( 'manage_options' )`. Coo
 | `optikit_categories` | filter ( `array` ) | category id → label on the screen |
 | `optikit_pro_url` | filter ( `string` ) | "Learn about / Upgrade" link |
 | `optikit_module_dirs` | filter ( `array` ) | directories add-on module files may live in |
+| `optikit_admin_tabs` | filter ( `array` ) | tabs of the OptiKit screen: id → `label`, `script` (URL), `data` (callable returning plain data); see FRONTEND.md |
 
-## Tooling and release
+## Admin screen
 
-- `composer install` then `composer check` (= `php -l`, `phpcs`, `phpstan` level 8).
-- `.github/workflows/ci.yml` runs `php -l` on PHP 7.4 and 8.3, PHPCS and PHPStan on pull requests (see open question in ROADMAP about GitHub Actions).
-- Translation template: `wp i18n make-pot . languages/optikit.pot --exclude=vendor,docs,.phpstan`.
-- Release zip: everything except the paths in `.distignore` (e.g. `wp dist-archive .`).
+`Admin\Dashboard` renders a shell (header with version badge, real tab links, empty panels); `Admin\Tab_Registry` holds the tabs (`Admin\Tabs\*_Tab` classes, filter `optikit_admin_tabs`); each tab's script builds its panel from structured data with safe DOM APIs. Details: `docs/FRONTEND.md`, ADR-0007.
+
+## Tooling and release (ADR-0006)
+
+- No GitHub Actions. Everything runs locally:
+  - `composer install` then `composer check` (= `php -l`, PHPCS/WPCS + PHPCompatibilityWP, PHPStan level 8);
+  - `tools/build-assets.sh`: minified CSS/JS + source maps (commit the outputs);
+  - `node --check` on every JS source; the anti-XSS grep from FRONTEND.md;
+  - Plugin Check on the built zip contents (`wp plugin check optikit`);
+  - a runtime smoke test on a local WordPress (toggle, settings save, tab loading, deep link, Back/Forward, RTL).
+- Translation template: `wp i18n make-pot . languages/optikit.pot --exclude=vendor,docs,.phpstan,tools,build`.
+- Release zip: `tools/build-zip.sh [dir]` → `<dir>/optikit-<version>.zip` (needs `rsync` and `zip`), excluding the paths in `.distignore`, top folder `optikit/`.
+- Release: after the squash-merge, GitHub release `v<version>` on the merge commit with notes from `CHANGELOG.md` and the zip attached.

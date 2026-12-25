@@ -223,9 +223,16 @@ final class Settings {
 				$value   = is_scalar( $value ) ? (string) $value : '';
 				return in_array( $value, $choices, true ) ? $value : self::default_value( $field );
 			default:
-				$text = is_scalar( $value ) ? sanitize_text_field( (string) $value ) : '';
-				$max  = isset( $field['max_length'] ) ? (int) $field['max_length'] : 200;
-				return self::trim_text( $text, $max );
+				$format = isset( $field['format'] ) ? (string) $field['format'] : '';
+				$value  = is_scalar( $value ) ? trim( (string) $value ) : '';
+				if ( 'email' === $format ) {
+					return sanitize_email( $value );
+				}
+				if ( 'url' === $format ) {
+					return esc_url_raw( $value, array( 'http', 'https' ) );
+				}
+				$max = isset( $field['max_length'] ) ? (int) $field['max_length'] : 200;
+				return self::trim_text( sanitize_text_field( $value ), $max );
 		}
 	}
 

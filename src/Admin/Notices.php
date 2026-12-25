@@ -76,7 +76,7 @@ final class Notices {
 	public static function enqueue_script(): void {
 		wp_enqueue_script(
 			'optikit-notices',
-			OPTIKIT_URL . 'assets/admin/js/notices.js',
+			Assets::url( 'assets/admin/js/notices', 'js' ),
 			array( 'wp-api-fetch' ),
 			OPTIKIT_VERSION,
 			true

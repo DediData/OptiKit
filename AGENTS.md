@@ -38,13 +38,17 @@ Also maintained: `docs/REQUIREMENTS.md` (owner requests and their status), `docs
 | `src/Core/Module.php` | Abstract base class every module extends. |
 | `src/Core/Registry.php` | Module metadata discovery, validation, lazy loading, fail-safe boot. |
 | `src/Core/Settings.php` | The single option `optikit_settings` and schema-based sanitizing. |
-| `src/Admin/Dashboard.php` | Top-level "OptiKit" admin screen, module cards, Plugins-screen "Settings" link. |
-| `src/Admin/Rest_Controller.php` | REST routes `optikit/v1/...` used by the screen. |
+| `src/Admin/Dashboard.php` | Top-level "OptiKit" admin screen shell (header, version badge, real tab links, empty panels), Plugins-screen "Settings" link. |
+| `src/Admin/Tab_Registry.php` | Tabs of the screen (filter `optikit_admin_tabs`), current tab, tab URLs (ADR-0007). |
+| `src/Admin/Tabs/*_Tab.php` | One class per tab returning its structured data (Modules, Settings, Pro, About). |
+| `src/Admin/Assets.php` | `.min` asset URLs, sources with `SCRIPT_DEBUG`. |
+| `src/Admin/Rest_Controller.php` | REST routes `optikit/v1/...` used by the screen (module toggle/settings, notice dismiss, tab data). |
 | `src/Admin/Notices.php` | Dismissible notices for modules turned off after an error. |
 | `modules/<id>/module.php` | Module metadata (array). Read without loading the module class. |
 | `modules/<id>/class-<id>.php` | Module class, loaded only when the module is enabled and the context matches. |
 | `pro-modules.php` | Metadata-only catalogue of Pro modules, shown as locked cards. |
-| `assets/admin/` | Admin CSS (LTR + RTL) and vanilla JS. `assets/images/logo.webp` is the menu icon. |
+| `assets/admin/` | Admin CSS (one file, LTR + RTL via logical properties), shell JS `js/admin.js`, one script per tab `js/tabs/<id>.js`, `js/notices.js`; each with a committed `.min` file and `.map`. `assets/images/logo.webp` is the menu icon. |
+| `tools/` | Local build scripts: `build-assets.sh` (minify + source maps), `build-zip.sh` (release zip). |
 | `languages/optikit.pot` | Translation template (`wp i18n make-pot`). |
 | `uninstall.php` | Deletes the option and user meta. |
 | `composer.json`, `phpcs.xml.dist`, `phpstan.neon.dist`, `.phpstan/`, `tools/` | Development only, excluded from the release zip by `.distignore`. |

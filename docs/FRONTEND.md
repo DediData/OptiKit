@@ -1,38 +1,85 @@
 # Front end and admin UI
 
+Rules: REQUIREMENTS R15, R19–R22, R24, R25; decisions ADR-0006 (build) and ADR-0007 (tabs, anti-XSS).
+
 ## Front end
 
-OptiKit core loads **no** CSS or JavaScript on the public site. A module that needs front-end assets enqueues them itself, only on pages that use them, without jQuery, and documents them here.
+OptiKit core loads **no** CSS or JavaScript on the public site. A module that needs front-end assets enqueues them itself, only on pages that use them, without jQuery, minified with a source map (below), and documents them here. Future user-facing pages follow the same pattern as the admin screen (shell + real links + per-page data + per-page script).
 
 ## Admin screen (`admin.php?page=optikit`)
 
+### Shell (server-rendered, `src/Admin/Dashboard.php`)
+
 - Top-level menu "OptiKit", capability `manage_options`, icon `assets/images/logo.webp`, position 81.
-- Server-rendered markup (`src/Admin/Dashboard.php`); JavaScript only saves changes.
-- Layout: intro, optional Pro notice, one `<section>` per category (`optikit_categories` order: performance, security, localization, utilities), cards in a CSS grid (`minmax(280px, 1fr)`).
-- Card: title, optional "Pro" badge, switch (`input[type=checkbox][role=switch]` with a screen-reader label), description, status line (`aria-live="polite"`), `<details>` settings panel generated from the schema (bool → checkbox, enum → select, int → number `dir="ltr"`, string → text `dir="auto"` or `ltr`).
-- Locked Pro card: grey background, lock icon, "Available in OptiKit Pro." and an "Upgrade" link (new tab, `rel="noopener noreferrer"`). No switch.
-- Use WordPress admin components and colors (`button`, `notice`, `#2271b1`, `#c3c4c7`); no UI libraries.
+- Header: logo, title and the **version badge** in the inline-end corner: `OptiKit vX.Y.Z`, plus `Pro vX.Y.Z` when `OPTIKIT_PRO_VERSION` is defined (R25). `<hr class="wp-header-end">` keeps WordPress notices below the header.
+- Dismissible Pro notice (only without the add-on, remembered per user); its link opens the Pro tab.
+- Tab bar: one real `<a href="admin.php?page=optikit&tab=<id>">` per tab, `aria-current="page"` on the active one. Right-click / middle-click / Ctrl-click open a real page; deep links load that tab directly; an unknown `tab` falls back to `modules`.
+- One empty `<section data-optikit-panel="<id>">` per tab; all but the requested tab are `hidden`.
 
-## Assets
+### Tabs (ADR-0007)
 
-| File | Loaded on | Depends on |
-|---|---|---|
-| `assets/admin/css/admin.css` / `admin-rtl.css` | OptiKit screen only (`wp_style_add_data( 'rtl', 'replace' )`) | — |
-| `assets/admin/js/admin.js` | OptiKit screen only | `wp-api-fetch`, `optikit-notices` |
-| `assets/admin/js/notices.js` | OptiKit screen, and any admin screen while a fault notice is shown | `wp-api-fetch` |
+| Tab | Data (PHP) | Script | Content |
+|---|---|---|---|
+| `modules` | `src/Admin/Tabs/Modules_Tab.php` | `assets/admin/js/tabs/modules.js` | Search box; cards by category (`optikit_categories` order) with switch, Pro badge, status line (`aria-live`), "Settings" link to `tab=settings#optikit-settings-<id>`; locked Pro cards with lock and Upgrade link. |
+| `settings` | `Settings_Tab.php` | `tabs/settings.js` | One card + form per module with settings (enabled modules first), On/Off badge, Save button per form. |
+| `pro` | `Pro_Tab.php` | `tabs/pro.js` | Add-on status (active with version, or a "Learn about OptiKit Pro" call to action) and a table of Pro modules (Module, Category, Status). |
+| `about` | `About_Tab.php` | `tabs/about.js` | How OptiKit works, versions table (OptiKit, OptiKit Pro, WordPress, PHP), links. |
 
-- Vanilla JS, ES5 syntax plus `Promise`/`closest` (supported by every browser WordPress 6.0 supports). No jQuery, no build step.
-- Strings come from `wp_localize_script( 'optikit-admin', 'optikitAdmin', … )`.
-- Asset versions use `OPTIKIT_VERSION`.
+Flow:
+
+1. PHP enqueues `admin.min.js` (shell) and the script of the tab in the URL, and prints `window.optikitAdminConfig` (tabs map with label/script/url, current tab, that tab's data, REST paths, common strings) as JSON with `JSON_HEX_*` flags.
+2. `admin.js` shows the current tab and mounts it from the preloaded data.
+3. First open of another tab: one `<script>` element for its file (URL only from the server-provided map, http/https only) and `GET optikit/v1/admin/tabs/<id>` for its data, in parallel. The script calls `window.optikitAdmin.registerTab( id, { mount( root, data, ctx ) } )`.
+4. Later switches only toggle `hidden`. No code or data is fetched again; forms keep half-typed values. Data reloads only with a browser refresh, the panel's **Refresh** button (rebuilds that panel from fresh data) or a save (updates the saved part in place).
+5. Plain left-clicks on `a[data-optikit-tab]` use `history.pushState`; `popstate` shows the tab in the URL, so Back/Forward work.
+6. Cross-tab changes are DOM events: turning a module on/off emits `optikit:module-changed` `{ id, enabled }`; the Settings and Pro tabs update their badges in place.
+
+`ctx` gives tab scripts: `el( tag, { class, text, attrs, on }, children )`, `sprintf`, `l10n`, `api`, `saveModule`, `emit`, `tabUrl`.
+
+### Adding a tab (core or add-on)
+
+Filter `optikit_admin_tabs`: `$tabs['<id>'] = array( 'label' => …, 'script' => <URL of the .min.js>, 'data' => callable )`. The callable returns plain data (strings are text, never markup); the script builds the DOM with `ctx.el()`. Ids match `[a-z0-9-]+`; invalid entries are dropped.
+
+## Anti-XSS rule (R22)
+
+- Build DOM only with `document.createElement`, `textContent`, `setAttribute`/`className` with validated values and `addEventListener`. `el()` rejects attribute names that are not `[a-z]+`, `aria-*` or `data-*`, rejects `on*`, and only allows http(s) URLs in `href`/`src`/`action`.
+- Never `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval`, `new Function` or a string `setTimeout`/`setInterval`. Before every merge: `grep -rnE "innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function" assets` must find nothing.
+- No HTML fragments are fetched; REST returns structured JSON (ADR-0007).
+
+## Forms (R19)
+
+- Inputs for Latin values carry `dir="ltr"` in every form, also in RTL: numbers (`int`), and strings whose schema has `'dir' => 'ltr'` or `'format' => 'email' | 'url'` (rendered as `type="email"`/`type="url"`). Free text uses `dir="auto"`.
+- Booleans are switches (`input[type=checkbox][role=switch]` with a visible track) next to their label.
+
+## Tables (R20)
+
+Column headers (`thead th`) are centered; numeric/status columns use `.optikit-table__center`. Tables use WordPress `widefat striped` plus `.optikit-table`.
+
+## Look and feel (R21)
+
+- Clean cards (12px radius, soft shadow), generous spacing, pill tab bar, pill badges, 38×22 switches, 160ms colour/transform transitions only (cheap; disabled with `prefers-reduced-motion`).
+- Colours follow the admin colour scheme via `var(--wp-admin-theme-color)` (fallback `#2271b1`). No UI libraries, no icon fonts beyond Dashicons.
 
 ## RTL
 
-- `admin-rtl.css` mirrors `admin.css`: every `left`/`right`, `margin-left/right` and `translateX` sign is swapped. Change both files together.
-- Inputs for Latin-only values (numbers, URLs, codes) carry `dir="ltr"`; free text carries `dir="auto"`.
-- Test the screen in an RTL locale (e.g. `fa_IR`) before merging UI changes.
+- One stylesheet for both directions: only logical properties (`margin-inline-*`, `inset-inline-*`, `padding-block-*`, …). The only direction-specific rules are `.rtl` overrides for the switch knob `translateX` and the enabled-card accent bar. There is no `admin-rtl.css`.
+- Test in an RTL locale (e.g. `fa_IR`) before merging UI changes.
+
+## Assets and build (R15, ADR-0006)
+
+| Source | Shipped minified | Loaded on |
+|---|---|---|
+| `assets/admin/css/admin.css` | `admin.min.css` + `.map` | OptiKit screen only |
+| `assets/admin/js/admin.js` | `admin.min.js` + `.map` | OptiKit screen only (depends on `wp-api-fetch`) |
+| `assets/admin/js/tabs/<id>.js` | `tabs/<id>.min.js` + `.map` | the tab in the URL (enqueued), others on first open |
+| `assets/admin/js/notices.js` | `notices.min.js` + `.map` | OptiKit screen, and any admin screen while a fault notice shows |
+
+- `Admin\Assets::url( $path, $ext )` returns the `.min` file, or the source when `SCRIPT_DEBUG` is true. Versions use `OPTIKIT_VERSION`.
+- Build: `tools/build-assets.sh` (esbuild 0.24 via `npx`, `--minify --sourcemap`, JS target ES2017). Development only; commit sources and outputs together. Sources stay in the zip (WordPress.org guideline 4: human-readable code).
+- JavaScript is plain browser JS (ES2017: `const`, arrow functions, `Promise`, `URL`, `CustomEvent`, `replaceChildren`), no jQuery, no framework.
 
 ## Accessibility
 
-- Switches are real checkboxes with `role="switch"` and a visible focus ring (`:focus-visible`).
-- Status changes are announced through `aria-live`.
-- Motion is disabled with `prefers-reduced-motion`.
+- Tab bar is a `<nav>` of links with `aria-current="page"`; panels have `aria-busy` while loading.
+- Switches are real checkboxes with `role="switch"` and an accessible name; focus ring with `:focus-visible`.
+- Status changes are announced through `aria-live="polite"`; links opening a new tab carry a screen-reader hint.
