@@ -74,11 +74,23 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Generated module manifest with scan fallback | R49 | Done |
 | `docs/MODULE_API.md`, ARCHITECTURE, ADRs, tests | R50 | Done |
 
+## 1.4.0: language-scoped modules and first optimization modules (feat/language-modules-1-4-0)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Module metadata `languages`, active-language rule, "Show modules for all languages" option, language badge; Registry, REST, WP-CLI, import, Pro catalogue | R51 | Planned |
+| Disable Embeds | R52 | Planned |
+| Remove jQuery Migrate | R53 | Planned |
+| Heartbeat Control | R54 | Planned |
+| Hide WordPress Version | R55 | Planned |
+| Clean Head | R56 | Planned |
+| Disable Self Pingbacks | R57 | Planned |
+
 ## Next (proposed, not yet requested)
 
 | Item | Status | Notes |
 |---|---|---|
-| More free modules (e.g. disable embeds, remove jQuery Migrate, heartbeat control, hide WP version) | Proposed | Owner to choose the list. |
+| More free modules beyond 1.4.0 | Proposed | Owner to choose the list. |
 | Persian helpers in free (e.g. Persian digits in content, Arabic → Persian ya/kaf) vs. Pro | Proposed | Owner to decide the free/Pro split per module. |
 | Modules tab filters (by category, on/off) once there are many modules | Proposed | Text search already exists (1.1.0). |
 | Screenshots and banner/icon assets for WordPress.org | Proposed | |
