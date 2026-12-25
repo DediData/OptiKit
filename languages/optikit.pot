@@ -1,0 +1,196 @@
+# Copyright (C) 2026 DediData
+# This file is distributed under the GPLv3.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-25T18:06:05+00:00\n"
+"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/optikit\n"
+"X-Domain: optikit\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: optikit.php:3
+msgid "OptiKit - Performance Optimization & Utility Toolkit"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: optikit.php:4
+msgid "https://wordpress.org/plugins/optikit/"
+msgstr ""
+
+#. Description of the plugin
+#: optikit.php:5
+msgid "A modular WordPress toolkit: turn small performance, security and utility tools on or off from one screen instead of installing many small plugins."
+msgstr ""
+
+#. Author of the plugin
+#: optikit.php:9
+msgid "DediData"
+msgstr ""
+
+#. Author URI of the plugin
+#: optikit.php:10
+msgid "https://profiles.wordpress.org/dedidata/"
+msgstr ""
+
+#: modules/disable-emojis/module.php:26
+msgid "Disable Emojis"
+msgstr ""
+
+#: modules/disable-emojis/module.php:27
+msgid "Removes the WordPress emoji detection script and styles from every page, feed and email. Browsers still show emojis natively."
+msgstr ""
+
+#: modules/disable-emojis/module.php:29
+msgid "Also remove the emoji CDN DNS prefetch hint (added by older WordPress versions)"
+msgstr ""
+
+#: modules/disable-xmlrpc/module.php:28
+msgid "Disable XML-RPC"
+msgstr ""
+
+#: modules/disable-xmlrpc/module.php:29
+msgid "Turns off the legacy XML-RPC API (xmlrpc.php), a common target for brute-force and pingback attacks. Keep it on only if an app such as Jetpack or the old mobile apps needs it."
+msgstr ""
+
+#: modules/disable-xmlrpc/module.php:31
+msgid "What to disable"
+msgstr ""
+
+#: modules/disable-xmlrpc/module.php:35
+msgid "The whole XML-RPC API"
+msgstr ""
+
+#: modules/disable-xmlrpc/module.php:36
+msgid "Pingbacks only"
+msgstr ""
+
+#: pro-modules.php:21
+msgid "Persian Date (Jalali)"
+msgstr ""
+
+#: pro-modules.php:22
+msgid "Shows dates in the Persian (Jalali / Solar Hijri) calendar with a shortcode, with Persian or Latin digits."
+msgstr ""
+
+#: src/Admin/Dashboard.php:86
+#: src/Admin/Dashboard.php:87
+#: src/Admin/Dashboard.php:216
+msgid "OptiKit"
+msgstr ""
+
+#: src/Admin/Dashboard.php:109
+#: src/Admin/Dashboard.php:303
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/Dashboard.php:139
+msgid "Saving…"
+msgstr ""
+
+#: src/Admin/Dashboard.php:140
+msgid "Saved."
+msgstr ""
+
+#: src/Admin/Dashboard.php:141
+msgid "On"
+msgstr ""
+
+#: src/Admin/Dashboard.php:142
+msgid "Off"
+msgstr ""
+
+#: src/Admin/Dashboard.php:143
+msgid "Could not save. Please try again."
+msgstr ""
+
+#: src/Admin/Dashboard.php:156
+msgid "Performance"
+msgstr ""
+
+#: src/Admin/Dashboard.php:157
+msgid "Security"
+msgstr ""
+
+#: src/Admin/Dashboard.php:158
+msgid "Persian & localization"
+msgstr ""
+
+#: src/Admin/Dashboard.php:159
+msgid "Utilities"
+msgstr ""
+
+#: src/Admin/Dashboard.php:190
+msgid "Sorry, you are not allowed to access this page."
+msgstr ""
+
+#: src/Admin/Dashboard.php:217
+msgid "Turn the tools you need on, and leave the rest off. Modules that are off load no code."
+msgstr ""
+
+#: src/Admin/Dashboard.php:218
+msgid "This screen needs JavaScript to save changes."
+msgstr ""
+
+#: src/Admin/Dashboard.php:261
+msgid "OptiKit Pro adds more modules, such as the Persian (Jalali) date."
+msgstr ""
+
+#: src/Admin/Dashboard.php:262
+msgid "Learn about OptiKit Pro"
+msgstr ""
+
+#: src/Admin/Dashboard.php:286
+#: src/Admin/Dashboard.php:331
+msgid "Pro"
+msgstr ""
+
+#. translators: %s: module name.
+#: src/Admin/Dashboard.php:294
+#, php-format
+msgid "Enable %s"
+msgstr ""
+
+#: src/Admin/Dashboard.php:310
+msgid "Save settings"
+msgstr ""
+
+#: src/Admin/Dashboard.php:336
+msgid "Available in OptiKit Pro."
+msgstr ""
+
+#: src/Admin/Dashboard.php:337
+msgid "Upgrade"
+msgstr ""
+
+#. translators: %s: module name.
+#: src/Admin/Notices.php:105
+#, php-format
+msgid "OptiKit turned off the \"%s\" module because it caused an error."
+msgstr ""
+
+#: src/Admin/Notices.php:109
+msgid "Your site keeps working; you can turn the module on again from the OptiKit screen."
+msgstr ""
+
+#: src/Admin/Rest_Controller.php:130
+msgid "This module needs OptiKit Pro."
+msgstr ""
+
+#: src/Admin/Rest_Controller.php:132
+msgid "Unknown module."
+msgstr ""
+
+#: src/Admin/Rest_Controller.php:157
+msgid "The module reported an error and was turned off."
+msgstr ""
+
+#: src/Admin/Rest_Controller.php:188
+msgid "Unknown notice."
+msgstr ""

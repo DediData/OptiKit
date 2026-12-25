@@ -1,0 +1,421 @@
+<?php
+/**
+ * Module registry: metadata discovery, lazy loading and fail-safe boot.
+ *
+ * @package Optikit
+ */
+
+namespace Optikit\Core;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Knows every module, loads module code only when it must run.
+ */
+final class Registry {
+
+	/**
+	 * Free modules shipped in modules/<id>/. Only these ids are read from disk.
+	 */
+	const CORE_MODULES = array( 'disable-emojis', 'disable-xmlrpc' );
+
+	/**
+	 * Request contexts a module may declare.
+	 */
+	const CONTEXTS = array( 'admin', 'frontend', 'rest', 'cron', 'all' );
+
+	/**
+	 * Settings service.
+	 *
+	 * @var Settings
+	 */
+	private $settings;
+
+	/**
+	 * Directory holding the free modules.
+	 *
+	 * @var string
+	 */
+	private $modules_dir;
+
+	/**
+	 * File returning the Pro module catalogue (metadata only).
+	 *
+	 * @var string
+	 */
+	private $pro_catalogue_file;
+
+	/**
+	 * Registered module metadata, keyed by id.
+	 *
+	 * @var array<string, array<string, mixed>>
+	 */
+	private $modules = array();
+
+	/**
+	 * Built module objects, keyed by id.
+	 *
+	 * @var array<string, Module>
+	 */
+	private $instances = array();
+
+	/**
+	 * Whether add-ons were asked to register their modules.
+	 *
+	 * @var bool
+	 */
+	private $addons_registered = false;
+
+	/**
+	 * Whether every free module's metadata is loaded.
+	 *
+	 * @var bool
+	 */
+	private $catalogue_loaded = false;
+
+	/**
+	 * Creates the registry.
+	 *
+	 * @param Settings $settings           Settings service.
+	 * @param string   $modules_dir        Directory holding the free modules.
+	 * @param string   $pro_catalogue_file File returning the Pro module catalogue.
+	 */
+	public function __construct( Settings $settings, string $modules_dir, string $pro_catalogue_file ) {
+		$this->settings           = $settings;
+		$this->modules_dir        = rtrim( $modules_dir, '/\\' );
+		$this->pro_catalogue_file = $pro_catalogue_file;
+	}
+
+	/**
+	 * Loads metadata of enabled free modules only, then lets add-ons register.
+	 * This is all a normal request needs.
+	 *
+	 * @return void
+	 */
+	public function load_enabled(): void {
+		foreach ( array_intersect( self::CORE_MODULES, $this->settings->enabled_ids() ) as $id ) {
+			$this->load_core_meta( $id );
+		}
+		$this->register_addons();
+	}
+
+	/**
+	 * Loads metadata of every free module (dashboard and REST only).
+	 *
+	 * @return void
+	 */
+	public function load_catalogue(): void {
+		if ( $this->catalogue_loaded ) {
+			return;
+		}
+		$this->catalogue_loaded = true;
+		foreach ( self::CORE_MODULES as $id ) {
+			$this->load_core_meta( $id );
+		}
+		$this->register_addons();
+	}
+
+	/**
+	 * Registers a module from its metadata. Add-ons call this from the
+	 * `optikit_register_modules` action.
+	 *
+	 * Required keys: id, class, file, category, labels (callable returning
+	 * name, description, settings labels). Optional: contexts (default all),
+	 * settings (schema).
+	 *
+	 * @param array<string, mixed> $meta Module metadata.
+	 * @return bool Whether the module was registered.
+	 */
+	public function register( array $meta ): bool {
+		return $this->add( $meta, false );
+	}
+
+	/**
+	 * Metadata of one registered module.
+	 *
+	 * @param string $id Module id.
+	 * @return array<string, mixed>|null
+	 */
+	public function get( string $id ): ?array {
+		return isset( $this->modules[ $id ] ) ? $this->modules[ $id ] : null;
+	}
+
+	/**
+	 * Metadata of every registered module.
+	 *
+	 * @return array<string, array<string, mixed>>
+	 */
+	public function all(): array {
+		return $this->modules;
+	}
+
+	/**
+	 * Pro modules that are not registered (the Pro add-on is missing or
+	 * inactive). Metadata only, shown as locked cards; there is no Pro code
+	 * in the free plugin.
+	 *
+	 * @return array<string, array<string, mixed>>
+	 */
+	public function locked_pro_modules(): array {
+		if ( ! is_readable( $this->pro_catalogue_file ) ) {
+			return array();
+		}
+		$catalogue = require $this->pro_catalogue_file;
+		$locked    = array();
+		foreach ( (array) $catalogue as $id => $meta ) {
+			if ( ! is_string( $id ) || ! is_array( $meta ) || isset( $this->modules[ $id ] ) ) {
+				continue;
+			}
+			$meta['id']    = $id;
+			$meta['tier']  = 'pro';
+			$locked[ $id ] = $meta;
+		}
+		return $locked;
+	}
+
+	/**
+	 * Boots every enabled module whose contexts match the request.
+	 *
+	 * @param string $context Current request context.
+	 * @return void
+	 */
+	public function boot_enabled( string $context ): void {
+		foreach ( $this->settings->enabled_ids() as $id ) {
+			$meta = $this->get( $id );
+			if ( null === $meta || ! self::context_matches( (array) $meta['contexts'], $context ) ) {
+				continue;
+			}
+			$this->safely(
+				$id,
+				function () use ( $meta ): void {
+					$this->instance( $meta )->boot();
+				}
+			);
+		}
+	}
+
+	/**
+	 * Runs code for a module; on any error the module is disabled and the
+	 * admin is told (fail-safe).
+	 *
+	 * @param string   $id       Module id.
+	 * @param callable $callback Code to run.
+	 * @return bool Whether it ran without error.
+	 */
+	public function safely( string $id, callable $callback ): bool {
+		try {
+			call_user_func( $callback );
+			return true;
+		} catch ( \Throwable $error ) {
+			unset( $this->instances[ $id ] );
+			$this->settings->record_fault( $id, $error->getMessage() );
+			/**
+			 * Fires when a module failed and was disabled.
+			 *
+			 * @param string     $id    Module id.
+			 * @param \Throwable $error The error.
+			 */
+			do_action( 'optikit_module_failed', $id, $error );
+			return false;
+		}
+	}
+
+	/**
+	 * Returns the module object, loading its class file on first use.
+	 *
+	 * @param array<string, mixed> $meta Module metadata.
+	 * @return Module
+	 * @throws \RuntimeException When the class is missing or not a Module.
+	 */
+	public function instance( array $meta ): Module {
+		$id = (string) $meta['id'];
+		if ( isset( $this->instances[ $id ] ) ) {
+			return $this->instances[ $id ];
+		}
+		$class = (string) $meta['class'];
+		if ( ! class_exists( $class, false ) ) {
+			require_once (string) $meta['file'];
+		}
+		if ( ! class_exists( $class, false ) || ! is_subclass_of( $class, Module::class ) ) {
+			throw new \RuntimeException( sprintf( 'Module class %s is missing or does not extend Optikit\Core\Module.', esc_html( $class ) ) );
+		}
+		$instance               = new $class( $meta, $this->settings->module_settings( $id, (array) $meta['settings'] ) );
+		$this->instances[ $id ] = $instance;
+		return $instance;
+	}
+
+	/**
+	 * Whether a module declared for $contexts runs in $context.
+	 *
+	 * @param array<int, string> $contexts Declared contexts.
+	 * @param string             $context  Current context.
+	 * @return bool
+	 */
+	public static function context_matches( array $contexts, string $context ): bool {
+		return in_array( 'all', $contexts, true ) || in_array( $context, $contexts, true );
+	}
+
+	/**
+	 * Fires the add-on registration hook once.
+	 *
+	 * @return void
+	 */
+	private function register_addons(): void {
+		if ( $this->addons_registered ) {
+			return;
+		}
+		$this->addons_registered = true;
+		/**
+		 * Add-ons (OptiKit Pro) register their modules here with
+		 * $registry->register( $meta ).
+		 *
+		 * @param Registry $registry The module registry.
+		 */
+		do_action( 'optikit_register_modules', $this );
+	}
+
+	/**
+	 * Reads modules/<id>/module.php for a whitelisted free module.
+	 *
+	 * @param string $id Module id.
+	 * @return void
+	 */
+	private function load_core_meta( string $id ): void {
+		if ( isset( $this->modules[ $id ] ) || ! in_array( $id, self::CORE_MODULES, true ) ) {
+			return;
+		}
+		$file = $this->modules_dir . '/' . $id . '/module.php';
+		if ( ! is_readable( $file ) ) {
+			return;
+		}
+		$meta = require $file;
+		if ( ! is_array( $meta ) ) {
+			return;
+		}
+		$this->add( $meta, true );
+	}
+
+	/**
+	 * Validates and stores module metadata.
+	 *
+	 * @param array<string, mixed> $meta    Raw metadata.
+	 * @param bool                 $is_core Whether it is a free module shipped in this plugin.
+	 * @return bool
+	 */
+	private function add( array $meta, bool $is_core ): bool {
+		$meta = $this->validate( $meta, $is_core );
+		if ( null === $meta ) {
+			return false;
+		}
+		$this->modules[ $meta['id'] ] = $meta;
+		return true;
+	}
+
+	/**
+	 * Validates module metadata.
+	 *
+	 * @param array<string, mixed> $meta    Raw metadata.
+	 * @param bool                 $is_core Whether it is a free module shipped in this plugin.
+	 * @return array<string, mixed>|null Normalized metadata, or null when invalid.
+	 */
+	private function validate( array $meta, bool $is_core ): ?array {
+		$id = isset( $meta['id'] ) && is_string( $meta['id'] ) ? $meta['id'] : '';
+		if ( 1 !== preg_match( '/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $id ) || strlen( $id ) > 64 ) {
+			return $this->invalid( $id, 'id must be lowercase letters, digits and dashes' );
+		}
+		if ( isset( $this->modules[ $id ] ) ) {
+			return $this->invalid( $id, 'id is already registered' );
+		}
+		if ( ! $is_core && in_array( $id, self::CORE_MODULES, true ) ) {
+			return $this->invalid( $id, 'id belongs to a free module' );
+		}
+		if ( empty( $meta['class'] ) || ! is_string( $meta['class'] ) ) {
+			return $this->invalid( $id, 'class is required' );
+		}
+		$file = isset( $meta['file'] ) && is_string( $meta['file'] ) ? wp_normalize_path( $meta['file'] ) : '';
+		if ( ! $this->is_allowed_file( $file, $is_core ) ) {
+			return $this->invalid( $id, 'file must be a readable PHP file inside the plugins directory' );
+		}
+		if ( ! isset( $meta['labels'] ) || ! is_callable( $meta['labels'] ) ) {
+			return $this->invalid( $id, 'labels must be callable' );
+		}
+		$contexts = isset( $meta['contexts'] ) ? array_values( array_intersect( (array) $meta['contexts'], self::CONTEXTS ) ) : array( 'all' );
+		if ( array() === $contexts ) {
+			return $this->invalid( $id, 'contexts must use admin, frontend, rest, cron or all' );
+		}
+		$schema = array();
+		foreach ( isset( $meta['settings'] ) ? (array) $meta['settings'] : array() as $key => $field ) {
+			if ( ! is_string( $key ) || sanitize_key( $key ) !== $key || ! is_array( $field ) ) {
+				continue;
+			}
+			$type = isset( $field['type'] ) ? $field['type'] : 'string';
+			if ( ! in_array( $type, Settings::FIELD_TYPES, true ) ) {
+				continue;
+			}
+			$field['type']  = $type;
+			$schema[ $key ] = $field;
+		}
+		return array(
+			'id'       => $id,
+			'class'    => ltrim( $meta['class'], '\\' ),
+			'file'     => $file,
+			'category' => isset( $meta['category'] ) ? sanitize_key( (string) $meta['category'] ) : 'utilities',
+			'tier'     => $is_core ? 'free' : 'pro',
+			'contexts' => $contexts,
+			'settings' => $schema,
+			'labels'   => $meta['labels'],
+		);
+	}
+
+	/**
+	 * Whether a module file is acceptable: a readable .php file without "..",
+	 * and, for add-on modules, inside the plugins or must-use plugins directory.
+	 * Paths are not resolved with realpath() so symlinked plugin folders work.
+	 *
+	 * @param string $file    Normalized path.
+	 * @param bool   $is_core Whether it is a free module shipped in this plugin.
+	 * @return bool
+	 */
+	private function is_allowed_file( string $file, bool $is_core ): bool {
+		if ( '' === $file || '.php' !== substr( $file, -4 ) || false !== strpos( $file, '/../' ) ) {
+			return false;
+		}
+		if ( ! is_file( $file ) || ! is_readable( $file ) ) {
+			return false;
+		}
+		if ( $is_core ) {
+			return 0 === strpos( $file, wp_normalize_path( $this->modules_dir ) . '/' );
+		}
+		/**
+		 * Filters the directories add-on module files may live in.
+		 *
+		 * @param array<int, string> $dirs Absolute directories.
+		 */
+		$dirs = (array) apply_filters( 'optikit_module_dirs', array( WP_PLUGIN_DIR, WPMU_PLUGIN_DIR ) );
+		foreach ( $dirs as $dir ) {
+			$dir = (string) $dir;
+			if ( '' !== $dir && 0 === strpos( $file, trailingslashit( wp_normalize_path( $dir ) ) ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Reports invalid metadata to developers.
+	 *
+	 * @param string $id     Module id (may be empty).
+	 * @param string $reason Why it is invalid.
+	 * @return null
+	 */
+	private function invalid( string $id, string $reason ) {
+		_doing_it_wrong(
+			__CLASS__ . '::register',
+			esc_html( sprintf( 'OptiKit module "%1$s" not registered: %2$s.', $id, $reason ) ),
+			'1.1.0'
+		);
+		return null;
+	}
+}
