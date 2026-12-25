@@ -7,6 +7,7 @@
 
 namespace Optikit\Admin;
 
+use Optikit\Core\Plugin;
 use Optikit\Core\Registry;
 use Optikit\Core\Settings;
 use WP_Error;
@@ -24,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * - POST optikit/v1/notices/{notice}/dismiss  upsell | fault-{id}
  * - GET  optikit/v1/admin/tabs/{tab}           structured data of one screen tab (ADR-0007)
  *
- * Every route requires manage_options. Cookie-authenticated requests must send
+ * Every route requires the OptiKit capability (manage_options, filter optikit_capability). Cookie-authenticated requests must send
  * the wp_rest nonce (wp.apiFetch does this), otherwise WordPress treats the
  * request as logged out and the permission check fails.
  */
@@ -136,7 +137,7 @@ final class Rest_Controller {
 	 * @return bool
 	 */
 	public function can_manage(): bool {
-		return current_user_can( 'manage_options' );
+		return current_user_can( Plugin::capability() );
 	}
 
 	/**
@@ -182,7 +183,9 @@ final class Rest_Controller {
 				if ( ! $ran ) {
 					return new WP_Error( 'optikit_module_failed', __( 'The module reported an error and was turned off.', 'optikit' ), array( 'status' => 500 ) );
 				}
-				$this->settings->set_enabled( $id, $enabled );
+				if ( ! $this->settings->set_enabled( $id, $enabled ) ) {
+					return new WP_Error( 'optikit_busy', __( 'The settings are being saved by another request. Please try again.', 'optikit' ), array( 'status' => 503 ) );
+				}
 			}
 		}
 
@@ -204,9 +207,12 @@ final class Rest_Controller {
 	 */
 	public function get_tab( WP_REST_Request $request ) {
 		$tab  = (string) $request->get_param( 'tab' );
-		$data = $this->tabs->data( $tab );
+		$data = $this->tabs->data_or_error( $tab );
 		if ( null === $data ) {
 			return new WP_Error( 'optikit_unknown_tab', __( 'Unknown tab.', 'optikit' ), array( 'status' => 404 ) );
+		}
+		if ( $data instanceof WP_Error ) {
+			return $data;
 		}
 		$response = new WP_REST_Response(
 			array(

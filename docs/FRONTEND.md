@@ -29,20 +29,20 @@ Flow:
 
 1. PHP enqueues `admin.min.js` (shell) and the script of the tab in the URL, and prints `window.optikitAdminConfig` (tabs map with label/script/url, current tab, that tab's data, REST paths, common strings) as JSON with `JSON_HEX_*` flags.
 2. `admin.js` shows the current tab and mounts it from the preloaded data.
-3. First open of another tab: one `<script>` element for its file (URL only from the server-provided map, http/https only) and `GET optikit/v1/admin/tabs/<id>` for its data, in parallel. The script calls `window.optikitAdmin.registerTab( id, { mount( root, data, ctx ) } )`.
+3. First open of another tab: one `<script>` element for its file (URL only from the server-provided map, http/https only, always with `?ver=`) and `GET optikit/v1/admin/tabs/<id>` for its data, in parallel. The script calls `window.optikitAdmin.registerTab( id, { mount( root, data, ctx ) } )`. A script that has not registered within 15 s or fails to load, or data that fails (REST error, or `initial.error` for the preloaded tab), shows "This tab could not be loaded." with **Try again**, which injects a fresh `<script>` and fetches the data again (ADR-0009).
 4. Later switches only toggle `hidden`. No code or data is fetched again; forms keep half-typed values. Data reloads only with a browser refresh, the panel's **Refresh** button (rebuilds that panel from fresh data) or a save (updates the saved part in place).
 5. Plain left-clicks on `a[data-optikit-tab]` use `history.pushState`; `popstate` shows the tab in the URL, so Back/Forward work.
-6. Cross-tab changes are DOM events: turning a module on/off emits `optikit:module-changed` `{ id, enabled }`; the Settings and Pro tabs update their badges in place.
+6. Cross-tab changes are DOM events: turning a module on/off emits `optikit:module-changed` `{ id, enabled }`; the Settings and Pro tabs update their badges in place. Tabs listen with `ctx.on( type, handler )`: the shell removes those listeners before a Refresh rebuilds the tab, so they never pile up.
 
-`ctx` gives tab scripts: `el( tag, { class, text, attrs, on }, children )`, `sprintf`, `l10n`, `api`, `saveModule`, `emit`, `tabUrl`.
+`ctx` gives tab scripts: `el( tag, { class, text, attrs, on }, children )`, `on( type, handler )`, `sprintf`, `l10n`, `api`, `saveModule`, `emit`, `tabUrl`.
 
 ### Adding a tab (core or add-on)
 
-Filter `optikit_admin_tabs`: `$tabs['<id>'] = array( 'label' => …, 'script' => <URL of the .min.js>, 'data' => callable )`. The callable returns plain data (strings are text, never markup); the script builds the DOM with `ctx.el()`. Ids match `[a-z0-9-]+`; invalid entries are dropped.
+Filter `optikit_admin_tabs`: `$tabs['<id>'] = array( 'label' => …, 'script' => <URL of the .min.js>, 'data' => callable, 'version' => '<add-on version>' )`. The callable returns plain data (strings are text, never markup); the script builds the DOM with `ctx.el()`. Ids match `[a-z0-9-]+`; invalid entries are dropped. The script URL gets `?ver=<version>` (default `OPTIKIT_VERSION`); on an HTTPS admin screen a non-https script URL drops the tab. An exception in the data callback becomes an error panel with Retry, not a broken screen.
 
 ## Anti-XSS rule (R22)
 
-- Build DOM only with `document.createElement`, `textContent`, `setAttribute`/`className` with validated values and `addEventListener`. `el()` rejects attribute names that are not `[a-z]+`, `aria-*` or `data-*`, rejects `on*`, and only allows http(s) URLs in `href`/`src`/`action`.
+- Build DOM only with `document.createElement`, `textContent`, `setAttribute`/`className` with validated values and `addEventListener`. `el()` (ADR-0009) builds only allowlisted tags (no `script`, `style`, `iframe`, `object`, `embed`, `link`, `meta`, `base`, `template`, `svg`, `math`: they throw); accepts attribute names `[a-z]+`, `aria-*`, `data-*` only; always refuses `on*`, `style`, `srcdoc`, `srcset`, `imagesrcset`; allows only http(s) URLs in `href`, `src`, `action`, `formaction`, `poster`, `data`, `cite`, `background` and every entry of `ping`; and forces `rel="noopener noreferrer"` on any element with `target`.
 - Never `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval`, `new Function` or a string `setTimeout`/`setInterval`. Before every merge: `grep -rnE "innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function" assets` must find nothing.
 - No HTML fragments are fetched; REST returns structured JSON (ADR-0007).
 
@@ -74,7 +74,7 @@ Column headers (`thead th`) are centered; numeric/status columns use `.optikit-t
 | `assets/admin/js/tabs/<id>.js` | `tabs/<id>.min.js` + `.map` | the tab in the URL (enqueued), others on first open |
 | `assets/admin/js/notices.js` | `notices.min.js` + `.map` | OptiKit screen, and any admin screen while a fault notice shows |
 
-- `Admin\Assets::url( $path, $ext )` returns the `.min` file, or the source when `SCRIPT_DEBUG` is true. Versions use `OPTIKIT_VERSION`.
+- `Admin\Assets::url( $path, $ext )` returns the `.min` file, or the source when `SCRIPT_DEBUG` is true. Versions use `OPTIKIT_VERSION`; tab scripts carry it in their URL (`?ver=`), also when loaded lazily.
 - Build: `tools/build-assets.sh` (esbuild 0.24 via `npx`, `--minify --sourcemap`, JS target ES2017). Development only; commit sources and outputs together. Sources stay in the zip (WordPress.org guideline 4: human-readable code).
 - JavaScript is plain browser JS (ES2017: `const`, arrow functions, `Promise`, `URL`, `CustomEvent`, `replaceChildren`), no jQuery, no framework.
 

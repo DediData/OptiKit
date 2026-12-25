@@ -4,6 +4,31 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-26
+
+### Fixed
+- Settings writes no longer lose concurrent changes: one delta write path with a fresh read under a short lock (R27, ADR-0008). The Settings service is no longer stale after the 1.0.x upgrade on the first admin request.
+- Tab script URLs carry `?ver=` (also when loaded lazily); add-on tabs may pass `version` (R28, ADR-0009).
+- REST requests are detected by the URL path prefix only (R30, ADR-0010).
+- A failing tab data callback returns `WP_Error` `optikit_tab_failed` (500) and the screen shows an error with Retry (R31, ADR-0009).
+- Add-on modules in symlinked plugin folders are accepted (R32, ADR-0010).
+- Tab scripts that do not register within 15 s or fail to load can be retried (a new `<script>` is injected); Refresh no longer piles up document listeners (`ctx.on()`) (R34).
+- Disable Emojis also removes the embed emoji styles (`enqueue_embed_scripts`) (R34).
+- readme.txt: discloses that 1.1.0 removed the 1.0.3 Meta Booster (automatic meta description) as well as Bootstrap/Font Awesome; 1.0.1–1.0.3 changelog entry; empty Screenshots section removed (R33).
+
+### Changed
+- `el()` builds only allowlisted tags, refuses `on*`/`style`/`srcdoc`/`srcset`, checks every URL attribute and forces `rel="noopener noreferrer"` with `target` (R29, ADR-0009).
+- Disable XML-RPC "all" mode answers 403 to `xmlrpc.php` right after `plugins_loaded` (R34, ADR-0011).
+- On an HTTPS admin screen, add-on tab scripts must be https (R28).
+
+### Added
+- Filter `optikit_capability` (default `manage_options`) used by the menu, REST routes, Plugins-screen link and notices (R34, ADR-0010).
+- `Settings::forget_module()` (for add-on uninstall routines) and `Settings::reload()`; settings of unknown modules are kept (R34, ADR-0008).
+- REST `POST optikit/v1/modules/{id}` answers 503 `optikit_busy` when the settings lock cannot be taken.
+
+### Project
+- GitHub Actions disabled in the repository settings (R35).
+
 ## [1.1.1] - 2026-12-25
 
 ### Changed

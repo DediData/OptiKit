@@ -8,6 +8,7 @@
 
 namespace Optikit\Admin;
 
+use Optikit\Core\Plugin;
 use Optikit\Core\Registry;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -21,6 +22,10 @@ final class Dashboard {
 
 	const SLUG = 'optikit';
 
+	/**
+	 * Default capability. Kept for add-ons that read it; the effective
+	 * capability is Plugin::capability() (filter optikit_capability).
+	 */
 	const CAPABILITY = 'manage_options';
 
 	/**
@@ -84,7 +89,7 @@ final class Dashboard {
 		$hook              = add_menu_page(
 			__( 'OptiKit', 'optikit' ),
 			__( 'OptiKit', 'optikit' ),
-			self::CAPABILITY,
+			Plugin::capability(),
 			self::SLUG,
 			array( $this, 'render' ),
 			OPTIKIT_URL . 'assets/images/logo.webp',
@@ -100,7 +105,7 @@ final class Dashboard {
 	 * @return mixed
 	 */
 	public function action_links( $links ) {
-		if ( ! is_array( $links ) || ! current_user_can( self::CAPABILITY ) ) {
+		if ( ! is_array( $links ) || ! current_user_can( Plugin::capability() ) ) {
 			return $links;
 		}
 		array_unshift(
@@ -119,7 +124,7 @@ final class Dashboard {
 	 * @return void
 	 */
 	public function enqueue( $hook_suffix ): void {
-		if ( '' === $this->hook_suffix || $hook_suffix !== $this->hook_suffix || ! current_user_can( self::CAPABILITY ) ) {
+		if ( '' === $this->hook_suffix || $hook_suffix !== $this->hook_suffix || ! current_user_can( Plugin::capability() ) ) {
 			return;
 		}
 		wp_enqueue_style( 'optikit-admin', Assets::url( 'assets/admin/css/admin', 'css' ), array(), OPTIKIT_VERSION );
@@ -136,12 +141,15 @@ final class Dashboard {
 				'url'    => Tab_Registry::url( $id ),
 			);
 		}
-		$config = array(
+		$initial = $this->tabs->data_or_error( $current );
+		$config  = array(
 			'tabs'    => $tabs,
 			'current' => $current,
 			'initial' => array(
-				'tab'  => $current,
-				'data' => $this->tabs->data( $current ),
+				'tab'   => $current,
+				// Null when the tab's data failed: the script shows "could not be loaded" with a retry.
+				'data'  => is_array( $initial ) ? $initial : null,
+				'error' => ! is_array( $initial ),
 			),
 			'rest'    => array(
 				'tabs'    => Rest_Controller::REST_NAMESPACE . '/admin/tabs/',
@@ -150,6 +158,7 @@ final class Dashboard {
 			'l10n'    => array(
 				'loading'   => __( 'Loading…', 'optikit' ),
 				'loadError' => __( 'This tab could not be loaded.', 'optikit' ),
+				'timeout'   => __( 'The request took too long.', 'optikit' ),
 				'retry'     => __( 'Try again', 'optikit' ),
 				'refresh'   => __( 'Refresh', 'optikit' ),
 				'saving'    => __( 'Saving…', 'optikit' ),
@@ -163,7 +172,8 @@ final class Dashboard {
 			'before'
 		);
 		// The tab in the URL is preloaded; its script registers itself with admin.js.
-		wp_enqueue_script( 'optikit-tab-' . $current, $tabs[ $current ]['script'], array( 'optikit-admin' ), OPTIKIT_VERSION, true );
+		// The URL already carries its own ?ver= (Tab_Registry), so no second version is appended.
+		wp_enqueue_script( 'optikit-tab-' . $current, $tabs[ $current ]['script'], array( 'optikit-admin' ), null, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Version is in the URL.
 	}
 
 	/**
@@ -172,7 +182,7 @@ final class Dashboard {
 	 * @return void
 	 */
 	public function render(): void {
-		if ( ! current_user_can( self::CAPABILITY ) ) {
+		if ( ! current_user_can( Plugin::capability() ) ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'optikit' ) );
 		}
 		$current = $this->tabs->current();

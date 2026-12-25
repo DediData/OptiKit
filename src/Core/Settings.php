@@ -27,6 +27,21 @@ final class Settings {
 	const VERSION = 1;
 
 	/**
+	 * Option holding the short write lock (not autoloaded).
+	 */
+	const LOCK_OPTION = 'optikit_lock';
+
+	/**
+	 * Seconds after which a held lock counts as stale and is taken over.
+	 */
+	const LOCK_TTL = 15;
+
+	/**
+	 * Seconds a write waits for the lock before it gives up.
+	 */
+	const LOCK_WAIT = 5;
+
+	/**
 	 * Field types a module settings schema may use.
 	 */
 	const FIELD_TYPES = array( 'bool', 'int', 'string', 'enum' );
@@ -49,9 +64,17 @@ final class Settings {
 	 * Loads the option.
 	 */
 	public function __construct() {
-		$raw          = get_option( self::OPTION, false );
-		$this->exists = false !== $raw;
-		$this->data   = self::normalize( $raw );
+		$this->load( false );
+	}
+
+	/**
+	 * Re-reads the option from the database (bypassing the object cache), for
+	 * example after another code path created or changed it in this request.
+	 *
+	 * @return void
+	 */
+	public function reload(): void {
+		$this->load( true );
 	}
 
 	/**
@@ -83,23 +106,27 @@ final class Settings {
 	}
 
 	/**
-	 * Turns a module on or off and saves.
+	 * Turns one module on or off. Only this id changes in the stored option,
+	 * so concurrent changes to other modules are kept (see mutate()).
 	 *
 	 * @param string $id      Module id.
 	 * @param bool   $enabled New state.
 	 * @return bool Whether the stored state now matches.
 	 */
 	public function set_enabled( string $id, bool $enabled ): bool {
-		$id      = sanitize_key( $id );
-		$current = $this->data['enabled'];
-		if ( $enabled ) {
-			$current[] = $id;
-			unset( $this->data['faults'][ $id ] );
-		} else {
-			$current = array_diff( $current, array( $id ) );
-		}
-		$this->data['enabled'] = array_values( array_unique( $current ) );
-		return $this->save();
+		$id = sanitize_key( $id );
+		return $this->mutate(
+			static function ( array $data ) use ( $id, $enabled ): array {
+				if ( $enabled ) {
+					$data['enabled'][] = $id;
+					unset( $data['faults'][ $id ] );
+				} else {
+					$data['enabled'] = array_diff( $data['enabled'], array( $id ) );
+				}
+				$data['enabled'] = array_values( array_unique( $data['enabled'] ) );
+				return $data;
+			}
+		);
 	}
 
 	/**
@@ -110,19 +137,13 @@ final class Settings {
 	 * @return array<string, mixed>
 	 */
 	public function module_settings( string $id, array $schema ): array {
-		$stored = isset( $this->data['modules'][ $id ] ) ? $this->data['modules'][ $id ] : array();
-		$values = array();
-		foreach ( $schema as $key => $field ) {
-			$values[ $key ] = array_key_exists( $key, $stored )
-				? self::sanitize_value( $stored[ $key ], $field )
-				: self::default_value( $field );
-		}
-		return $values;
+		return self::values_for( isset( $this->data['modules'][ $id ] ) ? $this->data['modules'][ $id ] : array(), $schema );
 	}
 
 	/**
 	 * Validates and saves a module's settings. Unknown keys are dropped; keys
-	 * missing from the input keep their stored value.
+	 * missing from the input keep their stored value. Only this module's
+	 * entry changes in the stored option.
 	 *
 	 * @param string                              $id     Module id.
 	 * @param array<string, array<string, mixed>> $schema Module settings schema.
@@ -130,15 +151,39 @@ final class Settings {
 	 * @return array<string, mixed> The saved settings.
 	 */
 	public function update_module_settings( string $id, array $schema, array $input ): array {
-		$values = $this->module_settings( $id, $schema );
-		foreach ( $schema as $key => $field ) {
-			if ( array_key_exists( $key, $input ) ) {
-				$values[ $key ] = self::sanitize_value( $input[ $key ], $field );
+		$id = sanitize_key( $id );
+		$this->mutate(
+			static function ( array $data ) use ( $id, $schema, $input ): array {
+				$values = self::values_for( isset( $data['modules'][ $id ] ) ? $data['modules'][ $id ] : array(), $schema );
+				foreach ( $schema as $key => $field ) {
+					if ( array_key_exists( $key, $input ) ) {
+						$values[ $key ] = self::sanitize_value( $input[ $key ], $field );
+					}
+				}
+				$data['modules'][ $id ] = $values;
+				return $data;
 			}
-		}
-		$this->data['modules'][ sanitize_key( $id ) ] = $values;
-		$this->save();
-		return $values;
+		);
+		return $this->module_settings( $id, $schema );
+	}
+
+	/**
+	 * Forgets everything stored for a module (enabled state, settings, fault).
+	 * For the uninstall routine of the plugin that ships the module; settings
+	 * of modules whose add-on is only inactive must be kept.
+	 *
+	 * @param string $id Module id.
+	 * @return bool
+	 */
+	public function forget_module( string $id ): bool {
+		$id = sanitize_key( $id );
+		return $this->mutate(
+			static function ( array $data ) use ( $id ): array {
+				$data['enabled'] = array_values( array_diff( $data['enabled'], array( $id ) ) );
+				unset( $data['modules'][ $id ], $data['faults'][ $id ] );
+				return $data;
+			}
+		);
 	}
 
 	/**
@@ -149,13 +194,18 @@ final class Settings {
 	 * @return void
 	 */
 	public function record_fault( string $id, string $message ): void {
-		$id                          = sanitize_key( $id );
-		$this->data['enabled']       = array_values( array_diff( $this->data['enabled'], array( $id ) ) );
-		$this->data['faults'][ $id ] = array(
+		$id    = sanitize_key( $id );
+		$fault = array(
 			'message' => self::trim_text( sanitize_text_field( $message ), 300 ),
 			'time'    => time(),
 		);
-		$this->save();
+		$this->mutate(
+			static function ( array $data ) use ( $id, $fault ): array {
+				$data['enabled']       = array_values( array_diff( $data['enabled'], array( $id ) ) );
+				$data['faults'][ $id ] = $fault;
+				return $data;
+			}
+		);
 	}
 
 	/**
@@ -174,27 +224,154 @@ final class Settings {
 	 * @return bool
 	 */
 	public function clear_fault( string $id ): bool {
-		if ( ! isset( $this->data['faults'][ $id ] ) ) {
-			return true;
-		}
-		unset( $this->data['faults'][ $id ] );
-		return $this->save();
+		return $this->mutate(
+			static function ( array $data ) use ( $id ): array {
+				unset( $data['faults'][ $id ] );
+				return $data;
+			}
+		);
 	}
 
 	/**
-	 * Saves the option (autoloaded: it is read on every request).
+	 * Stores the current in-memory settings as a whole. Creates the option when
+	 * it is missing (activation). Changes of single values must use the delta
+	 * methods above, which never overwrite concurrent changes.
 	 *
 	 * @return bool Whether the stored value matches the current settings.
 	 */
 	public function save(): bool {
-		if ( ! $this->exists ) {
-			$this->exists = add_option( self::OPTION, $this->data, '', true );
-			return $this->exists;
+		$data = $this->data;
+		return $this->mutate(
+			static function () use ( $data ): array {
+				return $data;
+			}
+		);
+	}
+
+	/**
+	 * The single write path (ADR-0008): under a short lock, re-reads the
+	 * option from the database, applies one change (a delta) to that fresh
+	 * copy and stores it. Two requests that change different modules at the
+	 * same time therefore both keep their change. The in-memory copy follows
+	 * what was stored.
+	 *
+	 * @param callable $change Receives the fresh normalized settings and returns the changed settings.
+	 * @return bool Whether the stored value matches the changed settings.
+	 */
+	private function mutate( callable $change ): bool {
+		$token = self::lock();
+		if ( null === $token ) {
+			return false;
 		}
-		if ( get_option( self::OPTION ) === $this->data ) {
-			return true;
+		try {
+			self::flush_cache();
+			$raw     = get_option( self::OPTION, false );
+			$exists  = false !== $raw;
+			$current = self::normalize( $raw );
+			$changed = self::normalize( call_user_func( $change, $current ) );
+			if ( $exists && $changed === $current ) {
+				$stored = true;
+			} elseif ( ! $exists ) {
+				$stored = add_option( self::OPTION, $changed, '', true );
+			} else {
+				$stored = update_option( self::OPTION, $changed, true );
+			}
+			if ( ! $stored ) {
+				// update_option() also returns false when the value did not change.
+				self::flush_cache();
+				$stored = get_option( self::OPTION, false ) === $changed;
+			}
+			$this->data   = $stored ? $changed : $current;
+			$this->exists = $stored || $exists;
+			return $stored;
+		} finally {
+			self::unlock( $token );
 		}
-		return update_option( self::OPTION, $this->data, true );
+	}
+
+	/**
+	 * Takes the settings write lock: an `optikit_lock` row inserted with
+	 * INSERT IGNORE (atomic; add_option() is not, it updates an existing row).
+	 * A lock older than LOCK_TTL seconds is stale and taken over.
+	 *
+	 * @return string|null Lock token, or null when the lock could not be taken in time.
+	 */
+	private static function lock(): ?string {
+		global $wpdb;
+		$token    = time() . ':' . bin2hex( random_bytes( 8 ) );
+		$deadline = microtime( true ) + self::LOCK_WAIT;
+		do {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Atomic lock row; must not be cached.
+			$inserted = $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no')", self::LOCK_OPTION, $token ) );
+			if ( 1 === $inserted ) {
+				return $token;
+			}
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Lock row; must not be cached.
+			$held = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", self::LOCK_OPTION ) );
+			if ( is_string( $held ) && (int) $held < time() - self::LOCK_TTL ) {
+				// Stale lock (a request died while holding it): take it over.
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Lock row; must not be cached.
+				$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s AND option_value = %s", self::LOCK_OPTION, $held ) );
+				continue;
+			}
+			usleep( 25000 );
+		} while ( microtime( true ) < $deadline );
+		return null;
+	}
+
+	/**
+	 * Releases the lock if this request still holds it.
+	 *
+	 * @param string $token Lock token from lock().
+	 * @return void
+	 */
+	private static function unlock( string $token ): void {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Lock row; must not be cached.
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s AND option_value = %s", self::LOCK_OPTION, $token ) );
+	}
+
+	/**
+	 * Drops cached copies of the option so the next get_option() reads the database.
+	 *
+	 * @return void
+	 */
+	private static function flush_cache(): void {
+		wp_cache_delete( self::OPTION, 'options' );
+		wp_cache_delete( 'alloptions', 'options' );
+		wp_cache_delete( 'notoptions', 'options' );
+	}
+
+	/**
+	 * Reads the option into memory.
+	 *
+	 * @param bool $fresh Bypass the object cache.
+	 * @return void
+	 */
+	private function load( bool $fresh ): void {
+		if ( $fresh ) {
+			self::flush_cache();
+		}
+		$raw          = get_option( self::OPTION, false );
+		$this->exists = false !== $raw;
+		$this->data   = self::normalize( $raw );
+	}
+
+	/**
+	 * Stored values validated against a schema, defaults for missing keys.
+	 *
+	 * @param array<string, mixed>                $stored Stored values.
+	 * @param array<string, array<string, mixed>> $schema Schema.
+	 * @return array<string, mixed>
+	 */
+	private static function values_for( array $stored, array $schema ): array {
+		$values = array();
+		foreach ( $schema as $key => $field ) {
+			$values[ $key ] = array_key_exists( $key, $stored )
+				? self::sanitize_value( $stored[ $key ], $field )
+				: self::default_value( $field );
+		}
+		return $values;
 	}
 
 	/**

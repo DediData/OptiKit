@@ -138,7 +138,8 @@ final class Plugin {
 		$this->booted = true;
 
 		if ( is_admin() && ! $this->settings()->exists() ) {
-			self::upgrade_from_legacy();
+			// Uses the shared Settings service, so the rest of this request sees the stored option.
+			self::upgrade_from_legacy( $this->settings() );
 		}
 
 		$registry = $this->registry();
@@ -193,7 +194,26 @@ final class Plugin {
 	}
 
 	/**
+	 * Capability needed to use the OptiKit screen and its REST routes.
+	 *
+	 * @return string
+	 */
+	public static function capability(): string {
+		/**
+		 * Filters the capability that manages OptiKit (screen, REST routes, notices).
+		 *
+		 * @param string $capability Default manage_options.
+		 */
+		$capability = (string) apply_filters( 'optikit_capability', 'manage_options' );
+		return '' !== $capability ? $capability : 'manage_options';
+	}
+
+	/**
 	 * Detects a REST request early (REST_REQUEST is only defined at parse_request).
+	 *
+	 * Pretty-permalink requests are recognised by the start of the URL path
+	 * only: <home path>/<REST prefix>/, so "/blog/wp-json/" in a query string or
+	 * deeper in a path does not count.
 	 *
 	 * @return bool
 	 */
@@ -208,9 +228,13 @@ final class Plugin {
 		if ( ! isset( $_SERVER['REQUEST_URI'] ) ) {
 			return false;
 		}
-		$uri    = esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) );
-		$prefix = '/' . trim( rest_get_url_prefix(), '/' ) . '/';
-		return false !== strpos( $uri, $prefix );
+		$path = wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH );
+		if ( ! is_string( $path ) || '' === $path ) {
+			return false;
+		}
+		$home   = wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+		$prefix = trailingslashit( is_string( $home ) ? $home : '/' ) . trim( rest_get_url_prefix(), '/' );
+		return $path === $prefix || 0 === strpos( $path, $prefix . '/' );
 	}
 
 	/**
@@ -219,18 +243,18 @@ final class Plugin {
 	 * @return void
 	 */
 	public static function activate(): void {
-		self::upgrade_from_legacy();
+		self::upgrade_from_legacy( new Settings() );
 	}
 
 	/**
 	 * Removes the 1.0.x option (placeholder Bootstrap/Font Awesome settings) and
 	 * stores the current settings structure.
 	 *
+	 * @param Settings $settings Settings object to create the option with.
 	 * @return void
 	 */
-	private static function upgrade_from_legacy(): void {
+	private static function upgrade_from_legacy( Settings $settings ): void {
 		delete_option( 'optikit' );
-		$settings = new Settings();
 		if ( ! $settings->exists() ) {
 			$settings->save();
 		}

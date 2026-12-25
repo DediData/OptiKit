@@ -35,19 +35,19 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 |---|---|---|
 | Raise "Tested up to" 6.9 → 7.2; PATCH release 1.1.1 | R26 | Done |
 
-## 1.1.2: audit fixes, release A (fix/audit-release-a)
+## 1.1.2: audit fixes, release A (fix/audit-release-a, PR #3)
 
 | Item | Requirement | Status |
 |---|---|---|
-| Settings: single delta write path with fresh read and lock; stale Settings after legacy upgrade | R27 | Planned |
-| Tab script URLs with `?ver=`, per-tab version, https on https screens | R28 | Planned |
-| `el()` hardening (tag allowlist, denied attributes, URL attributes, forced `rel`) | R29 | Planned |
-| REST detection by path prefix | R30 | Planned |
-| Tab data errors: REST `WP_Error`, preload error with Retry | R31 | Planned |
-| Symlinked add-on modules accepted | R32 | Planned |
-| `readme.txt` disclosure of the Meta Booster removal; changelog gaps; no empty Screenshots | R33 | Planned |
-| Low-severity fixes (script timeout/retry, listeners, XML-RPC 403, embed emoji styles, `optikit_capability`, unknown-module settings policy, stale docs) | R34 | Planned |
-| GitHub Actions disabled in repository settings | R35 | Planned |
+| Settings: single delta write path with fresh read and lock; stale Settings after legacy upgrade | R27 | Done |
+| Tab script URLs with `?ver=`, per-tab version, https on https screens | R28 | Done |
+| `el()` hardening (tag allowlist, denied attributes, URL attributes, forced `rel`) | R29 | Done |
+| REST detection by path prefix | R30 | Done |
+| Tab data errors: REST `WP_Error`, preload error with Retry | R31 | Done |
+| Symlinked add-on modules accepted | R32 | Done |
+| `readme.txt` disclosure of the Meta Booster removal; changelog gaps; no empty Screenshots | R33 | Done |
+| Low-severity fixes (script timeout/retry, listeners, XML-RPC 403, embed emoji styles, `optikit_capability`, unknown-module settings policy, stale docs) | R34 | Done |
+| GitHub Actions disabled in repository settings | R35 | Done |
 
 ## Next (proposed, not yet requested)
 
@@ -55,13 +55,16 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 |---|---|---|
 | More free modules (e.g. disable embeds, remove jQuery Migrate, heartbeat control, hide WP version) | Proposed | Owner to choose the list. |
 | Persian helpers in free (e.g. Persian digits in content, Arabic → Persian ya/kaf) vs. Pro | Proposed | Owner to decide the free/Pro split per module. |
-| Dashboard search and filter (by category, on/off) once there are many modules | Proposed | |
+| Modules tab filters (by category, on/off) once there are many modules | Proposed | Text search already exists (1.1.0). |
 | Import/export of `optikit_settings` | Proposed | |
 | Screenshots and banner/icon assets for WordPress.org | Proposed | |
 
 ## Open questions for the owner
 
-- (Answered 2026-12-25: no GitHub Actions; local checks only, ADR-0006.)
+Not in scope of the audit releases (2026-12-26); they need owner decisions.
 
-- Upgrade/"Learn about OptiKit Pro" link: currently `https://dedidata.com/` (filter `optikit_pro_url`). Which page should it point to?
+- (Answered 2026-12-25: no GitHub Actions; local checks only, ADR-0006.)
+- Upgrade/"Learn about OptiKit Pro" link: stays `https://dedidata.com/` (filter `optikit_pro_url`) until the owner names the final page.
 - Default state of modules on a fresh install: all off (current). Should some modules be on by default?
+- OptiKit Pro licensing server and the Pro updater (`Update URI` endpoint) are designed in `DediData/OptiKit-Pro`; the core needs no change for them unless the owner wants a license field on a core tab.
+- WordPress.org SVN deployment is done by the separate Rust tool in `DediData/tools`, not by this repository's scripts.

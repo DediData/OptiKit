@@ -27,8 +27,22 @@
 	const waiting = {};
 	const scripts = {};
 	const mounted = {};
+	const listeners = {};
 	const ID_PATTERN = /^[a-z0-9-]+$/;
-	const URL_ATTRIBUTES = [ 'href', 'src', 'action' ];
+	const SCRIPT_TIMEOUT = 15000;
+
+	// el() builds only these elements: no script, style, iframe, object, embed, link, meta, base, svg, math, template.
+	const TAGS = [
+		'a', 'abbr', 'article', 'aside', 'br', 'button', 'caption', 'code', 'col', 'colgroup', 'dd', 'del', 'details', 'div', 'dl', 'dt',
+		'em', 'fieldset', 'figcaption', 'figure', 'footer', 'form', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hr', 'i', 'img',
+		'input', 'ins', 'kbd', 'label', 'legend', 'li', 'mark', 'nav', 'ol', 'optgroup', 'option', 'output', 'p', 'pre', 'progress',
+		'meter', 'section', 'select', 'small', 'span', 'strong', 'sub', 'summary', 'sup', 'table', 'tbody', 'td', 'textarea', 'tfoot',
+		'th', 'thead', 'time', 'tr', 'u', 'ul',
+	];
+	// Attributes whose value is a URL: only http(s) (resolved against the page) is allowed.
+	const URL_ATTRIBUTES = [ 'href', 'src', 'action', 'formaction', 'poster', 'data', 'cite', 'background', 'ping', 'xlink:href' ];
+	// Never set, whatever the value.
+	const DENIED_ATTRIBUTES = [ 'srcdoc', 'srcset', 'style', 'imagesrcset' ];
 
 	/**
 	 * Whether a URL is safe for href/src: http(s) only, resolved against the page.
@@ -46,7 +60,32 @@
 	}
 
 	/**
+	 * Whether an attribute may be set to a value (anti-XSS, ADR-0007/ADR-0009).
+	 *
+	 * @param {string} name  Attribute name (lowercase).
+	 * @param {*}      value Value.
+	 * @return {boolean} Allowed or not.
+	 */
+	function isSafeAttribute( name, value ) {
+		if ( ! /^(aria-[a-z-]+|data-[a-z0-9-]+|[a-z]+)$/.test( name ) || /^on/.test( name ) || -1 !== DENIED_ATTRIBUTES.indexOf( name ) ) {
+			return false;
+		}
+		if ( -1 === URL_ATTRIBUTES.indexOf( name ) ) {
+			return true;
+		}
+		if ( 'ping' === name ) {
+			// Space-separated URL list: every entry must be http(s).
+			return String( value ).trim().split( /\s+/ ).every( isSafeUrl );
+		}
+		return isSafeUrl( value );
+	}
+
+	/**
 	 * Creates an element.
+	 *
+	 * Only tags in TAGS; attribute names must be [a-z]+, aria-* or data-*;
+	 * on*, style, srcdoc and srcset are refused; URL attributes must be
+	 * http(s). A link or form with a target always gets rel="noopener noreferrer".
 	 *
 	 * @param {string} tag        Tag name.
 	 * @param {Object} [props]    class, text, attrs (name => value), on (event => handler).
@@ -54,7 +93,11 @@
 	 * @return {HTMLElement} Element.
 	 */
 	function el( tag, props, children ) {
-		const node = document.createElement( tag );
+		const name = String( tag ).toLowerCase();
+		if ( -1 === TAGS.indexOf( name ) ) {
+			throw new Error( 'OptiKit el(): tag not allowed: ' + name );
+		}
+		const node = document.createElement( name );
 		const options = props || {};
 		if ( options.class ) {
 			node.className = String( options.class );
@@ -62,21 +105,26 @@
 		if ( undefined !== options.text && null !== options.text ) {
 			node.textContent = String( options.text );
 		}
-		Object.keys( options.attrs || {} ).forEach( function ( name ) {
-			const value = options.attrs[ name ];
-			if ( false === value || null === value || undefined === value ) {
+		const attrs = options.attrs || {};
+		Object.keys( attrs ).forEach( function ( key ) {
+			const value = attrs[ key ];
+			const attribute = String( key ).toLowerCase();
+			if ( false === value || null === value || undefined === value || 'rel' === attribute ) {
 				return;
 			}
-			if ( ! /^(aria-[a-z-]+|data-[a-z0-9-]+|[a-z]+)$/.test( name ) || /^on/i.test( name ) ) {
+			if ( ! isSafeAttribute( attribute, value ) ) {
 				return;
 			}
-			if ( -1 !== URL_ATTRIBUTES.indexOf( name ) && ! isSafeUrl( value ) ) {
-				return;
-			}
-			node.setAttribute( name, true === value ? '' : String( value ) );
+			node.setAttribute( attribute, true === value ? '' : String( value ) );
 		} );
+		if ( node.hasAttribute( 'target' ) || undefined !== attrs.rel ) {
+			// Any rel given is replaced: a link opening a new tab never gets window.opener or a referrer.
+			node.setAttribute( 'rel', 'noopener noreferrer' );
+		}
 		Object.keys( options.on || {} ).forEach( function ( type ) {
-			node.addEventListener( type, options.on[ type ] );
+			if ( 'function' === typeof options.on[ type ] ) {
+				node.addEventListener( type, options.on[ type ] );
+			}
 		} );
 		( children || [] ).forEach( function ( child ) {
 			if ( null === child || undefined === child || false === child ) {
@@ -161,7 +209,9 @@
 	}
 
 	/**
-	 * Loads a tab's script once and resolves when it registered.
+	 * Loads a tab's script once and resolves when it registered. Rejects after
+	 * SCRIPT_TIMEOUT or on a network error; a retry injects a fresh script
+	 * element (also for the tab PHP preloaded, if its script never registered).
 	 *
 	 * @param {string} id Tab id.
 	 * @return {Promise<Object>} Tab definition.
@@ -170,28 +220,48 @@
 		if ( definitions[ id ] ) {
 			return Promise.resolve( definitions[ id ] );
 		}
-		const promise = new Promise( function ( resolve, reject ) {
-			( waiting[ id ] = waiting[ id ] || [] ).push( resolve );
-			if ( id === config.current || scripts[ id ] ) {
-				// Preloaded by PHP, or already requested: wait for registerTab().
+		return new Promise( function ( resolve, reject ) {
+			let timer = 0;
+			const done = function ( definition ) {
+				window.clearTimeout( timer );
+				resolve( definition );
+			};
+			const fail = function ( error ) {
+				window.clearTimeout( timer );
+				const queue = waiting[ id ] || [];
+				const index = queue.indexOf( done );
+				if ( -1 !== index ) {
+					queue.splice( index, 1 );
+				}
+				// Forget the element so the next attempt injects a new one.
+				if ( scripts[ id ] && scripts[ id ].parentNode ) {
+					scripts[ id ].parentNode.removeChild( scripts[ id ] );
+				}
+				scripts[ id ] = null;
+				reject( error );
+			};
+			( waiting[ id ] = waiting[ id ] || [] ).push( done );
+			timer = window.setTimeout( function () {
+				fail( new Error( l10n.timeout || 'Timeout' ) );
+			}, SCRIPT_TIMEOUT );
+			// The tab in the URL was enqueued by PHP: wait for it unless an earlier attempt failed.
+			if ( scripts[ id ] || ( id === config.current && undefined === scripts[ id ] ) ) {
 				return;
 			}
 			const src = tabs[ id ] && tabs[ id ].script;
 			if ( ! src || ! isSafeUrl( src ) ) {
-				reject( new Error( 'Invalid tab script' ) );
+				fail( new Error( 'Invalid tab script' ) );
 				return;
 			}
 			const script = document.createElement( 'script' );
 			script.src = src;
 			script.async = true;
 			script.addEventListener( 'error', function () {
-				delete scripts[ id ];
-				reject( new Error( 'Script failed' ) );
+				fail( new Error( 'Script failed' ) );
 			} );
 			scripts[ id ] = script;
 			document.body.appendChild( script );
 		} );
-		return promise;
 	}
 
 	/**
@@ -202,10 +272,14 @@
 	 * @return {Promise<Object>} Data.
 	 */
 	function loadData( id, fresh ) {
-		if ( ! fresh && config.initial && config.initial.tab === id && config.initial.data ) {
-			const data = config.initial.data;
+		if ( ! fresh && config.initial && config.initial.tab === id ) {
+			const initial = config.initial;
 			config.initial = null;
-			return Promise.resolve( data );
+			if ( initial.error || ! initial.data ) {
+				// The server could not build this tab's data; Retry asks the REST API again.
+				return Promise.reject( new Error( l10n.loadError || 'Error' ) );
+			}
+			return Promise.resolve( initial.data );
 		}
 		return api( config.rest.tabs + id, 'GET' ).then( function ( response ) {
 			return response.data || {};
@@ -235,6 +309,8 @@
 		return Promise.all( [ loadScript( id ), loadData( id, fresh ) ] )
 			.then( function ( results ) {
 				const content = el( 'div', { class: 'optikit-panel__content' } );
+				// A rebuild (Refresh) drops the document listeners of the previous build.
+				removeListeners( id );
 				results[ 0 ].mount( content, results[ 1 ], context( id ) );
 				panel.replaceChildren( toolbar( id ), content );
 			} )
@@ -281,10 +357,33 @@
 		] );
 	}
 
+	/**
+	 * Removes the document listeners a tab added through ctx.on().
+	 *
+	 * @param {string} id Tab id.
+	 */
+	function removeListeners( id ) {
+		( listeners[ id ] || [] ).forEach( function ( entry ) {
+			document.removeEventListener( entry[ 0 ], entry[ 1 ] );
+		} );
+		listeners[ id ] = [];
+	}
+
 	function context( id ) {
 		return {
 			id: id,
 			el: el,
+			/**
+			 * Adds a document listener that is removed when the tab is rebuilt
+			 * (Refresh), so listeners do not pile up.
+			 *
+			 * @param {string}   type    Event name, e.g. optikit:module-changed.
+			 * @param {Function} handler Handler.
+			 */
+			on: function ( type, handler ) {
+				document.addEventListener( type, handler );
+				( listeners[ id ] = listeners[ id ] || [] ).push( [ type, handler ] );
+			},
 			sprintf: sprintf,
 			l10n: l10n,
 			api: api,

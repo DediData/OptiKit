@@ -62,7 +62,7 @@
 				] )
 			);
 
-			document.addEventListener( 'optikit:module-changed', function ( event ) {
+			ctx.on( 'optikit:module-changed', function ( event ) {
 				const detail = event.detail || {};
 				const state = states[ detail.id ];
 				if ( state && state.isConnected ) {

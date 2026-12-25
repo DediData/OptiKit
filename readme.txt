@@ -4,7 +4,7 @@ Tags: performance, optimization, security, emoji, xml-rpc
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -17,14 +17,14 @@ OptiKit bundles small, focused tools as **modules**. Open the OptiKit screen, sw
 = Modules in this version =
 
 * **Disable Emojis** (Performance): removes the emoji detection script and styles WordPress adds to every page, feed and email. Browsers still show emojis natively. Option: also remove the emoji CDN DNS prefetch hint that older WordPress versions add.
-* **Disable XML-RPC** (Security): turns off the legacy XML-RPC API, a common target for brute-force and pingback attacks. Option: disable the whole API or pingbacks only.
+* **Disable XML-RPC** (Security): turns off the legacy XML-RPC API, a common target for brute-force and pingback attacks. Option: disable the whole API (requests to `xmlrpc.php` get HTTP 403) or pingbacks only. Both options also close pingbacks and trackbacks on all posts.
 
 More modules are planned. The OptiKit screen also lists the modules of the separate OptiKit Pro add-on, marked "Pro"; they need that add-on and are not part of this plugin.
 
 = Built to be safe =
 
 * Every setting is checked against the module's own list of allowed values before it is saved.
-* Only administrators (the `manage_options` capability) can change modules, through a nonce-protected REST endpoint.
+* Only administrators (the `manage_options` capability, adjustable with the `optikit_capability` filter) can change modules, through a nonce-protected REST endpoint.
 * If a module causes an error, OptiKit turns that module off, keeps your site running and tells you in a notice you can dismiss.
 * No tracking, no external requests, no ads outside the OptiKit screen.
 
@@ -69,18 +69,26 @@ No. OptiKit reads only the metadata of enabled modules on a normal page view; th
 
 Apps that still use XML-RPC (for example some Jetpack features or old mobile and desktop publishing apps) stop working. Choose "Pingbacks only" if you need those apps.
 
-= What happened to the Bootstrap and Font Awesome options of version 1.0? =
+= What happened to the Bootstrap, Font Awesome and meta description features of version 1.0? =
 
-They were removed in 1.1.0. OptiKit no longer loads front-end libraries; its old option is deleted on update. If your theme needs Bootstrap or Font Awesome, load them from the theme or a dedicated plugin.
+They were removed in 1.1.0. OptiKit no longer loads front-end libraries, and it no longer prints a `<meta name="description">` tag (the 1.0.3 "Meta Booster" added one automatically on every front-end page). Its old option is deleted on update. If your theme needs Bootstrap or Font Awesome, load them from the theme or a dedicated plugin; for meta descriptions use an SEO plugin.
 
 = Where do I get support? =
 
 Use the support forum of this plugin on WordPress.org.
 
-== Screenshots ==
-
 == Changelog ==
 
+= 1.1.2 =
+* Fix: switching several modules (or saving settings) at the same moment no longer loses one of the changes.
+* Fix: after an update, the browser loads the new tab scripts of the OptiKit screen instead of cached old ones.
+* Fix: a front-end address that merely contains "wp-json" is no longer treated as a REST request.
+* Fix: an add-on whose plugin folder is a symbolic link can register its modules.
+* Fix: a tab that fails to load shows an error with a "Try again" button instead of breaking the screen; scripts that time out are loaded again on retry.
+* Hardening: stricter checks in the screen's element builder (allowed tags, attributes and links).
+* Disable XML-RPC: in "whole API" mode, requests to xmlrpc.php are refused with HTTP 403 right away.
+* Disable Emojis: also removes the emoji styles from embeds.
+* Developers: new `optikit_capability` filter; add-on tabs can pass a `version` for their script URL.
 = 1.1.1 =
 * Tested up to WordPress 7.2.
 
@@ -93,10 +101,16 @@ Use the support forum of this plugin on WordPress.org.
 * New: minified CSS and JavaScript with source maps (readable sources included; `SCRIPT_DEBUG` loads them).
 * Removed: the bundled Bootstrap and Font Awesome loaders and their settings (the old `optikit` option is deleted on update).
 
+= 1.0.1 - 1.0.3 =
+* Maintenance releases of the 1.0 skeleton. Version 1.0.3 shipped optional Bootstrap and Font Awesome loaders and a "Meta Booster" that printed a meta description tag on every front-end page. Detailed notes for these versions were not published.
+
 = 1.0.0 =
 * First release.
 
 == Upgrade Notice ==
 
+= 1.1.2 =
+Fixes lost changes when several modules are switched at once and makes the OptiKit screen load its updated scripts. Recommended for all users.
+
 = 1.1.0 =
-OptiKit is now modular. The Bootstrap and Font Awesome loaders were removed; load those libraries from your theme if you need them.
+OptiKit is now modular. The Bootstrap and Font Awesome loaders and the automatic meta description (Meta Booster) were removed; use your theme or an SEO plugin if you need them.

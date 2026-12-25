@@ -1,12 +1,12 @@
 # Architecture
 
-OptiKit free core, version 1.1.0. Decisions behind this design: ADR-0001 to ADR-0007.
+OptiKit free core, version 1.1.2. Decisions behind this design: ADR-0001 to ADR-0011.
 
 ## Request flow
 
 1. WordPress loads `optikit.php`: constants, the `Optikit\` autoloader (`src/`), the activation hook, and one `plugins_loaded` callback. Nothing else runs at include time.
 2. `plugins_loaded` → `optikit()->boot()` (`Optikit\Core\Plugin`):
-   1. On admin requests where `optikit_settings` does not exist yet (fresh install or update from 1.0.x), delete the legacy `optikit` option and store the default settings.
+   1. On admin requests where `optikit_settings` does not exist yet (fresh install or update from 1.0.x), delete the legacy `optikit` option and store the default settings through the shared `Settings` service (so the rest of the request sees them).
    2. `Registry::load_enabled()`: read `modules/<id>/module.php` only for **enabled** free modules (intersection of `Registry::CORE_MODULES` and the enabled list), then fire `optikit_register_modules` once so add-ons register their metadata.
    3. `Registry::boot_enabled( $context )`: for each enabled, registered module whose `contexts` match the request, require its class file, build it, call `boot()`, all inside the fail-safe.
    4. Register the REST routes on `rest_api_init`; on admin requests register the dashboard and fault notices.
@@ -21,9 +21,11 @@ A front-end page view with no module enabled costs: one autoloaded option (alrea
 | Context | When |
 |---|---|
 | `cron` | `wp_doing_cron()` |
-| `rest` | `REST_REQUEST`, `?rest_route=`, or the request URI contains `/<rest prefix>/` (detected early because `REST_REQUEST` is only defined at `parse_request`) |
+| `rest` | `REST_REQUEST`, `?rest_route=`, or the URL **path** equals or starts with `<home path>/<rest prefix>/` (detected early because `REST_REQUEST` is only defined at `parse_request`; a `wp-json` elsewhere in the URL does not count, ADR-0010) |
 | `admin` | `is_admin()` (includes `admin-ajax.php`) |
 | `frontend` | everything else, including `xmlrpc.php` and feeds |
+
+Capability: every permission check uses `Plugin::capability()` = filter `optikit_capability` (default `manage_options`, ADR-0010).
 
 A module declares `contexts` (any of `admin`, `frontend`, `rest`, `cron`, or `all`).
 
@@ -97,9 +99,9 @@ final class Disable_Xmlrpc extends \Optikit\Core\Module {
 ### Registry rules
 
 - Free module ids must be listed in `Registry::CORE_MODULES` (whitelist); only those directories are read.
-- Add-on modules: `$registry->register( $meta )` from `optikit_register_modules`. Rejected (with `_doing_it_wrong`) when the id is invalid or taken (including any free module id), the class is missing, `labels` is not callable, or `file` is not a readable `.php` file inside `WP_PLUGIN_DIR`/`WPMU_PLUGIN_DIR` (filter `optikit_module_dirs`).
+- Add-on modules: `$registry->register( $meta )` from `optikit_register_modules`. Rejected (with `_doing_it_wrong`) when the id is invalid or taken (including any free module id), the class is missing, `labels` is not callable, or `file` is not a readable `.php` file inside `WP_PLUGIN_DIR`/`WPMU_PLUGIN_DIR` (filter `optikit_module_dirs`). "Inside" is checked by path and by real path, and symlinked plugin folders registered in `$GLOBALS['wp_plugin_paths']` are followed (ADR-0010).
 - `Registry::locked_pro_modules()` returns entries of `pro-modules.php` whose id is not registered; the dashboard shows them as locked cards.
-- An enabled id whose module is not registered (Pro add-on deactivated) stays in the enabled list but does not boot; it boots again when the add-on returns.
+- An enabled id whose module is not registered (Pro add-on deactivated) stays in the enabled list, and its settings are kept; it does not boot and boots again when the add-on returns. Only the add-on's uninstall removes them (`Settings::forget_module()`, ADR-0008).
 
 ### Fail-safe
 
@@ -118,6 +120,10 @@ array(
 )
 ```
 
+### Writes (ADR-0008)
+
+Every write is a delta applied by `Settings::mutate()`: take the lock row `optikit_lock` (`INSERT IGNORE`, token `<time>:<random>`, stale after 15 s, wait up to 5 s), drop the cached option, read it fresh, apply the change, store, release. Public methods: `set_enabled()`, `update_module_settings()`, `record_fault()`, `clear_fault()`, `forget_module()`, `reload()`; `save()` stores the whole in-memory copy and is only for creating the option. A write that cannot get the lock returns false (REST: 503 `optikit_busy`).
+
 Per-user: user meta `optikit_dismissed_upsell` (Pro notice dismissed). `uninstall.php` deletes both (all sites on multisite).
 
 ## REST API (`optikit/v1`)
@@ -126,9 +132,9 @@ Per-user: user meta `optikit_dismissed_upsell` (Pro notice dismissed). `uninstal
 |---|---|---|
 | `POST /modules/{id}` | `enabled` (bool, optional), `settings` (object, optional) | `{ id, enabled, settings }`; 404 unknown id; 403 `optikit_pro_required` for a locked Pro module; 500 when `on_enable`/`on_disable` failed (module turned off) |
 | `POST /notices/{notice}/dismiss` | — | `notice` = `upsell` or `fault-{id}` |
-| `GET /admin/tabs/{tab}` | — | `{ tab, data }`: structured data of one screen tab (plain values, no markup; `Cache-Control: no-store`); 404 `optikit_unknown_tab` |
+| `GET /admin/tabs/{tab}` | — | `{ tab, data }`: structured data of one screen tab (plain values, no markup; `Cache-Control: no-store`); 404 `optikit_unknown_tab`; 500 `optikit_tab_failed` when the tab's data callback threw |
 
-Every route: `permission_callback` = `current_user_can( 'manage_options' )`. Cookie-authenticated calls need the `wp_rest` nonce (sent by `wp.apiFetch`).
+Every route: `permission_callback` = `current_user_can( Plugin::capability() )` (`manage_options` unless filtered). `POST /modules/{id}` answers 503 `optikit_busy` when the settings lock could not be taken. Cookie-authenticated calls need the `wp_rest` nonce (sent by `wp.apiFetch`).
 
 ## Hooks
 
@@ -140,7 +146,8 @@ Every route: `permission_callback` = `current_user_can( 'manage_options' )`. Coo
 | `optikit_categories` | filter ( `array` ) | category id → label on the screen |
 | `optikit_pro_url` | filter ( `string` ) | "Learn about / Upgrade" link |
 | `optikit_module_dirs` | filter ( `array` ) | directories add-on module files may live in |
-| `optikit_admin_tabs` | filter ( `array` ) | tabs of the OptiKit screen: id → `label`, `script` (URL), `data` (callable returning plain data); see FRONTEND.md |
+| `optikit_admin_tabs` | filter ( `array` ) | tabs of the OptiKit screen: id → `label`, `script` (URL), `data` (callable returning plain data), optional `version` (added as `?ver=`); see FRONTEND.md |
+| `optikit_capability` | filter ( `string` ) | capability for the screen, REST routes and notices (default `manage_options`) |
 
 ## Admin screen
 

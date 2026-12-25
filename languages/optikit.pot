@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-25T18:49:27+00:00\n"
-"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.1.1\n"
+"POT-Creation-Date: 2026-12-25T20:51:41+00:00\n"
+"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/optikit\n"
 "X-Domain: optikit\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -79,99 +79,108 @@ msgstr ""
 msgid "Shows dates in the Persian (Jalali / Solar Hijri) calendar with a shortcode, with Persian or Latin digits."
 msgstr ""
 
-#: src/Admin/Dashboard.php:85
-#: src/Admin/Dashboard.php:86
-#: src/Admin/Dashboard.php:184
+#: src/Admin/Dashboard.php:90
+#: src/Admin/Dashboard.php:91
+#: src/Admin/Dashboard.php:194
 #: src/Admin/Tabs/About_Tab.php:45
 msgid "OptiKit"
 msgstr ""
 
-#: src/Admin/Dashboard.php:108
+#: src/Admin/Dashboard.php:113
 #: src/Admin/Tabs/Modules_Tab.php:55
 #: src/Admin/Tabs/Settings_Tab.php:36
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Dashboard.php:151
+#: src/Admin/Dashboard.php:159
 msgid "Loading…"
 msgstr ""
 
-#: src/Admin/Dashboard.php:152
+#: src/Admin/Dashboard.php:160
+#: src/Admin/Tab_Registry.php:160
 msgid "This tab could not be loaded."
 msgstr ""
 
-#: src/Admin/Dashboard.php:153
+#: src/Admin/Dashboard.php:161
+msgid "The request took too long."
+msgstr ""
+
+#: src/Admin/Dashboard.php:162
 msgid "Try again"
 msgstr ""
 
-#: src/Admin/Dashboard.php:154
+#: src/Admin/Dashboard.php:163
 msgid "Refresh"
 msgstr ""
 
-#: src/Admin/Dashboard.php:155
+#: src/Admin/Dashboard.php:164
 msgid "Saving…"
 msgstr ""
 
-#: src/Admin/Dashboard.php:156
+#: src/Admin/Dashboard.php:165
 msgid "Saved."
 msgstr ""
 
-#: src/Admin/Dashboard.php:157
+#: src/Admin/Dashboard.php:166
 msgid "Could not save. Please try again."
 msgstr ""
 
-#: src/Admin/Dashboard.php:176
+#: src/Admin/Dashboard.php:186
 msgid "Sorry, you are not allowed to access this page."
 msgstr ""
 
-#: src/Admin/Dashboard.php:189
+#: src/Admin/Dashboard.php:199
 msgid "This screen needs JavaScript."
 msgstr ""
 
-#: src/Admin/Dashboard.php:191
+#: src/Admin/Dashboard.php:201
 msgid "OptiKit sections"
 msgstr ""
 
-#: src/Admin/Dashboard.php:212
+#: src/Admin/Dashboard.php:222
 msgid "Installed versions"
 msgstr ""
 
-#: src/Admin/Dashboard.php:238
+#: src/Admin/Dashboard.php:248
 msgid "OptiKit Pro adds more modules, such as the Persian (Jalali) date."
 msgstr ""
 
-#: src/Admin/Dashboard.php:239
+#: src/Admin/Dashboard.php:249
 #: src/Admin/Tabs/Pro_Tab.php:75
 msgid "Learn about OptiKit Pro"
 msgstr ""
 
 #. translators: %s: module name.
-#: src/Admin/Notices.php:105
+#: src/Admin/Notices.php:106
 #, php-format
 msgid "OptiKit turned off the \"%s\" module because it caused an error."
 msgstr ""
 
-#: src/Admin/Notices.php:109
+#: src/Admin/Notices.php:110
 msgid "Your site keeps working; you can turn the module on again from the OptiKit screen."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:156
+#: src/Admin/Rest_Controller.php:157
 msgid "This module needs OptiKit Pro."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:158
+#: src/Admin/Rest_Controller.php:159
 msgid "Unknown module."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:183
+#: src/Admin/Rest_Controller.php:184
 msgid "The module reported an error and was turned off."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:209
+#: src/Admin/Rest_Controller.php:187
+msgid "The settings are being saved by another request. Please try again."
+msgstr ""
+
+#: src/Admin/Rest_Controller.php:212
 msgid "Unknown tab."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:237
+#: src/Admin/Rest_Controller.php:243
 msgid "Unknown notice."
 msgstr ""
 

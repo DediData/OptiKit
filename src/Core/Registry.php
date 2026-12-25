@@ -372,7 +372,13 @@ final class Registry {
 	/**
 	 * Whether a module file is acceptable: a readable .php file without "..",
 	 * and, for add-on modules, inside the plugins or must-use plugins directory.
-	 * Paths are not resolved with realpath() so symlinked plugin folders work.
+	 *
+	 * Symlinked add-ons are accepted: a plugin folder that is a symlink makes
+	 * PHP's __DIR__ (and so the module file path) point at the link target,
+	 * outside WP_PLUGIN_DIR. The file is therefore also compared by its real
+	 * path against the real paths of the allowed directories, and against the
+	 * targets of symlinked plugin folders WordPress registered in
+	 * $GLOBALS['wp_plugin_paths'] (wp_register_plugin_realpath()).
 	 *
 	 * @param string $file    Normalized path.
 	 * @param bool   $is_core Whether it is a free module shipped in this plugin.
@@ -386,18 +392,51 @@ final class Registry {
 			return false;
 		}
 		if ( $is_core ) {
-			return 0 === strpos( $file, wp_normalize_path( $this->modules_dir ) . '/' );
+			return self::is_inside( $file, array( $this->modules_dir ) );
 		}
 		/**
 		 * Filters the directories add-on module files may live in.
 		 *
 		 * @param array<int, string> $dirs Absolute directories.
 		 */
-		$dirs = (array) apply_filters( 'optikit_module_dirs', array( WP_PLUGIN_DIR, WPMU_PLUGIN_DIR ) );
-		foreach ( $dirs as $dir ) {
-			$dir = (string) $dir;
-			if ( '' !== $dir && 0 === strpos( $file, trailingslashit( wp_normalize_path( $dir ) ) ) ) {
+		$dirs = array_map( 'strval', (array) apply_filters( 'optikit_module_dirs', array( WP_PLUGIN_DIR, WPMU_PLUGIN_DIR ) ) );
+		if ( self::is_inside( $file, $dirs ) ) {
+			return true;
+		}
+		// Targets of symlinked plugin folders that live in an allowed directory.
+		$links = isset( $GLOBALS['wp_plugin_paths'] ) && is_array( $GLOBALS['wp_plugin_paths'] ) ? $GLOBALS['wp_plugin_paths'] : array();
+		foreach ( $links as $link => $target ) {
+			if ( is_string( $link ) && is_string( $target ) && self::is_inside( $link . '/', $dirs ) && self::is_inside( $file, array( $target ) ) ) {
 				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Whether a file lies inside one of the directories, by path or by real path.
+	 *
+	 * @param string             $file File path.
+	 * @param array<int, string> $dirs Directories.
+	 * @return bool
+	 */
+	private static function is_inside( string $file, array $dirs ): bool {
+		$file = wp_normalize_path( $file );
+		$real = realpath( $file );
+		$real = false === $real ? '' : wp_normalize_path( $real );
+		foreach ( $dirs as $dir ) {
+			if ( '' === $dir ) {
+				continue;
+			}
+			$paths    = array( trailingslashit( wp_normalize_path( $dir ) ) );
+			$dir_real = realpath( $dir );
+			if ( false !== $dir_real ) {
+				$paths[] = trailingslashit( wp_normalize_path( $dir_real ) );
+			}
+			foreach ( $paths as $path ) {
+				if ( 0 === strpos( $file, $path ) || ( '' !== $real && 0 === strpos( $real, $path ) ) ) {
+					return true;
+				}
 			}
 		}
 		return false;
