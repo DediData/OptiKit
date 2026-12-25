@@ -10,6 +10,7 @@ namespace Optikit\Admin;
 use Optikit\Core\Plugin;
 use Optikit\Core\Registry;
 use Optikit\Core\Settings;
+use Optikit\Core\Settings_Transfer;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -24,6 +25,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * - POST optikit/v1/modules/{id}             enabled (bool) and/or settings (object)
  * - POST optikit/v1/notices/{notice}/dismiss  upsell | fault-{id}
  * - GET  optikit/v1/admin/tabs/{tab}           structured data of one screen tab (ADR-0007)
+ * - GET  optikit/v1/settings/export            settings as a JSON document (ADR-0014)
+ * - POST optikit/v1/settings/import            document (object), dry_run (bool)
+ * - POST optikit/v1/settings/general           keep_data (bool)
+ * - GET  optikit/v1/site-health/xmlrpc         async Site Health test (view_site_health_checks)
  *
  * Every route requires the OptiKit capability (manage_options, filter optikit_capability). Cookie-authenticated requests must send
  * the wp_rest nonce (wp.apiFetch does this), otherwise WordPress treats the
@@ -57,16 +62,25 @@ final class Rest_Controller {
 	private $tabs;
 
 	/**
+	 * Settings export/import.
+	 *
+	 * @var Settings_Transfer
+	 */
+	private $transfer;
+
+	/**
 	 * Creates the controller.
 	 *
-	 * @param Settings     $settings Settings service.
-	 * @param Registry     $registry Module registry.
-	 * @param Tab_Registry $tabs     Tab registry.
+	 * @param Settings          $settings Settings service.
+	 * @param Registry          $registry Module registry.
+	 * @param Tab_Registry      $tabs     Tab registry.
+	 * @param Settings_Transfer $transfer Settings export/import.
 	 */
-	public function __construct( Settings $settings, Registry $registry, Tab_Registry $tabs ) {
+	public function __construct( Settings $settings, Registry $registry, Tab_Registry $tabs, Settings_Transfer $transfer ) {
 		$this->settings = $settings;
 		$this->registry = $registry;
 		$this->tabs     = $tabs;
+		$this->transfer = $transfer;
 	}
 
 	/**
@@ -111,6 +125,60 @@ final class Rest_Controller {
 						'required' => true,
 					),
 				),
+			)
+		);
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/settings/export',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'export_settings' ),
+				'permission_callback' => array( $this, 'can_manage' ),
+			)
+		);
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/settings/import',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'import_settings' ),
+				'permission_callback' => array( $this, 'can_manage' ),
+				'args'                => array(
+					'document' => array(
+						'type'     => 'object',
+						'required' => true,
+					),
+					'dry_run'  => array(
+						'type'    => 'boolean',
+						'default' => false,
+					),
+				),
+			)
+		);
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/settings/general',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'update_general' ),
+				'permission_callback' => array( $this, 'can_manage' ),
+				'args'                => array(
+					'keep_data' => array(
+						'type'     => 'boolean',
+						'required' => true,
+					),
+				),
+			)
+		);
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/site-health/xmlrpc',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'site_health_xmlrpc' ),
+				'permission_callback' => static function (): bool {
+					return current_user_can( 'view_site_health_checks' );
+				},
 			)
 		);
 		register_rest_route(
@@ -167,25 +235,9 @@ final class Rest_Controller {
 
 		$enabled = $request->get_param( 'enabled' );
 		if ( null !== $enabled ) {
-			$enabled = (bool) $enabled;
-			if ( $enabled !== $this->settings->is_enabled( $id ) ) {
-				$ran = $this->registry->safely(
-					$id,
-					function () use ( $meta, $enabled ): void {
-						$module = $this->registry->instance( $meta );
-						if ( $enabled ) {
-							$module->on_enable();
-						} else {
-							$module->on_disable();
-						}
-					}
-				);
-				if ( ! $ran ) {
-					return new WP_Error( 'optikit_module_failed', __( 'The module reported an error and was turned off.', 'optikit' ), array( 'status' => 500 ) );
-				}
-				if ( ! $this->settings->set_enabled( $id, $enabled ) ) {
-					return new WP_Error( 'optikit_busy', __( 'The settings are being saved by another request. Please try again.', 'optikit' ), array( 'status' => 503 ) );
-				}
+			$result = $this->transfer->set_enabled( $id, (bool) $enabled );
+			if ( $result instanceof WP_Error ) {
+				return $result;
 			}
 		}
 
@@ -222,6 +274,55 @@ final class Rest_Controller {
 		);
 		$response->header( 'Cache-Control', 'no-store' );
 		return $response;
+	}
+
+	/**
+	 * The settings as a JSON document (download on the Tools tab).
+	 *
+	 * @return WP_REST_Response
+	 */
+	public function export_settings(): WP_REST_Response {
+		$response = new WP_REST_Response( $this->transfer->export() );
+		$response->header( 'Cache-Control', 'no-store' );
+		return $response;
+	}
+
+	/**
+	 * Imports a settings document, validated through the module schemas.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function import_settings( WP_REST_Request $request ) {
+		$report = $this->transfer->import( $request->get_param( 'document' ), (bool) $request->get_param( 'dry_run' ) );
+		if ( $report instanceof WP_Error ) {
+			return $report;
+		}
+		return new WP_REST_Response( array( 'report' => $report ) );
+	}
+
+	/**
+	 * Saves plugin-wide options (keep data on uninstall).
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function update_general( WP_REST_Request $request ) {
+		if ( ! $this->settings->set_general( 'keep_data', (bool) $request->get_param( 'keep_data' ) ) ) {
+			return new WP_Error( 'optikit_busy', __( 'The settings are being saved by another request. Please try again.', 'optikit' ), array( 'status' => 503 ) );
+		}
+		return new WP_REST_Response( array( 'keep_data' => (bool) $this->settings->general( 'keep_data' ) ) );
+	}
+
+	/**
+	 * Async Site Health test: is xmlrpc.php blocked?
+	 *
+	 * @return WP_REST_Response
+	 */
+	public function site_health_xmlrpc(): WP_REST_Response {
+		$health = optikit()->get( 'site_health' );
+		assert( $health instanceof Site_Health );
+		return new WP_REST_Response( $health->test_xmlrpc() );
 	}
 
 	/**

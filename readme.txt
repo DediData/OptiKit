@@ -4,7 +4,7 @@ Tags: performance, optimization, security, emoji, xml-rpc
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.2.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -25,7 +25,9 @@ More modules are planned. The OptiKit screen also lists the modules of the separ
 
 * Every setting is checked against the module's own list of allowed values before it is saved.
 * Only administrators (the `manage_options` capability, adjustable with the `optikit_capability` filter) can change modules, through a nonce-protected REST endpoint.
-* If a module causes an error, OptiKit turns that module off, keeps your site running and tells you in a notice you can dismiss.
+* If a module causes errors (also PHP fatal errors), OptiKit turns that module off, keeps your site running and tells you in a notice you can dismiss, with the file and line. A single error is noted; two within ten minutes turn the module off.
+* Safe mode: add `define( 'OPTIKIT_SAFE_MODE', true );` to wp-config.php and no module runs.
+* Site Health shows whether OptiKit had to turn modules off and whether XML-RPC is really blocked.
 * No tracking, no external requests, no ads outside the OptiKit screen.
 
 = Open development =
@@ -36,9 +38,13 @@ OptiKit is developed in the open on GitHub: https://github.com/DediData/OptiKit 
 
 The admin CSS and JavaScript ship minified (`*.min.css`, `*.min.js`) with source maps. The readable source of every minified file is included in the plugin next to it (for example `assets/admin/js/admin.js` for `admin.min.js`). They are built with `tools/build-assets.sh` (esbuild) in the GitHub repository.
 
+= Tools and WP-CLI =
+
+The Tools tab exports all OptiKit settings to a JSON file and imports such a file (every value is checked first). The same works on the command line: `wp optikit module list|enable|disable|get|set`, `wp optikit faults`, `wp optikit settings export|import`.
+
 = Settings storage =
 
-All settings live in one option, `optikit_settings`. Deleting the plugin from the Plugins screen removes it.
+All settings live in one option, `optikit_settings`. Deleting the plugin from the Plugins screen removes OptiKit's data, unless you turn on "Keep OptiKit data when the plugin is deleted" on the Tools tab.
 
 == Installation ==
 
@@ -73,11 +79,23 @@ Apps that still use XML-RPC (for example some Jetpack features or old mobile and
 
 They were removed in 1.1.0. OptiKit no longer loads front-end libraries, and it no longer prints a `<meta name="description">` tag (the 1.0.3 "Meta Booster" added one automatically on every front-end page). Its old option is deleted on update. If your theme needs Bootstrap or Font Awesome, load them from the theme or a dedicated plugin; for meta descriptions use an SEO plugin.
 
+= A module broke my site. What can I do? =
+
+OptiKit turns a module off when it causes errors. If you cannot reach the admin screens, add `define( 'OPTIKIT_SAFE_MODE', true );` to wp-config.php: no OptiKit module runs until you remove it. With `define( 'OPTIKIT_DEBUG', true );` module errors are written to the PHP error log with a stack trace.
+
 = Where do I get support? =
 
 Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
+
+= 1.2.0 =
+* New: Tools tab to export and import all OptiKit settings as a JSON file (with a check before importing).
+* New: "Keep OptiKit data when the plugin is deleted" option. By default deleting the plugin still removes its data.
+* New: WP-CLI commands `wp optikit module`, `wp optikit faults` and `wp optikit settings`.
+* New: Site Health tests (modules turned off after errors, XML-RPC really blocked) and an OptiKit section in the Site Health information.
+* New: OptiKit also turns off a module that causes a PHP fatal error, records file and line, and waits for a second error before turning a module off. Safe mode (`OPTIKIT_SAFE_MODE`) and debug logging (`OPTIKIT_DEBUG`).
+* Developers: data upgrades with a separate data version, module `migrate()` and `on_uninstall()` hooks, fail-safe filters.
 
 = 1.1.2 =
 * Fix: switching several modules (or saving settings) at the same moment no longer loses one of the changes.
@@ -108,6 +126,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Adds settings export/import, WP-CLI commands, Site Health checks and a stronger fail-safe. Deleting the plugin still removes its data unless you choose to keep it on the new Tools tab.
 
 = 1.1.2 =
 Fixes lost changes when several modules are switched at once and makes the OptiKit screen load its updated scripts. Recommended for all users.

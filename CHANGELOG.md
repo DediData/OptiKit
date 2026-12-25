@@ -4,6 +4,22 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-26
+
+### Added
+- `tools/release.sh X.Y.Z [--publish]`: version bump everywhere, checks, tests, assets no-diff, POT, zip, Plugin Check, optional GitHub release; no WordPress.org deploy (R36, ADR-0017).
+- Data version `optikit_db_version` and ordered migration steps on admin requests, WP-CLI and activation; module metadata `version` with `Module::migrate( $from )` and stored module versions `optikit_module_versions` (R37, ADR-0012).
+- Fail-safe v2: PHP fatal errors are attributed to the module whose directory contains the file; faults store file:line and a count; a module is turned off after 2 errors within 10 minutes (filters `optikit_failsafe_threshold`, `optikit_failsafe_window`; metadata `'failsafe' => 'immediate'`); `on_disable()` runs when an exception turns a module off; `OPTIKIT_SAFE_MODE` and `OPTIKIT_DEBUG` (R38, ADR-0013).
+- WP-CLI: `wp optikit module list|enable|disable|get|set`, `wp optikit faults [--clear]`, `wp optikit settings export|import` (R39, ADR-0016).
+- Tools tab: settings export/import (JSON, validated, dry run) and the keep-data switch; REST `GET settings/export`, `POST settings/import`, `POST settings/general` (R40, R42, ADR-0014).
+- Site Health: "OptiKit modules" and "XML-RPC is blocked" tests, debug-information section (R41, ADR-0015).
+- `Module::on_uninstall()`; uninstall keeps data when `general.keep_data` is on, otherwise runs free modules' `on_uninstall()` and deletes all OptiKit options (R42, ADR-0014).
+- Minimal PHPUnit suite (`composer test`, not shipped) and `tools/smoke.sh` (R43, ADR-0017).
+
+### Changed
+- The legacy 1.0.x upgrade is migration step 1.1.0 (runs on `admin_init` instead of `plugins_loaded`).
+- Fault notices show only modules that were turned off, with file:line.
+
 ## [1.1.2] - 2026-12-26
 
 ### Fixed

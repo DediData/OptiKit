@@ -18,7 +18,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * - version: int, settings structure version.
  * - enabled: list<string>, enabled module ids.
  * - modules: array<string, array<string, mixed>>, per-module settings.
- * - faults:  array<string, array{message: string, time: int}>, modules auto-disabled after an error.
+ * - faults:  array<string, array{message, time, file, line, first, count, disabled}>, module errors;
+ *            `disabled` true once the fail-safe turned the module off (ADR-0013).
+ * - general: array{keep_data: bool}, plugin-wide options (keep data on uninstall, ADR-0014).
  */
 final class Settings {
 
@@ -49,7 +51,7 @@ final class Settings {
 	/**
 	 * Current settings.
 	 *
-	 * @var array{version: int, enabled: array<int, string>, modules: array<string, array<string, mixed>>, faults: array<string, array{message: string, time: int}>}
+	 * @var array{version: int, enabled: array<int, string>, modules: array<string, array<string, mixed>>, faults: array<string, array{message: string, time: int, file: string, line: int, first: int, count: int, disabled: bool}>, general: array{keep_data: bool}}
 	 */
 	private $data;
 
@@ -187,34 +189,165 @@ final class Settings {
 	}
 
 	/**
-	 * Records an error in a module and disables it.
+	 * Records an error in a module and disables it at once.
 	 *
 	 * @param string $id      Module id.
 	 * @param string $message Error message (stored as plain text, trimmed).
 	 * @return void
 	 */
 	public function record_fault( string $id, string $message ): void {
-		$id    = sanitize_key( $id );
-		$fault = array(
-			'message' => self::trim_text( sanitize_text_field( $message ), 300 ),
-			'time'    => time(),
-		);
+		$this->record_failure( $id, $message, '', 0, 1, 0 );
+	}
+
+	/**
+	 * Records an error in a module; disables the module once `$threshold`
+	 * errors happened within `$window` seconds (ADR-0013).
+	 *
+	 * @param string $id        Module id.
+	 * @param string $message   Error message (plain text, trimmed).
+	 * @param string $file      File the error happened in (stored relative to wp-content when possible).
+	 * @param int    $line      Line.
+	 * @param int    $threshold Errors needed to disable (1 = at once).
+	 * @param int    $window    Seconds in which the errors must happen.
+	 * @return bool Whether the module is now disabled.
+	 */
+	public function record_failure( string $id, string $message, string $file, int $line, int $threshold, int $window ): bool {
+		$id       = sanitize_key( $id );
+		$now      = time();
+		$disabled = false;
 		$this->mutate(
-			static function ( array $data ) use ( $id, $fault ): array {
-				$data['enabled']       = array_values( array_diff( $data['enabled'], array( $id ) ) );
-				$data['faults'][ $id ] = $fault;
+			static function ( array $data ) use ( $id, $message, $file, $line, $threshold, $window, $now, &$disabled ): array {
+				$previous = isset( $data['faults'][ $id ] ) ? $data['faults'][ $id ] : null;
+				$count    = 1;
+				$first    = $now;
+				if ( null !== $previous && ! $previous['disabled'] && $now - $previous['first'] <= $window ) {
+					$count = $previous['count'] + 1;
+					$first = $previous['first'];
+				}
+				$disabled = $count >= max( 1, $threshold );
+				if ( $disabled ) {
+					$data['enabled'] = array_values( array_diff( $data['enabled'], array( $id ) ) );
+				}
+				$data['faults'][ $id ] = array(
+					'message'  => self::trim_text( sanitize_text_field( $message ), 300 ),
+					'time'     => $now,
+					'file'     => self::trim_text( self::short_path( $file ), 300 ),
+					'line'     => max( 0, $line ),
+					'first'    => $first,
+					'count'    => $count,
+					'disabled' => $disabled,
+				);
+				return $data;
+			}
+		);
+		return $disabled;
+	}
+
+	/**
+	 * Modules the fail-safe turned off (faults with `disabled` true).
+	 *
+	 * @return array<string, array{message: string, time: int, file: string, line: int, first: int, count: int, disabled: bool}>
+	 */
+	public function disabled_faults(): array {
+		return array_filter(
+			$this->data['faults'],
+			static function ( array $fault ): bool {
+				return $fault['disabled'];
+			}
+		);
+	}
+
+	/**
+	 * Every recorded module error, also first strikes that did not disable the module yet.
+	 *
+	 * @return array<string, array{message: string, time: int, file: string, line: int, first: int, count: int, disabled: bool}>
+	 */
+	public function faults(): array {
+		return $this->data['faults'];
+	}
+
+	/**
+	 * Forgets every fault.
+	 *
+	 * @return bool
+	 */
+	public function clear_faults(): bool {
+		return $this->mutate(
+			static function ( array $data ): array {
+				$data['faults'] = array();
 				return $data;
 			}
 		);
 	}
 
 	/**
-	 * Modules auto-disabled after an error.
+	 * A plugin-wide option.
 	 *
-	 * @return array<string, array{message: string, time: int}>
+	 * @param string $key Option key (keep_data).
+	 * @return mixed Null when unknown.
 	 */
-	public function faults(): array {
-		return $this->data['faults'];
+	public function general( string $key ) {
+		return array_key_exists( $key, $this->data['general'] ) ? $this->data['general'][ $key ] : null;
+	}
+
+	/**
+	 * Changes a plugin-wide option.
+	 *
+	 * @param string $key   Option key (keep_data).
+	 * @param mixed  $value New value.
+	 * @return bool
+	 */
+	public function set_general( string $key, $value ): bool {
+		if ( 'keep_data' !== $key ) {
+			return false;
+		}
+		$value = (bool) $value;
+		return $this->mutate(
+			static function ( array $data ) use ( $value ): array {
+				$data['general']['keep_data'] = $value;
+				return $data;
+			}
+		);
+	}
+
+	/**
+	 * Raw stored settings of every module (also of modules not registered now), for export.
+	 *
+	 * @return array<string, array<string, mixed>>
+	 */
+	public function all_module_settings(): array {
+		return $this->data['modules'];
+	}
+
+	/**
+	 * Applies an import: enabled states and settings of the given modules only
+	 * (validated by the caller). Other modules are left untouched.
+	 *
+	 * @param array<string, bool>                 $states  Module id => enabled.
+	 * @param array<string, array<string, mixed>> $modules Module id => validated settings.
+	 * @param array<string, mixed>                $general Plugin-wide options (keep_data).
+	 * @return bool
+	 */
+	public function apply_import( array $states, array $modules, array $general ): bool {
+		return $this->mutate(
+			static function ( array $data ) use ( $states, $modules, $general ): array {
+				foreach ( $states as $id => $enabled ) {
+					$data['enabled'] = array_diff( $data['enabled'], array( $id ) );
+					if ( $enabled ) {
+						$data['enabled'][] = $id;
+						unset( $data['faults'][ $id ] );
+					}
+				}
+				$data['enabled'] = array_values( array_unique( $data['enabled'] ) );
+				foreach ( $modules as $id => $values ) {
+					$data['modules'][ $id ] = $values;
+				}
+				if ( array_key_exists( 'keep_data', $general ) ) {
+					$data['general']['keep_data'] = (bool) $general['keep_data'];
+				}
+				return $data;
+			}
+		);
 	}
 
 	/**
@@ -440,7 +573,7 @@ final class Settings {
 	 * Brings a stored value into the expected structure.
 	 *
 	 * @param mixed $raw Stored option value.
-	 * @return array{version: int, enabled: array<int, string>, modules: array<string, array<string, mixed>>, faults: array<string, array{message: string, time: int}>}
+	 * @return array{version: int, enabled: array<int, string>, modules: array<string, array<string, mixed>>, faults: array<string, array{message: string, time: int, file: string, line: int, first: int, count: int, disabled: bool}>, general: array{keep_data: bool}}
 	 */
 	private static function normalize( $raw ): array {
 		$raw  = is_array( $raw ) ? $raw : array();
@@ -449,6 +582,7 @@ final class Settings {
 			'enabled' => array(),
 			'modules' => array(),
 			'faults'  => array(),
+			'general' => array( 'keep_data' => false ),
 		);
 		if ( isset( $raw['enabled'] ) && is_array( $raw['enabled'] ) ) {
 			foreach ( $raw['enabled'] as $id ) {
@@ -468,14 +602,41 @@ final class Settings {
 		if ( isset( $raw['faults'] ) && is_array( $raw['faults'] ) ) {
 			foreach ( $raw['faults'] as $id => $fault ) {
 				if ( is_string( $id ) && is_array( $fault ) ) {
+					$time                  = isset( $fault['time'] ) ? (int) $fault['time'] : 0;
 					$data['faults'][ $id ] = array(
-						'message' => isset( $fault['message'] ) ? (string) $fault['message'] : '',
-						'time'    => isset( $fault['time'] ) ? (int) $fault['time'] : 0,
+						'message'  => isset( $fault['message'] ) ? (string) $fault['message'] : '',
+						'time'     => $time,
+						'file'     => isset( $fault['file'] ) ? (string) $fault['file'] : '',
+						'line'     => isset( $fault['line'] ) ? (int) $fault['line'] : 0,
+						'first'    => isset( $fault['first'] ) ? (int) $fault['first'] : $time,
+						'count'    => isset( $fault['count'] ) ? max( 1, (int) $fault['count'] ) : 1,
+						// Faults stored before 1.2.0 always meant "turned off".
+						'disabled' => isset( $fault['disabled'] ) ? (bool) $fault['disabled'] : true,
 					);
 				}
 			}
 		}
+		if ( isset( $raw['general'] ) && is_array( $raw['general'] ) && isset( $raw['general']['keep_data'] ) ) {
+			$data['general']['keep_data'] = (bool) $raw['general']['keep_data'];
+		}
 		return $data;
+	}
+
+	/**
+	 * A file path relative to wp-content (or ABSPATH) for display; full path otherwise.
+	 *
+	 * @param string $file Path.
+	 * @return string
+	 */
+	private static function short_path( string $file ): string {
+		$file = wp_normalize_path( $file );
+		foreach ( array( WP_CONTENT_DIR, ABSPATH ) as $base ) {
+			$base = trailingslashit( wp_normalize_path( $base ) );
+			if ( '' !== $file && 0 === strpos( $file, $base ) ) {
+				return substr( $file, strlen( $base ) );
+			}
+		}
+		return $file;
 	}
 
 	/**

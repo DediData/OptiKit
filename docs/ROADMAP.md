@@ -49,6 +49,19 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Low-severity fixes (script timeout/retry, listeners, XML-RPC 403, embed emoji styles, `optikit_capability`, unknown-module settings policy, stale docs) | R34 | Done |
 | GitHub Actions disabled in repository settings | R35 | Done |
 
+## 1.2.0: infrastructure, release B (feat/infrastructure-1-2-0, PR #4)
+
+| Item | Requirement | Status |
+|---|---|---|
+| `tools/release.sh` (version bump, checks, assets no-diff, POT, zip, Plugin Check, optional GitHub release) | R36 | Done |
+| Migrations: `optikit_db_version`, ordered steps, module `migrate( $from )` | R37 | Done |
+| Fail-safe v2: fatal-error handler, safe mode, file:line, threshold, `on_disable()` on auto-disable, `OPTIKIT_DEBUG` | R38 | Done |
+| WP-CLI `wp optikit …` | R39 | Done |
+| Settings import/export (Tools tab) | R40 | Done |
+| Site Health tests and debug information | R41 | Done |
+| Uninstall policy (keep-data setting, `on_uninstall()`) | R42 | Done |
+| PHPUnit suite + `tools/smoke.sh` | R43 | Done |
+
 ## Next (proposed, not yet requested)
 
 | Item | Status | Notes |
@@ -56,7 +69,6 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | More free modules (e.g. disable embeds, remove jQuery Migrate, heartbeat control, hide WP version) | Proposed | Owner to choose the list. |
 | Persian helpers in free (e.g. Persian digits in content, Arabic → Persian ya/kaf) vs. Pro | Proposed | Owner to decide the free/Pro split per module. |
 | Modules tab filters (by category, on/off) once there are many modules | Proposed | Text search already exists (1.1.0). |
-| Import/export of `optikit_settings` | Proposed | |
 | Screenshots and banner/icon assets for WordPress.org | Proposed | |
 
 ## Open questions for the owner

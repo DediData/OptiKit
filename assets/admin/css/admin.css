@@ -498,6 +498,20 @@
 	margin: 0;
 }
 
+.optikit-report {
+	margin-block: 8px 0;
+	padding-inline-start: 18px;
+	list-style: disc;
+}
+
+.optikit-error {
+	color: #b32d2e;
+}
+
+.optikit-card--tool .optikit-field {
+	margin-block: 12px;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.optikit *,
 	.optikit *::after {

@@ -3,6 +3,7 @@
 Chronological project-level events (newest first).
 
 ## 2026-12-26
+- Release B: PR #4 squash-merged and released as `v1.2.0` with `tools/release.sh` (first release made with the script). ADR-0012 to ADR-0017 accepted. A minimal PHPUnit suite is now committed (R43, refines R23).
 - Owner approved executing the read-only audit of 1.1.1 in three releases (A fixes 1.1.2, B infrastructure 1.2.0, C Module API v2). Release A: PR #3 squash-merged and released as `v1.1.2` with OptiKit Pro `v1.1.2`. ADR-0008 to ADR-0011 accepted.
 - GitHub Actions disabled in the settings of both repositories (R35).
 

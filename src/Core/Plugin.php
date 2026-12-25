@@ -10,7 +10,9 @@ namespace Optikit\Core;
 use Optikit\Admin\Dashboard;
 use Optikit\Admin\Notices;
 use Optikit\Admin\Rest_Controller;
+use Optikit\Admin\Site_Health;
 use Optikit\Admin\Tab_Registry;
+use Optikit\Cli\Command;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -137,14 +139,26 @@ final class Plugin {
 		}
 		$this->booted = true;
 
-		if ( is_admin() && ! $this->settings()->exists() ) {
-			// Uses the shared Settings service, so the rest of this request sees the stored option.
-			self::upgrade_from_legacy( $this->settings() );
-		}
-
 		$registry = $this->registry();
+		// Before any module code runs, so a fatal error in a module is attributed to it (ADR-0013).
+		$failsafe = $this->get( 'failsafe' );
+		assert( $failsafe instanceof Fail_Safe );
+		$failsafe->register();
+
 		$registry->load_enabled();
 		$registry->boot_enabled( self::current_context() );
+
+		// Data upgrades (ADR-0012): admin requests and WP-CLI only, never on page views.
+		$upgrade = function (): void {
+			$migrations = $this->get( 'migrations' );
+			assert( $migrations instanceof Migrations );
+			$migrations->maybe_upgrade();
+		};
+		add_action( 'admin_init', $upgrade, 1 );
+		if ( defined( 'WP_CLI' ) && WP_CLI ) {
+			add_action( 'init', $upgrade, 1 );
+			Command::register();
+		}
 
 		add_action(
 			'rest_api_init',
@@ -163,6 +177,10 @@ final class Plugin {
 			$notices = $this->get( 'notices' );
 			assert( $notices instanceof Notices );
 			$notices->register();
+
+			$health = $this->get( 'site_health' );
+			assert( $health instanceof Site_Health );
+			$health->register();
 		}
 
 		/**
@@ -243,21 +261,9 @@ final class Plugin {
 	 * @return void
 	 */
 	public static function activate(): void {
-		self::upgrade_from_legacy( new Settings() );
-	}
-
-	/**
-	 * Removes the 1.0.x option (placeholder Bootstrap/Font Awesome settings) and
-	 * stores the current settings structure.
-	 *
-	 * @param Settings $settings Settings object to create the option with.
-	 * @return void
-	 */
-	private static function upgrade_from_legacy( Settings $settings ): void {
-		delete_option( 'optikit' );
-		if ( ! $settings->exists() ) {
-			$settings->save();
-		}
+		$migrations = self::instance()->get( 'migrations' );
+		assert( $migrations instanceof Migrations );
+		$migrations->maybe_upgrade();
 	}
 
 	/**
@@ -279,11 +285,37 @@ final class Plugin {
 			}
 		);
 		$this->set(
+			'failsafe',
+			static function ( Plugin $plugin ): Fail_Safe {
+				return new Fail_Safe( $plugin->registry() );
+			}
+		);
+		$this->set(
+			'migrations',
+			static function ( Plugin $plugin ): Migrations {
+				return new Migrations( $plugin->settings(), $plugin->registry() );
+			}
+		);
+		$this->set(
+			'transfer',
+			static function ( Plugin $plugin ): Settings_Transfer {
+				return new Settings_Transfer( $plugin->settings(), $plugin->registry() );
+			}
+		);
+		$this->set(
+			'site_health',
+			static function ( Plugin $plugin ): Site_Health {
+				return new Site_Health( $plugin->settings(), $plugin->registry() );
+			}
+		);
+		$this->set(
 			'rest',
 			static function ( Plugin $plugin ): Rest_Controller {
 				$tabs = $plugin->get( 'tabs' );
 				assert( $tabs instanceof Tab_Registry );
-				return new Rest_Controller( $plugin->settings(), $plugin->registry(), $tabs );
+				$transfer = $plugin->get( 'transfer' );
+				assert( $transfer instanceof Settings_Transfer );
+				return new Rest_Controller( $plugin->settings(), $plugin->registry(), $tabs, $transfer );
 			}
 		);
 		$this->set(

@@ -13,10 +13,13 @@ Rules for every change. A PR that breaks one of them is not ready.
 - **Input:** sanitize every value. Module settings only through `Settings::sanitize_value()` against the module schema (whitelisted keys, typed values, enums checked against `choices`, strings `sanitize_text_field` + length limit, `format` `email`/`url` through `sanitize_email`/`esc_url_raw`).
 - **Writes:** only through REST routes with `permission_callback` `current_user_can( Plugin::capability() )` (`manage_options`, filter `optikit_capability`). Settings change only through the delta methods of `Settings` (fresh read under a lock, ADR-0008). Cookie requests need the `wp_rest` nonce (`wp.apiFetch` adds it); without it WordPress treats the user as logged out. Do not add `admin-post`/AJAX handlers without capability and nonce checks.
 - Route parameters are constrained by regex (`[a-z0-9-]+`).
+- **Import** (REST and WP-CLI) accepts only the `optikit-settings` format; every value goes through the module schema; unknown module ids and keys are dropped; turning modules on/off goes through the fail-safe (ADR-0014). Export and import need the OptiKit capability and the REST nonce.
+- **WP-CLI** commands only exist under WP-CLI; file reads/writes there touch only paths the operator names.
+- **Site Health** XML-RPC test makes one loopback request to the site's own `xmlrpc.php` (no external host); its REST route needs `view_site_health_checks`.
 - **Module loading:** free module ids are whitelisted (`Registry::CORE_MODULES`); add-on module files must be readable `.php` files without `..` inside `WP_PLUGIN_DIR`/`WPMU_PLUGIN_DIR` (by path, by real path, or inside a symlinked plugin folder registered by WordPress; ADR-0010); classes must extend `Optikit\Core\Module`.
 - **Direct database queries:** only the settings lock row (`optikit_lock`) uses `$wpdb` directly, always through `$wpdb->prepare()`.
 - No `eval`, `create_function`, `unserialize` of user data, `extract`, shell functions, or dynamic includes from input.
-- No external HTTP requests, no remote assets, no tracking, no data sent anywhere (WordPress.org guidelines 7 and 8).
+- No external HTTP requests, no remote assets, no tracking, no data sent anywhere (WordPress.org guidelines 7 and 8). The only HTTP request is the Site Health loopback to the site itself.
 - Error messages stored by the fail-safe are plain text (`sanitize_text_field`, 300 characters) and escaped on output.
 
 ## JavaScript

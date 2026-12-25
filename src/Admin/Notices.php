@@ -7,6 +7,7 @@
 
 namespace Optikit\Admin;
 
+use Optikit\Core\Fail_Safe;
 use Optikit\Core\Module;
 use Optikit\Core\Plugin;
 use Optikit\Core\Registry;
@@ -90,13 +91,21 @@ final class Notices {
 	 * @return void
 	 */
 	public function render(): void {
+		if ( Fail_Safe::safe_mode() && current_user_can( Plugin::capability() ) ) {
+			printf(
+				'<div class="notice notice-warning"><p><strong>%1$s</strong> %2$s</p></div>',
+				esc_html__( 'OptiKit safe mode is on.', 'optikit' ),
+				esc_html__( 'No OptiKit module runs while OPTIKIT_SAFE_MODE is defined in wp-config.php. Remove it to turn the modules on again.', 'optikit' )
+			);
+		}
 		if ( ! $this->should_show() ) {
 			return;
 		}
 		$this->registry->load_catalogue();
-		foreach ( $this->settings->faults() as $id => $fault ) {
-			$meta = $this->registry->get( $id );
-			$name = null !== $meta ? Module::labels( $meta )['name'] : $id;
+		foreach ( $this->settings->disabled_faults() as $id => $fault ) {
+			$meta  = $this->registry->get( $id );
+			$name  = null !== $meta ? Module::labels( $meta )['name'] : $id;
+			$where = '' !== $fault['file'] ? ' (' . $fault['file'] . ':' . $fault['line'] . ')' : '';
 			printf(
 				'<div class="notice notice-error is-dismissible" data-optikit-notice="%1$s"><p><strong>%2$s</strong> %3$s</p><p><code>%4$s</code></p></div>',
 				esc_attr( 'fault-' . $id ),
@@ -108,7 +117,7 @@ final class Notices {
 					)
 				),
 				esc_html__( 'Your site keeps working; you can turn the module on again from the OptiKit screen.', 'optikit' ),
-				esc_html( $fault['message'] )
+				esc_html( $fault['message'] . $where )
 			);
 		}
 	}
@@ -119,6 +128,6 @@ final class Notices {
 	 * @return bool
 	 */
 	private function should_show(): bool {
-		return array() !== $this->settings->faults() && current_user_can( Plugin::capability() );
+		return array() !== $this->settings->disabled_faults() && current_user_can( Plugin::capability() );
 	}
 }

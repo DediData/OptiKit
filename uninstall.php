@@ -1,6 +1,13 @@
 <?php
 /**
- * Removes OptiKit data when the plugin is deleted.
+ * Removes OptiKit data when the plugin is deleted (ADR-0014).
+ *
+ * Per site: when "Keep OptiKit data when the plugin is deleted" is on (Tools
+ * tab, `general.keep_data`), nothing is removed. Otherwise each free module's
+ * on_uninstall() runs (errors are ignored), then OptiKit's options are deleted.
+ * The per-user dismissal meta is deleted when no site kept its data.
+ * Settings of add-on modules are part of `optikit_settings`; an add-on's own
+ * data is removed by the add-on's uninstall routine.
  *
  * @package Optikit
  */
@@ -9,16 +16,37 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
+// Constants, autoloader and optikit(); the plugin is inactive, so nothing boots.
+require_once __DIR__ . '/optikit.php';
+
 /**
- * Deletes OptiKit's option(s) for the current site.
+ * Deletes OptiKit's data for the current site unless it keeps data.
  *
- * @return void
+ * @return bool Whether the data was kept.
  */
-function optikit_uninstall_site(): void {
-	delete_option( 'optikit_settings' );
-	delete_option( 'optikit' ); // Option of version 1.0.x.
+function optikit_uninstall_site(): bool {
+	$optikit_settings = new \Optikit\Core\Settings();
+	if ( true === $optikit_settings->general( 'keep_data' ) ) {
+		return true;
+	}
+	$optikit_registry = new \Optikit\Core\Registry( $optikit_settings, OPTIKIT_PATH . 'modules', OPTIKIT_PATH . 'pro-modules.php' );
+	$optikit_registry->load_catalogue();
+	foreach ( $optikit_registry->all() as $optikit_meta ) {
+		if ( 'core' !== $optikit_meta['source'] ) {
+			continue;
+		}
+		try {
+			$optikit_registry->instance( $optikit_meta )->on_uninstall();
+		} catch ( \Throwable $optikit_error ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedCatch -- A failing module must not stop the uninstall.
+		}
+	}
+	foreach ( array( 'optikit_settings', 'optikit', 'optikit_db_version', 'optikit_module_versions', 'optikit_lock' ) as $optikit_option ) {
+		delete_option( $optikit_option );
+	}
+	return false;
 }
 
+$optikit_kept = false;
 if ( is_multisite() ) {
 	$optikit_site_ids = get_sites(
 		array(
@@ -28,11 +56,13 @@ if ( is_multisite() ) {
 	);
 	foreach ( $optikit_site_ids as $optikit_site_id ) {
 		switch_to_blog( (int) $optikit_site_id );
-		optikit_uninstall_site();
+		$optikit_kept = optikit_uninstall_site() || $optikit_kept;
 		restore_current_blog();
 	}
 } else {
-	optikit_uninstall_site();
+	$optikit_kept = optikit_uninstall_site();
 }
 
-delete_metadata( 'user', 0, 'optikit_dismissed_upsell', '', true );
+if ( ! $optikit_kept ) {
+	delete_metadata( 'user', 0, 'optikit_dismissed_upsell', '', true );
+}

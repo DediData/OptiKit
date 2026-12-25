@@ -3,7 +3,7 @@
  * Plugin Name:       OptiKit - Performance Optimization & Utility Toolkit
  * Plugin URI:        https://wordpress.org/plugins/optikit/
  * Description:       A modular WordPress toolkit: turn small performance, security and utility tools on or off from one screen instead of installing many small plugins.
- * Version:           1.1.2
+ * Version:           1.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            DediData
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'OPTIKIT_VERSION', '1.1.2' );
+define( 'OPTIKIT_VERSION', '1.2.0' );
 define( 'OPTIKIT_FILE', __FILE__ );
 define( 'OPTIKIT_PATH', plugin_dir_path( __FILE__ ) );
 define( 'OPTIKIT_URL', plugin_dir_url( __FILE__ ) );
