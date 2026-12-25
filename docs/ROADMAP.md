@@ -29,6 +29,12 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Lazy tabs with persistence, real links, deep links, history | R24 | Done |
 | Version badge in the admin UI corner | R25 | Done |
 
+## 1.1.1: compatibility (chore/tested-up-to-7-2)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Raise "Tested up to" 6.9 → 7.2; PATCH release 1.1.1 | R26 | Done |
+
 ## Next (proposed, not yet requested)
 
 | Item | Status | Notes |
@@ -38,7 +44,6 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Dashboard search and filter (by category, on/off) once there are many modules | Proposed | |
 | Import/export of `optikit_settings` | Proposed | |
 | Screenshots and banner/icon assets for WordPress.org | Proposed | |
-| Raise "Tested up to" once tested on the current WordPress release | Proposed | Plugin Check reports the current release as 7.2; the owner asked for 6.9. |
 
 ## Open questions for the owner
 

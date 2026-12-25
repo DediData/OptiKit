@@ -3,6 +3,7 @@
 Chronological project-level events (newest first).
 
 ## 2026-12-25
+- Owner approved raising "Tested up to" from 6.9 to 7.2 (R26). PR #2 squash-merged and released as `v1.1.1` (PATCH) with `optikit-1.1.1.zip`, together with OptiKit Pro `v1.1.1`.
 - Owner set standing rules (R15–R25): minified assets with source maps, no GitHub Actions, branch → PR → immediate squash-merge → release flow with SemVer, `dir="ltr"` Latin inputs, centered table headers, modern RTL-perfect UI, strict anti-XSS DOM rule, no pointless tests, lazy-loading tabs with real links, version badge. ADR-0006 and ADR-0007 accepted. `.github/workflows/ci.yml` removed.
 - PR #1 (1.1.0) squash-merged into `main` and released as `v1.1.0` with `optikit-1.1.0.zip`; the first release of the modular core.
 - Owner defined the OptiKit product vision: a modular toolkit, free core on WordPress.org plus a separate Pro add-on with all features (REQUIREMENTS R1–R13).
