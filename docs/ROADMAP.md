@@ -62,6 +62,18 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Uninstall policy (keep-data setting, `on_uninstall()`) | R42 | Done |
 | PHPUnit suite + `tools/smoke.sh` | R43 | Done |
 
+## 1.3.0: Module API v2, release C (feat/module-api-v2)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Settings field types textarea, select, multiselect, list, color, url, email; help, placeholder, sections, `show_if`, `validate` | R44 | Planned |
+| `requires` / `conflicts` with UI messages and refusal to enable | R45 | Planned |
+| Per-module asset helpers | R46 | Planned |
+| Source label (`tier`, `addon`) for hook-registered modules | R47 | Planned |
+| Contexts `ajax`, `cli`, `login` | R48 | Planned |
+| Generated module manifest with scan fallback | R49 | Planned |
+| `docs/MODULE_API.md`, ARCHITECTURE, ADRs, tests | R50 | Planned |
+
 ## Next (proposed, not yet requested)
 
 | Item | Status | Notes |
