@@ -1,0 +1,244 @@
+<?php
+/**
+ * The OptiKit admin screen: a shell with real tab links; each tab's content
+ * is built by its own script from structured data (ADR-0007).
+ *
+ * @package Optikit
+ */
+
+namespace Optikit\Admin;
+
+use Optikit\Core\Registry;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Top-level "OptiKit" menu page.
+ */
+final class Dashboard {
+
+	const SLUG = 'optikit';
+
+	const CAPABILITY = 'manage_options';
+
+	/**
+	 * Module registry.
+	 *
+	 * @var Registry
+	 */
+	private $registry;
+
+	/**
+	 * Tab registry.
+	 *
+	 * @var Tab_Registry
+	 */
+	private $tabs;
+
+	/**
+	 * Screen hook suffix returned by add_menu_page().
+	 *
+	 * @var string
+	 */
+	private $hook_suffix = '';
+
+	/**
+	 * Creates the dashboard.
+	 *
+	 * @param Registry     $registry Module registry.
+	 * @param Tab_Registry $tabs     Tab registry.
+	 */
+	public function __construct( Registry $registry, Tab_Registry $tabs ) {
+		$this->registry = $registry;
+		$this->tabs     = $tabs;
+	}
+
+	/**
+	 * Adds the hooks.
+	 *
+	 * @return void
+	 */
+	public function register(): void {
+		add_action( 'admin_menu', array( $this, 'add_menu' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( OPTIKIT_FILE ), array( $this, 'action_links' ) );
+	}
+
+	/**
+	 * URL of the OptiKit screen.
+	 *
+	 * @return string
+	 */
+	public static function url(): string {
+		return admin_url( 'admin.php?page=' . self::SLUG );
+	}
+
+	/**
+	 * Adds the top-level menu.
+	 *
+	 * @return void
+	 */
+	public function add_menu(): void {
+		$hook              = add_menu_page(
+			__( 'OptiKit', 'optikit' ),
+			__( 'OptiKit', 'optikit' ),
+			self::CAPABILITY,
+			self::SLUG,
+			array( $this, 'render' ),
+			OPTIKIT_URL . 'assets/images/logo.webp',
+			81
+		);
+		$this->hook_suffix = (string) $hook;
+	}
+
+	/**
+	 * Adds a "Settings" link on the Plugins screen.
+	 *
+	 * @param mixed $links Action links.
+	 * @return mixed
+	 */
+	public function action_links( $links ) {
+		if ( ! is_array( $links ) || ! current_user_can( self::CAPABILITY ) ) {
+			return $links;
+		}
+		array_unshift(
+			$links,
+			sprintf( '<a href="%1$s">%2$s</a>', esc_url( self::url() ), esc_html__( 'Settings', 'optikit' ) )
+		);
+		return $links;
+	}
+
+	/**
+	 * Loads the screen's CSS and JS on the OptiKit screen only: the shell
+	 * script and the script of the tab in the URL. Other tab scripts load on
+	 * first open.
+	 *
+	 * @param string $hook_suffix Current admin screen.
+	 * @return void
+	 */
+	public function enqueue( $hook_suffix ): void {
+		if ( '' === $this->hook_suffix || $hook_suffix !== $this->hook_suffix || ! current_user_can( self::CAPABILITY ) ) {
+			return;
+		}
+		wp_enqueue_style( 'optikit-admin', Assets::url( 'assets/admin/css/admin', 'css' ), array(), OPTIKIT_VERSION );
+
+		Notices::enqueue_script();
+		wp_enqueue_script( 'optikit-admin', Assets::url( 'assets/admin/js/admin', 'js' ), array( 'wp-api-fetch' ), OPTIKIT_VERSION, true );
+
+		$current = $this->tabs->current();
+		$tabs    = array();
+		foreach ( $this->tabs->all() as $id => $tab ) {
+			$tabs[ $id ] = array(
+				'label'  => $tab['label'],
+				'script' => $tab['script'],
+				'url'    => Tab_Registry::url( $id ),
+			);
+		}
+		$config = array(
+			'tabs'    => $tabs,
+			'current' => $current,
+			'initial' => array(
+				'tab'  => $current,
+				'data' => $this->tabs->data( $current ),
+			),
+			'rest'    => array(
+				'tabs'    => Rest_Controller::REST_NAMESPACE . '/admin/tabs/',
+				'modules' => Rest_Controller::REST_NAMESPACE . '/modules/',
+			),
+			'l10n'    => array(
+				'loading'   => __( 'Loading…', 'optikit' ),
+				'loadError' => __( 'This tab could not be loaded.', 'optikit' ),
+				'retry'     => __( 'Try again', 'optikit' ),
+				'refresh'   => __( 'Refresh', 'optikit' ),
+				'saving'    => __( 'Saving…', 'optikit' ),
+				'saved'     => __( 'Saved.', 'optikit' ),
+				'failed'    => __( 'Could not save. Please try again.', 'optikit' ),
+			),
+		);
+		wp_add_inline_script(
+			'optikit-admin',
+			'window.optikitAdminConfig = ' . wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';',
+			'before'
+		);
+		// The tab in the URL is preloaded; its script registers itself with admin.js.
+		wp_enqueue_script( 'optikit-tab-' . $current, $tabs[ $current ]['script'], array( 'optikit-admin' ), OPTIKIT_VERSION, true );
+	}
+
+	/**
+	 * Renders the shell: header, version badge, tab links and empty panels.
+	 *
+	 * @return void
+	 */
+	public function render(): void {
+		if ( ! current_user_can( self::CAPABILITY ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'optikit' ) );
+		}
+		$current = $this->tabs->current();
+		?>
+		<div class="wrap optikit">
+			<header class="optikit-header">
+				<div class="optikit-header__brand">
+					<img class="optikit-header__logo" src="<?php echo esc_url( OPTIKIT_URL . 'assets/images/logo.webp' ); ?>" alt="" width="32" height="32" />
+					<h1 class="optikit-header__title"><?php esc_html_e( 'OptiKit', 'optikit' ); ?></h1>
+				</div>
+				<?php $this->render_version(); ?>
+			</header>
+			<hr class="wp-header-end" />
+			<noscript><div class="notice notice-warning"><p><?php esc_html_e( 'This screen needs JavaScript.', 'optikit' ); ?></p></div></noscript>
+			<?php $this->render_upsell(); ?>
+			<nav class="optikit-tabs" aria-label="<?php esc_attr_e( 'OptiKit sections', 'optikit' ); ?>">
+				<?php foreach ( $this->tabs->all() as $id => $tab ) : ?>
+					<a class="optikit-tabs__link<?php echo $id === $current ? ' is-active' : ''; ?>" href="<?php echo esc_url( Tab_Registry::url( $id ) ); ?>" data-optikit-tab="<?php echo esc_attr( $id ); ?>"<?php echo $id === $current ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $tab['label'] ); ?></a>
+				<?php endforeach; ?>
+			</nav>
+			<div class="optikit-panels">
+				<?php foreach ( array_keys( $this->tabs->all() ) as $id ) : ?>
+					<section class="optikit-panel" id="<?php echo esc_attr( 'optikit-panel-' . $id ); ?>" data-optikit-panel="<?php echo esc_attr( $id ); ?>"<?php echo $id === $current ? '' : ' hidden'; ?>></section>
+				<?php endforeach; ?>
+			</div>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Version badge in the header corner: core, and Pro when active.
+	 *
+	 * @return void
+	 */
+	private function render_version(): void {
+		?>
+		<p class="optikit-version" title="<?php esc_attr_e( 'Installed versions', 'optikit' ); ?>">
+			<span class="optikit-version__item"><?php echo esc_html( 'OptiKit v' . OPTIKIT_VERSION ); ?></span>
+			<?php if ( defined( 'OPTIKIT_PRO_VERSION' ) ) : ?>
+				<span class="optikit-version__item optikit-version__item--pro"><?php echo esc_html( 'Pro v' . (string) constant( 'OPTIKIT_PRO_VERSION' ) ); ?></span>
+			<?php endif; ?>
+		</p>
+		<?php
+	}
+
+	/**
+	 * Dismissible Pro notice, only on this screen and only without the add-on
+	 * (WordPress.org guideline 11).
+	 *
+	 * @return void
+	 */
+	private function render_upsell(): void {
+		if ( defined( 'OPTIKIT_PRO_VERSION' ) ) {
+			return;
+		}
+		$this->registry->load_catalogue();
+		if ( array() === $this->registry->locked_pro_modules() || get_user_meta( get_current_user_id(), Rest_Controller::UPSELL_META, true ) ) {
+			return;
+		}
+		?>
+		<div class="notice notice-info is-dismissible optikit-upsell" data-optikit-notice="upsell">
+			<p>
+				<?php esc_html_e( 'OptiKit Pro adds more modules, such as the Persian (Jalali) date.', 'optikit' ); ?>
+				<a href="<?php echo esc_url( Tab_Registry::url( 'pro' ) ); ?>" data-optikit-tab="pro"><?php esc_html_e( 'Learn about OptiKit Pro', 'optikit' ); ?></a>
+			</p>
+		</div>
+		<?php
+	}
+}

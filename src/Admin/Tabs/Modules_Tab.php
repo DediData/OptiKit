@@ -1,0 +1,65 @@
+<?php
+/**
+ * Modules tab: module cards by category with on/off switches.
+ *
+ * @package Optikit
+ */
+
+namespace Optikit\Admin\Tabs;
+
+use Optikit\Admin\Tab_Registry;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Data for assets/admin/js/tabs/modules.js.
+ */
+final class Modules_Tab extends Tab {
+
+	/**
+	 * Tab id.
+	 *
+	 * @return string
+	 */
+	public function id(): string {
+		return 'modules';
+	}
+
+	/**
+	 * Tab label.
+	 *
+	 * @return string
+	 */
+	public function label(): string {
+		return __( 'Modules', 'optikit' );
+	}
+
+	/**
+	 * Tab data.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function data(): array {
+		return array(
+			'categories'  => $this->grouped_modules(),
+			'proUrl'      => self::pro_url(),
+			'settingsUrl' => Tab_Registry::url( 'settings' ),
+			'i18n'        => array(
+				'intro'       => __( 'Turn the tools you need on and leave the rest off. Modules that are off load no code.', 'optikit' ),
+				'search'      => __( 'Search modules', 'optikit' ),
+				'noMatch'     => __( 'No module matches your search.', 'optikit' ),
+				/* translators: %s: module name. */
+				'enable'      => __( 'Enable %s', 'optikit' ),
+				'settings'    => __( 'Settings', 'optikit' ),
+				'pro'         => __( 'Pro', 'optikit' ),
+				'locked'      => __( 'Available in OptiKit Pro.', 'optikit' ),
+				'upgrade'     => __( 'Upgrade', 'optikit' ),
+				'newTab'      => __( '(opens in a new tab)', 'optikit' ),
+				'enabledNow'  => __( 'On', 'optikit' ),
+				'disabledNow' => __( 'Off', 'optikit' ),
+			),
+		);
+	}
+}

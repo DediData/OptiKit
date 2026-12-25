@@ -1,0 +1,19 @@
+# Files and folders left out of the release zip (wp dist-archive / SVN).
+/.git
+/.github
+/.gitignore
+/.distignore
+/.phpcs-cache
+/docs
+/vendor
+/node_modules
+/build
+AGENTS.md
+CHANGELOG.md
+composer.json
+composer.lock
+phpcs.xml.dist
+phpstan.neon.dist
+/.phpstan
+/tools
+/README.md

@@ -1,0 +1,14 @@
+includes:
+	- vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+	level: 8
+	phpVersion: 70400
+	paths:
+		- optikit.php
+		- uninstall.php
+		- pro-modules.php
+		- src
+		- modules
+	bootstrapFiles:
+		- .phpstan/bootstrap.php

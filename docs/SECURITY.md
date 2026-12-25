@@ -1,0 +1,34 @@
+# Security
+
+Rules for every change. A PR that breaks one of them is not ready.
+
+## Public repository
+
+`DediData/OptiKit` is public. Never commit secrets (keys, tokens, passwords, license data, private URLs) or OptiKit Pro code. Run a quick search for keys/tokens in the diff before opening a PR. Vulnerabilities: report privately to DediData (GitHub private vulnerability reporting, or the contact on https://dedidata.com/), not in a public issue.
+
+## PHP
+
+- Every PHP file starts with `if ( ! defined( 'ABSPATH' ) ) { exit; }` (`uninstall.php` checks `WP_UNINSTALL_PLUGIN`).
+- **Output:** escape late with `esc_html`, `esc_attr`, `esc_url`, `esc_html__`, `esc_attr__`, `wp_kses*` only where HTML is required. `checked()`/`selected()` are safe.
+- **Input:** sanitize every value. Module settings only through `Settings::sanitize_value()` against the module schema (whitelisted keys, typed values, enums checked against `choices`, strings `sanitize_text_field` + length limit, `format` `email`/`url` through `sanitize_email`/`esc_url_raw`).
+- **Writes:** only through REST routes with `permission_callback` `current_user_can( 'manage_options' )`. Cookie requests need the `wp_rest` nonce (`wp.apiFetch` adds it); without it WordPress treats the user as logged out. Do not add `admin-post`/AJAX handlers without capability and nonce checks.
+- Route parameters are constrained by regex (`[a-z0-9-]+`).
+- **Module loading:** free module ids are whitelisted (`Registry::CORE_MODULES`); add-on module files must be readable `.php` files without `..` inside `WP_PLUGIN_DIR`/`WPMU_PLUGIN_DIR`; classes must extend `Optikit\Core\Module`.
+- No `eval`, `create_function`, `unserialize` of user data, `extract`, shell functions, or dynamic includes from input.
+- No external HTTP requests, no remote assets, no tracking, no data sent anywhere (WordPress.org guidelines 7 and 8).
+- Error messages stored by the fail-safe are plain text (`sanitize_text_field`, 300 characters) and escaped on output.
+
+## JavaScript
+
+- Build DOM with safe APIs only: `createElement`, `textContent`, `classList`, `setAttribute` with validated values (R22, ADR-0007). No `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval`, `new Function` or string timers. The shared helper `el()` in `admin.js` validates attribute names (no `on*`) and only allows http(s) URLs in `href`/`src`/`action`.
+- The server never sends markup to scripts: tab data is plain JSON (`GET optikit/v1/admin/tabs/{tab}`, `manage_options` + nonce), and the inline config is printed with `wp_json_encode( …, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT )`.
+- Tab scripts are loaded only from URLs in the server-provided tab map (http/https).
+- Ids taken from `data-*` attributes are validated (`/^[a-z0-9-]+$/`) before they go into a REST path.
+- No jQuery on the front end (OptiKit has no front-end script at all today).
+
+## WordPress.org guidelines that shape the code
+
+- 5: no locked or trial code in the free plugin; Pro modules are metadata only (`pro-modules.php`).
+- 8: the free plugin never installs or updates code from outside WordPress.org.
+- 11: upsell only on the OptiKit screen; notices dismissible and remembered.
+- Ship no development files in the release zip (`.distignore`).
