@@ -24,6 +24,9 @@ final class Disable_Xmlrpc extends Module {
 	 * @return void
 	 */
 	public function boot(): void {
+		if ( 'all' === $this->setting( 'mode' ) && defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST ) {
+			$this->deny_request();
+		}
 		add_filter( 'xmlrpc_methods', array( $this, 'filter_methods' ) );
 		add_filter( 'wp_headers', array( $this, 'remove_pingback_header' ) );
 		add_filter( 'pings_open', '__return_false', 9999 );
@@ -32,6 +35,23 @@ final class Disable_Xmlrpc extends Module {
 			add_filter( 'xmlrpc_enabled', '__return_false' );
 			remove_action( 'wp_head', 'rsd_link' );
 		}
+	}
+
+	/**
+	 * "all" mode, request to xmlrpc.php: answer 403 at once, before WordPress
+	 * builds the XML-RPC server (cheaper under brute-force traffic). The text is
+	 * not translated: this runs on plugins_loaded, before translations load.
+	 *
+	 * @return void
+	 */
+	private function deny_request(): void {
+		if ( ! headers_sent() ) {
+			status_header( 403 );
+			header( 'Content-Type: text/plain; charset=utf-8' );
+			nocache_headers();
+		}
+		echo 'XML-RPC services are disabled on this site.';
+		exit;
 	}
 
 	/**

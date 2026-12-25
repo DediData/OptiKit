@@ -8,6 +8,7 @@
 namespace Optikit\Admin;
 
 use Optikit\Core\Module;
+use Optikit\Core\Plugin;
 use Optikit\Core\Registry;
 use Optikit\Core\Settings;
 
@@ -118,6 +119,6 @@ final class Notices {
 	 * @return bool
 	 */
 	private function should_show(): bool {
-		return array() !== $this->settings->faults() && current_user_can( 'manage_options' );
+		return array() !== $this->settings->faults() && current_user_can( Plugin::capability() );
 	}
 }

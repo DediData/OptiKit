@@ -2,6 +2,19 @@
 
 One entry per PR (newest first): what, why, files, validation run locally, follow-ups.
 
+## fix: audit release A, version 1.1.2 (fix/audit-release-a, PR #3)
+
+- **What:** docs first (R27–R35 Planned; separate commit), then: `Settings` single delta write path `mutate()` with lock row `optikit_lock` (`INSERT IGNORE`, TTL 15 s, stale takeover, wait 5 s), fresh read (cache bypass), `reload()`, `forget_module()`; legacy upgrade through the shared service; `Plugin::capability()` + filter `optikit_capability` (menu, REST, Plugins link, notices); REST detection by URL path prefix; `Registry` accepts symlinked add-ons (real paths + `wp_plugin_paths`); `Tab_Registry` adds `?ver=` (per-tab `version`), https rule, `data_or_error()`; REST tab route 500 `optikit_tab_failed`, modules route 503 `optikit_busy`; Dashboard preload `error` flag; `admin.js` `el()` allowlists, script timeout and re-inject on Retry, `ctx.on()`; settings/pro tabs use `ctx.on()`; Disable XML-RPC early 403; Disable Emojis embed styles; readme.txt (Meta Booster disclosure, 1.0.1–1.0.3, Screenshots removed, 1.1.2 changelog/upgrade notice); ADR-0008…0011; ARCHITECTURE, FEATURES, FRONTEND, SECURITY, ROADMAP (open questions, search item) updated; POT regenerated; version 1.1.2. GitHub Actions disabled in repository settings (`PUT …/actions/permissions` → 204; read back `enabled: false`).
+- **Why:** owner-approved audit findings H1, H2, M1, M2, M5, M6, M9 and the low-severity list.
+- **Validation (local; there is no CI):**
+  - `php -l` all PHP files (PHP 8.4): OK; PHPCS (WPCS + PHPCompatibilityWP 7.4+): clean; PHPStan level 8: no errors; `node --check` on all JS sources; anti-XSS grep: nothing; `tools/build-assets.sh`: only the changed sources produce changed `.min`/`.map` files.
+  - Plugin Check 2.2.0 on the contents of `optikit-1.1.2.zip` (WordPress 7.2, SQLite): "No errors found".
+  - H1 race (temporary script, 8 PHP workers): per round 3 parallel `POST /modules/{id}` toggles + 1 parallel settings save; 1.1.1 `Settings.php`: lost updates in 8 of 8 rounds; 1.1.2: 0 lost in 36 rounds, all 200.
+  - Headless Chromium (temporary Playwright script outside the repo): preloaded and lazily loaded tab scripts requested once each with `?ver=1.1.2`-style URLs; pushState/Back/Forward; 3 Refreshes leave 1 `optikit:module-changed` listener (was 4); `el()` refuses `script`/`iframe`, drops `javascript:` href/formaction, `srcset`/`style`/`onerror`, bad `ping`, forces `rel`; switch saves; a tab whose data throws shows the error panel with Retry on deep link, and REST answers 500 `optikit_tab_failed`; a tab script that 404s is re-injected on Retry (2 requests); no page errors.
+  - REST context probe: `/?x=/wp-json/` and `/sample-page/wp-json/` → frontend; `/wp-json/…` and `?rest_route=` → rest. XML-RPC "all": `xmlrpc.php` → 403 plain text; "pingbacks": 200 and no pingback methods. Symlinked OptiKit Pro registers `persian-date` (1.1.1 logged "file must be … inside the plugins directory"). Unknown tab 404, logged out 401.
+  - Temporary mu-plugins (broken tab, context probe) and scripts deleted; no tests committed (R23).
+- **Follow-ups:** release B (tooling, migrations, fail-safe, CLI, Site Health) and C (Module API v2).
+
 ## chore: raise "Tested up to" to WordPress 7.2, version 1.1.1 (chore/tested-up-to-7-2, PR #2)
 
 - **What:** docs first (R26 Planned in REQUIREMENTS/ROADMAP; separate commit), then `readme.txt` `Tested up to: 6.9` → `7.2`; version 1.1.1 in the `optikit.php` header and `OPTIKIT_VERSION`, `.phpstan/bootstrap.php`, `readme.txt` Stable tag and changelog, `languages/optikit.pot` header, `CHANGELOG.md`; R26 and ROADMAP marked Done; the "Raise Tested up to" proposal removed from ROADMAP › Next.

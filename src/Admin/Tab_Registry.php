@@ -22,7 +22,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Knows every tab: label, script URL and data callback.
  *
  * Add-ons add a tab with the `optikit_admin_tabs` filter:
- * `$tabs['license'] = array( 'label' => '…', 'script' => 'https://…/license.min.js', 'data' => callable );`
+ * `$tabs['license'] = array( 'label' => '…', 'script' => 'https://…/license.min.js', 'data' => callable, 'version' => '1.2.0' );`
+ * Every script URL gets `?ver=<version>` (the tab's `version`, else OPTIKIT_VERSION)
+ * so browsers fetch the new file after an update. On HTTPS admin screens a
+ * script URL must be https.
  * The callback returns plain structured data (no markup); the script builds
  * the DOM with safe APIs and calls `window.optikitAdmin.registerTab( 'license', { mount } )`.
  */
@@ -47,7 +50,7 @@ final class Tab_Registry {
 	/**
 	 * Resolved tabs, keyed by id.
 	 *
-	 * @var array<string, array{label: string, script: string, data: callable}>|null
+	 * @var array<string, array{label: string, script: string, data: callable, version: string}>|null
 	 */
 	private $tabs = null;
 
@@ -65,7 +68,7 @@ final class Tab_Registry {
 	/**
 	 * Every tab, in display order.
 	 *
-	 * @return array<string, array{label: string, script: string, data: callable}>
+	 * @return array<string, array{label: string, script: string, data: callable, version: string}>
 	 */
 	public function all(): array {
 		if ( null !== $this->tabs ) {
@@ -75,15 +78,16 @@ final class Tab_Registry {
 		foreach ( array( Modules_Tab::class, Settings_Tab::class, Pro_Tab::class, About_Tab::class ) as $class ) {
 			$tab                = new $class( $this->settings, $this->registry );
 			$tabs[ $tab->id() ] = array(
-				'label'  => $tab->label(),
-				'script' => Assets::url( 'assets/admin/js/tabs/' . $tab->id(), 'js' ),
-				'data'   => array( $tab, 'data' ),
+				'label'   => $tab->label(),
+				'script'  => Assets::url( 'assets/admin/js/tabs/' . $tab->id(), 'js' ),
+				'data'    => array( $tab, 'data' ),
+				'version' => OPTIKIT_VERSION,
 			);
 		}
 		/**
 		 * Filters the tabs of the OptiKit screen.
 		 *
-		 * @param array<mixed> $tabs Tab id => array( label, script URL, data callable ). Invalid entries are dropped.
+		 * @param array<mixed> $tabs Tab id => array( label, script URL, data callable, optional version ). Invalid entries are dropped.
 		 */
 		$filtered   = (array) apply_filters( 'optikit_admin_tabs', $tabs );
 		$this->tabs = array();
@@ -98,10 +102,16 @@ final class Tab_Registry {
 			if ( '' === $script ) {
 				continue;
 			}
+			if ( is_ssl() && 0 !== strpos( $script, 'https://' ) ) {
+				_doing_it_wrong( 'optikit_admin_tabs', esc_html( sprintf( 'OptiKit tab "%s" dropped: its script URL must use https on an https admin screen.', $id ) ), '1.1.2' );
+				continue;
+			}
+			$version           = isset( $tab['version'] ) && is_scalar( $tab['version'] ) && '' !== (string) $tab['version'] ? (string) $tab['version'] : OPTIKIT_VERSION;
 			$this->tabs[ $id ] = array(
-				'label'  => (string) $tab['label'],
-				'script' => $script,
-				'data'   => $tab['data'],
+				'label'   => (string) $tab['label'],
+				'script'  => add_query_arg( 'ver', rawurlencode( $version ), $script ),
+				'data'    => $tab['data'],
+				'version' => $version,
 			);
 		}
 		return $this->tabs;
@@ -122,6 +132,7 @@ final class Tab_Registry {
 	 *
 	 * @param string $id Tab id.
 	 * @return array<string, mixed>|null
+	 * @throws \Throwable When the tab's data callback fails (see data_or_error()).
 	 */
 	public function data( string $id ): ?array {
 		$tabs = $this->all();
@@ -129,6 +140,25 @@ final class Tab_Registry {
 			return null;
 		}
 		return (array) call_user_func( $tabs[ $id ]['data'] );
+	}
+
+	/**
+	 * Data of one tab; a failing data callback (core or add-on) becomes a
+	 * WP_Error instead of breaking the screen or the REST response.
+	 *
+	 * @param string $id Tab id.
+	 * @return array<string, mixed>|\WP_Error|null Null when the tab does not exist.
+	 */
+	public function data_or_error( string $id ) {
+		try {
+			return $this->data( $id );
+		} catch ( \Throwable $error ) {
+			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+				// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Debug-only diagnostics.
+				error_log( sprintf( 'OptiKit: data of tab "%1$s" failed: %2$s in %3$s:%4$d', $id, $error->getMessage(), $error->getFile(), $error->getLine() ) );
+			}
+			return new \WP_Error( 'optikit_tab_failed', __( 'This tab could not be loaded.', 'optikit' ), array( 'status' => 500 ) );
+		}
 	}
 
 	/**

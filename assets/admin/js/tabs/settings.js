@@ -149,7 +149,7 @@
 			root.appendChild( list );
 
 			// A module switched on the Modules tab: update the badge only, keep the forms.
-			document.addEventListener( 'optikit:module-changed', function ( event ) {
+			ctx.on( 'optikit:module-changed', function ( event ) {
 				const detail = event.detail || {};
 				const badge = badges[ detail.id ];
 				if ( badge && badge.isConnected ) {
