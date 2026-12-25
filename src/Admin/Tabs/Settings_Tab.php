@@ -7,6 +7,7 @@
 
 namespace Optikit\Admin\Tabs;
 
+use Optikit\Core\Fields;
 use Optikit\Core\Module;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -37,7 +38,7 @@ final class Settings_Tab extends Tab {
 	}
 
 	/**
-	 * Tab data: enabled modules first, then the others.
+	 * Modules with settings: fields grouped in sections, values, labels (ADR-0018).
 	 *
 	 * @return array<string, mixed>
 	 */
@@ -49,19 +50,28 @@ final class Settings_Tab extends Tab {
 			if ( array() === $schema ) {
 				continue;
 			}
-			$id     = (string) $id;
-			$labels = Module::labels( $meta );
-			$values = $this->settings->module_settings( $id, $schema );
-			$fields = array();
+			$id       = (string) $id;
+			$labels   = Module::labels( $meta );
+			$values   = $this->settings->module_settings( $id, $schema );
+			$sections = array();
 			foreach ( $schema as $key => $field ) {
-				$fields[] = self::field( (string) $key, (array) $field, $values[ $key ], $labels );
+				$section = isset( $field['section'] ) ? (string) $field['section'] : '';
+				if ( ! isset( $sections[ $section ] ) ) {
+					$sections[ $section ] = array(
+						'id'     => $section,
+						'title'  => '' === $section ? '' : ( isset( $labels['sections'][ $section ] ) ? $labels['sections'][ $section ] : $section ),
+						'fields' => array(),
+					);
+				}
+				$sections[ $section ]['fields'][] = self::field( (string) $key, (array) $field, $values[ $key ], $labels );
 			}
 			$modules[] = array(
-				'id'      => $id,
-				'name'    => $labels['name'],
-				'tier'    => (string) $meta['tier'],
-				'enabled' => $this->settings->is_enabled( $id ),
-				'fields'  => $fields,
+				'id'       => $id,
+				'name'     => $labels['name'],
+				'tier'     => (string) $meta['tier'],
+				'addon'    => 'core' === $meta['source'] ? '' : (string) $meta['addon'],
+				'enabled'  => $this->settings->is_enabled( $id ),
+				'sections' => array_values( $sections ),
 			);
 		}
 		usort(
@@ -80,48 +90,82 @@ final class Settings_Tab extends Tab {
 				'off'     => __( 'Off', 'optikit' ),
 				'pro'     => __( 'Pro', 'optikit' ),
 				'invalid' => __( 'Please check the highlighted field.', 'optikit' ),
+				'addItem' => __( 'Add item', 'optikit' ),
+				/* translators: %s: item number in a list of settings. */
+				'item'    => __( 'Item %s', 'optikit' ),
+				'remove'  => __( 'Remove', 'optikit' ),
+				'maxRows' => __( 'The list is full.', 'optikit' ),
 			),
 		);
 	}
 
 	/**
-	 * One field description for the client.
+	 * Plain description of one field for the tab script.
 	 *
-	 * @param string               $key    Setting key.
-	 * @param array<string, mixed> $field  Schema field.
-	 * @param mixed                $value  Current value.
-	 * @param array<string, mixed> $labels Module labels.
+	 * @param string                                                                                                                                                                                                                      $key    Field key (or `list.sub` for a row field).
+	 * @param array<string, mixed>                                                                                                                                                                                                        $field  Schema field.
+	 * @param mixed                                                                                                                                                                                                                       $value  Current value.
+	 * @param array{name: string, description: string, settings: array<string, string>, choices: array<string, array<string, string>>, help: array<string, string>, placeholders: array<string, string>, sections: array<string, string>} $labels Module labels.
 	 * @return array<string, mixed>
 	 */
 	private static function field( string $key, array $field, $value, array $labels ): array {
-		$type   = isset( $field['type'] ) ? (string) $field['type'] : 'string';
-		$format = isset( $field['format'] ) && in_array( $field['format'], array( 'email', 'url' ), true ) ? (string) $field['format'] : '';
-		$out    = array(
-			'key'   => $key,
-			'label' => isset( $labels['settings'][ $key ] ) ? (string) $labels['settings'][ $key ] : $key,
-			'type'  => in_array( $type, array( 'bool', 'int', 'enum' ), true ) ? $type : 'string',
-			'value' => $value,
+		$type = isset( $field['type'] ) && in_array( $field['type'], Fields::TYPES, true ) ? (string) $field['type'] : 'string';
+		if ( 'select' === $type ) {
+			$type = 'enum';
+		}
+		$name = false === strpos( $key, '.' ) ? $key : substr( $key, (int) strrpos( $key, '.' ) + 1 );
+		$out  = array(
+			'key'         => $name,
+			'label'       => isset( $labels['settings'][ $key ] ) ? $labels['settings'][ $key ] : $name,
+			'type'        => $type,
+			'value'       => $value,
+			'help'        => isset( $labels['help'][ $key ] ) ? $labels['help'][ $key ] : '',
+			'placeholder' => isset( $labels['placeholders'][ $key ] ) ? $labels['placeholders'][ $key ] : '',
+			'showIf'      => isset( $field['show_if'] ) && array() !== $field['show_if'] ? (object) $field['show_if'] : null,
+			'validated'   => isset( $field['validate'] ),
 		);
-		if ( 'enum' === $out['type'] ) {
-			$out['choices'] = array();
-			foreach ( (array) $field['choices'] as $choice ) {
-				$choice           = (string) $choice;
-				$out['choices'][] = array(
-					'value' => $choice,
-					'label' => isset( $labels['choices'][ $key ][ $choice ] ) ? (string) $labels['choices'][ $key ][ $choice ] : $choice,
-				);
-			}
+		if ( 'string' === $type && isset( $field['format'] ) && in_array( $field['format'], array( 'email', 'url' ), true ) ) {
+			// 1.2 schemas: a string with a format is the same as the email/url types.
+			$out['type'] = (string) $field['format'];
 		}
-		if ( 'int' === $out['type'] ) {
-			$out['min'] = isset( $field['min'] ) ? (int) $field['min'] : null;
-			$out['max'] = isset( $field['max'] ) ? (int) $field['max'] : null;
-			$out['dir'] = 'ltr';
-		}
-		if ( 'string' === $out['type'] ) {
-			$out['format']    = $format;
-			$out['maxLength'] = isset( $field['max_length'] ) ? (int) $field['max_length'] : 200;
-			// Latin values (email, URL, codes, patterns) are always left-to-right, also in RTL admin.
-			$out['dir'] = '' !== $format || ( isset( $field['dir'] ) && 'ltr' === $field['dir'] ) ? 'ltr' : 'auto';
+		switch ( $out['type'] ) {
+			case 'enum':
+			case 'multiselect':
+				$out['choices'] = array();
+				foreach ( Fields::choices( $field ) as $choice ) {
+					$out['choices'][] = array(
+						'value' => $choice,
+						'label' => isset( $labels['choices'][ $key ][ $choice ] ) ? (string) $labels['choices'][ $key ][ $choice ] : $choice,
+					);
+				}
+				break;
+			case 'int':
+				$out['min'] = isset( $field['min'] ) ? (int) $field['min'] : null;
+				$out['max'] = isset( $field['max'] ) ? (int) $field['max'] : null;
+				$out['dir'] = 'ltr';
+				break;
+			case 'url':
+			case 'email':
+			case 'color':
+				// Latin values are always left-to-right, also in an RTL admin.
+				$out['dir'] = 'ltr';
+				break;
+			case 'textarea':
+				$out['maxLength'] = isset( $field['max_length'] ) ? (int) $field['max_length'] : 2000;
+				$out['rows']      = isset( $field['rows'] ) ? max( 2, min( 20, (int) $field['rows'] ) ) : 4;
+				$out['dir']       = isset( $field['dir'] ) && 'ltr' === $field['dir'] ? 'ltr' : 'auto';
+				break;
+			case 'list':
+				$out['maxItems'] = isset( $field['max_items'] ) ? (int) $field['max_items'] : Fields::MAX_ITEMS;
+				$out['fields']   = array();
+				foreach ( (array) $field['fields'] as $sub_key => $sub ) {
+					$out['fields'][] = self::field( $key . '.' . $sub_key, (array) $sub, Fields::default_value( (array) $sub ), $labels );
+				}
+				break;
+			case 'string':
+				$out['maxLength'] = isset( $field['max_length'] ) ? (int) $field['max_length'] : 200;
+				$out['dir']       = isset( $field['dir'] ) && 'ltr' === $field['dir'] ? 'ltr' : 'auto';
+				break;
 		}
 		return $out;
 	}

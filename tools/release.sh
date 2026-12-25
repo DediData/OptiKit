@@ -6,7 +6,8 @@
 #      .phpstan/bootstrap.php, CHANGELOG.md (the [Unreleased] entries become
 #      "## [X.Y.Z] - date"); readme.txt must already have a "= X.Y.Z =" changelog entry;
 #   2. composer check (php -l, PHPCS, PHPStan) and, when OPTIKIT_WP_PATH is set, PHPUnit;
-#   3. rebuild minified assets and fail when the committed outputs were stale;
+#   3. check modules/manifest.php (tools/build-manifest.php --check); rebuild minified
+#      assets and fail when the committed outputs were stale;
 #   4. regenerate the POT (wp i18n make-pot; its header takes the new version);
 #   5. build the zip (tools/build-zip.sh) and run Plugin Check on its contents;
 #   6. with --publish: create the GitHub release vX.Y.Z on the current commit
@@ -68,6 +69,9 @@ for f in $(find assets -name '*.js' ! -name '*.min.js' 2>/dev/null); do node --c
 if grep -rnE "innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function|set(Timeout|Interval)\( *['\"]" assets 2>/dev/null; then
 	fail "anti-XSS rule (ADR-0007): forbidden API in assets"
 fi
+
+step "2b. Module manifest (ADR-0020)"
+php tools/build-manifest.php --check
 
 step "3. Assets (no-diff check)"
 sum_assets() { find assets \( -name '*.min.js' -o -name '*.min.css' -o -name '*.map' \) -type f -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum; }

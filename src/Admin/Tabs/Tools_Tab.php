@@ -66,6 +66,7 @@ final class Tools_Tab extends Tab {
 				'updated'      => __( 'Settings updated', 'optikit' ),
 				'skipped'      => __( 'Skipped (not installed here)', 'optikit' ),
 				'failed'       => __( 'Failed', 'optikit' ),
+				'invalid'      => __( 'Not imported (invalid settings)', 'optikit' ),
 				'dataTitle'    => __( 'Data on uninstall', 'optikit' ),
 				'dataText'     => __( 'By default, deleting OptiKit from the Plugins screen removes all of its settings. Turn this on to keep them, for example before reinstalling.', 'optikit' ),
 				'keepData'     => __( 'Keep OptiKit data when the plugin is deleted', 'optikit' ),

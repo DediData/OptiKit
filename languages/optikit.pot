@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-25T21:16:00+00:00\n"
-"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.2.0\n"
+"POT-Creation-Date: 2026-12-25T21:38:56+00:00\n"
+"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/optikit\n"
 "X-Domain: optikit\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -90,7 +90,7 @@ msgstr ""
 
 #: src/Admin/Dashboard.php:113
 #: src/Admin/Tabs/Modules_Tab.php:55
-#: src/Admin/Tabs/Settings_Tab.php:36
+#: src/Admin/Tabs/Settings_Tab.php:37
 msgid "Settings"
 msgstr ""
 
@@ -170,25 +170,29 @@ msgstr ""
 msgid "Your site keeps working; you can turn the module on again from the OptiKit screen."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:225
+#: src/Admin/Rest_Controller.php:226
 msgid "This module needs OptiKit Pro."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:227
-#: src/Core/Settings_Transfer.php:179
+#: src/Admin/Rest_Controller.php:228
+#: src/Core/Settings_Transfer.php:180
 msgid "Unknown module."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:264
+#: src/Admin/Rest_Controller.php:239
+msgid "Please correct the highlighted fields."
+msgstr ""
+
+#: src/Admin/Rest_Controller.php:277
 msgid "Unknown tab."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:312
-#: src/Core/Settings_Transfer.php:206
+#: src/Admin/Rest_Controller.php:325
+#: src/Core/Settings_Transfer.php:227
 msgid "The settings are being saved by another request. Please try again."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:344
+#: src/Admin/Rest_Controller.php:357
 msgid "Unknown notice."
 msgstr ""
 
@@ -282,14 +286,14 @@ msgstr ""
 #: src/Admin/Site_Health.php:200
 #: src/Admin/Tabs/Modules_Tab.php:60
 #: src/Admin/Tabs/Pro_Tab.php:80
-#: src/Admin/Tabs/Settings_Tab.php:79
+#: src/Admin/Tabs/Settings_Tab.php:89
 msgid "On"
 msgstr ""
 
 #: src/Admin/Site_Health.php:200
 #: src/Admin/Tabs/Modules_Tab.php:61
 #: src/Admin/Tabs/Pro_Tab.php:81
-#: src/Admin/Tabs/Settings_Tab.php:80
+#: src/Admin/Tabs/Settings_Tab.php:90
 msgid "Off"
 msgstr ""
 
@@ -391,7 +395,7 @@ msgstr ""
 
 #: src/Admin/Tabs/Modules_Tab.php:56
 #: src/Admin/Tabs/Pro_Tab.php:34
-#: src/Admin/Tabs/Settings_Tab.php:81
+#: src/Admin/Tabs/Settings_Tab.php:91
 msgid "Pro"
 msgstr ""
 
@@ -401,6 +405,20 @@ msgstr ""
 
 #: src/Admin/Tabs/Modules_Tab.php:58
 msgid "Upgrade"
+msgstr ""
+
+#: src/Admin/Tabs/Modules_Tab.php:62
+msgid "On, but not running:"
+msgstr ""
+
+#: src/Admin/Tabs/Modules_Tab.php:63
+msgid "Cannot be turned on:"
+msgstr ""
+
+#. translators: %s: add-on name.
+#: src/Admin/Tabs/Modules_Tab.php:65
+#, php-format
+msgid "From %s"
 msgstr ""
 
 #. translators: %s: OptiKit Pro version.
@@ -441,35 +459,57 @@ msgstr ""
 msgid "No Pro modules yet."
 msgstr ""
 
-#: src/Admin/Tabs/Settings_Tab.php:76
+#: src/Admin/Tabs/Settings_Tab.php:86
 msgid "Settings of each module. A module keeps its settings while it is off."
 msgstr ""
 
-#: src/Admin/Tabs/Settings_Tab.php:77
+#: src/Admin/Tabs/Settings_Tab.php:87
 msgid "No module has settings yet."
 msgstr ""
 
-#: src/Admin/Tabs/Settings_Tab.php:78
+#: src/Admin/Tabs/Settings_Tab.php:88
 msgid "Save settings"
 msgstr ""
 
-#: src/Admin/Tabs/Settings_Tab.php:82
+#: src/Admin/Tabs/Settings_Tab.php:92
 msgid "Please check the highlighted field."
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:132
+#: src/Admin/Tabs/Settings_Tab.php:93
+msgid "Add item"
+msgstr ""
+
+#. translators: %s: item number in a list of settings.
+#: src/Admin/Tabs/Settings_Tab.php:95
+#, php-format
+msgid "Item %s"
+msgstr ""
+
+#: src/Admin/Tabs/Settings_Tab.php:96
+msgid "Remove"
+msgstr ""
+
+#: src/Admin/Tabs/Settings_Tab.php:97
+msgid "The list is full."
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:87
+msgid "Add-on"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:139
 msgid "Performance"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:133
+#: src/Admin/Tabs/Tab.php:140
 msgid "Security"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:134
+#: src/Admin/Tabs/Tab.php:141
 msgid "Persian & localization"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:135
+#: src/Admin/Tabs/Tab.php:142
 msgid "Utilities"
 msgstr ""
 
@@ -550,15 +590,71 @@ msgid "Failed"
 msgstr ""
 
 #: src/Admin/Tabs/Tools_Tab.php:69
-msgid "Data on uninstall"
+msgid "Not imported (invalid settings)"
 msgstr ""
 
 #: src/Admin/Tabs/Tools_Tab.php:70
-msgid "By default, deleting OptiKit from the Plugins screen removes all of its settings. Turn this on to keep them, for example before reinstalling."
+msgid "Data on uninstall"
 msgstr ""
 
 #: src/Admin/Tabs/Tools_Tab.php:71
+msgid "By default, deleting OptiKit from the Plugins screen removes all of its settings. Turn this on to keep them, for example before reinstalling."
+msgstr ""
+
+#: src/Admin/Tabs/Tools_Tab.php:72
 msgid "Keep OptiKit data when the plugin is deleted"
+msgstr ""
+
+#. translators: %s: PHP extension name, e.g. intl.
+#: src/Core/Dependencies.php:147
+#, php-format
+msgid "Needs the PHP extension \"%s\". Ask your host to enable it."
+msgstr ""
+
+#. translators: 1: required PHP version, 2: current PHP version.
+#: src/Core/Dependencies.php:151
+#, php-format
+msgid "Needs PHP %1$s or newer (this site runs %2$s)."
+msgstr ""
+
+#. translators: 1: required WordPress version, 2: current WordPress version.
+#: src/Core/Dependencies.php:155
+#, php-format
+msgid "Needs WordPress %1$s or newer (this site runs %2$s)."
+msgstr ""
+
+#. translators: %s: module id.
+#: src/Core/Dependencies.php:159
+#, php-format
+msgid "Needs the module \"%s\", which is not installed."
+msgstr ""
+
+#. translators: %s: module name.
+#: src/Core/Dependencies.php:163
+#, php-format
+msgid "Turn on \"%s\" first."
+msgstr ""
+
+#. translators: %s: module name.
+#: src/Core/Dependencies.php:167
+#, php-format
+msgid "Cannot run together with \"%s\". Turn that module off first."
+msgstr ""
+
+#. translators: %s: plugin file, e.g. some-plugin/some-plugin.php.
+#: src/Core/Dependencies.php:171
+#, php-format
+msgid "Cannot run together with the active plugin \"%s\". Deactivate it first."
+msgstr ""
+
+#. translators: %s: module name.
+#: src/Core/Dependencies.php:175
+#, php-format
+msgid "\"%s\" needs this module. Turn it off first."
+msgstr ""
+
+#: src/Core/Fields.php:217
+msgid "This value is not valid."
 msgstr ""
 
 #: src/Core/Settings_Transfer.php:100
@@ -569,7 +665,7 @@ msgstr ""
 msgid "This settings file was made by a newer OptiKit. Update OptiKit first."
 msgstr ""
 
-#: src/Core/Settings_Transfer.php:187
-#: src/Core/Settings_Transfer.php:203
+#: src/Core/Settings_Transfer.php:208
+#: src/Core/Settings_Transfer.php:224
 msgid "The module reported an error and was turned off."
 msgstr ""

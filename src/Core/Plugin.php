@@ -146,7 +146,7 @@ final class Plugin {
 		$failsafe->register();
 
 		$registry->load_enabled();
-		$registry->boot_enabled( self::current_context() );
+		$registry->boot_enabled( self::request_context() );
 
 		// Data upgrades (ADR-0012): admin requests and WP-CLI only, never on page views.
 		$upgrade = function (): void {
@@ -192,9 +192,40 @@ final class Plugin {
 	}
 
 	/**
-	 * The kind of request being served: admin, frontend, rest or cron.
+	 * The kind of request being served, with the contexts of Module API v2
+	 * (ADR-0020): cron, cli, rest, ajax, admin, login or frontend.
+	 * Module matching maps ajax/login/cli back to admin/frontend for modules
+	 * that do not declare the new contexts (Registry::context_matches()).
 	 *
-	 * XML-RPC and other non-admin requests count as frontend.
+	 * @return string
+	 */
+	public static function request_context(): string {
+		if ( wp_doing_cron() ) {
+			return 'cron';
+		}
+		if ( defined( 'WP_CLI' ) && WP_CLI ) {
+			return 'cli';
+		}
+		if ( self::is_rest_request() ) {
+			return 'rest';
+		}
+		if ( wp_doing_ajax() ) {
+			return 'ajax';
+		}
+		if ( is_admin() ) {
+			return 'admin';
+		}
+		if ( isset( $GLOBALS['pagenow'] ) && 'wp-login.php' === $GLOBALS['pagenow'] ) {
+			return 'login';
+		}
+		return 'frontend';
+	}
+
+	/**
+	 * The kind of request in the 1.2 terms: admin, frontend, rest or cron.
+	 *
+	 * XML-RPC, login and WP-CLI requests count as frontend, AJAX as admin.
+	 * Kept for backward compatibility; use request_context().
 	 *
 	 * @return string
 	 */

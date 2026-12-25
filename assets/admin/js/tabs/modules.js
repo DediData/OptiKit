@@ -24,6 +24,8 @@
 			},
 		} );
 		input.checked = !! module.enabled;
+		// Requirements or conflicts not met: it cannot be turned on (it can always be turned off).
+		input.disabled = ! module.enabled && !! ( module.problems && module.problems.length );
 		input.addEventListener( 'change', function () {
 			const wanted = input.checked;
 			input.disabled = true;
@@ -36,13 +38,14 @@
 					card.classList.toggle( 'is-enabled', on );
 					status.textContent = on ? i18n.enabledNow : i18n.disabledNow;
 					ctx.emit( 'optikit:module-changed', { id: module.id, enabled: on } );
+					// Requirements of other modules may have changed: they are re-checked on the next load or Refresh.
 				} )
 				.catch( function ( error ) {
 					input.checked = ! wanted;
 					status.textContent = ( error && error.message ) || ctx.l10n.failed;
 				} )
 				.finally( function () {
-					input.disabled = false;
+					input.disabled = ! input.checked && !! ( module.problems && module.problems.length );
 					card.classList.remove( 'is-saving' );
 				} );
 		} );
@@ -71,6 +74,19 @@
 		] );
 		node.appendChild( header );
 		node.appendChild( el( 'p', { class: 'optikit-card__description', text: module.description } ) );
+		if ( module.addon ) {
+			node.appendChild( el( 'p', { class: 'optikit-card__source', text: ctx.sprintf( i18n.from, module.addon ) } ) );
+		}
+		if ( module.problems && module.problems.length ) {
+			node.appendChild(
+				el( 'div', { class: 'optikit-card__problems', attrs: { role: 'note' } }, [
+					el( 'p', { text: module.enabled ? i18n.notRunning : i18n.cannotOn } ),
+					el( 'ul', {}, module.problems.map( function ( text ) {
+						return el( 'li', { text: text } );
+					} ) ),
+				] )
+			);
+		}
 
 		const footer = el( 'footer', { class: 'optikit-card__footer' } );
 		if ( module.locked ) {

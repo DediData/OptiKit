@@ -26,6 +26,7 @@ OptiKit is a multi-purpose WordPress toolkit. Many small tools (performance twea
 6. `docs/SECURITY.md`: security rules and WordPress.org guideline constraints.
 7. `docs/PROJECT_LOG.md`: chronological project-level events.
 8. `docs/FRONTEND.md`: admin UI conventions, RTL, assets.
+9. `docs/MODULE_API.md`: the module contract (metadata, settings fields, contexts, requirements, assets). Read it before writing or changing a module.
 
 Also maintained: `docs/REQUIREMENTS.md` (owner requests and their status), `docs/WORKLOG.md` (one entry per change/PR) and `CHANGELOG.md` (released versions, Keep a Changelog style).
 
@@ -36,7 +37,8 @@ Also maintained: `docs/REQUIREMENTS.md` (owner requests and their status), `docs
 | `optikit.php` | Plugin header, constants (`OPTIKIT_VERSION`, `OPTIKIT_FILE`, `OPTIKIT_PATH`, `OPTIKIT_URL`), PSR-4 autoloader for `Optikit\` → `src/`, boot on `plugins_loaded`. |
 | `src/Core/Plugin.php` | Bootstrap and small service container (`optikit()->get( 'settings' )`), request-context detection, activation/upgrade. |
 | `src/Core/Module.php` | Abstract base class every module extends. |
-| `src/Core/Registry.php` | Module metadata discovery, validation, lazy loading, fail-safe boot. |
+| `src/Core/Registry.php` | Module metadata discovery (manifest), validation, contexts, lazy loading, fail-safe boot. |
+| `src/Core/Fields.php`, `src/Core/Dependencies.php` | Settings field types, sanitizing, `show_if`, `validate` (ADR-0018); `requires`/`conflicts` (ADR-0019). |
 | `src/Core/Settings.php` | The single option `optikit_settings` and schema-based sanitizing. |
 | `src/Admin/Dashboard.php` | Top-level "OptiKit" admin screen shell (header, version badge, real tab links, empty panels), Plugins-screen "Settings" link. |
 | `src/Admin/Tab_Registry.php` | Tabs of the screen (filter `optikit_admin_tabs`), current tab, tab URLs (ADR-0007). |
@@ -44,11 +46,12 @@ Also maintained: `docs/REQUIREMENTS.md` (owner requests and their status), `docs
 | `src/Admin/Assets.php` | `.min` asset URLs, sources with `SCRIPT_DEBUG`. |
 | `src/Admin/Rest_Controller.php` | REST routes `optikit/v1/...` used by the screen (module toggle/settings, notice dismiss, tab data). |
 | `src/Admin/Notices.php` | Dismissible notices for modules turned off after an error. |
+| `modules/manifest.php` | Generated list of free modules (`php tools/build-manifest.php`, ADR-0020). |
 | `modules/<id>/module.php` | Module metadata (array). Read without loading the module class. |
 | `modules/<id>/class-<id>.php` | Module class, loaded only when the module is enabled and the context matches. |
 | `pro-modules.php` | Metadata-only catalogue of Pro modules, shown as locked cards. |
 | `assets/admin/` | Admin CSS (one file, LTR + RTL via logical properties), shell JS `js/admin.js`, one script per tab `js/tabs/<id>.js`, `js/notices.js`; each with a committed `.min` file and `.map`. `assets/images/logo.webp` is the menu icon. |
-| `tools/` | Local scripts: `build-assets.sh` (minify + source maps), `build-zip.sh` (release zip), `release.sh` (whole release, ADR-0017), `smoke.sh` (runtime smoke test). |
+| `tools/` | Local scripts: `build-assets.sh` (minify + source maps), `build-zip.sh` (release zip), `release.sh` (whole release, ADR-0017), `smoke.sh` (runtime smoke test), `build-manifest.php` (module manifest). |
 | `languages/optikit.pot` | Translation template (`wp i18n make-pot`). |
 | `uninstall.php` | Uninstall policy (ADR-0014): keeps data when "keep data" is on, otherwise runs free modules' `on_uninstall()` and deletes OptiKit's options and user meta. |
 | `src/Core/Migrations.php`, `Fail_Safe.php`, `Settings_Transfer.php` | Data upgrades, fatal-error fail-safe, export/import (ADR-0012–0014). |
@@ -96,8 +99,8 @@ These rules are recorded in ADR-0005. Follow them for every change, however smal
 ## Adding a free module (checklist)
 
 1. Record the request (`REQUIREMENTS.md`, `ROADMAP.md`: Planned).
-2. Create `modules/<id>/module.php` (metadata) and `modules/<id>/class-<id>.php` (class extending `Optikit\Core\Module`), see `docs/ARCHITECTURE.md` › Module API.
-3. Add `<id>` to `Registry::CORE_MODULES` (the whitelist; ids not listed are never read from disk).
+2. Create `modules/<id>/module.php` (metadata) and `modules/<id>/class-<id>.php` (class extending `Optikit\Core\Module`), see `docs/MODULE_API.md`.
+3. Run `php tools/build-manifest.php` (writes `modules/manifest.php`) and update the deprecated `Registry::CORE_MODULES` constant to the same list; `tools/release.sh` checks both.
 4. Add it to `docs/FEATURES.md` and to `readme.txt`; regenerate `languages/optikit.pot`.
 5. Run `composer check`; test on, off, settings save and a forced error (fail-safe) on a local site.
 6. Mark Done, CHANGELOG, WORKLOG, version bump.

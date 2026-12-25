@@ -185,6 +185,21 @@ final class Module_Command {
 			$decoded = json_decode( $raw, true );
 			$value   = null === $decoded ? $raw : $decoded;
 		}
+		$errors = \Optikit\Core\Fields::errors( $schema, optikit()->settings()->candidate_settings( $id, $schema, array( $key => $value ) ) );
+		if ( array() !== $errors ) {
+			\WP_CLI::error(
+				implode(
+					' ',
+					array_map(
+						static function ( string $field, string $message ): string {
+							return $field . ': ' . $message;
+						},
+						array_keys( $errors ),
+						$errors
+					)
+				)
+			);
+		}
 		$saved = optikit()->settings()->update_module_settings( $id, $schema, array( $key => $value ) );
 		$shown = $saved[ $key ];
 		if ( wp_json_encode( $shown ) !== wp_json_encode( Settings::sanitize_value( $shown, (array) $schema[ $key ] ) ) || ( is_scalar( $value ) && is_scalar( $shown ) && ! is_bool( $shown ) && (string) $value !== (string) $shown ) ) {

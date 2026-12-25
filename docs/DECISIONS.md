@@ -21,3 +21,6 @@ Index of Architecture Decision Records. Full records live in `docs/adr/` (format
 | [0015](adr/0015-site-health.md) | Site Health tests and debug information | Accepted | 2026-12-26 |
 | [0016](adr/0016-wp-cli.md) | WP-CLI commands | Accepted | 2026-12-26 |
 | [0017](adr/0017-release-script-and-tests.md) | Release script, minimal PHPUnit suite and smoke test | Accepted | 2026-12-26 |
+| [0018](adr/0018-module-api-v2-settings-fields.md) | Module API v2: settings field types, sections, conditions and validation | Accepted | 2026-12-26 |
+| [0019](adr/0019-module-metadata-v2-requirements-source-assets.md) | Module metadata v2: requirements, conflicts, source label, asset helpers | Accepted | 2026-12-26 |
+| [0020](adr/0020-request-contexts-v2-and-module-manifest.md) | Request contexts ajax, cli, login; generated module manifest | Accepted | 2026-12-26 |
