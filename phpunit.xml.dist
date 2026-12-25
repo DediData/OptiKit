@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!-- Local integration tests (ADR-0017). Needs OPTIKIT_WP_PATH: a WordPress install where OptiKit is active. -->
+<phpunit bootstrap="tests/bootstrap.php" colors="true" beStrictAboutOutputDuringTests="true" cacheResult="false">
+	<testsuites>
+		<testsuite name="optikit">
+			<directory suffix="Test.php">tests</directory>
+		</testsuite>
+	</testsuites>
+</phpunit>

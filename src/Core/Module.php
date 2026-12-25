@@ -71,6 +71,28 @@ abstract class Module {
 	}
 
 	/**
+	 * Runs once when the stored version of this module (option
+	 * `optikit_module_versions`) is older than the `version` in its metadata,
+	 * before the module boots (ADR-0012). Not called on a fresh install.
+	 *
+	 * @param string $from Version stored before the update.
+	 * @return void
+	 */
+	public function migrate( string $from ): void {
+	}
+
+	/**
+	 * Runs when OptiKit (for free modules) or the plugin that ships the module
+	 * is deleted and the site does not keep data (ADR-0014). Remove the
+	 * module's own options, tables, files and cron events here; its entry in
+	 * `optikit_settings` is removed by OptiKit.
+	 *
+	 * @return void
+	 */
+	public function on_uninstall(): void {
+	}
+
+	/**
 	 * Module id.
 	 *
 	 * @return string

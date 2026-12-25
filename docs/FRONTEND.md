@@ -22,6 +22,7 @@ OptiKit core loads **no** CSS or JavaScript on the public site. A module that ne
 |---|---|---|---|
 | `modules` | `src/Admin/Tabs/Modules_Tab.php` | `assets/admin/js/tabs/modules.js` | Search box; cards by category (`optikit_categories` order) with switch, Pro badge, status line (`aria-live`), "Settings" link to `tab=settings#optikit-settings-<id>`; locked Pro cards with lock and Upgrade link. |
 | `settings` | `Settings_Tab.php` | `tabs/settings.js` | One card + form per module with settings (enabled modules first), On/Off badge, Save button per form. |
+| `tools` | `Tools_Tab.php` | `tabs/tools.js` | Export (downloads a JSON file through a Blob URL created by the script), Import (file input `dir="ltr"`, Check file = dry run, Import, report list), "Keep OptiKit data when the plugin is deleted" switch. |
 | `pro` | `Pro_Tab.php` | `tabs/pro.js` | Add-on status (active with version, or a "Learn about OptiKit Pro" call to action) and a table of Pro modules (Module, Category, Status). |
 | `about` | `About_Tab.php` | `tabs/about.js` | How OptiKit works, versions table (OptiKit, OptiKit Pro, WordPress, PHP), links. |
 
@@ -72,6 +73,7 @@ Column headers (`thead th`) are centered; numeric/status columns use `.optikit-t
 | `assets/admin/css/admin.css` | `admin.min.css` + `.map` | OptiKit screen only |
 | `assets/admin/js/admin.js` | `admin.min.js` + `.map` | OptiKit screen only (depends on `wp-api-fetch`) |
 | `assets/admin/js/tabs/<id>.js` | `tabs/<id>.min.js` + `.map` | the tab in the URL (enqueued), others on first open |
+| `assets/admin/js/tabs/tools.js` | `tabs/tools.min.js` + `.map` | Tools tab, on first open |
 | `assets/admin/js/notices.js` | `notices.min.js` + `.map` | OptiKit screen, and any admin screen while a fault notice shows |
 
 - `Admin\Assets::url( $path, $ext )` returns the `.min` file, or the source when `SCRIPT_DEBUG` is true. Versions use `OPTIKIT_VERSION`; tab scripts carry it in their URL (`?ver=`), also when loaded lazily.

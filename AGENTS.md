@@ -48,9 +48,12 @@ Also maintained: `docs/REQUIREMENTS.md` (owner requests and their status), `docs
 | `modules/<id>/class-<id>.php` | Module class, loaded only when the module is enabled and the context matches. |
 | `pro-modules.php` | Metadata-only catalogue of Pro modules, shown as locked cards. |
 | `assets/admin/` | Admin CSS (one file, LTR + RTL via logical properties), shell JS `js/admin.js`, one script per tab `js/tabs/<id>.js`, `js/notices.js`; each with a committed `.min` file and `.map`. `assets/images/logo.webp` is the menu icon. |
-| `tools/` | Local build scripts: `build-assets.sh` (minify + source maps), `build-zip.sh` (release zip). |
+| `tools/` | Local scripts: `build-assets.sh` (minify + source maps), `build-zip.sh` (release zip), `release.sh` (whole release, ADR-0017), `smoke.sh` (runtime smoke test). |
 | `languages/optikit.pot` | Translation template (`wp i18n make-pot`). |
-| `uninstall.php` | Deletes the option and user meta. |
+| `uninstall.php` | Uninstall policy (ADR-0014): keeps data when "keep data" is on, otherwise runs free modules' `on_uninstall()` and deletes OptiKit's options and user meta. |
+| `src/Core/Migrations.php`, `Fail_Safe.php`, `Settings_Transfer.php` | Data upgrades, fatal-error fail-safe, export/import (ADR-0012–0014). |
+| `src/Admin/Site_Health.php`, `src/Cli/` | Site Health tests/debug info, WP-CLI commands (ADR-0015, ADR-0016). |
+| `tests/`, `phpunit.xml.dist` | Minimal PHPUnit suite against a local WordPress (`OPTIKIT_WP_PATH`), not shipped (ADR-0017). |
 | `composer.json`, `phpcs.xml.dist`, `phpstan.neon.dist`, `.phpstan/`, `tools/` | Development only, excluded from the release zip by `.distignore`. |
 
 ## Change workflow (mandatory)
@@ -101,4 +104,13 @@ These rules are recorded in ADR-0005. Follow them for every change, however smal
 
 ## Tests
 
-Do not add throwaway tests. Temporary local checks are deleted afterwards; keep a test in the repository only when it protects real, non-obvious behavior.
+Do not add throwaway tests. Temporary local checks are deleted afterwards; keep a test in the repository only when it protects real, non-obvious behavior, and say why in the test file's header (ADR-0017).
+
+- `OPTIKIT_WP_PATH=/path/to/wp composer test`: PHPUnit against a disposable local WordPress with OptiKit active.
+- `OPTIKIT_WP_PATH=… OPTIKIT_URL=http://… tools/smoke.sh`: wp-cli + curl smoke test.
+
+## Releasing
+
+1. Write the CHANGELOG entries under `[Unreleased]` and the `= X.Y.Z =` entry in readme.txt.
+2. `OPTIKIT_WP_PATH=… tools/release.sh X.Y.Z` (bump, checks, tests, assets, POT, zip, Plugin Check), commit on the branch, PR, squash-merge.
+3. `tools/release.sh X.Y.Z --publish --target=<merge sha>` creates the GitHub release with the zip. WordPress.org SVN is deployed separately (Rust tool in `DediData/tools`).

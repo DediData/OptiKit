@@ -6,6 +6,8 @@
 	<exclude-pattern>/vendor/*</exclude-pattern>
 	<exclude-pattern>/node_modules/*</exclude-pattern>
 	<exclude-pattern>/build/*</exclude-pattern>
+	<!-- Local PHPUnit tests (ADR-0017) follow PHPUnit conventions, not WPCS; they are not shipped. -->
+	<exclude-pattern>/tests/*</exclude-pattern>
 
 	<arg name="extensions" value="php"/>
 	<arg name="cache" value=".phpcs-cache"/>

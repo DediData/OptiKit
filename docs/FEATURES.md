@@ -20,17 +20,21 @@ Removes the emoji detection script (front end, admin, embeds), the emoji styles 
 
 ## Core features that must keep working
 
-- OptiKit menu (top level, `manage_options` or the `optikit_capability` filter) with tabs Modules, Settings, Pro, About & Help; every tab is a real link (`admin.php?page=optikit&tab=<id>`), deep links open that tab, Back/Forward work.
+- OptiKit menu (top level, `manage_options` or the `optikit_capability` filter) with tabs Modules, Settings, Tools, Pro, About & Help; every tab is a real link (`admin.php?page=optikit&tab=<id>`), deep links open that tab, Back/Forward work.
 - Each tab's script and data load once, on first open (script URL with `?ver=`); switching tabs keeps data and half-filled forms; Refresh button per tab; a tab whose script or data fails shows an error with Retry.
 - Modules tab: cards grouped by category, search, switch saves instantly, status text announced (`aria-live`), Settings link to the module's form.
 - Settings tab: one form per module with settings, Save per form, Latin inputs `dir="ltr"`.
 - Version badge (OptiKit, and Pro when active) in the header corner.
 - Locked Pro cards (badge, description, upgrade link) while the add-on is missing; unlocked when the add-on registers the same id.
 - Dismissible Pro notice on the OptiKit screen only, remembered per user.
-- Fail-safe: a module that throws while loading or booting is turned off and reported in a dismissible notice.
+- Fail-safe: a module that throws while loading or booting, or causes a PHP fatal error, is turned off after 2 errors within 10 minutes (at once for admin actions / `failsafe: immediate`) and reported in a dismissible notice with file:line; `on_disable()` runs after exceptions; `OPTIKIT_SAFE_MODE` boots no module; `OPTIKIT_DEBUG` logs stack traces.
+- Tools tab: settings export (JSON download), import with check (dry run) and validation, keep-data-on-uninstall switch.
+- WP-CLI: `wp optikit module list|enable|disable|get|set`, `wp optikit faults [--clear]`, `wp optikit settings export|import`.
+- Site Health: "OptiKit modules" test, "XML-RPC is blocked" test (all mode), OptiKit debug-information section.
+- Data upgrades run on admin requests/WP-CLI/activation (`optikit_db_version`); modules can migrate their data (`migrate( $from )`).
 - Parallel changes (several switches at once, a save during a toggle) are all kept (ADR-0008).
 - Add-ons in symlinked plugin folders register their modules.
 - "Settings" link on the Plugins screen.
 - RTL layout of the screen (one stylesheet, logical properties).
 - Minified CSS/JS with source maps enqueued; sources with `SCRIPT_DEBUG`.
-- Uninstall removes `optikit_settings`, the legacy `optikit` option and the per-user dismissal meta (all sites on multisite).
+- Uninstall (unless "keep data" is on) runs each free module's `on_uninstall()` and removes `optikit_settings`, `optikit`, `optikit_db_version`, `optikit_module_versions`, `optikit_lock` and the per-user dismissal meta (all sites on multisite).

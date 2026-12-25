@@ -182,6 +182,10 @@ final class Registry {
 	 * @return void
 	 */
 	public function boot_enabled( string $context ): void {
+		if ( Fail_Safe::safe_mode() ) {
+			// OPTIKIT_SAFE_MODE: no module code runs; the admin sees a notice (ADR-0013).
+			return;
+		}
 		foreach ( $this->settings->enabled_ids() as $id ) {
 			$meta = $this->get( $id );
 			if ( null === $meta || ! self::context_matches( (array) $meta['contexts'], $context ) ) {
@@ -197,29 +201,109 @@ final class Registry {
 	}
 
 	/**
-	 * Runs code for a module; on any error the module is disabled and the
-	 * admin is told (fail-safe).
+	 * Runs code for a module; on any error the error is recorded and, once the
+	 * fail-safe threshold is reached (or at once when `$immediate`), the module
+	 * is disabled, its on_disable() runs and the admin is told (ADR-0013).
 	 *
-	 * @param string   $id       Module id.
-	 * @param callable $callback Code to run.
+	 * @param string   $id        Module id.
+	 * @param callable $callback  Code to run.
+	 * @param bool     $immediate Disable at the first error (admin actions: on_enable, on_disable, migrate).
 	 * @return bool Whether it ran without error.
 	 */
-	public function safely( string $id, callable $callback ): bool {
+	public function safely( string $id, callable $callback, bool $immediate = false ): bool {
 		try {
 			call_user_func( $callback );
 			return true;
 		} catch ( \Throwable $error ) {
-			unset( $this->instances[ $id ] );
-			$this->settings->record_fault( $id, $error->getMessage() );
-			/**
-			 * Fires when a module failed and was disabled.
-			 *
-			 * @param string     $id    Module id.
-			 * @param \Throwable $error The error.
-			 */
-			do_action( 'optikit_module_failed', $id, $error );
+			$this->fail( $id, $error->getMessage(), $error->getFile(), $error->getLine(), $immediate, $error );
 			return false;
 		}
+	}
+
+	/**
+	 * Records a module error (Throwable or fatal error) and disables the module
+	 * when the threshold is reached.
+	 *
+	 * @param string          $id        Module id.
+	 * @param string          $message   Error message.
+	 * @param string          $file      File.
+	 * @param int             $line      Line.
+	 * @param bool            $immediate Disable at the first error.
+	 * @param \Throwable|null $error     The error, when it is a Throwable.
+	 * @return bool Whether the module is now disabled.
+	 */
+	public function fail( string $id, string $message, string $file, int $line, bool $immediate, ?\Throwable $error = null ): bool {
+		$meta      = $this->get( $id );
+		$immediate = $immediate || ( null !== $meta && 'immediate' === $meta['failsafe'] );
+		$disabled  = $this->settings->record_failure( $id, $message, $file, $line, $immediate ? 1 : Fail_Safe::threshold(), Fail_Safe::window() );
+		Fail_Safe::log( $id, $message, $file, $line, $error );
+		if ( $disabled ) {
+			$instance = isset( $this->instances[ $id ] ) ? $this->instances[ $id ] : null;
+			unset( $this->instances[ $id ] );
+			if ( null !== $instance && null !== $error ) {
+				// Let the module clean up (e.g. scheduled events); its own errors are ignored here.
+				try {
+					$instance->on_disable();
+				} catch ( \Throwable $ignored ) {
+					Fail_Safe::log( $id, 'on_disable() failed: ' . $ignored->getMessage(), $ignored->getFile(), $ignored->getLine(), $ignored );
+				}
+			}
+			if ( null !== $error ) {
+				/**
+				 * Fires when a module failed and was disabled.
+				 *
+				 * @param string     $id    Module id.
+				 * @param \Throwable $error The error.
+				 */
+				do_action( 'optikit_module_failed', $id, $error );
+			}
+		}
+		return $disabled;
+	}
+
+	/**
+	 * The registered module whose directory contains a file: free modules by
+	 * modules/<id>/, add-on modules by the directory of their class file.
+	 *
+	 * @param string $file File path (from an error).
+	 * @return string|null Module id.
+	 */
+	public function module_for_file( string $file ): ?string {
+		$file = wp_normalize_path( $file );
+		if ( '' === $file ) {
+			return null;
+		}
+		$real  = realpath( $file );
+		$paths = array_unique( array( $file, false === $real ? $file : wp_normalize_path( $real ) ) );
+		$core  = trailingslashit( wp_normalize_path( $this->modules_dir ) );
+		$rcore = realpath( $this->modules_dir );
+		$cores = array_unique( array( $core, false === $rcore ? $core : trailingslashit( wp_normalize_path( $rcore ) ) ) );
+		foreach ( $paths as $path ) {
+			foreach ( $cores as $dir ) {
+				if ( 0 === strpos( $path, $dir ) ) {
+					$id = strtok( substr( $path, strlen( $dir ) ), '/' );
+					if ( is_string( $id ) && in_array( $id, self::CORE_MODULES, true ) ) {
+						return $id;
+					}
+				}
+			}
+		}
+		foreach ( $this->modules as $id => $meta ) {
+			if ( 'core' === $meta['source'] ) {
+				continue;
+			}
+			$dir  = trailingslashit( dirname( (string) $meta['file'] ) );
+			$rdir = realpath( $dir );
+			$dirs = array_unique( array( $dir, false === $rdir ? $dir : trailingslashit( wp_normalize_path( $rdir ) ) ) );
+			foreach ( $paths as $path ) {
+				foreach ( $dirs as $candidate ) {
+					if ( 0 === strpos( $path, $candidate ) ) {
+						return (string) $id;
+					}
+				}
+			}
+		}
+		return null;
 	}
 
 	/**
@@ -357,15 +441,22 @@ final class Registry {
 			$field['type']  = $type;
 			$schema[ $key ] = $field;
 		}
+		$version = isset( $meta['version'] ) && is_scalar( $meta['version'] ) ? (string) $meta['version'] : '';
+		if ( '' !== $version && 1 !== preg_match( '/^\d+(?:\.\d+){0,3}(?:-[0-9A-Za-z.-]+)?$/', $version ) ) {
+			return $this->invalid( $id, 'version must look like 1.2.3' );
+		}
 		return array(
 			'id'       => $id,
 			'class'    => ltrim( $meta['class'], '\\' ),
 			'file'     => $file,
 			'category' => isset( $meta['category'] ) ? sanitize_key( (string) $meta['category'] ) : 'utilities',
 			'tier'     => $is_core ? 'free' : 'pro',
+			'source'   => $is_core ? 'core' : 'addon',
 			'contexts' => $contexts,
 			'settings' => $schema,
 			'labels'   => $meta['labels'],
+			'version'  => $version,
+			'failsafe' => isset( $meta['failsafe'] ) && 'immediate' === $meta['failsafe'] ? 'immediate' : 'threshold',
 		);
 	}
 

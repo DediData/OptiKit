@@ -15,3 +15,9 @@ Index of Architecture Decision Records. Full records live in `docs/adr/` (format
 | [0009](adr/0009-admin-screen-hardening.md) | Admin screen hardening: el() allowlists, versioned tab scripts, tab failures | Accepted | 2026-12-26 |
 | [0010](adr/0010-runtime-boundaries-context-capability-symlinks.md) | Request context by path prefix, filterable capability, symlinked add-ons | Accepted | 2026-12-26 |
 | [0011](adr/0011-disable-xmlrpc-early-403.md) | Disable XML-RPC answers 403 early in "all" mode | Accepted | 2026-12-26 |
+| [0012](adr/0012-data-version-and-migrations.md) | Data version in its own option, ordered migrations, module migrate() | Accepted | 2026-12-26 |
+| [0013](adr/0013-fail-safe-v2.md) | Fail-safe v2: fatal errors, threshold, safe mode, debug log | Accepted | 2026-12-26 |
+| [0014](adr/0014-settings-transfer-and-uninstall-policy.md) | Settings import/export and the uninstall data policy | Accepted | 2026-12-26 |
+| [0015](adr/0015-site-health.md) | Site Health tests and debug information | Accepted | 2026-12-26 |
+| [0016](adr/0016-wp-cli.md) | WP-CLI commands | Accepted | 2026-12-26 |
+| [0017](adr/0017-release-script-and-tests.md) | Release script, minimal PHPUnit suite and smoke test | Accepted | 2026-12-26 |

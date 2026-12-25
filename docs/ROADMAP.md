@@ -49,18 +49,18 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Low-severity fixes (script timeout/retry, listeners, XML-RPC 403, embed emoji styles, `optikit_capability`, unknown-module settings policy, stale docs) | R34 | Done |
 | GitHub Actions disabled in repository settings | R35 | Done |
 
-## 1.2.0: infrastructure, release B (feat/infrastructure-1-2-0)
+## 1.2.0: infrastructure, release B (feat/infrastructure-1-2-0, PR #4)
 
 | Item | Requirement | Status |
 |---|---|---|
-| `tools/release.sh` (version bump, checks, assets no-diff, POT, zip, Plugin Check, optional GitHub release) | R36 | Planned |
-| Migrations: `optikit_db_version`, ordered steps, module `migrate( $from )` | R37 | Planned |
-| Fail-safe v2: fatal-error handler, safe mode, file:line, threshold, `on_disable()` on auto-disable, `OPTIKIT_DEBUG` | R38 | Planned |
-| WP-CLI `wp optikit …` | R39 | Planned |
-| Settings import/export (Tools tab) | R40 | Planned |
-| Site Health tests and debug information | R41 | Planned |
-| Uninstall policy (keep-data setting, `on_uninstall()`) | R42 | Planned |
-| PHPUnit suite + `tools/smoke.sh` | R43 | Planned |
+| `tools/release.sh` (version bump, checks, assets no-diff, POT, zip, Plugin Check, optional GitHub release) | R36 | Done |
+| Migrations: `optikit_db_version`, ordered steps, module `migrate( $from )` | R37 | Done |
+| Fail-safe v2: fatal-error handler, safe mode, file:line, threshold, `on_disable()` on auto-disable, `OPTIKIT_DEBUG` | R38 | Done |
+| WP-CLI `wp optikit …` | R39 | Done |
+| Settings import/export (Tools tab) | R40 | Done |
+| Site Health tests and debug information | R41 | Done |
+| Uninstall policy (keep-data setting, `on_uninstall()`) | R42 | Done |
+| PHPUnit suite + `tools/smoke.sh` | R43 | Done |
 
 ## Next (proposed, not yet requested)
 
