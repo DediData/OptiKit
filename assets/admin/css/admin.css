@@ -406,10 +406,179 @@
 	gap: 6px;
 }
 
-.optikit-field--bool {
-	flex-direction: row;
+.optikit-field__row {
+	display: flex;
 	align-items: center;
 	gap: 10px;
+}
+
+.optikit-field[hidden] {
+	display: none;
+}
+
+fieldset.optikit-field,
+.optikit-section {
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.optikit-section {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.optikit-section + .optikit-section {
+	padding-block-start: 14px;
+	border-block-start: 1px solid #f0f0f1;
+}
+
+.optikit-section__title {
+	padding: 0;
+	margin-block-end: 2px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+fieldset.optikit-field > legend {
+	padding: 0;
+	margin-block-end: 6px;
+}
+
+.optikit-field__help {
+	margin: 0;
+	color: #646970;
+}
+
+.optikit-field__error {
+	margin: 0;
+	color: #b32d2e;
+	font-weight: 500;
+}
+
+.optikit-field.has-error input,
+.optikit-field.has-error select,
+.optikit-field.has-error textarea {
+	border-color: #b32d2e;
+	box-shadow: 0 0 0 1px #b32d2e;
+}
+
+.optikit-choices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 18px;
+}
+
+.optikit-choice {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.optikit-color {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.optikit-color__swatch {
+	inline-size: 36px;
+	block-size: 30px;
+	padding: 2px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: #fff;
+	cursor: pointer;
+}
+
+.optikit-field .optikit-color__text {
+	width: 8em;
+	font-family: Consolas, Monaco, monospace;
+}
+
+.optikit-field textarea {
+	width: 100%;
+	max-width: 40em;
+}
+
+.optikit-list__rows {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.optikit-list__row {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 12px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #f6f7f7;
+}
+
+.optikit-list__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	font-weight: 600;
+}
+
+.optikit-list__remove.button-link {
+	color: #b32d2e;
+}
+
+.optikit-list__fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 18px;
+}
+
+.optikit-list__fields > .optikit-field {
+	flex: 1 1 14em;
+}
+
+.optikit-list__actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-block-start: 8px;
+}
+
+.optikit-list__actions .description {
+	margin: 0;
+}
+
+.optikit-card__source {
+	margin: 0;
+	color: #646970;
+	font-size: 12px;
+}
+
+.optikit-card__problems {
+	padding: 8px 12px;
+	border-inline-start: 4px solid #dba617;
+	border-radius: 4px;
+	background: #fcf9e8;
+}
+
+.optikit-card__problems p,
+.optikit-card__problems ul {
+	margin: 0;
+}
+
+.optikit-card__problems ul {
+	margin-block-start: 4px;
+	padding-inline-start: 18px;
+	list-style: disc;
+}
+
+.optikit-badge--addon {
+	background: #f0f0f1;
+	color: #2c3338;
 }
 
 .optikit-field__label {

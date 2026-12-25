@@ -1,14 +1,14 @@
 # Architecture
 
-OptiKit free core, version 1.2.0. Decisions behind this design: ADR-0001 to ADR-0017.
+OptiKit free core, version 1.3.0. Decisions behind this design: ADR-0001 to ADR-0020. Module authors: read [MODULE_API.md](MODULE_API.md) (the full module contract).
 
 ## Request flow
 
 1. WordPress loads `optikit.php`: constants, the `Optikit\` autoloader (`src/`), the activation hook, and one `plugins_loaded` callback. Nothing else runs at include time.
 2. `plugins_loaded` → `optikit()->boot()` (`Optikit\Core\Plugin`):
    1. Register the fail-safe (`Core\Fail_Safe`: `wp_php_error_message` filter + shutdown function) before any module code runs (ADR-0013).
-   2. `Registry::load_enabled()`: read `modules/<id>/module.php` only for **enabled** free modules (intersection of `Registry::CORE_MODULES` and the enabled list), then fire `optikit_register_modules` once so add-ons register their metadata.
-   3. `Registry::boot_enabled( $context )`: unless `OPTIKIT_SAFE_MODE`, for each enabled, registered module whose `contexts` match the request, require its class file, build it, call `boot()`, all inside the fail-safe.
+   2. `Registry::load_enabled()`: read `modules/<id>/module.php` only for **enabled** free modules (intersection of `Registry::core_ids()`, from the generated `modules/manifest.php` or a directory scan, and the enabled list; ADR-0020), then fire `optikit_register_modules` once so add-ons register their metadata.
+   3. `Registry::boot_enabled( Plugin::request_context() )`: unless `OPTIKIT_SAFE_MODE`, for each enabled, registered module whose `contexts` match the request and whose `requires` are met (ADR-0019), require its class file, build it, call `boot()`, all inside the fail-safe.
    4. Hook `Migrations::maybe_upgrade()` on `admin_init` (and on `init` in WP-CLI, where the `wp optikit` commands are registered) (ADR-0012, ADR-0016).
    5. Register the REST routes on `rest_api_init`; on admin requests register the dashboard, notices and Site Health (ADR-0015).
    6. Fire `optikit_loaded` with the plugin object.
@@ -17,18 +17,23 @@ A front-end page view with no module enabled costs: one autoloaded option (alrea
 
 ## Request contexts
 
-`Plugin::current_context()` returns one of:
+`Plugin::request_context()` returns one of (ADR-0020):
 
 | Context | When |
 |---|---|
 | `cron` | `wp_doing_cron()` |
+| `cli` | WP-CLI (`WP_CLI`) |
 | `rest` | `REST_REQUEST`, `?rest_route=`, or the URL **path** equals or starts with `<home path>/<rest prefix>/` (detected early because `REST_REQUEST` is only defined at `parse_request`; a `wp-json` elsewhere in the URL does not count, ADR-0010) |
-| `admin` | `is_admin()` (includes `admin-ajax.php`) |
+| `ajax` | `wp_doing_ajax()` (`admin-ajax.php`) |
+| `admin` | `is_admin()` |
+| `login` | `$pagenow === 'wp-login.php'` |
 | `frontend` | everything else, including `xmlrpc.php` and feeds |
+
+`Plugin::current_context()` still returns the 1.2 values (admin, frontend, rest, cron). A module that declares none of `ajax`, `cli`, `login` matches as in 1.2 (`ajax` → `admin`, `login`/`cli` → `frontend`); a module that declares one of them matches exactly (`Registry::context_matches()`).
 
 Capability: every permission check uses `Plugin::capability()` = filter `optikit_capability` (default `manage_options`, ADR-0010).
 
-A module declares `contexts` (any of `admin`, `frontend`, `rest`, `cron`, or `all`).
+A module declares `contexts` (any of `admin`, `frontend`, `rest`, `cron`, `ajax`, `cli`, `login`, or `all`).
 
 ## Services (`Optikit\Core\Plugin`)
 
@@ -63,6 +68,8 @@ return array(
 	'category' => 'security',                             // performance | security | localization | utilities | (filter optikit_categories)
 	'contexts' => array( 'all' ),                         // admin | frontend | rest | cron | all
 	'version'  => '1.0.0',                                // optional; enables migrate( $from ) (ADR-0012)
+	'requires' => array( 'php_extensions' => array( 'intl' ), 'modules' => array(), 'wp' => '6.4', 'php' => '7.4' ), // optional (ADR-0019)
+	'conflicts'=> array( 'modules' => array(), 'plugins' => array( 'dir/file.php' ) ),                         // optional (ADR-0019)
 	'failsafe' => 'threshold',                            // optional; 'immediate' = off at the first error (ADR-0013)
 	'settings' => array(                                  // schema, see below
 		'mode' => array( 'type' => 'enum', 'choices' => array( 'all', 'pingbacks' ), 'default' => 'all' ),
@@ -78,18 +85,26 @@ return array(
 );
 ```
 
-`tier` is not declared: free modules shipped here are always `free`, modules registered through the hook are always `pro`.
+Free modules shipped here are always `free`. Modules registered through the hook may declare `tier` (`free`/`pro`) and `addon` (display name, shown as "From …"); without `tier` they are `pro` only when their id is in `pro-modules.php` (ADR-0019). Full reference with every key: [MODULE_API.md](MODULE_API.md).
 
-### Settings schema
+### Settings schema (ADR-0018)
+
+Sanitizing lives in `Core\Fields` (`Settings::sanitize_value()` delegates to it).
 
 | `type` | Keys | Sanitizing |
 |---|---|---|
 | `bool` | `default` | `rest_sanitize_boolean` |
 | `int` | `default`, `min`, `max` | cast, clamped |
-| `string` | `default`, `max_length` (200), `dir` (`ltr` for Latin-only values), `format` (`email` or `url`: input type and `dir="ltr"`) | `sanitize_text_field` + length limit; `format` `email` → `sanitize_email`, `url` → `esc_url_raw` (http/https) |
-| `enum` | `choices`, `default` | must be one of `choices`, else default |
+| `string` | `default`, `max_length` (200), `dir` (`ltr` for Latin-only values), `format` (`email` or `url`) | `sanitize_text_field` + length limit; `format` like the `email`/`url` types |
+| `textarea` | `default`, `max_length` (2000), `rows`, `dir` | `sanitize_textarea_field` + length limit |
+| `enum`, `select` | `choices`, `default` | must be one of `choices`, else default |
+| `multiselect` | `choices`, `default` (array) | subset of `choices`, in choice order |
+| `color` | `default` | `sanitize_hex_color`, lower case; invalid → default |
+| `url` | `default` | `esc_url_raw` (http/https) |
+| `email` | `default` | `sanitize_email` |
+| `list` | `fields` (row schema, simple types), `max_items` (50), `default` | array of rows, each row sanitized by `fields`; non-array rows dropped |
 
-Unknown keys are dropped; missing keys keep their stored value or default.
+Every field may have `section`, `show_if` (field key => value(s); all must match) and `validate` (callable returning `true`, a message or a `WP_Error`; runs on save for visible fields; failures block the save with REST 400 `optikit_invalid_settings`, `data.errors`). Texts (labels, `help`, `placeholders`, `sections`) come from the `labels` callable. Unknown keys are dropped; missing keys keep their stored value or default.
 
 ### Class
 
@@ -103,11 +118,14 @@ final class Disable_Xmlrpc extends \Optikit\Core\Module {
 }
 ```
 
+Asset helpers (ADR-0019): `$this->enqueue_style( $handle, $path, $args )` and `$this->enqueue_script( … )` from `boot()`; path relative to the module directory, `.min` file unless `SCRIPT_DEBUG`, `where` = frontend/admin/login, optional `when` callable; handle `optikit-<id>-<handle>`.
+
 `boot()` runs on `plugins_loaded`: add hooks only, do not translate or query heavily there.
 
 ### Registry rules
 
-- Free module ids must be listed in `Registry::CORE_MODULES` (whitelist); only those directories are read.
+- Free modules are the directories listed in the generated `modules/manifest.php` (`php tools/build-manifest.php`; `tools/release.sh` checks it is current); without a manifest, `modules/*/module.php` is scanned. Only files inside `modules/` are read. `Registry::CORE_MODULES` is deprecated and kept equal to the manifest (ADR-0020).
+- Requirements and conflicts (ADR-0019, `Core\Dependencies`): turning a module on is refused (409 `optikit_requirements`) while a requirement or conflict is not met; turning off a module required by an enabled module is refused (409 `optikit_required_by`); an enabled module with unmet requirements does not boot.
 - Add-on modules: `$registry->register( $meta )` from `optikit_register_modules`. Rejected (with `_doing_it_wrong`) when the id is invalid or taken (including any free module id), the class is missing, `labels` is not callable, or `file` is not a readable `.php` file inside `WP_PLUGIN_DIR`/`WPMU_PLUGIN_DIR` (filter `optikit_module_dirs`). "Inside" is checked by path and by real path, and symlinked plugin folders registered in `$GLOBALS['wp_plugin_paths']` are followed (ADR-0010).
 - `Registry::locked_pro_modules()` returns entries of `pro-modules.php` whose id is not registered; the dashboard shows them as locked cards.
 - An enabled id whose module is not registered (Pro add-on deactivated) stays in the enabled list, and its settings are kept; it does not boot and boots again when the add-on returns. Only the add-on's uninstall removes them (`Settings::forget_module()`, ADR-0008).
@@ -145,10 +163,10 @@ Per-user: user meta `optikit_dismissed_upsell` (Pro notice dismissed). Uninstall
 
 | Method and route | Body | Result |
 |---|---|---|
-| `POST /modules/{id}` | `enabled` (bool, optional), `settings` (object, optional) | `{ id, enabled, settings }`; 404 unknown id; 403 `optikit_pro_required` for a locked Pro module; 500 when `on_enable`/`on_disable` failed (module turned off) |
+| `POST /modules/{id}` | `enabled` (bool, optional), `settings` (object, optional) | `{ id, enabled, settings }`; 404 unknown id; 403 `optikit_pro_required` for a locked Pro module; 400 `optikit_invalid_settings` (`data.errors`: key → message) when a `validate` callback refused a value (nothing saved); 409 `optikit_requirements` / `optikit_required_by` (`data.problems`); 500 when `on_enable`/`on_disable` failed (module turned off) |
 | `POST /notices/{notice}/dismiss` | — | `notice` = `upsell` or `fault-{id}` |
 | `GET /settings/export` | — | settings document (ADR-0014) |
-| `POST /settings/import` | `document` (object), `dry_run` (bool) | `{ report: { enabled, disabled, updated, skipped, failed } }`; 400 `optikit_import_format` / `optikit_import_version` |
+| `POST /settings/import` | `document` (object), `dry_run` (bool) | `{ report: { enabled, disabled, updated, skipped, failed, invalid } }`; 400 `optikit_import_format` / `optikit_import_version` |
 | `POST /settings/general` | `keep_data` (bool) | `{ keep_data }` |
 | `GET /site-health/xmlrpc` | — | async Site Health test result (capability `view_site_health_checks`) |
 | `GET /admin/tabs/{tab}` | — | `{ tab, data }`: structured data of one screen tab (plain values, no markup; `Cache-Control: no-store`); 404 `optikit_unknown_tab`; 500 `optikit_tab_failed` when the tab's data callback threw |

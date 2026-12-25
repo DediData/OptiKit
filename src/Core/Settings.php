@@ -44,9 +44,9 @@ final class Settings {
 	const LOCK_WAIT = 5;
 
 	/**
-	 * Field types a module settings schema may use.
+	 * Field types a module settings schema may use (see Fields, ADR-0018).
 	 */
-	const FIELD_TYPES = array( 'bool', 'int', 'string', 'enum' );
+	const FIELD_TYPES = Fields::TYPES;
 
 	/**
 	 * Current settings.
@@ -167,6 +167,25 @@ final class Settings {
 			}
 		);
 		return $this->module_settings( $id, $schema );
+	}
+
+	/**
+	 * The settings a module would have after applying `$input` to its stored
+	 * values (sanitized, nothing saved), for validation before a save.
+	 *
+	 * @param string                              $id     Module id.
+	 * @param array<string, array<string, mixed>> $schema Module settings schema.
+	 * @param array<string, mixed>                $input  Raw input.
+	 * @return array<string, mixed>
+	 */
+	public function candidate_settings( string $id, array $schema, array $input ): array {
+		$values = $this->module_settings( $id, $schema );
+		foreach ( $schema as $key => $field ) {
+			if ( array_key_exists( $key, $input ) ) {
+				$values[ $key ] = self::sanitize_value( $input[ $key ], $field );
+			}
+		}
+		return $values;
 	}
 
 	/**
@@ -508,65 +527,24 @@ final class Settings {
 	}
 
 	/**
-	 * Validates one value against a schema field.
+	 * Validates one value against a schema field (Fields::sanitize()).
 	 *
 	 * @param mixed                $value Raw value.
 	 * @param array<string, mixed> $field Schema field.
 	 * @return mixed
 	 */
 	public static function sanitize_value( $value, array $field ) {
-		$type = isset( $field['type'] ) ? $field['type'] : 'string';
-		switch ( $type ) {
-			case 'bool':
-				return is_bool( $value ) ? $value : rest_sanitize_boolean( is_scalar( $value ) ? (string) $value : '' );
-			case 'int':
-				$number = is_numeric( $value ) ? (int) $value : (int) self::default_value( $field );
-				if ( isset( $field['min'] ) ) {
-					$number = max( (int) $field['min'], $number );
-				}
-				if ( isset( $field['max'] ) ) {
-					$number = min( (int) $field['max'], $number );
-				}
-				return $number;
-			case 'enum':
-				$choices = isset( $field['choices'] ) && is_array( $field['choices'] ) ? array_map( 'strval', $field['choices'] ) : array();
-				$value   = is_scalar( $value ) ? (string) $value : '';
-				return in_array( $value, $choices, true ) ? $value : self::default_value( $field );
-			default:
-				$format = isset( $field['format'] ) ? (string) $field['format'] : '';
-				$value  = is_scalar( $value ) ? trim( (string) $value ) : '';
-				if ( 'email' === $format ) {
-					return sanitize_email( $value );
-				}
-				if ( 'url' === $format ) {
-					return esc_url_raw( $value, array( 'http', 'https' ) );
-				}
-				$max = isset( $field['max_length'] ) ? (int) $field['max_length'] : 200;
-				return self::trim_text( sanitize_text_field( $value ), $max );
-		}
+		return Fields::sanitize( $value, $field );
 	}
 
 	/**
-	 * A schema field's default value.
+	 * A schema field's default value (Fields::default_value()).
 	 *
 	 * @param array<string, mixed> $field Schema field.
 	 * @return mixed
 	 */
 	public static function default_value( array $field ) {
-		if ( array_key_exists( 'default', $field ) ) {
-			return $field['default'];
-		}
-		$type = isset( $field['type'] ) ? $field['type'] : 'string';
-		switch ( $type ) {
-			case 'bool':
-				return false;
-			case 'int':
-				return isset( $field['min'] ) ? (int) $field['min'] : 0;
-			case 'enum':
-				return isset( $field['choices'][0] ) ? (string) $field['choices'][0] : '';
-			default:
-				return '';
-		}
+		return Fields::default_value( $field );
 	}
 
 	/**

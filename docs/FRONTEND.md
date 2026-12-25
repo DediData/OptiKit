@@ -21,7 +21,7 @@ OptiKit core loads **no** CSS or JavaScript on the public site. A module that ne
 | Tab | Data (PHP) | Script | Content |
 |---|---|---|---|
 | `modules` | `src/Admin/Tabs/Modules_Tab.php` | `assets/admin/js/tabs/modules.js` | Search box; cards by category (`optikit_categories` order) with switch, Pro badge, status line (`aria-live`), "Settings" link to `tab=settings#optikit-settings-<id>`; locked Pro cards with lock and Upgrade link. |
-| `settings` | `Settings_Tab.php` | `tabs/settings.js` | One card + form per module with settings (enabled modules first), On/Off badge, Save button per form. |
+| `settings` | `Settings_Tab.php` | `tabs/settings.js` | One card + form per module with settings (enabled modules first), On/Off badge, Save button per form. Fields of Module API v2 (ADR-0018): sections as `fieldset`/`legend`, help text and errors linked by `aria-describedby`, `show_if` hides and disables fields, list repeater with Add/Remove, multiselect as checkboxes, colour as text + picker; server errors (`data.errors`) appear under each field with `role="alert"`. |
 | `tools` | `Tools_Tab.php` | `tabs/tools.js` | Export (downloads a JSON file through a Blob URL created by the script), Import (file input `dir="ltr"`, Check file = dry run, Import, report list), "Keep OptiKit data when the plugin is deleted" switch. |
 | `pro` | `Pro_Tab.php` | `tabs/pro.js` | Add-on status (active with version, or a "Learn about OptiKit Pro" call to action) and a table of Pro modules (Module, Category, Status). |
 | `about` | `About_Tab.php` | `tabs/about.js` | How OptiKit works, versions table (OptiKit, OptiKit Pro, WordPress, PHP), links. |

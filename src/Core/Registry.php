@@ -17,14 +17,43 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Registry {
 
 	/**
-	 * Free modules shipped in modules/<id>/. Only these ids are read from disk.
+	 * Free modules shipped in modules/<id>/.
+	 *
+	 * @deprecated 1.3.0 Use core_ids(): the list now comes from the generated
+	 *             modules/manifest.php (tools/build-manifest.php, ADR-0020).
+	 *             Kept for code that read it; build-manifest.php checks it matches.
 	 */
 	const CORE_MODULES = array( 'disable-emojis', 'disable-xmlrpc' );
 
 	/**
-	 * Request contexts a module may declare.
+	 * Request contexts a module may declare (ADR-0020).
 	 */
-	const CONTEXTS = array( 'admin', 'frontend', 'rest', 'cron', 'all' );
+	const CONTEXTS = array( 'admin', 'frontend', 'rest', 'cron', 'ajax', 'cli', 'login', 'all' );
+
+	/**
+	 * Contexts added in 1.3.0 and the 1.2 context the same request had. A module
+	 * that declares none of the new contexts keeps the 1.2 behaviour: an AJAX
+	 * request matches `admin`, a login screen or WP-CLI request matches `frontend`.
+	 */
+	const LEGACY_CONTEXTS = array(
+		'ajax'  => 'admin',
+		'login' => 'frontend',
+		'cli'   => 'frontend',
+	);
+
+	/**
+	 * Ids of the free modules (manifest, else directory scan).
+	 *
+	 * @var array<int, string>|null
+	 */
+	private $core_ids = null;
+
+	/**
+	 * Ids in the Pro catalogue.
+	 *
+	 * @var array<int, string>|null
+	 */
+	private $catalogue_ids = null;
 
 	/**
 	 * Settings service.
@@ -95,7 +124,7 @@ final class Registry {
 	 * @return void
 	 */
 	public function load_enabled(): void {
-		foreach ( array_intersect( self::CORE_MODULES, $this->settings->enabled_ids() ) as $id ) {
+		foreach ( array_intersect( $this->core_ids(), $this->settings->enabled_ids() ) as $id ) {
 			$this->load_core_meta( $id );
 		}
 		$this->register_addons();
@@ -111,7 +140,7 @@ final class Registry {
 			return;
 		}
 		$this->catalogue_loaded = true;
-		foreach ( self::CORE_MODULES as $id ) {
+		foreach ( $this->core_ids() as $id ) {
 			$this->load_core_meta( $id );
 		}
 		$this->register_addons();
@@ -189,6 +218,11 @@ final class Registry {
 		foreach ( $this->settings->enabled_ids() as $id ) {
 			$meta = $this->get( $id );
 			if ( null === $meta || ! self::context_matches( (array) $meta['contexts'], $context ) ) {
+				continue;
+			}
+			if ( ( array() !== $meta['requires']['modules'] || array() !== $meta['requires']['php_extensions'] || '' !== $meta['requires']['wp'] || '' !== $meta['requires']['php'] )
+				&& array() !== Dependencies::unmet( $meta, $this, $this->settings, false ) ) {
+				// Requirements no longer met (extension removed, required module off): do not run (ADR-0019).
 				continue;
 			}
 			$this->safely(
@@ -282,7 +316,7 @@ final class Registry {
 			foreach ( $cores as $dir ) {
 				if ( 0 === strpos( $path, $dir ) ) {
 					$id = strtok( substr( $path, strlen( $dir ) ), '/' );
-					if ( is_string( $id ) && in_array( $id, self::CORE_MODULES, true ) ) {
+					if ( is_string( $id ) && in_array( $id, $this->core_ids(), true ) ) {
 						return $id;
 					}
 				}
@@ -331,14 +365,65 @@ final class Registry {
 	}
 
 	/**
-	 * Whether a module declared for $contexts runs in $context.
+	 * Whether a module declared for $contexts runs in $context (ADR-0020).
 	 *
 	 * @param array<int, string> $contexts Declared contexts.
-	 * @param string             $context  Current context.
+	 * @param string             $context  Current context (Plugin::request_context()).
 	 * @return bool
 	 */
 	public static function context_matches( array $contexts, string $context ): bool {
-		return in_array( 'all', $contexts, true ) || in_array( $context, $contexts, true );
+		if ( in_array( 'all', $contexts, true ) || in_array( $context, $contexts, true ) ) {
+			return true;
+		}
+		if ( isset( self::LEGACY_CONTEXTS[ $context ] ) && array() === array_intersect( $contexts, array_keys( self::LEGACY_CONTEXTS ) ) ) {
+			return in_array( self::LEGACY_CONTEXTS[ $context ], $contexts, true );
+		}
+		return false;
+	}
+
+	/**
+	 * Ids of the free modules shipped in modules/: read from the generated
+	 * modules/manifest.php; when it is missing or broken, from a scan of
+	 * modules/<id>/module.php (ADR-0020).
+	 *
+	 * @return array<int, string>
+	 */
+	public function core_ids(): array {
+		if ( null !== $this->core_ids ) {
+			return $this->core_ids;
+		}
+		$ids      = array();
+		$manifest = $this->modules_dir . '/manifest.php';
+		$data     = is_readable( $manifest ) ? include $manifest : null;
+		if ( is_array( $data ) && isset( $data['modules'] ) && is_array( $data['modules'] ) ) {
+			$ids = array_map( 'strval', array_keys( $data['modules'] ) );
+		} else {
+			foreach ( (array) glob( $this->modules_dir . '/*/module.php' ) as $file ) {
+				$ids[] = basename( dirname( (string) $file ) );
+			}
+		}
+		$valid = array();
+		foreach ( $ids as $id ) {
+			if ( 1 === preg_match( '/^[a-z0-9]+(?:-[a-z0-9]+)*$/', (string) $id ) && is_readable( $this->modules_dir . '/' . $id . '/module.php' ) ) {
+				$valid[] = $id;
+			}
+		}
+		sort( $valid );
+		$this->core_ids = $valid;
+		return $valid;
+	}
+
+	/**
+	 * Ids listed in the Pro catalogue (pro-modules.php).
+	 *
+	 * @return array<int, string>
+	 */
+	private function catalogue_ids(): array {
+		if ( null === $this->catalogue_ids ) {
+			$catalogue           = is_readable( $this->pro_catalogue_file ) ? require $this->pro_catalogue_file : array();
+			$this->catalogue_ids = array_values( array_filter( array_keys( (array) $catalogue ), 'is_string' ) );
+		}
+		return $this->catalogue_ids;
 	}
 
 	/**
@@ -367,7 +452,7 @@ final class Registry {
 	 * @return void
 	 */
 	private function load_core_meta( string $id ): void {
-		if ( isset( $this->modules[ $id ] ) || ! in_array( $id, self::CORE_MODULES, true ) ) {
+		if ( isset( $this->modules[ $id ] ) || ! in_array( $id, $this->core_ids(), true ) ) {
 			return;
 		}
 		$file = $this->modules_dir . '/' . $id . '/module.php';
@@ -412,7 +497,7 @@ final class Registry {
 		if ( isset( $this->modules[ $id ] ) ) {
 			return $this->invalid( $id, 'id is already registered' );
 		}
-		if ( ! $is_core && in_array( $id, self::CORE_MODULES, true ) ) {
+		if ( ! $is_core && in_array( $id, $this->core_ids(), true ) ) {
 			return $this->invalid( $id, 'id belongs to a free module' );
 		}
 		if ( empty( $meta['class'] ) || ! is_string( $meta['class'] ) ) {
@@ -427,36 +512,38 @@ final class Registry {
 		}
 		$contexts = isset( $meta['contexts'] ) ? array_values( array_intersect( (array) $meta['contexts'], self::CONTEXTS ) ) : array( 'all' );
 		if ( array() === $contexts ) {
-			return $this->invalid( $id, 'contexts must use admin, frontend, rest, cron or all' );
+			return $this->invalid( $id, 'contexts must use ' . implode( ', ', self::CONTEXTS ) );
 		}
-		$schema = array();
-		foreach ( isset( $meta['settings'] ) ? (array) $meta['settings'] : array() as $key => $field ) {
-			if ( ! is_string( $key ) || sanitize_key( $key ) !== $key || ! is_array( $field ) ) {
-				continue;
-			}
-			$type = isset( $field['type'] ) ? $field['type'] : 'string';
-			if ( ! in_array( $type, Settings::FIELD_TYPES, true ) ) {
-				continue;
-			}
-			$field['type']  = $type;
-			$schema[ $key ] = $field;
+		$schema = Fields::normalize_schema( isset( $meta['settings'] ) ? $meta['settings'] : array() );
+		$tier   = 'free';
+		if ( ! $is_core ) {
+			// Add-ons may say which tier a module is; without it, only ids of the Pro catalogue are Pro (ADR-0019).
+			$declared = isset( $meta['tier'] ) && in_array( $meta['tier'], array( 'free', 'pro' ), true ) ? (string) $meta['tier'] : '';
+			$tier     = '' !== $declared ? $declared : ( in_array( $id, $this->catalogue_ids(), true ) ? 'pro' : 'free' );
+		}
+		$addon = '';
+		if ( ! $is_core && isset( $meta['addon'] ) && is_string( $meta['addon'] ) ) {
+			$addon = substr( sanitize_text_field( $meta['addon'] ), 0, 60 );
 		}
 		$version = isset( $meta['version'] ) && is_scalar( $meta['version'] ) ? (string) $meta['version'] : '';
 		if ( '' !== $version && 1 !== preg_match( '/^\d+(?:\.\d+){0,3}(?:-[0-9A-Za-z.-]+)?$/', $version ) ) {
 			return $this->invalid( $id, 'version must look like 1.2.3' );
 		}
 		return array(
-			'id'       => $id,
-			'class'    => ltrim( $meta['class'], '\\' ),
-			'file'     => $file,
-			'category' => isset( $meta['category'] ) ? sanitize_key( (string) $meta['category'] ) : 'utilities',
-			'tier'     => $is_core ? 'free' : 'pro',
-			'source'   => $is_core ? 'core' : 'addon',
-			'contexts' => $contexts,
-			'settings' => $schema,
-			'labels'   => $meta['labels'],
-			'version'  => $version,
-			'failsafe' => isset( $meta['failsafe'] ) && 'immediate' === $meta['failsafe'] ? 'immediate' : 'threshold',
+			'id'        => $id,
+			'class'     => ltrim( $meta['class'], '\\' ),
+			'file'      => $file,
+			'category'  => isset( $meta['category'] ) ? sanitize_key( (string) $meta['category'] ) : 'utilities',
+			'tier'      => $tier,
+			'source'    => $is_core ? 'core' : 'addon',
+			'addon'     => $addon,
+			'requires'  => Dependencies::normalize_requires( isset( $meta['requires'] ) ? $meta['requires'] : array() ),
+			'conflicts' => Dependencies::normalize_conflicts( isset( $meta['conflicts'] ) ? $meta['conflicts'] : array() ),
+			'contexts'  => $contexts,
+			'settings'  => $schema,
+			'labels'    => $meta['labels'],
+			'version'   => $version,
+			'failsafe'  => isset( $meta['failsafe'] ) && 'immediate' === $meta['failsafe'] ? 'immediate' : 'threshold',
 		);
 	}
 

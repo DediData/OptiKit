@@ -59,6 +59,10 @@ final class Modules_Tab extends Tab {
 				'newTab'      => __( '(opens in a new tab)', 'optikit' ),
 				'enabledNow'  => __( 'On', 'optikit' ),
 				'disabledNow' => __( 'Off', 'optikit' ),
+				'notRunning'  => __( 'On, but not running:', 'optikit' ),
+				'cannotOn'    => __( 'Cannot be turned on:', 'optikit' ),
+				/* translators: %s: add-on name. */
+				'from'        => __( 'From %s', 'optikit' ),
 			),
 		);
 	}

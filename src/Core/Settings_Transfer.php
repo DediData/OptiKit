@@ -93,7 +93,7 @@ final class Settings_Transfer {
 	 *
 	 * @param mixed $document Decoded JSON.
 	 * @param bool  $dry_run  Only validate and report.
-	 * @return array{enabled: array<int, string>, disabled: array<int, string>, updated: array<int, string>, skipped: array<int, string>, failed: array<int, string>}|\WP_Error
+	 * @return array{enabled: array<int, string>, disabled: array<int, string>, updated: array<int, string>, skipped: array<int, string>, failed: array<int, string>, invalid: array<int, string>}|\WP_Error
 	 */
 	public function import( $document, bool $dry_run = false ) {
 		if ( ! is_array( $document ) || ! isset( $document['format'] ) || self::FORMAT !== $document['format'] ) {
@@ -109,6 +109,7 @@ final class Settings_Transfer {
 			'updated'  => array(),
 			'skipped'  => array(),
 			'failed'   => array(),
+			'invalid'  => array(),
 		);
 		$wanted  = isset( $document['enabled'] ) && is_array( $document['enabled'] ) ? array_values( array_filter( $document['enabled'], 'is_string' ) ) : array();
 		$modules = isset( $document['modules'] ) && is_array( $document['modules'] ) ? $document['modules'] : array();
@@ -121,11 +122,11 @@ final class Settings_Transfer {
 				continue;
 			}
 			$schema = (array) $meta['settings'];
-			$clean  = $this->settings->module_settings( $id, $schema );
-			foreach ( $schema as $key => $field ) {
-				if ( array_key_exists( $key, $input ) ) {
-					$clean[ $key ] = Settings::sanitize_value( $input[ $key ], (array) $field );
-				}
+			$clean  = $this->settings->candidate_settings( $id, $schema, $input );
+			if ( array() !== Fields::errors( $schema, $clean ) ) {
+				// A module's validate callbacks refused the values: keep its stored settings.
+				$report['invalid'][] = $id;
+				continue;
 			}
 			$values[ $id ]       = $clean;
 			$report['updated'][] = $id;
@@ -180,6 +181,26 @@ final class Settings_Transfer {
 		}
 		if ( $on === $this->settings->is_enabled( $id ) ) {
 			return true;
+		}
+		// Requirements and conflicts (ADR-0019): refuse with messages that say what to do.
+		$problems = $on
+			? Dependencies::unmet( $meta, $this->registry, $this->settings, true )
+			: array_map(
+				static function ( string $other ): array {
+					return Dependencies::problem( 'required_by', $other );
+				},
+				Dependencies::dependents( $id, $this->registry, $this->settings )
+			);
+		if ( array() !== $problems ) {
+			$messages = Dependencies::messages( $problems, $this->registry );
+			return new \WP_Error(
+				$on ? 'optikit_requirements' : 'optikit_required_by',
+				implode( ' ', $messages ),
+				array(
+					'status'   => 409,
+					'problems' => $messages,
+				)
+			);
 		}
 		if ( $on ) {
 			$migrations = optikit()->get( 'migrations' );

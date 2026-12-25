@@ -66,13 +66,13 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 
 | Item | Requirement | Status |
 |---|---|---|
-| Settings field types textarea, select, multiselect, list, color, url, email; help, placeholder, sections, `show_if`, `validate` | R44 | Planned |
-| `requires` / `conflicts` with UI messages and refusal to enable | R45 | Planned |
-| Per-module asset helpers | R46 | Planned |
-| Source label (`tier`, `addon`) for hook-registered modules | R47 | Planned |
-| Contexts `ajax`, `cli`, `login` | R48 | Planned |
-| Generated module manifest with scan fallback | R49 | Planned |
-| `docs/MODULE_API.md`, ARCHITECTURE, ADRs, tests | R50 | Planned |
+| Settings field types textarea, select, multiselect, list, color, url, email; help, placeholder, sections, `show_if`, `validate` | R44 | Done |
+| `requires` / `conflicts` with UI messages and refusal to enable | R45 | Done |
+| Per-module asset helpers | R46 | Done |
+| Source label (`tier`, `addon`) for hook-registered modules | R47 | Done |
+| Contexts `ajax`, `cli`, `login` | R48 | Done |
+| Generated module manifest with scan fallback | R49 | Done |
+| `docs/MODULE_API.md`, ARCHITECTURE, ADRs, tests | R50 | Done |
 
 ## Next (proposed, not yet requested)
 

@@ -4,7 +4,7 @@ Tags: performance, optimization, security, emoji, xml-rpc
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -89,6 +89,13 @@ Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
 
+= 1.3.0 =
+* Module settings can now use text areas, multiple choices, colours, web and e-mail addresses and lists of items, grouped in sections, with help texts and fields that only show when they apply.
+* Settings that a module rejects are explained right under the field, and nothing is saved until they are fixed.
+* A module that needs something this site does not have (another module, a PHP extension, a newer WordPress or PHP) or that cannot run with another module or plugin says so on its card and cannot be turned on.
+* Modules can run only on the login screen, in AJAX requests or in WP-CLI, which keeps other pages lighter.
+* Modules from add-ons show which add-on they come from.
+
 = 1.2.0 =
 * New: Tools tab to export and import all OptiKit settings as a JSON file (with a check before importing).
 * New: "Keep OptiKit data when the plugin is deleted" option. By default deleting the plugin still removes its data.
@@ -126,6 +133,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Richer module settings, clear messages when a module cannot run on this site, and lighter loading. Existing modules and settings keep working.
 
 = 1.2.0 =
 Adds settings export/import, WP-CLI commands, Site Health checks and a stronger fail-safe. Deleting the plugin still removes its data unless you choose to keep it on the new Tools tab.

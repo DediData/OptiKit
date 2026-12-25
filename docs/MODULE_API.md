@@ -1,0 +1,193 @@
+# Writing an OptiKit module (Module API v2, OptiKit ≥ 1.3.0)
+
+A practical guide for AI agents and humans who write OptiKit modules, free (in this repository) or in an add-on. Read `AGENTS.md` first for the workflow rules; this file is the contract of the module API. Decisions behind it: ADR-0001, ADR-0012, ADR-0013, ADR-0018, ADR-0019, ADR-0020.
+
+## 1. The shape of a module
+
+```
+modules/<id>/
+  module.php          metadata: returns an array, read without loading the class
+  class-<id>.php      the class, extends Optikit\Core\Module, loaded only when the module is on and the request context matches
+  assets/             optional CSS/JS (source + .min + .map, built by tools/build-assets.sh)
+```
+
+Rules that are never optional:
+
+- Every PHP file starts with `if ( ! defined( 'ABSPATH' ) ) { exit; }`.
+- PHP 7.4 compatible (no union types, `match`, `?->`, enums, `readonly`, `str_contains`), WordPress ≥ 6.0, WPCS and PHPStan level 8 clean.
+- `module.php` must not translate, query the database or run code: texts come from the `labels` callable, which is called only when a screen shows them.
+- `boot()` only adds hooks. Read settings with `$this->setting( 'key' )`; they are already sanitized to the declared shape.
+- Escape all output, check capability (`Optikit\Core\Plugin::capability()`) and nonce on every write you add yourself.
+- In this public repository: no secrets, no Pro code.
+
+Free module: create the directory, then run `php tools/build-manifest.php` (the id must equal the directory name). Add-on module: call `$registry->register( $meta )` from the `optikit_register_modules` action; the class file must live inside the plugins (or must-use plugins) directory.
+
+## 2. Metadata reference (`module.php`)
+
+```php
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+return array(
+	'id'        => 'redirects',                          // required; lowercase letters, digits, dashes; ≤ 64; = directory name for free modules
+	'class'     => 'Optikit\\Modules\\Redirects',        // required; extends Optikit\Core\Module
+	'file'      => __DIR__ . '/class-redirects.php',     // required; readable .php inside the module/plugins directory
+	'category'  => 'utilities',                          // performance | security | localization | utilities | (filter optikit_categories)
+	'contexts'  => array( 'frontend' ),                  // see §4; default all
+	'version'   => '1.0.0',                              // optional; enables migrate( $from ) (ADR-0012)
+	'failsafe'  => 'threshold',                          // optional; 'immediate' = off at the first error (ADR-0013)
+	'requires'  => array(                                // optional (ADR-0019)
+		'modules'        => array( 'persian-date' ),     // these modules must be on
+		'php_extensions' => array( 'intl' ),
+		'wp'             => '6.4',                       // minimum WordPress
+		'php'            => '8.0',                       // minimum PHP
+	),
+	'conflicts' => array(                                // optional (ADR-0019)
+		'modules' => array( 'other-module' ),            // checked in both directions
+		'plugins' => array( 'redirection/redirection.php' ),
+	),
+	'tier'      => 'pro',                                // add-ons only: free | pro (default: pro only when the id is in the core's Pro catalogue)
+	'addon'     => 'OptiKit Pro',                        // add-ons only: name shown as "From …" on the cards
+	'settings'  => array( /* §3 */ ),
+	'labels'    => static function (): array {           // required; called only when texts are displayed
+		return array(
+			'name'         => __( 'Redirects', 'optikit' ),
+			'description'  => __( 'Send old addresses to new ones.', 'optikit' ),
+			'settings'     => array( 'rules' => __( 'Rules', 'optikit' ), 'rules.from' => __( 'From path', 'optikit' ) ),
+			'choices'      => array( 'rules.code' => array( '301' => __( 'Permanent (301)', 'optikit' ) ) ),
+			'help'         => array( 'rules' => __( 'Paths start with /.', 'optikit' ) ),
+			'placeholders' => array( 'rules.from' => '/old-page' ),
+			'sections'     => array( 'advanced' => __( 'Advanced', 'optikit' ) ),
+		);
+	},
+);
+```
+
+Add-on modules use their own text domain in `labels`.
+
+## 3. Settings schema
+
+`settings` maps a key (`sanitize_key()` form) to a field. Values are stored in the `optikit_settings` option and sanitized on every read and write, so module code never sees another shape.
+
+| `type` | Value | Keys | Notes |
+|---|---|---|---|
+| `bool` | bool | `default` | switch |
+| `int` | int | `default`, `min`, `max` | clamped; `dir="ltr"` |
+| `string` | string | `default`, `max_length` (200), `dir` (`ltr` for Latin values), `format` (`email`/`url`, 1.2 style) | one line |
+| `textarea` | string | `default`, `max_length` (2000), `rows` (4), `dir` | line breaks kept, tags removed |
+| `enum` / `select` | string | `choices` (list), `default` (first choice) | dropdown |
+| `multiselect` | list of strings | `choices`, `default` (array) | checkboxes; unknown values dropped |
+| `color` | `#rrggbb` or `''` | `default` | text + colour picker; `dir="ltr"` |
+| `url` | string | `default` | http/https only; `dir="ltr"` |
+| `email` | string | `default` | `sanitize_email`; `dir="ltr"` |
+| `list` | list of rows | `fields` (row schema, simple types only), `max_items` (50), `default` (array) | repeater with Add/Remove; no nested lists |
+
+Keys every field may have:
+
+- `section` — section id; fields are shown grouped under `labels['sections'][ id ]`, in order of first use. Fields without a section come first.
+- `show_if` — `array( 'other_key' => value or list of values )`; the field is shown only when every condition matches. `true`/`false` match bool fields. Hidden fields keep their value and are not validated.
+- `validate` — `callable( $value, array $values ): true|string|WP_Error`. Runs after sanitizing, on save only (screen, WP-CLI, import), with all would-be values of the module. Return `true` when valid or a translated message; nothing is saved while any visible field fails, and the message appears under the field.
+
+Example:
+
+```php
+'settings' => array(
+	'enabled_for' => array( 'type' => 'multiselect', 'choices' => array( 'posts', 'pages' ), 'default' => array( 'posts' ) ),
+	'notify'      => array( 'type' => 'bool', 'section' => 'notify' ),
+	'email'       => array(
+		'type'     => 'email',
+		'section'  => 'notify',
+		'show_if'  => array( 'notify' => true ),
+		'validate' => static function ( $value ) {
+			return '' !== $value ? true : __( 'Enter an e-mail address.', 'optikit' );
+		},
+	),
+	'rules'       => array(
+		'type'      => 'list',
+		'section'   => 'advanced',
+		'max_items' => 20,
+		'fields'    => array(
+			'from' => array( 'type' => 'string', 'dir' => 'ltr' ),
+			'to'   => array( 'type' => 'url' ),
+			'code' => array( 'type' => 'select', 'choices' => array( '301', '302' ) ),
+		),
+		'validate'  => static function ( array $rows ) {
+			foreach ( $rows as $row ) {
+				if ( '/' !== substr( $row['from'], 0, 1 ) ) {
+					return __( 'Every path must start with /.', 'optikit' );
+				}
+			}
+			return true;
+		},
+	),
+),
+```
+
+## 4. Contexts
+
+| Context | Request |
+|---|---|
+| `frontend` | public pages, feeds, XML-RPC |
+| `admin` | wp-admin pages |
+| `ajax` | `admin-ajax.php` |
+| `rest` | REST API |
+| `cron` | WP-Cron |
+| `cli` | WP-CLI |
+| `login` | `wp-login.php` |
+| `all` | everything |
+
+Choose the smallest set: a module that only filters AJAX should declare `array( 'ajax' )`. Compatibility: a module that declares none of `ajax`, `cli`, `login` behaves as in 1.2 (AJAX counts as `admin`, login and WP-CLI as `frontend`). Once you use one of them, matching is exact.
+
+## 5. Requirements and conflicts
+
+When `requires` or `conflicts` is not met the module cannot be turned on; the Modules card lists what to do (e.g. "Needs the PHP extension "intl". Ask your host to enable it."), and REST/WP-CLI answer with the same messages (409). A module that is on but whose requirements stop being met is not booted until they are met again. A module that another enabled module requires cannot be turned off first.
+
+## 6. The class
+
+```php
+<?php
+namespace Optikit\Modules;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+final class Redirects extends \Optikit\Core\Module {
+
+	public function boot(): void {
+		add_action( 'template_redirect', array( $this, 'redirect' ) );
+		$this->enqueue_style( 'main', 'assets/redirects.css', array( 'where' => array( 'frontend' ), 'when' => 'is_singular' ) );
+	}
+
+	public function redirect(): void {
+		foreach ( (array) $this->setting( 'rules' ) as $rule ) { /* … */ }
+	}
+
+	public function on_enable(): void {}              // optional; when turned on (screen, REST, WP-CLI, import)
+	public function on_disable(): void {}             // optional; when turned off, also by the fail-safe after an exception
+	public function migrate( string $from ): void {}  // optional; metadata version newer than the stored one
+	public function on_uninstall(): void {}           // optional; plugin deleted and data not kept
+}
+```
+
+Asset helpers (only call them from `boot()`):
+
+- `enqueue_style( $handle, $path, $args )`, `enqueue_script( $handle, $path, $args )`.
+- `$path` is relative to the module directory; ship `x.js` and `x.min.js` (+ `.map`), the `.min` file is used unless `SCRIPT_DEBUG`.
+- `$args`: `where` (`frontend`, `admin`, `login`; default `frontend`), `when` (callable returning bool; on admin screens it receives the page hook), `deps`, `media`, `in_footer` (default true), `strategy` (`defer`/`async`), `data` + `data_name` (JSON object as `window[ data_name ]`).
+- Handle: `optikit-<id>-<handle>`. Front-end scripts must follow the anti-XSS rules (no `innerHTML` etc.).
+
+## 7. Errors and the fail-safe
+
+Loading the class, `boot()`, `on_enable()`, `on_disable()` and `migrate()` run inside the fail-safe: an exception or a fatal error in the module's directory is recorded and the module is turned off after 2 errors in 10 minutes (at once for admin actions or `'failsafe' => 'immediate'`). Do not catch-and-hide your own errors; let the fail-safe see them. `OPTIKIT_SAFE_MODE` boots no module; `OPTIKIT_DEBUG` logs stack traces.
+
+## 8. Checklist before the PR
+
+1. Requirement recorded (REQUIREMENTS, ROADMAP) before code.
+2. `module.php` + class; free modules: `php tools/build-manifest.php`.
+3. `docs/FEATURES.md`, `readme.txt`, POT (`wp i18n make-pot`).
+4. `composer check` clean; `tools/build-assets.sh` if you have assets.
+5. On a local site: on/off, settings save (each field, a failing `validate`, `show_if`), requirements message, the declared contexts, a forced error (fail-safe).
+6. Docs Done, CHANGELOG, WORKLOG, version bump, release (ADR-0006).

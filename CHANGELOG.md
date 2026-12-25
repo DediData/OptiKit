@@ -4,6 +4,21 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-26
+
+### Added
+- Module API v2, settings (R44, ADR-0018): field types `textarea`, `select`, `multiselect`, `list` (repeater of simple fields), `color`, `url`, `email`; `section`, `show_if` and `validate` on every field; `help`, `placeholders` and `sections` labels. Validation errors are shown under the field and nothing is saved while a visible field is invalid (REST 400 `optikit_invalid_settings`; WP-CLI `module set` refuses; import reports `invalid`).
+- Module metadata `requires` (modules, PHP extensions, minimum WordPress/PHP) and `conflicts` (modules, plugins): clear messages on the Modules tab, the switch is disabled, enabling is refused everywhere (409 `optikit_requirements`); a module another enabled module needs cannot be turned off first (409 `optikit_required_by`); an enabled module with unmet requirements does not boot (R45, ADR-0019).
+- `Module::enqueue_style()` / `enqueue_script()`: per-module assets (`.min` unless `SCRIPT_DEBUG`) only on the requested screens (front end, admin, login) and optional condition (R46, ADR-0019).
+- Add-on modules may declare `tier` and `addon`; cards show "From <add-on>" (R47, ADR-0019).
+- Request contexts `ajax`, `cli` and `login` (`Plugin::request_context()`) (R48, ADR-0020).
+- Generated `modules/manifest.php` (`php tools/build-manifest.php`, checked by `tools/release.sh`) with a directory scan as fallback (R49, ADR-0020).
+- `docs/MODULE_API.md`: the module contract for AI agents and humans; PHPUnit tests for the new rules (R50).
+
+### Changed
+- A module registered through `optikit_register_modules` is Pro only when it says so (`tier`) or its id is in the Pro catalogue; before, every hook module was Pro (R47).
+- `Registry::CORE_MODULES` is deprecated (use `Registry::core_ids()`); `Plugin::current_context()` keeps its 1.2 values; modules that do not use the new contexts boot exactly as before (R48, R49).
+
 ## [1.2.0] - 2026-12-26
 
 ### Added

@@ -77,14 +77,19 @@ abstract class Tab {
 		$groups = array();
 		foreach ( $this->registry->all() as $id => $meta ) {
 			$labels                                 = \Optikit\Core\Module::labels( $meta );
+			$enabled                                = $this->settings->is_enabled( (string) $id );
+			$problems                               = \Optikit\Core\Dependencies::unmet( $meta, $this->registry, $this->settings, ! $enabled );
 			$groups[ (string) $meta['category'] ][] = array(
 				'id'          => (string) $id,
 				'name'        => $labels['name'],
 				'description' => $labels['description'],
 				'tier'        => (string) $meta['tier'],
-				'enabled'     => $this->settings->is_enabled( (string) $id ),
+				'addon'       => 'core' === $meta['source'] ? '' : ( '' !== (string) $meta['addon'] ? (string) $meta['addon'] : __( 'Add-on', 'optikit' ) ),
+				'enabled'     => $enabled,
 				'locked'      => false,
 				'hasSettings' => array() !== (array) $meta['settings'],
+				// Turning on is refused while these hold; an enabled module with problems does not run (ADR-0019).
+				'problems'    => \Optikit\Core\Dependencies::messages( $problems, $this->registry ),
 			);
 		}
 		foreach ( $this->registry->locked_pro_modules() as $id => $meta ) {
@@ -95,9 +100,11 @@ abstract class Tab {
 				'name'        => $labels['name'],
 				'description' => $labels['description'],
 				'tier'        => 'pro',
+				'addon'       => '',
 				'enabled'     => false,
 				'locked'      => true,
 				'hasSettings' => false,
+				'problems'    => array(),
 			);
 		}
 		$out = array();

@@ -7,6 +7,7 @@
 
 namespace Optikit\Admin;
 
+use Optikit\Core\Fields;
 use Optikit\Core\Plugin;
 use Optikit\Core\Registry;
 use Optikit\Core\Settings;
@@ -230,6 +231,18 @@ final class Rest_Controller {
 		$schema   = (array) $meta['settings'];
 		$settings = $request->get_param( 'settings' );
 		if ( is_array( $settings ) ) {
+			// Validate callbacks run on the would-be values; nothing is saved while one fails (ADR-0018).
+			$errors = Fields::errors( $schema, $this->settings->candidate_settings( $id, $schema, $settings ) );
+			if ( array() !== $errors ) {
+				return new WP_Error(
+					'optikit_invalid_settings',
+					__( 'Please correct the highlighted fields.', 'optikit' ),
+					array(
+						'status' => 400,
+						'errors' => $errors,
+					)
+				);
+			}
 			$this->settings->update_module_settings( $id, $schema, $settings );
 		}
 
