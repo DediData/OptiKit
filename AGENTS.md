@@ -47,7 +47,7 @@ Also maintained: `docs/REQUIREMENTS.md` (owner requests and their status), `docs
 | `assets/admin/` | Admin CSS (LTR + RTL) and vanilla JS. `assets/images/logo.webp` is the menu icon. |
 | `languages/optikit.pot` | Translation template (`wp i18n make-pot`). |
 | `uninstall.php` | Deletes the option and user meta. |
-| `composer.json`, `phpcs.xml.dist`, `phpstan.neon.dist`, `.phpstan/`, `.github/` | Development only, excluded from the release zip by `.distignore`. |
+| `composer.json`, `phpcs.xml.dist`, `phpstan.neon.dist`, `.phpstan/`, `tools/` | Development only, excluded from the release zip by `.distignore`. |
 
 ## Change workflow (mandatory)
 
@@ -57,9 +57,23 @@ These rules are recorded in ADR-0005. Follow them for every change, however smal
 2. **Mark it done.** After implementation, set the request to `Done` in both files (with the PR number or branch), and add entries to `CHANGELOG.md`, `docs/WORKLOG.md` and, for project-level events, `docs/PROJECT_LOG.md`.
 3. **Record decisions.** Every project decision (architecture, policy, dependency, process) gets an ADR in `docs/adr/NNNN-title.md` (Status, Context, Decision, Consequences, Date) and a line in `docs/DECISIONS.md`. Never rewrite an accepted ADR; supersede it with a new one.
 4. **Docs in the same PR as code.** A PR that changes behavior also updates the docs above. A PR without its doc updates is not ready.
-5. **Branches and PRs.** Work on a feature branch and open a pull request to `main`. Never commit or push directly to `main`. English only for branch names, commit messages, PR titles and descriptions, code comments and docs.
+5. **Branches and PRs.** Every change on a new English-named branch, pull request to `main`, squash-merged immediately after local checks pass, branch deleted, then a new release (ADR-0006). Never commit or push directly to `main`. English only for branch names, commit messages, PR titles and descriptions, code comments and docs.
 6. **Versioning.** Bump `OPTIKIT_VERSION` and the `Version:` header in `optikit.php`, `Stable tag` and the changelog in `readme.txt`, and `CHANGELOG.md` together. Patch for fixes, minor for new modules/features, major for breaking changes to the module API.
 7. Check the current `main` and open PRs before starting; do not assume earlier work has merged.
+
+## Standing owner rules (2026-12-25; ADR-0006, ADR-0007)
+
+1. **Minified assets.** CSS and JS ship as `.min.css`/`.min.js` with `.map` source maps, built locally by `tools/build-assets.sh` (esbuild via `npx`, development only) and committed. PHP enqueues the `.min` files; `SCRIPT_DEBUG` loads the sources. Sources stay in the repository and the zip (WordPress.org guideline 4).
+2. **No GitHub Actions.** Never add `.github/workflows/`. All builds and checks run locally (`composer check`, Plugin Check, `node --check`, runtime smoke test).
+3. **Git flow.** New English-named branch per change → PR to `main` → squash-merge immediately after local checks → delete the branch → new release. Never push directly to `main`.
+4. **SemVer releases.** MAJOR.MINOR.PATCH; header, constant, `readme.txt` Stable tag and CHANGELOG agree; GitHub release `vX.Y.Z` with English notes from CHANGELOG and the zip from `tools/build-zip.sh` (honours `.distignore`, top folder = slug).
+5. **Latin inputs** (email, URL, numbers, codes, patterns) get `dir="ltr"` in every form, also in RTL.
+6. **Table column headers are centered.**
+7. **UI quality:** clean cards, good spacing, nice toggles, cheap transitions, RTL-perfect (logical CSS properties), admin colour-scheme friendly (`--wp-admin-theme-color`), no heavy libraries.
+8. **Anti-XSS:** DOM only through `createElement`, `textContent`, `setAttribute` with validated values. Never `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval`, `new Function`, string `setTimeout`. Escape everything on the server.
+9. **No pointless tests:** temporary tests run locally and are deleted; commit a test only when truly necessary and document why.
+10. **Tabs/pages (ADR-0007):** one PHP data class + one JS builder file per tab, loaded on first open and only once; switching only hides/shows panels; data reloads only on browser refresh, the tab's Refresh button or submit; every tab is a real link (`admin.php?page=optikit&tab=<id>`), left-click uses `history.pushState`, back/forward works.
+11. **Version badge** always visible in the corner of the OptiKit screen (core, and Pro when active).
 
 ## Coding standards
 

@@ -15,6 +15,20 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Documentation system and process | R11, R12 | Done |
 | Public repository: README, readme.txt source link, no secrets / Pro code rule | R14 | Done |
 
+## 1.1.0: owner rules of 2026-12-25 (evening)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Minified CSS/JS with source maps, local build script | R15 | Planned |
+| Remove GitHub Actions; local checks only | R16 | Planned |
+| Git flow: branch → PR → squash-merge → delete branch → release | R17 | Planned |
+| SemVer and GitHub release with zip asset per version | R18 | Planned |
+| `dir="ltr"` on Latin inputs, centered table headers, modern RTL-perfect UI | R19, R20, R21 | Planned |
+| Anti-XSS DOM rule | R22 | Planned |
+| No pointless tests | R23 | Planned |
+| Lazy tabs with persistence, real links, deep links, history | R24 | Planned |
+| Version badge in the admin UI corner | R25 | Planned |
+
 ## Next (proposed, not yet requested)
 
 | Item | Status | Notes |
