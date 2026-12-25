@@ -2,9 +2,9 @@
 Contributors: dedidata, farhad0
 Tags: performance, optimization, security, emoji, xml-rpc
 Requires at least: 6.0
-Tested up to: 6.9
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -80,6 +80,9 @@ Use the support forum of this plugin on WordPress.org.
 == Screenshots ==
 
 == Changelog ==
+
+= 1.1.1 =
+* Tested up to WordPress 7.2.
 
 = 1.1.0 =
 * New: modular architecture. Tools are modules you switch on or off on the new OptiKit screen; modules that are off load no code.

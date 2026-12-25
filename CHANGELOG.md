@@ -4,6 +4,11 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-25
+
+### Changed
+- Tested up to WordPress 7.2 (was 6.9) in `readme.txt` (R26).
+
 ## [1.1.0] - 2026-12-25
 
 ### Added

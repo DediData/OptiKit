@@ -2,6 +2,13 @@
 
 One entry per PR (newest first): what, why, files, validation run locally, follow-ups.
 
+## chore: raise "Tested up to" to WordPress 7.2, version 1.1.1 (chore/tested-up-to-7-2, PR #2)
+
+- **What:** docs first (R26 Planned in REQUIREMENTS/ROADMAP; separate commit), then `readme.txt` `Tested up to: 6.9` → `7.2`; version 1.1.1 in the `optikit.php` header and `OPTIKIT_VERSION`, `.phpstan/bootstrap.php`, `readme.txt` Stable tag and changelog, `languages/optikit.pot` header, `CHANGELOG.md`; R26 and ROADMAP marked Done; the "Raise Tested up to" proposal removed from ROADMAP › Next.
+- **Why:** owner approved raising "Tested up to" from 6.9 to 7.2 (PATCH release).
+- **Validation (local; there is no CI):** `php -l` all PHP files: OK; PHPCS (WPCS + PHPCompatibilityWP 7.4+): clean; PHPStan level 8: no errors. Plugin Check 2.2.0 on the contents of the built `optikit-1.1.1.zip` (WordPress 7.2, SQLite): "Checks complete. No errors found." (the earlier "Tested up to 6.9 < 7.2" error is gone). Smoke: plugin active as 1.1.1 with OptiKit Pro, `GET optikit/v1/admin/tabs/about` 200. No tests committed.
+- **Follow-ups:** none.
+
 ## feat: owner rules R15–R25: lazy tabs UI, minified assets, local build/release, no Actions (feat/core-architecture, PR #1)
 
 - **What:** docs first (R15–R25 Planned, ADR-0006, ADR-0007, AGENTS.md standing rules; separate commit), then: removed `.github/workflows/ci.yml`; new tabbed screen (`Dashboard` shell with version badge and real tab links, `Tab_Registry`, `Tabs/{Tab,Modules_Tab,Settings_Tab,Pro_Tab,About_Tab}.php`, REST `GET optikit/v1/admin/tabs/{tab}`, filter `optikit_admin_tabs`); JS rewritten as shell `admin.js` + one script per tab (`tabs/modules|settings|pro|about.js`), DOM built only with `createElement`/`textContent`/validated `setAttribute`; one RTL-ready stylesheet (logical properties; `admin-rtl.css` deleted); `Assets` (min/`SCRIPT_DEBUG`); settings schema `format` email/url; `tools/build-assets.sh` (esbuild via npx) and `tools/build-zip.sh`; committed `.min` files + maps; POT regenerated; docs (ARCHITECTURE, FRONTEND rewritten, SECURITY, FEATURES, README, readme.txt, CHANGELOG, REQUIREMENTS/ROADMAP Done, PROJECT_LOG).

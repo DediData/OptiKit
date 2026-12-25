@@ -33,7 +33,7 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 
 | Item | Requirement | Status |
 |---|---|---|
-| Raise "Tested up to" 6.9 → 7.2; PATCH release 1.1.1 | R26 | Planned |
+| Raise "Tested up to" 6.9 → 7.2; PATCH release 1.1.1 | R26 | Done |
 
 ## Next (proposed, not yet requested)
 
