@@ -248,7 +248,7 @@ final class Jalali_Dates extends Module {
 		if ( ! $moment instanceof DateTimeImmutable ) {
 			return $content;
 		}
-		$text = esc_html( Jalali::format( $format, $moment, $moment->getTimezone(), $this->persian_digits() ) );
+		$text = esc_html( $this->display( Jalali::format( $format, $moment, $moment->getTimezone(), $this->persian_digits() ), $moment, $format, $modified ? 'modified' : 'date' ) );
 		$out  = preg_replace_callback(
 			'#(<time\b[^>]*>)(.*?)(</time>)#s',
 			static function ( array $found ) use ( $text ): string {
@@ -279,7 +279,7 @@ final class Jalali_Dates extends Module {
 			return $value;
 		}
 		$moment = get_post_datetime( $post, 'modified' === $field ? 'modified' : 'date' );
-		return $moment instanceof DateTimeImmutable ? Jalali::format( $format, $moment, $moment->getTimezone(), $this->persian_digits() ) : $value;
+		return $moment instanceof DateTimeImmutable ? $this->display( Jalali::format( $format, $moment, $moment->getTimezone(), $this->persian_digits() ), $moment, $format, $field ) : $value;
 	}
 
 	/**
@@ -302,7 +302,31 @@ final class Jalali_Dates extends Module {
 		}
 		$zone   = $gmt ? new \DateTimeZone( 'UTC' ) : wp_timezone();
 		$moment = DateTimeImmutable::createFromFormat( 'Y-m-d H:i:s', $gmt ? $comment->comment_date_gmt : $comment->comment_date, $zone );
-		return false === $moment ? $value : Jalali::format( $format, $moment, $zone, $this->persian_digits() );
+		return false === $moment ? $value : $this->display( Jalali::format( $format, $moment, $zone, $this->persian_digits() ), $moment, $format, 'comment' );
+	}
+
+	/**
+	 * Final display text of a converted date: filter
+	 * `optikit_jalali_display_date` (used by Dual Dates to add the Gregorian
+	 * date). Only called for display formats, never machine formats.
+	 *
+	 * @param string            $text   Jalali text (plain text, not escaped).
+	 * @param DateTimeImmutable $moment The moment.
+	 * @param string            $format PHP date format used.
+	 * @param string            $kind   date | modified | comment.
+	 * @return string
+	 */
+	private function display( string $text, DateTimeImmutable $moment, string $format, string $kind ): string {
+		/**
+		 * Filters a Jalali date shown by Jalali Dates (plain text; escaped by the caller where needed).
+		 *
+		 * @param string            $text           Jalali date text.
+		 * @param DateTimeImmutable $moment         The moment (its timezone is the one shown).
+		 * @param string            $format         PHP date format.
+		 * @param string            $kind           date | modified | comment.
+		 * @param bool              $persian_digits Whether Persian digits are used.
+		 */
+		return (string) apply_filters( 'optikit_jalali_display_date', $text, $moment, $format, $kind, $this->persian_digits() );
 	}
 
 	/**

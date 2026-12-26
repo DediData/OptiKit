@@ -81,6 +81,7 @@ Rule of thumb: **store and exchange Gregorian dates, show Jalali dates.** Never 
 | Class | Use |
 |---|---|
 | `Optikit\I18n\Jalali` | `from_gregorian()`, `to_gregorian()`, `is_valid()`, `is_leap()`, `month_days()`, `format()`, `moment()`, `to_datetime()`, `month_range( $jy, $jm, $tz )` (start inclusive, end exclusive), `month_name( 1–12 )`, `weekday_name( 0 = Saturday … 6 = Friday )`. Methods throw `InvalidArgumentException` for invalid input (the functions in §1 return `null` instead). |
+| `Optikit\I18n\Jalali_Urls` | `month( $jy, $jm )`, `day( $jy, $jm, $jd )`, `year( $jy )`: links to Jalali archives (pretty `/1405/10/` addresses when Jalali Archive Addresses is on; otherwise the `?optikit_jmonth=` listing for months and the core day archive for days; `''` for a year). |
 | `Optikit\I18n\Digits` | `to_persian()`, `to_latin()`, `to_persian_number()` (also ٫ and ٬ separators in numbers like `1,234.5`), `to_persian_letters()` (Arabic ي ك → Persian ی ک), `to_arabic_letters()`, `html( $html, $callback )` (applies a converter to the **text nodes only**: tags, attributes, URLs and the content of `script`, `style`, `code`, `pre`, `kbd`, `samp`, `var`, `textarea`, `svg`, `math`, `template`, `noscript`, `iframe`, `object`, `select` stay as they are). |
 
 ```php
@@ -98,7 +99,23 @@ The algorithm is exact (Jalali years -61 to 3177, with the 33-year cycle breaks)
 |---|---|---|
 | `optikit_jalali_month_names` | `array $names` (12 strings, Farvardin first) | Other month names, e.g. Afghan (Hamal, Sawr …) or Kurdish names. |
 | `optikit_jalali_machine_formats` | `array $formats` | Date formats the **Jalali Dates** module never converts (machine output). Add a format your theme prints into an attribute. |
-| `optikit_display_conversions` | `bool $run` | Turn the display conversions of **Persian Digits** and **Persian Letters** off for a request (e.g. a print view or an API you serve from a template). |
+| `optikit_display_conversions` | `bool $run` | Turn the display conversions of **Persian Digits**, **Persian Letters** and the **Half-Space Fixer** off for a request (e.g. a print view or an API you serve from a template). |
+| `optikit_jalali_display_date` | `string $text, DateTimeImmutable $moment, string $format, string $kind (date\|modified\|comment), bool $persian_digits` | Change a date shown by **Jalali Dates** (plain text). **Dual Dates** uses it to add the Gregorian date. Machine formats never reach it. |
+| `optikit_jalali_archive_url` | `string $url, int $jy, int $jm (0 = year), int $jd (0 = month/year)` | Links to Jalali archives (`Jalali_Urls`); **Jalali Archive Addresses** returns `/1405/10/`-style addresses. |
+
+### Shortcode `[optikit_jalali_date]` (module Persian Date)
+
+| Attribute | Values | Default |
+|---|---|---|
+| `date` | `now`, `post`, `modified`, `YYYY-MM-DD`, `YYYY-MM-DD HH:MM` (Gregorian, site timezone; impossible dates print nothing) | `now` |
+| `pattern` | ICU letters `y yy M MM MMMM d dd EEEE H HH h hh mm ss a`, spaces and `/ - . , :` | module setting (`d MMMM y`) |
+| `digits` | `persian`, `latin` | module setting |
+
+Output: `<time class="optikit-jalali-date" datetime="2026-12-25T08:00:00+03:30">۴ دی ۱۴۰۵</time>`.
+
+### Jalali archive addresses (module Jalali Archive Addresses)
+
+`/1405/` (year), `/1405/10/` (month), `/1405/10/04/` (day), each with `/page/N/`; with a prefix `archive`: `/archive/1405/10/`. Query variables `optikit_jy`, `optikit_jm`, `optikit_jd` (plain permalinks: `?optikit_jy=1405&optikit_jm=10`). The main query is a normal date archive (`is_date()`, `is_month()` …) restricted with `date_query` on `post_date`.
 
 ```php
 // Keep Gregorian dates in a custom JSON-LD block printed with get_the_date( 'Y-m-d' ).
@@ -125,7 +142,13 @@ add_filter(
 |---|---|---|
 | Jalali Dates | `get_the_date`, `get_the_time`, `get_the_modified_date/time`, `get_comment_date/time` (display formats only), the Post Date block (WordPress 6.9+ renders it with `wp_date()`), date-archive titles and document titles, the admin bar date | `wp_date()`, `date_i18n()`, `mysql2date()`, machine formats, `datetime` attributes, feeds, REST, sitemaps, WP-CLI, cron, saved dates |
 | Jalali Month Filters | the month dropdown of post and media lists and the media grid (query var `optikit_jmonth=YYYYMM`) | other list filters |
-| Jalali Archives | adds a block (`optikit/jalali-archives`) and a classic widget linking to `/?optikit_jmonth=YYYYMM` (marked `noindex`) | core archives and their URLs |
+| Jalali Archives | adds a block (`optikit/jalali-archives`) and a classic widget linking to `/?optikit_jmonth=YYYYMM` (marked `noindex`) or to `/1405/10/` | core archives and their URLs |
+| Persian Date | adds the `[optikit_jalali_date]` shortcode | anything else |
+| Dual Dates | adds the Gregorian date to the dates Jalali Dates shows | machine formats, `datetime` attributes, saved dates |
+| Jalali Archive Addresses | adds rewrite rules for `/1405/`, `/1405/10/`, `/1405/10/04/`, archive titles, canonicals of those pages | Gregorian archives (`/2026/12/`), posts, saved dates |
+| Jalali Calendar Widget | adds a block (`optikit/jalali-calendar`) and a classic widget | core calendar |
+| Persian Digits in Formatted Numbers | `number_format_i18n()` on front-end page views (admin only as an opt-in) | REST, JSON, AJAX, feeds, cron, WP-CLI |
+| Half-Space Fixer | text nodes of content, titles, excerpts (optionally comments, terms) on the front end | attributes, URLs, code, saved content, REST, feeds |
 | Persian Digits / Persian Letters | text nodes of content, titles, excerpts, comments, terms, comment counts, the document title (front end only) | attributes, URLs, code, input values, the admin, REST, feeds, saved content |
 | Latin Digits in Forms | user names at login/registration, search terms, WooCommerce checkout phone/postcode | passwords, `$_POST` |
 | Jalali Date Picker | adds Jalali fields next to the publish date (block editor, classic editor, Quick Edit) that write core's own Gregorian fields | how WordPress saves the date |

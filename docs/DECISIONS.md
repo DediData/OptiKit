@@ -32,3 +32,6 @@ Index of Architecture Decision Records. Full records live in `docs/adr/` (format
 | [0026](adr/0026-font-sourcing-storage-licensing.md) | Fonts are bundled in the plugin (OFL only, with license files) | Accepted | 2026-12-27 |
 | [0027](adr/0027-applying-fonts-safely.md) | Applying fonts per script and area without breaking icons or code | Accepted | 2026-12-27 |
 | [0028](adr/0028-category-order-by-importance.md) | Category order by importance and usage (Language & Localization last) | Accepted | 2026-12-27 |
+| [0029](adr/0029-former-pro-modules-in-the-free-core.md) | Former Pro Persian modules move to the free core (same ids keep settings) | Accepted | 2026-12-27 |
+| [0030](adr/0030-jalali-archive-addresses-and-calendar.md) | Jalali archive addresses (rewrite rules + date_query) and the Jalali calendar | Accepted | 2026-12-27 |
+| [0031](adr/0031-display-only-number-format-and-zwnj.md) | Persian digits in formatted numbers and half-space fixes are display-only | Accepted | 2026-12-27 |

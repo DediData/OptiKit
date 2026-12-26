@@ -4,7 +4,7 @@ Tags: performance, optimization, persian, jalali, fonts
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.7.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -44,6 +44,12 @@ Language & Localization (Persian; shown only on Persian sites or for Persian adm
 * **Persian Digits**: Persian digits in content, titles, excerpts, comments, categories and tags, without touching links, code or your saved content.
 * **Latin Digits in Forms**: numbers typed with a Persian keyboard work in logins, searches and WooCommerce checkout phone numbers and postcodes.
 * **Persian Letters**: Arabic ي and ك shown as Persian ی and ک, and searches find both spellings.
+* **Persian Date (Jalali) Shortcode**: `[optikit_jalali_date]` shows today, the post date or any date in the Jalali calendar, anywhere shortcodes work.
+* **Dual Dates**: the Gregorian date next to the Jalali date, for example "۴ دی ۱۴۰۵ (۲۵ دسامبر ۲۰۲۶)".
+* **Jalali Archive Addresses**: real Jalali archive pages such as /1405/10/ (month), /1405/ (year) and /1405/10/04/ (day), with Jalali titles.
+* **Jalali Calendar Widget**: a Jalali month calendar block and widget linking the days that have posts.
+* **Persian Digits in Formatted Numbers**: Persian digits in counts and other numbers WordPress and plugins format, on your site's pages.
+* **Persian Half-Space Fixer**: shows common words with a half-space (می‌شود, کتاب‌ها, بزرگ‌تر) without changing your saved content.
 
 Fonts & Appearance:
 
@@ -135,6 +141,10 @@ Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
 
+= 1.7.0 =
+* Persian Date (Jalali) is now free: the [optikit_jalali_date] shortcode is part of OptiKit. OptiKit Pro users keep their settings.
+* New free Persian modules: Dual Dates, Jalali Archive Addresses (/1405/10/), Jalali Calendar Widget, Persian Digits in Formatted Numbers, Persian Half-Space Fixer.
+
 = 1.6.1 =
 * The OptiKit screen now uses the full width of the admin area, with more module columns on wide screens.
 * Module categories are ordered by importance: Performance, Security, Cleanup, Editor, Fonts & Appearance, WooCommerce, Developer, and Language & Localization last.
@@ -198,6 +208,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.7.0 =
+Persian Date (Jalali) is free now and five new Persian modules arrived. If you use OptiKit Pro, update it to 1.2.0; your Persian Date settings are kept.
 
 = 1.6.0 =
 New font modules for the admin, the editors and your site, per script (Latin, Arabic script, Hebrew). Nothing changes until you turn one on.

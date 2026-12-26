@@ -15,51 +15,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'persian-date'               => array(
-		'category'  => 'localization',
-		// Language module (ADR-0021): only shown when Persian is active on the site.
-		'languages' => array( 'fa' ),
-		'subgroup'  => 'dates',
-		'labels'    => static function (): array {
-			return array(
-				'name'        => __( 'Persian Date (Jalali)', 'optikit' ),
-				'description' => __( 'Shows dates in the Persian (Jalali / Solar Hijri) calendar with a shortcode, with Persian or Latin digits.', 'optikit' ),
-			);
-		},
-	),
-	'jalali-dual-date'           => array(
-		'category'  => 'localization',
-		'languages' => array( 'fa' ),
-		'subgroup'  => 'dates',
-		'labels'    => static function (): array {
-			return array(
-				'name'        => __( 'Dual Dates (Jalali + Gregorian)', 'optikit' ),
-				'description' => __( 'Shows the Jalali date together with the Gregorian date, for example "۴ دی ۱۴۰۵ (25 December 2026)", with your choice of order and separator.', 'optikit' ),
-			);
-		},
-	),
-	'jalali-url-archives'        => array(
-		'category'  => 'localization',
-		'languages' => array( 'fa' ),
-		'subgroup'  => 'dates',
-		'labels'    => static function (): array {
-			return array(
-				'name'        => __( 'Jalali Archive Addresses', 'optikit' ),
-				'description' => __( 'Pretty Jalali archive addresses such as /1405/10/ for years, months and days, with correct titles and canonical links.', 'optikit' ),
-			);
-		},
-	),
-	'jalali-calendar-widget'     => array(
-		'category'  => 'localization',
-		'languages' => array( 'fa' ),
-		'subgroup'  => 'dates',
-		'labels'    => static function (): array {
-			return array(
-				'name'        => __( 'Jalali Calendar Widget', 'optikit' ),
-				'description' => __( 'A Jalali month calendar block and widget that links the days that have posts.', 'optikit' ),
-			);
-		},
-	),
 	'jalali-regional-months'     => array(
 		'category'  => 'localization',
 		'languages' => array( 'prs', 'fa_AF', 'ckb', 'ps' ),
@@ -79,28 +34,6 @@ return array(
 			return array(
 				'name'        => __( 'Iran Official Holidays', 'optikit' ),
 				'description' => __( 'Marks the official holidays of Iran in the Jalali calendar widget and the date pickers, with a list for developers.', 'optikit' ),
-			);
-		},
-	),
-	'persian-number-format'      => array(
-		'category'  => 'localization',
-		'languages' => array( 'fa' ),
-		'subgroup'  => 'digits',
-		'labels'    => static function (): array {
-			return array(
-				'name'        => __( 'Persian Digits in Formatted Numbers', 'optikit' ),
-				'description' => __( 'Persian digits and separators in numbers that WordPress and plugins format with number_format_i18n(), such as counts and prices.', 'optikit' ),
-			);
-		},
-	),
-	'persian-zwnj-fixer'         => array(
-		'category'  => 'localization',
-		'languages' => array( 'fa' ),
-		'subgroup'  => 'letters',
-		'labels'    => static function (): array {
-			return array(
-				'name'        => __( 'Persian Half-Space (ZWNJ) Fixer', 'optikit' ),
-				'description' => __( 'Fixes half-spaces in Persian text (می‌شود, کتاب‌ها) when you save, with a preview of every change.', 'optikit' ),
 			);
 		},
 	),

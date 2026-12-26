@@ -120,26 +120,47 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Fluid full-width admin screen, responsive card grids, readable text measure | R72 | Done |
 | Category order: Performance, Security, Cleanup, Editor, Fonts & Appearance, WooCommerce, Developer, Language & Localization last | R73 | Done (ADR-0028) |
 
+## 1.7.0: former Pro Persian modules in the free core (feat/free-persian-modules-1-7-0)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Persian Date (Jalali) shortcode moved from Pro (same id and settings), core Jalali engine | R74 | Done (ADR-0029) |
+| Dual Dates (Jalali + Gregorian) | R75 | Done |
+| Jalali Archive Addresses (/1405/10/) | R76 | Done (ADR-0030) |
+| Jalali Calendar Widget (block + widget) | R77 | Done (ADR-0030) |
+| Persian Digits in Formatted Numbers | R78 | Done (ADR-0031) |
+| Persian Half-Space (ZWNJ) Fixer | R79 | Done (ADR-0031) |
+| OptiKit Pro 1.2.0 without persian-date (minimum core 1.7.0) | R74 | Done |
+
+## 1.8.0: free WooCommerce modules (planned)
+
+| Item | Requirement | Status |
+|---|---|---|
+| WooCommerce Persian Prices and E-mails | R80 | Planned |
+| WooCommerce Jalali Date Pickers | R80 | Planned |
+| Iran Mobile and Postcode Validation | R80 | Planned |
+| Iran Provinces and Cities | R80 | Planned |
+
 ## Pro (OptiKit Pro add-on, planned; locked cards in the core catalogue)
 
 | Item | Requirement | Status |
 |---|---|---|
 | Regional Jalali month names (Dari, Kurdish, Pashto) | R69 | Planned |
-| Dual date (Jalali + Gregorian) | R69 | Planned |
-| Jalali URL archives (`/1405/10/`) | R69 | Planned |
-| Jalali calendar widget | R69 | Planned |
-| Persian digits in `number_format_i18n` | R69 | Planned |
-| WooCommerce Persian prices and e-mails | R69 | Planned |
-| WooCommerce Jalali date pickers (display/input layer only, round-trip tested) | R69 | Planned |
-| Iran mobile and postcode validation | R69 | Planned |
-| Iran provinces and cities | R69 | Planned |
+| Dual date (Jalali + Gregorian) | R69 | Moved to the free core (R75, 1.7.0) |
+| Jalali URL archives (`/1405/10/`) | R69 | Moved to the free core (R76, 1.7.0) |
+| Jalali calendar widget | R69 | Moved to the free core (R77, 1.7.0) |
+| Persian digits in `number_format_i18n` | R69 | Moved to the free core (R78, 1.7.0) |
+| WooCommerce Persian prices and e-mails | R69 | Moving to the free core (R80, 1.8.0) |
+| WooCommerce Jalali date pickers (display/input layer only, round-trip tested) | R69 | Moving to the free core (R80, 1.8.0) |
+| Iran mobile and postcode validation | R69 | Moving to the free core (R80, 1.8.0) |
+| Iran provinces and cities | R69 | Moving to the free core (R80, 1.8.0) |
 | Easy Digital Downloads Toman | R69 | Planned |
 | Rank Math schema IRT → IRR | R69 | Planned |
 | Jalali date fields for ACF, Elementor Forms, JetEngine, Dokan | R69 | Planned |
-| Persian half-space (ZWNJ) fixer | R69 | Planned |
+| Persian half-space (ZWNJ) fixer | R69 | Moved to the free core (R79, 1.7.0; display-only) |
 | Iran official holidays calendar | R69 | Planned |
 | Normalize-on-save tool with preview | R69 | Planned |
-| Persian Date reuses the core's Jalali engine | R59 | Planned (note) |
+| Persian Date reuses the core's Jalali engine | R59 | Done: Persian Date moved to the free core on the engine (R74, 1.7.0) |
 
 ## Next (proposed, not yet requested)
 

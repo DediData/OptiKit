@@ -23,7 +23,15 @@ final class Registry {
 	 *             modules/manifest.php (tools/build-manifest.php, ADR-0020).
 	 *             Kept for code that read it; build-manifest.php checks it matches.
 	 */
-	const CORE_MODULES = array( 'clean-head', 'disable-embeds', 'disable-emojis', 'disable-self-pingbacks', 'disable-xmlrpc', 'fonts', 'fonts-arabic', 'fonts-hebrew', 'heartbeat-control', 'hide-wp-version', 'jalali-admin-filters', 'jalali-archives', 'jalali-date-picker', 'jalali-dates', 'persian-digit-input', 'persian-digits', 'persian-letters', 'remove-jquery-migrate', 'rtl-editor-text' );
+	const CORE_MODULES = array( 'clean-head', 'disable-embeds', 'disable-emojis', 'disable-self-pingbacks', 'disable-xmlrpc', 'fonts', 'fonts-arabic', 'fonts-hebrew', 'heartbeat-control', 'hide-wp-version', 'jalali-admin-filters', 'jalali-archives', 'jalali-calendar-widget', 'jalali-date-picker', 'jalali-dates', 'jalali-dual-date', 'jalali-url-archives', 'persian-date', 'persian-digit-input', 'persian-digits', 'persian-letters', 'persian-number-format', 'persian-zwnj-fixer', 'remove-jquery-migrate', 'rtl-editor-text' );
+
+	/**
+	 * Modules that were (or were announced as) OptiKit Pro modules and are free
+	 * since 1.7.0 / 1.8.0 (ADR-0029). An add-on that still registers one of
+	 * these ids is ignored without a developer notice; the free module, with the
+	 * same id and settings, is used.
+	 */
+	const FORMER_PRO_MODULES = array( 'persian-date', 'jalali-dual-date', 'jalali-url-archives', 'jalali-calendar-widget', 'persian-number-format', 'persian-zwnj-fixer', 'woocommerce-persian-prices', 'woocommerce-jalali-pickers', 'iran-checkout-validation', 'iran-provinces-cities' );
 
 	/**
 	 * Request contexts a module may declare (ADR-0020).
@@ -539,6 +547,10 @@ final class Registry {
 		$id = isset( $meta['id'] ) && is_string( $meta['id'] ) ? $meta['id'] : '';
 		if ( 1 !== preg_match( '/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $id ) || strlen( $id ) > 64 ) {
 			return $this->invalid( $id, 'id must be lowercase letters, digits and dashes' );
+		}
+		if ( ! $is_core && in_array( $id, self::FORMER_PRO_MODULES, true ) && in_array( $id, $this->core_ids(), true ) ) {
+			// An older OptiKit Pro still registers a module that is free now (ADR-0029): the free one is used, silently.
+			return null;
 		}
 		if ( isset( $this->modules[ $id ] ) ) {
 			return $this->invalid( $id, 'id is already registered' );

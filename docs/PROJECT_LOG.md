@@ -4,6 +4,7 @@ Chronological project-level events (newest first).
 
 ## 2026-12-27
 
+- Version 1.7.0: owner made the Persian Pro modules free (ADR-0029). Persian Date moved from OptiKit Pro (same id, settings kept); new free modules Dual Dates, Jalali Archive Addresses (ADR-0030), Jalali Calendar Widget, Persian Digits in Formatted Numbers and Half-Space Fixer (ADR-0031). OptiKit Pro 1.2.0 has no modules for now. WooCommerce modules follow in 1.8.0.
 - Version 1.6.1: full-width admin screen (R72) and category order by importance with Language & Localization last (R73, ADR-0028).
 - Version 1.6.0: font manager (Fonts, Arabic-Script Fonts, Hebrew Fonts), twelve OFL fonts bundled with their licenses and served from the site (bundling chosen over download: Plugin Check flags CDN URLs). ADR-0026, ADR-0027 accepted.
 - Version 1.5.0: Persian toolkit (7 free Persian modules and the LTR text tab for RTL languages), Jalali engine and public developer API (`docs/DEVELOPER_API.md`), 15 Pro catalogue cards. ADR-0023…0025 accepted.

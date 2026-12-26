@@ -8,7 +8,9 @@
 namespace Optikit\Modules;
 
 use Optikit\Core\Module;
+use Optikit\I18n\Jalali_Listing;
 use Optikit\I18n\Jalali_Months;
+use Optikit\I18n\Jalali_Urls;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -17,9 +19,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Jalali monthly archives (ADR-0024): a dynamic block and a classic widget
  * that list Jalali months with posts (one grouped, cached query), linking to
- * the blog with `?optikit_jmonth=YYYYMM`, which this module turns into a
- * date range on the main query. Those listings are `noindex` (the posts keep
- * their normal archives); pretty Jalali URLs are an OptiKit Pro feature.
+ * the blog with `?optikit_jmonth=YYYYMM` (Jalali_Listing turns it into a date
+ * range on the main query; `noindex`), or to pretty addresses such as
+ * /1405/10/ when Jalali Archive Addresses is on (Jalali_Urls, ADR-0030).
  */
 final class Jalali_Archives extends Module {
 
@@ -31,12 +33,7 @@ final class Jalali_Archives extends Module {
 	public function boot(): void {
 		add_action( 'init', array( $this, 'register_block' ) );
 		add_action( 'widgets_init', array( $this, 'register_widget' ) );
-		if ( ! is_admin() ) {
-			add_filter( 'query_vars', array( $this, 'query_vars' ) );
-			add_action( 'pre_get_posts', array( $this, 'filter_listing' ) );
-			add_filter( 'document_title_parts', array( $this, 'document_title' ) );
-			add_filter( 'wp_robots', array( $this, 'robots' ) );
-		}
+		Jalali_Listing::register();
 	}
 
 	/**
@@ -103,10 +100,9 @@ final class Jalali_Archives extends Module {
 		if ( array() === $months ) {
 			return '';
 		}
-		$base = get_option( 'page_for_posts' ) ? (string) get_permalink( (int) get_option( 'page_for_posts' ) ) : home_url( '/' );
 		$html = '<ul class="optikit-jalali-archives">';
 		foreach ( $months as $month ) {
-			$url   = add_query_arg( Jalali_Months::QUERY_VAR, (string) ( $month['year'] * 100 + $month['month'] ), $base );
+			$url   = Jalali_Urls::month( $month['year'], $month['month'] );
 			$html .= '<li><a href="' . esc_url( $url ) . '">' . esc_html( Jalali_Months::label( $month['year'], $month['month'] ) ) . '</a>';
 			if ( $show_count ) {
 				$html .= ' (' . esc_html( \Optikit\I18n\Digits::to_persian( (string) $month['count'] ) ) . ')';
@@ -114,63 +110,5 @@ final class Jalali_Archives extends Module {
 			$html .= '</li>';
 		}
 		return $html . '</ul>';
-	}
-
-	/**
-	 * Makes the Jalali month a public query variable.
-	 *
-	 * @param mixed $vars Query variables.
-	 * @return mixed
-	 */
-	public function query_vars( $vars ) {
-		if ( is_array( $vars ) ) {
-			$vars[] = Jalali_Months::QUERY_VAR;
-		}
-		return $vars;
-	}
-
-	/**
-	 * Posts of the requested Jalali month on the main query.
-	 *
-	 * @param mixed $query Query.
-	 * @return void
-	 */
-	public function filter_listing( $query ): void {
-		if ( ! $query instanceof \WP_Query || ! $query->is_main_query() ) {
-			return;
-		}
-		$month = Jalali_Months::parse( $query->get( Jalali_Months::QUERY_VAR ) );
-		if ( null === $month ) {
-			return;
-		}
-		$query->set( 'date_query', Jalali_Months::date_query( $month[0], $month[1] ) );
-	}
-
-	/**
-	 * Browser tab title of a Jalali month listing.
-	 *
-	 * @param mixed $parts Title parts.
-	 * @return mixed
-	 */
-	public function document_title( $parts ) {
-		$month = Jalali_Months::parse( get_query_var( Jalali_Months::QUERY_VAR ) );
-		if ( is_array( $parts ) && null !== $month ) {
-			$parts['title'] = Jalali_Months::label( $month[0], $month[1] );
-		}
-		return $parts;
-	}
-
-	/**
-	 * Jalali month listings are not indexed (their posts have normal archives).
-	 *
-	 * @param mixed $robots Robots directives.
-	 * @return mixed
-	 */
-	public function robots( $robots ) {
-		if ( is_array( $robots ) && null !== Jalali_Months::parse( get_query_var( Jalali_Months::QUERY_VAR ) ) ) {
-			$robots['noindex'] = true;
-			$robots['follow']  = true;
-		}
-		return $robots;
 	}
 }

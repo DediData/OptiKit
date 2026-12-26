@@ -42,7 +42,7 @@ Also maintained: `docs/REQUIREMENTS.md` (owner requests and their status), `docs
 | `src/Core/Registry.php` | Module metadata discovery (manifest), validation, contexts, lazy loading, fail-safe boot. |
 | `src/Core/Fields.php`, `src/Core/Dependencies.php` | Settings field types, sanitizing, `show_if`, `validate` (ADR-0018); `requires`/`conflicts` (ADR-0019). |
 | `src/Core/Settings.php` | The single option `optikit_settings` and schema-based sanitizing. |
-| `src/I18n/` | Jalali engine (`Jalali`), digits/letters and the HTML text-node walker (`Digits`), the shared display-hook whitelist (`Display`), Jalali month lists/queries (`Jalali_Months`) (ADR-0023, ADR-0024). |
+| `src/I18n/` | Jalali engine (`Jalali`), digits/letters and the HTML text-node walker (`Digits`), the shared display-hook whitelist (`Display`), Jalali month lists/queries (`Jalali_Months`), links to Jalali archives (`Jalali_Urls`) and the `?optikit_jmonth=` listing (`Jalali_Listing`) (ADR-0023, ADR-0024, ADR-0030). |
 | `src/Fonts/` | Font manager: generated `Catalogue` (bundled OFL files + SHA-256), `Files` (paths/URLs of `assets/fonts/`), `Manager` (CSS per area), `Font_Module` base (ADR-0026, ADR-0027; docs/FONTS.md). `tools/build-font-catalogue.php` regenerates `assets/fonts/` and the catalogue. |
 | `src/functions.php` | Global developer functions `optikit_*` (docs/DEVELOPER_API.md). |
 | `src/Admin/Dashboard.php` | Top-level "OptiKit" admin screen shell (header, version badge, real tab links, empty panels), Plugins-screen "Settings" link. |

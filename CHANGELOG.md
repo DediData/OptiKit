@@ -4,6 +4,17 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-26
+
+### Added
+- Persian Date (Jalali) shortcode `[optikit_jalali_date]` is now a free module, built on the core Jalali engine; the id `persian-date` and its settings are kept, so OptiKit Pro users keep their settings; an older OptiKit Pro that still registers it is ignored silently (`Registry::FORMER_PRO_MODULES`) (R74, ADR-0029).
+- Free modules (language fa): Dual Dates (R75), Jalali Archive Addresses `/1405/10/` (R76, ADR-0030), Jalali Calendar Widget block and widget (R77, ADR-0030), Persian Digits in Formatted Numbers (R78, ADR-0031), Persian Half-Space (ZWNJ) Fixer (R79, ADR-0031).
+- `Optikit\I18n\Jalali_Urls`, `Optikit\I18n\Jalali_Listing`; filters `optikit_jalali_display_date` and `optikit_jalali_archive_url`.
+
+### Changed
+- Jalali Archives links go through `Jalali_Urls` (pretty addresses when Jalali Archive Addresses is on); its `?optikit_jmonth=` listing code moved to `Jalali_Listing` (shared with the calendar).
+- Pro catalogue: the six moved modules no longer show as locked cards.
+
 ## [1.6.1] - 2026-12-26
 
 ### Changed

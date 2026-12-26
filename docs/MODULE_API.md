@@ -104,7 +104,7 @@ Optional `https://` URL of the module's documentation (for developers or users).
 
 ### 2.4 Shared code for language modules
 
-Use the core classes instead of your own copies: `Optikit\I18n\Jalali`, `Optikit\I18n\Digits`, `Optikit\I18n\Display` (one whitelist of display hooks for text conversions; `Display::add( $id, $areas, $convert )`), `Optikit\I18n\Jalali_Months`. Follow ADR-0024: convert only in the display layer, never stored data, REST, feeds or attributes. Public API for theme/plugin developers: `docs/DEVELOPER_API.md`.
+Use the core classes instead of your own copies: `Optikit\I18n\Jalali`, `Optikit\I18n\Digits`, `Optikit\I18n\Display` (one whitelist of display hooks for text conversions; `Display::add( $id, $areas, $convert )`), `Optikit\I18n\Jalali_Months`, `Optikit\I18n\Jalali_Urls` (links to Jalali archives), `Optikit\I18n\Jalali_Listing` (`?optikit_jmonth=` listing, `register()` once). Follow ADR-0024: convert only in the display layer, never stored data, REST, feeds or attributes. Public API for theme/plugin developers: `docs/DEVELOPER_API.md`.
 
 ## 3. Settings schema
 

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["calendar.css"],
+  "sourcesContent": ["/**\n * Jalali Calendar block and widget. Uses the core calendar class names\n * (wp-calendar-table, wp-calendar-nav) so themes that style the core\n * calendar style this one too; only a light default is added here.\n * Logical properties only (RTL and LTR).\n *\n * @package Optikit\n */\n\n.optikit-jalali-calendar table {\n\twidth: 100%;\n\tborder-collapse: collapse;\n\ttable-layout: fixed;\n}\n\n.optikit-jalali-calendar caption {\n\tmargin-block-end: 0.5em;\n\tfont-weight: 600;\n\ttext-align: center;\n}\n\n.optikit-jalali-calendar th,\n.optikit-jalali-calendar td {\n\tpadding: 0.25em 0;\n\ttext-align: center;\n}\n\n.optikit-jalali-calendar abbr[title] {\n\tborder: 0;\n\ttext-decoration: none;\n}\n\n.optikit-jalali-calendar a {\n\tfont-weight: 600;\n}\n\n.optikit-jalali-calendar .is-today {\n\toutline: 1px solid currentColor;\n\toutline-offset: -2px;\n\tborder-radius: 4px;\n}\n\n.optikit-jalali-calendar .wp-calendar-nav {\n\tdisplay: flex;\n\tjustify-content: space-between;\n\tgap: 1em;\n\tmargin-block-start: 0.5em;\n}\n"],
+  "mappings": "AASA,CAAC,wBAAwB,MACxB,MAAO,KACP,gBAAiB,SACjB,aAAc,KACf,CAEA,CANC,wBAMwB,QACxB,iBAAkB,KAClB,YAAa,IACb,WAAY,MACb,CAEA,CAZC,wBAYwB,GACzB,CAbC,wBAawB,GAtBzB,QAuBU,MAAO,EAChB,WAAY,MACb,CAEA,CAlBC,wBAkBwB,IAAI,CAAC,OAC7B,OAAQ,EACR,gBAAiB,IAClB,CAEA,CAvBC,wBAuBwB,EACxB,YAAa,GACd,CAEA,CA3BC,wBA2BwB,CAAC,SACzB,QAAS,IAAI,MAAM,aACnB,eAAgB,KAtCjB,cAuCgB,GAChB,CAEA,CAjCC,wBAiCwB,CAAC,gBACzB,QAAS,KACT,gBAAiB,cACjB,IAAK,IACL,mBAAoB,IACrB",
+  "names": []
+}

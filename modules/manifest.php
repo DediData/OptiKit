@@ -95,6 +95,13 @@ return array(
 			'subgroup'  => 'dates',
 			'languages' => array( 'fa' ),
 		),
+		'jalali-calendar-widget' => array(
+			'meta'      => 'jalali-calendar-widget/module.php',
+			'version'   => '',
+			'category'  => 'localization',
+			'subgroup'  => 'dates',
+			'languages' => array( 'fa' ),
+		),
 		'jalali-date-picker'     => array(
 			'meta'      => 'jalali-date-picker/module.php',
 			'version'   => '',
@@ -104,6 +111,27 @@ return array(
 		),
 		'jalali-dates'           => array(
 			'meta'      => 'jalali-dates/module.php',
+			'version'   => '',
+			'category'  => 'localization',
+			'subgroup'  => 'dates',
+			'languages' => array( 'fa' ),
+		),
+		'jalali-dual-date'       => array(
+			'meta'      => 'jalali-dual-date/module.php',
+			'version'   => '',
+			'category'  => 'localization',
+			'subgroup'  => 'dates',
+			'languages' => array( 'fa' ),
+		),
+		'jalali-url-archives'    => array(
+			'meta'      => 'jalali-url-archives/module.php',
+			'version'   => '',
+			'category'  => 'localization',
+			'subgroup'  => 'dates',
+			'languages' => array( 'fa' ),
+		),
+		'persian-date'           => array(
+			'meta'      => 'persian-date/module.php',
 			'version'   => '',
 			'category'  => 'localization',
 			'subgroup'  => 'dates',
@@ -125,6 +153,20 @@ return array(
 		),
 		'persian-letters'        => array(
 			'meta'      => 'persian-letters/module.php',
+			'version'   => '',
+			'category'  => 'localization',
+			'subgroup'  => 'letters',
+			'languages' => array( 'fa' ),
+		),
+		'persian-number-format'  => array(
+			'meta'      => 'persian-number-format/module.php',
+			'version'   => '',
+			'category'  => 'localization',
+			'subgroup'  => 'digits',
+			'languages' => array( 'fa' ),
+		),
+		'persian-zwnj-fixer'     => array(
+			'meta'      => 'persian-zwnj-fixer/module.php',
 			'version'   => '',
 			'category'  => 'localization',
 			'subgroup'  => 'letters',

@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T22:32:42+00:00\n"
-"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.6.1\n"
+"POT-Creation-Date: 2026-12-26T22:52:05+00:00\n"
+"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/optikit\n"
 "X-Domain: optikit\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -291,6 +291,7 @@ msgid "Jalali months that have posts, with links."
 msgstr ""
 
 #: modules/jalali-archives/class-jalali-archives-widget.php:66
+#: modules/jalali-calendar-widget/class-jalali-calendar-widget-widget.php:61
 msgid "Title:"
 msgstr ""
 
@@ -306,6 +307,53 @@ msgstr ""
 
 #: modules/jalali-archives/module.php:24
 msgid "Adds a \"Jalali Archives\" block and widget: a list of Jalali months that have posts (for example \"دی ۱۴۰۵ (۱۲)\"), each linking to the posts of that month."
+msgstr ""
+
+#: modules/jalali-calendar-widget/class-jalali-calendar-widget-widget.php:25
+#: modules/jalali-calendar-widget/assets/block.js:21
+#: modules/jalali-calendar-widget/assets/block.min.js:21
+msgid "Jalali Calendar"
+msgstr ""
+
+#: modules/jalali-calendar-widget/class-jalali-calendar-widget-widget.php:27
+#: modules/jalali-calendar-widget/assets/block.js:22
+#: modules/jalali-calendar-widget/assets/block.min.js:22
+msgid "A Jalali month calendar that links the days with posts."
+msgstr ""
+
+#: modules/jalali-calendar-widget/class-jalali-calendar-widget.php:229
+msgid "Previous and next months"
+msgstr ""
+
+#: modules/jalali-calendar-widget/module.php:30
+msgid "Jalali Calendar Widget"
+msgstr ""
+
+#: modules/jalali-calendar-widget/module.php:31
+msgid "Adds a \"Jalali Calendar\" block and widget: a Jalali month calendar (weeks start on Saturday) that links the days that have posts, with links to the previous and next months that have posts (pretty addresses when Jalali Archive Addresses is on)."
+msgstr ""
+
+#: modules/jalali-calendar-widget/module.php:33
+#: modules/jalali-date-picker/module.php:45
+#: modules/persian-date/module.php:48
+#: src/Admin/Tabs/Tab.php:280
+msgid "Digits"
+msgstr ""
+
+#: modules/jalali-calendar-widget/module.php:37
+#: modules/jalali-date-picker/module.php:54
+#: modules/jalali-dates/module.php:53
+#: modules/jalali-url-archives/module.php:56
+#: modules/persian-date/module.php:53
+msgid "Persian (۱۴۰۵)"
+msgstr ""
+
+#: modules/jalali-calendar-widget/module.php:38
+#: modules/jalali-date-picker/module.php:55
+#: modules/jalali-dates/module.php:54
+#: modules/jalali-url-archives/module.php:57
+#: modules/persian-date/module.php:54
+msgid "Latin (1405)"
 msgstr ""
 
 #: modules/jalali-date-picker/class-jalali-date-picker.php:131
@@ -364,11 +412,6 @@ msgstr ""
 msgid "Show the Jalali picker in"
 msgstr ""
 
-#: modules/jalali-date-picker/module.php:45
-#: src/Admin/Tabs/Tab.php:280
-msgid "Digits"
-msgstr ""
-
 #: modules/jalali-date-picker/module.php:49
 msgid "Block editor (Summary panel)"
 msgstr ""
@@ -379,16 +422,6 @@ msgstr ""
 
 #: modules/jalali-date-picker/module.php:51
 msgid "Quick Edit in post and page lists"
-msgstr ""
-
-#: modules/jalali-date-picker/module.php:54
-#: modules/jalali-dates/module.php:53
-msgid "Persian (۱۴۰۵)"
-msgstr ""
-
-#: modules/jalali-date-picker/module.php:55
-#: modules/jalali-dates/module.php:54
-msgid "Latin (1405)"
 msgstr ""
 
 #: modules/jalali-date-picker/module.php:59
@@ -421,6 +454,138 @@ msgstr ""
 
 #: modules/jalali-dates/module.php:58
 msgid "Date archives cover Gregorian days, months and years, so their titles show the Gregorian period in Persian with its Jalali dates, for example \"دسامبر ۲۰۲۶ (۱۰ آذر – ۱۰ دی ۱۴۰۵)\"."
+msgstr ""
+
+#: modules/jalali-dual-date/module.php:42
+msgid "Use only the date letters d j D l N S w z F M m n Y y, spaces and , . / -"
+msgstr ""
+
+#: modules/jalali-dual-date/module.php:62
+msgid "Dual Dates (Jalali + Gregorian)"
+msgstr ""
+
+#: modules/jalali-dual-date/module.php:63
+msgid "Shows the Gregorian date next to the Jalali date wherever Jalali Dates shows one, for example \"۴ دی ۱۴۰۵ (۲۵ دسامبر ۲۰۲۶)\", with your choice of order and separator. Only what people see changes."
+msgstr ""
+
+#: modules/jalali-dual-date/module.php:65
+msgid "Order"
+msgstr ""
+
+#: modules/jalali-dual-date/module.php:66
+msgid "How the two dates are joined"
+msgstr ""
+
+#: modules/jalali-dual-date/module.php:67
+msgid "Format of the Gregorian date (PHP date letters)"
+msgstr ""
+
+#: modules/jalali-dual-date/module.php:68
+msgid "Gregorian month names"
+msgstr ""
+
+#: modules/jalali-dual-date/module.php:69
+msgid "Show both dates for"
+msgstr ""
+
+#: modules/jalali-dual-date/module.php:70
+msgid "Also on admin screens (post and comment lists)"
+msgstr ""
+
+#: modules/jalali-dual-date/module.php:74
+msgid "Jalali first: ۴ دی ۱۴۰۵ (۲۵ دسامبر ۲۰۲۶)"
+msgstr ""
+
+#: modules/jalali-dual-date/module.php:75
+msgid "Gregorian first: ۲۵ دسامبر ۲۰۲۶ (۴ دی ۱۴۰۵)"
+msgstr ""
+
+#: modules/jalali-dual-date/module.php:78
+msgid "Parentheses: A (B)"
+msgstr ""
+
+#: modules/jalali-dual-date/module.php:79
+msgid "Slash: A / B"
+msgstr ""
+
+#: modules/jalali-dual-date/module.php:80
+msgid "Dash: A – B"
+msgstr ""
+
+#: modules/jalali-dual-date/module.php:81
+msgid "Bar: A | B"
+msgstr ""
+
+#: modules/jalali-dual-date/module.php:84
+msgid "Persian (دسامبر)"
+msgstr ""
+
+#: modules/jalali-dual-date/module.php:85
+msgid "English (December)"
+msgstr ""
+
+#: modules/jalali-dual-date/module.php:88
+msgid "Publish dates"
+msgstr ""
+
+#: modules/jalali-dual-date/module.php:89
+msgid "Last modified dates"
+msgstr ""
+
+#: modules/jalali-dual-date/module.php:90
+msgid "Comment dates"
+msgstr ""
+
+#: modules/jalali-dual-date/module.php:94
+msgid "For example j F Y (25 December 2026) or Y/m/d (2026/12/25). Times are not repeated. The digits follow the Jalali Dates setting."
+msgstr ""
+
+#: modules/jalali-url-archives/module.php:29
+msgid "Use lowercase Latin letters, digits, dashes and slashes only, for example archive or date."
+msgstr ""
+
+#: modules/jalali-url-archives/module.php:44
+msgid "Jalali Archive Addresses"
+msgstr ""
+
+#: modules/jalali-url-archives/module.php:45
+msgid "Real Jalali archive pages with pretty addresses: /1405/ for a year, /1405/10/ for a month and /1405/10/04/ for a day, with Jalali titles. Each address shows exactly the posts of that Jalali period in your site's timezone. Needs pretty permalinks."
+msgstr ""
+
+#: modules/jalali-url-archives/module.php:47
+msgid "Address prefix (optional)"
+msgstr ""
+
+#: modules/jalali-url-archives/module.php:48
+msgid "Digits in archive titles"
+msgstr ""
+
+#: modules/jalali-url-archives/module.php:49
+msgid "Send the old Jalali month links (?optikit_jmonth=) to the new addresses"
+msgstr ""
+
+#: modules/jalali-url-archives/module.php:61
+msgid "Empty: /1405/10/. With \"archive\": /archive/1405/10/. Use a prefix if a page or category is named like a year. Gregorian date archives (/2026/12/) keep working."
+msgstr ""
+
+#: modules/persian-date/module.php:39
+msgid "Use only ICU date letters (y M d E H h m s a), spaces and / - . , :"
+msgstr ""
+
+#: modules/persian-date/module.php:45
+msgid "Persian Date (Jalali) Shortcode"
+msgstr ""
+
+#: modules/persian-date/module.php:46
+msgid "Adds the [optikit_jalali_date] shortcode that shows a date in the Persian (Jalali / Solar Hijri) calendar anywhere shortcodes work: today, the post date, the modified date or a given date."
+msgstr ""
+
+#: modules/persian-date/module.php:49
+msgid "Default format (ICU pattern, for example d MMMM y)"
+msgstr ""
+
+#: modules/persian-date/module.php:58
+msgid "y = year, M = month number, MM = two-digit month, MMMM = month name, d = day, dd = two-digit day, EEEE = weekday, HH:mm = time, a = before/after noon. Examples: [optikit_jalali_date], [optikit_jalali_date date=\"post\" pattern=\"EEEE d MMMM y\"], [optikit_jalali_date date=\"2026-12-25\" digits=\"latin\"]."
 msgstr ""
 
 #: modules/persian-digit-input/module.php:32
@@ -469,22 +634,27 @@ msgid "Use the Persian decimal (٫) and thousands (٬) separators"
 msgstr ""
 
 #: modules/persian-digits/module.php:45
+#: modules/persian-zwnj-fixer/module.php:47
 msgid "Post and page content"
 msgstr ""
 
 #: modules/persian-digits/module.php:46
+#: modules/persian-zwnj-fixer/module.php:48
 msgid "Titles (posts, menus, archive headings)"
 msgstr ""
 
 #: modules/persian-digits/module.php:47
+#: modules/persian-zwnj-fixer/module.php:49
 msgid "Excerpts"
 msgstr ""
 
 #: modules/persian-digits/module.php:48
+#: modules/persian-zwnj-fixer/module.php:50
 msgid "Comments and comment authors"
 msgstr ""
 
 #: modules/persian-digits/module.php:49
+#: modules/persian-zwnj-fixer/module.php:51
 msgid "Categories and tags"
 msgstr ""
 
@@ -520,6 +690,66 @@ msgstr ""
 msgid "Only the letters ي and ك are changed; ة and other letters stay. Links, attributes and code are left as they are."
 msgstr ""
 
+#: modules/persian-number-format/module.php:33
+msgid "Persian Digits in Formatted Numbers"
+msgstr ""
+
+#: modules/persian-number-format/module.php:34
+msgid "Persian digits in numbers that WordPress, themes and plugins format with number_format_i18n(), such as comment and post counts, on your site's pages. Never in the REST API, feeds, AJAX answers or admin screens unless you turn the admin option on."
+msgstr ""
+
+#: modules/persian-number-format/module.php:36
+msgid "Use the Persian thousands (٬) and decimal (٫) separators"
+msgstr ""
+
+#: modules/persian-number-format/module.php:37
+msgid "Also on admin screens (not recommended)"
+msgstr ""
+
+#: modules/persian-number-format/module.php:40
+msgid "Some plugins put formatted numbers into form fields, links or attributes, or read them back as numbers; Persian digits there can break them. Turn this on only if every screen still works."
+msgstr ""
+
+#: modules/persian-zwnj-fixer/module.php:39
+msgid "Persian Half-Space (ZWNJ) Fixer"
+msgstr ""
+
+#: modules/persian-zwnj-fixer/module.php:40
+msgid "Shows common Persian words with a half-space (ZWNJ) instead of a space, for example \"می شود\" as \"می‌شود\" and \"کتاب ها\" as \"کتاب‌ها\", in the text visitors see. Your saved content, links, attributes and code are not changed."
+msgstr ""
+
+#: modules/persian-zwnj-fixer/module.php:42
+msgid "Where to fix half-spaces"
+msgstr ""
+
+#: modules/persian-zwnj-fixer/module.php:43
+msgid "Fixes"
+msgstr ""
+
+#: modules/persian-zwnj-fixer/module.php:54
+msgid "می / نمی before verbs: می شود → می‌شود"
+msgstr ""
+
+#: modules/persian-zwnj-fixer/module.php:55
+msgid "ها / های after words: کتاب ها → کتاب‌ها, کتاب های → کتاب‌های"
+msgstr ""
+
+#: modules/persian-zwnj-fixer/module.php:56
+msgid "تر / ترین: بزرگ تر → بزرگ‌تر, بزرگ ترین → بزرگ‌ترین"
+msgstr ""
+
+#: modules/persian-zwnj-fixer/module.php:57
+msgid "ام / ای / ایم / اید / اند after ه: رفته ام → رفته‌ام, خانه ای → خانه‌ای"
+msgstr ""
+
+#: modules/persian-zwnj-fixer/module.php:58
+msgid "Remove spaces around half-spaces and repeated half-spaces"
+msgstr ""
+
+#: modules/persian-zwnj-fixer/module.php:62
+msgid "The fixes are conservative: only these common patterns between Persian letters, inside one piece of text. Words split by formatting (bold, links) are left as they are."
+msgstr ""
+
 #: modules/remove-jquery-migrate/module.php:26
 msgid "Remove jQuery Migrate"
 msgstr ""
@@ -544,131 +774,83 @@ msgstr ""
 msgid "In right-to-left admin languages, writes the Text (HTML) tab of the classic editor from left to right, so HTML code is easy to read and edit. The Visual tab and the block editor are not changed."
 msgstr ""
 
-#: pro-modules.php:25
-msgid "Persian Date (Jalali)"
-msgstr ""
-
-#: pro-modules.php:26
-msgid "Shows dates in the Persian (Jalali / Solar Hijri) calendar with a shortcode, with Persian or Latin digits."
-msgstr ""
-
-#: pro-modules.php:36
-msgid "Dual Dates (Jalali + Gregorian)"
-msgstr ""
-
-#: pro-modules.php:37
-msgid "Shows the Jalali date together with the Gregorian date, for example \"۴ دی ۱۴۰۵ (25 December 2026)\", with your choice of order and separator."
-msgstr ""
-
-#: pro-modules.php:47
-msgid "Jalali Archive Addresses"
-msgstr ""
-
-#: pro-modules.php:48
-msgid "Pretty Jalali archive addresses such as /1405/10/ for years, months and days, with correct titles and canonical links."
-msgstr ""
-
-#: pro-modules.php:58
-msgid "Jalali Calendar Widget"
-msgstr ""
-
-#: pro-modules.php:59
-msgid "A Jalali month calendar block and widget that links the days that have posts."
-msgstr ""
-
-#: pro-modules.php:69
+#: pro-modules.php:24
 msgid "Regional Month Names (Dari, Kurdish, Pashto)"
 msgstr ""
 
-#: pro-modules.php:70
+#: pro-modules.php:25
 msgid "Uses the month names of Afghanistan (Dari and Pashto) or Kurdish for Jalali dates."
 msgstr ""
 
-#: pro-modules.php:80
+#: pro-modules.php:35
 msgid "Iran Official Holidays"
 msgstr ""
 
-#: pro-modules.php:81
+#: pro-modules.php:36
 msgid "Marks the official holidays of Iran in the Jalali calendar widget and the date pickers, with a list for developers."
 msgstr ""
 
-#: pro-modules.php:91
-msgid "Persian Digits in Formatted Numbers"
-msgstr ""
-
-#: pro-modules.php:92
-msgid "Persian digits and separators in numbers that WordPress and plugins format with number_format_i18n(), such as counts and prices."
-msgstr ""
-
-#: pro-modules.php:102
-msgid "Persian Half-Space (ZWNJ) Fixer"
-msgstr ""
-
-#: pro-modules.php:103
-msgid "Fixes half-spaces in Persian text (می‌شود, کتاب‌ها) when you save, with a preview of every change."
-msgstr ""
-
-#: pro-modules.php:113
+#: pro-modules.php:46
 msgid "Normalize Existing Content"
 msgstr ""
 
-#: pro-modules.php:114
+#: pro-modules.php:47
 msgid "A tool that turns Arabic ي/ك into Persian ی/ک and fixes digits in existing posts, with a preview of every change before anything is saved."
 msgstr ""
 
-#: pro-modules.php:124
+#: pro-modules.php:57
 msgid "WooCommerce Persian Prices and E-mails"
 msgstr ""
 
-#: pro-modules.php:125
+#: pro-modules.php:58
 msgid "Persian digits and Toman/Rial labels in WooCommerce prices, the cart, invoices and customer e-mails."
 msgstr ""
 
-#: pro-modules.php:135
+#: pro-modules.php:68
 msgid "WooCommerce Jalali Date Pickers"
 msgstr ""
 
-#: pro-modules.php:136
+#: pro-modules.php:69
 msgid "Jalali date pickers for sale dates, coupons and order dates in WooCommerce, saving the same Gregorian dates."
 msgstr ""
 
-#: pro-modules.php:146
+#: pro-modules.php:79
 msgid "Iran Mobile and Postcode Validation"
 msgstr ""
 
-#: pro-modules.php:147
+#: pro-modules.php:80
 msgid "Checks Iranian mobile numbers and 10-digit postcodes at checkout, accepting Persian digits."
 msgstr ""
 
-#: pro-modules.php:157
+#: pro-modules.php:90
 msgid "Iran Provinces and Cities"
 msgstr ""
 
-#: pro-modules.php:158
+#: pro-modules.php:91
 msgid "Lists the provinces of Iran and their cities as drop-downs at checkout and in addresses."
 msgstr ""
 
-#: pro-modules.php:168
+#: pro-modules.php:101
 msgid "Easy Digital Downloads Toman"
 msgstr ""
 
-#: pro-modules.php:169
+#: pro-modules.php:102
 msgid "Adds the Toman and Rial currencies to Easy Digital Downloads."
 msgstr ""
 
-#: pro-modules.php:178
+#: pro-modules.php:111
 msgid "Rank Math Toman Schema Fix"
 msgstr ""
 
-#: pro-modules.php:179
+#: pro-modules.php:112
 msgid "Turns the unofficial IRT (Toman) currency into IRR in Rank Math product schema, so search engines accept it."
 msgstr ""
 
-#: pro-modules.php:189
+#: pro-modules.php:122
 msgid "Jalali Date Fields for Form and Field Plugins"
 msgstr ""
 
-#: pro-modules.php:190
+#: pro-modules.php:123
 msgid "Jalali date fields for ACF, Elementor Forms, JetEngine and Dokan, saving the same Gregorian values these plugins expect."
 msgstr ""
 
@@ -1474,4 +1656,14 @@ msgstr ""
 #: modules/jalali-archives/block.json
 msgctxt "block description"
 msgid "Jalali months that have posts, with links."
+msgstr ""
+
+#: modules/jalali-calendar-widget/block.json
+msgctxt "block title"
+msgid "Jalali Calendar"
+msgstr ""
+
+#: modules/jalali-calendar-widget/block.json
+msgctxt "block description"
+msgid "A Jalali month calendar that links the days with posts."
 msgstr ""
