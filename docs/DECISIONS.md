@@ -29,3 +29,5 @@ Index of Architecture Decision Records. Full records live in `docs/adr/` (format
 | [0023](adr/0023-jalali-engine-and-developer-api.md) | Jalali engine and developer API in the core | Accepted | 2026-12-27 |
 | [0024](adr/0024-display-layer-only-conversions.md) | Persian conversions only in the display layer | Accepted | 2026-12-27 |
 | [0025](adr/0025-jalali-date-pickers.md) | Jalali date pickers write core's Gregorian fields | Accepted | 2026-12-27 |
+| [0026](adr/0026-font-sourcing-storage-licensing.md) | Fonts are bundled in the plugin (OFL only, with license files) | Accepted | 2026-12-27 |
+| [0027](adr/0027-applying-fonts-safely.md) | Applying fonts per script and area without breaking icons or code | Accepted | 2026-12-27 |

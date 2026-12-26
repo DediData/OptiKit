@@ -1,10 +1,10 @@
 === OptiKit - Performance Optimization & Utility Toolkit ===
 Contributors: dedidata, farhad0
-Tags: performance, optimization, security, persian, jalali
+Tags: performance, optimization, persian, jalali, fonts
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -45,6 +45,14 @@ Language & Localization (Persian; shown only on Persian sites or for Persian adm
 * **Latin Digits in Forms**: numbers typed with a Persian keyboard work in logins, searches and WooCommerce checkout phone numbers and postcodes.
 * **Persian Letters**: Arabic ي and ك shown as Persian ی and ک, and searches find both spellings.
 
+Fonts & Appearance:
+
+* **Fonts**: a modern font (Inter, Noto Sans, Open Sans or Source Sans 3) for Latin, Greek and Cyrillic text in the admin screens, the block and classic editors and, if you want, on your site.
+* **Arabic-Script Fonts** (shown for Persian, Arabic, Urdu and other Arabic-script languages): Vazirmatn, Noto Sans Arabic, Noto Naskh Arabic or Noto Kufi Arabic.
+* **Hebrew Fonts** (shown for Hebrew and Yiddish): Heebo, Rubik, Assistant or Noto Sans Hebrew.
+
+The fonts come with OptiKit (all under the SIL Open Font License, license files included in `assets/fonts/`) and load from your own site; OptiKit never loads fonts from another server. Dashicons and code areas keep their fonts.
+
 Editor:
 
 * **Left-to-Right Text Tab**: in right-to-left admin languages, the classic editor's Text (HTML) tab is written left to right.
@@ -67,6 +75,10 @@ More modules are planned. The OptiKit screen also lists the modules of the separ
 = Open development =
 
 OptiKit is developed in the open on GitHub: https://github.com/DediData/OptiKit (source code, issues and pull requests welcome).
+
+= Fonts and licenses =
+
+Bundled fonts, all under the SIL Open Font License 1.1 (license text in each `assets/fonts/<font>/OFL.txt`), taken from the Fontsource packages: Inter, Noto Sans, Open Sans, Source Sans 3, Vazirmatn, Noto Sans Arabic, Noto Naskh Arabic, Noto Kufi Arabic, Heebo, Rubik, Assistant, Noto Sans Hebrew.
 
 = Source code of minified files =
 
@@ -122,6 +134,9 @@ OptiKit turns a module off when it causes errors. If you cannot reach the admin 
 Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
+
+= 1.6.0 =
+* New font modules: Fonts (Latin, Greek, Cyrillic), Arabic-Script Fonts and Hebrew Fonts. Choose a font per script and use it in the admin screens, the editors and optionally on your site. Fonts are open-source (SIL Open Font License), included in the plugin and served from your own site.
 
 = 1.5.0 =
 * New Persian toolkit (shown only when Persian is used): Jalali Dates, Jalali Month Filters, Jalali Archives (block and widget), Jalali Date Picker (block editor, classic editor, Quick Edit), Persian Digits, Latin Digits in Forms, Persian Letters.
@@ -179,6 +194,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.6.0 =
+New font modules for the admin, the editors and your site, per script (Latin, Arabic script, Hebrew). Nothing changes until you turn one on.
 
 = 1.5.0 =
 New Persian toolkit (Jalali dates, month filters, archives, date picker, Persian digits and letters) and a developer API. Nothing changes until you turn a module on.

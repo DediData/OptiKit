@@ -23,7 +23,14 @@ Module catalogue and features that must keep working. Keep this file in sync wit
 | `persian-letters` | Persian Letters | localization › fa › letters | free | frontend, admin | `display` (bool, on), `search` (bool, on) | Done | 1.5.0 |
 | `rtl-editor-text` | Left-to-Right Text Tab | editor (languages `rtl`) | free | admin | — | Done | 1.5.0 |
 | Pro catalogue (locked cards, metadata only): `jalali-dual-date`, `jalali-url-archives`, `jalali-calendar-widget`, `jalali-regional-months` (prs, fa_AF, ckb, ps), `iran-holidays-calendar`, `persian-number-format`, `persian-zwnj-fixer`, `persian-normalize-tool`, `woocommerce-persian-prices`, `woocommerce-jalali-pickers`, `iran-checkout-validation`, `iran-provinces-cities`, `edd-toman`, `rank-math-irt`, `jalali-form-fields` | — | localization / woocommerce | pro | (add-on) | (add-on) | Catalogue entries (R69); code planned in OptiKit Pro | 1.5.0 |
+| `fonts` | Fonts | appearance › fonts | free | admin, frontend | `font` (inter, noto-sans, open-sans, source-sans-3), `admin` (on), `editor` (on), `frontend` (off) | Done | 1.6.0 |
+| `fonts-arabic` | Arabic-Script Fonts | appearance › fonts (languages: Arabic-script) | free | admin, frontend | `font` (vazirmatn, noto-sans-arabic, noto-naskh-arabic, noto-kufi-arabic), areas as above | Done | 1.6.0 |
+| `fonts-hebrew` | Hebrew Fonts | appearance › fonts (languages he, yi) | free | admin, frontend | `font` (heebo, rubik, assistant, noto-sans-hebrew), areas as above | Done | 1.6.0 |
 | `persian-date` | Persian Date (Jalali) | localization › fa › dates | pro | (add-on) | (add-on) | Catalogue entry here (`languages` fa); code in OptiKit Pro | 1.1.0 |
+
+### Fonts (1.6.0; ADR-0026, ADR-0027; docs/FONTS.md)
+
+Per-script font modules; each applies its font to the admin screens, the block/classic editor content and, optionally, the front end. Twelve OFL fonts are bundled with their licenses and served from the site; icon fonts (Dashicons …) and code areas are never changed. Script modules are language modules (ADR-0021).
 
 ### Persian toolkit (1.5.0; ADR-0023…0025; developer API: DEVELOPER_API.md)
 

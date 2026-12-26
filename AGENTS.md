@@ -28,6 +28,7 @@ OptiKit is a multi-purpose WordPress toolkit. Many small tools (performance twea
 8. `docs/FRONTEND.md`: admin UI conventions, RTL, assets.
 9. `docs/MODULE_API.md`: the module contract (metadata, settings fields, contexts, requirements, assets). Read it before writing or changing a module.
 10. `docs/DEVELOPER_API.md`: the public PHP API for theme/plugin developers (Jalali calendar, Persian digits and letters, filters).
+11. `docs/FONTS.md`: the font manager (sources, storage, how fonts are applied).
 
 Also maintained: `docs/REQUIREMENTS.md` (owner requests and their status), `docs/WORKLOG.md` (one entry per change/PR) and `CHANGELOG.md` (released versions, Keep a Changelog style).
 
@@ -42,6 +43,7 @@ Also maintained: `docs/REQUIREMENTS.md` (owner requests and their status), `docs
 | `src/Core/Fields.php`, `src/Core/Dependencies.php` | Settings field types, sanitizing, `show_if`, `validate` (ADR-0018); `requires`/`conflicts` (ADR-0019). |
 | `src/Core/Settings.php` | The single option `optikit_settings` and schema-based sanitizing. |
 | `src/I18n/` | Jalali engine (`Jalali`), digits/letters and the HTML text-node walker (`Digits`), the shared display-hook whitelist (`Display`), Jalali month lists/queries (`Jalali_Months`) (ADR-0023, ADR-0024). |
+| `src/Fonts/` | Font manager: generated `Catalogue` (bundled OFL files + SHA-256), `Files` (paths/URLs of `assets/fonts/`), `Manager` (CSS per area), `Font_Module` base (ADR-0026, ADR-0027; docs/FONTS.md). `tools/build-font-catalogue.php` regenerates `assets/fonts/` and the catalogue. |
 | `src/functions.php` | Global developer functions `optikit_*` (docs/DEVELOPER_API.md). |
 | `src/Admin/Dashboard.php` | Top-level "OptiKit" admin screen shell (header, version badge, real tab links, empty panels), Plugins-screen "Settings" link. |
 | `src/Admin/Tab_Registry.php` | Tabs of the screen (filter `optikit_admin_tabs`), current tab, tab URLs (ADR-0007). |

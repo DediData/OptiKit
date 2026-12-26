@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * A module may declare `languages` (locale codes or prefixes, e.g. `fa` for
- * fa_IR and fa_AF; the pseudo-code `rtl` for every right-to-left language). Such a module is available only when one of its languages
+ * fa_IR and fa_AF; the pseudo-codes `rtl`, `arab` and `hebr` for language groups, see GROUPS). Such a module is available only when one of its languages
  * is active:
  *
  * - the site language (`get_locale()`, Settings > General, as filtered by
@@ -61,6 +61,17 @@ final class Languages {
 	const RTL = array( 'ar', 'arq', 'ary', 'azb', 'ckb', 'dv', 'fa', 'haz', 'he', 'ps', 'prs', 'sd', 'skr', 'ug', 'ur', 'yi' );
 
 	/**
+	 * Pseudo-codes for groups of languages (≥ 1.6.0): `rtl` (right-to-left),
+	 * `arab` (written in the Arabic script) and `hebr` (Hebrew script), after
+	 * the ISO 15924 script codes.
+	 */
+	const GROUPS = array(
+		'rtl'  => self::RTL,
+		'arab' => array( 'ar', 'arq', 'ary', 'azb', 'ckb', 'fa', 'haz', 'ps', 'prs', 'sd', 'skr', 'ug', 'ur' ),
+		'hebr' => array( 'he', 'yi' ),
+	);
+
+	/**
 	 * Valid language codes from raw metadata: `fa`, `ckb`, `fa_IR`, `de_DE_formal`.
 	 *
 	 * @param mixed $raw Raw value (string or list).
@@ -69,7 +80,7 @@ final class Languages {
 	public static function normalize( $raw ): array {
 		$codes = array();
 		foreach ( (array) $raw as $code ) {
-			if ( is_string( $code ) && 1 === preg_match( '/^[a-z]{2,3}(?:_[A-Za-z0-9]{2,12}){0,2}$/', $code ) ) {
+			if ( is_string( $code ) && ( isset( self::GROUPS[ $code ] ) || 1 === preg_match( '/^[a-z]{2,3}(?:_[A-Za-z0-9]{2,12}){0,2}$/', $code ) ) ) {
 				$codes[] = $code;
 			}
 		}
@@ -90,8 +101,8 @@ final class Languages {
 			return false;
 		}
 		foreach ( $codes as $code ) {
-			if ( 'rtl' === $code ) {
-				if ( self::matches( self::RTL, $locale ) ) {
+			if ( isset( self::GROUPS[ $code ] ) ) {
+				if ( self::matches( self::GROUPS[ $code ], $locale ) ) {
 					return true;
 				}
 				continue;
@@ -232,6 +243,10 @@ final class Languages {
 				return _x( 'Portuguese', 'language name', 'optikit' );
 			case 'rtl':
 				return __( 'Right-to-left languages', 'optikit' );
+			case 'arab':
+				return __( 'Arabic-script languages', 'optikit' );
+			case 'hebr':
+				return __( 'Hebrew-script languages', 'optikit' );
 			case 'prs':
 				return _x( 'Dari', 'language name', 'optikit' );
 			case 'ru':

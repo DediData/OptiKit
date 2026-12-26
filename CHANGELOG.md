@@ -4,6 +4,14 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-27
+
+### Added
+- Font manager (R70, R71; ADR-0026, ADR-0027; `docs/FONTS.md`): twelve OFL fonts bundled in `assets/fonts/` with their `OFL.txt` (from pinned Fontsource packages via `tools/build-font-catalogue.php`), `Optikit\Fonts\Catalogue` (faces, weights, `unicode-range`, SHA-256), `Files`, `Manager` (per-area font stacks with `unicode-range`; admin screens without touching icon fonts or code, block editor canvas, classic editor, optional front end and block-theme font families), `Font_Module` base class.
+- Free modules Fonts (Latin, Greek, Cyrillic), Arabic-Script Fonts (Arabic-script languages) and Hebrew Fonts (he, yi), category Fonts & Appearance.
+- readme.txt: font list and licenses.
+- Pseudo-languages `arab` (Arabic-script languages) and `hebr` (Hebrew script) for module `languages` (`Languages::GROUPS`).
+
 ## [1.5.0] - 2026-12-27
 
 ### Added

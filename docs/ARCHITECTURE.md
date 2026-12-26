@@ -190,6 +190,7 @@ Every route: `permission_callback` = `current_user_can( Plugin::capability() )` 
 | `optikit_pro_url` | filter ( `string` ) | "Learn about / Upgrade" link |
 | `optikit_jalali_month_names` | filter ( `array` ) | Jalali month names (ADR-0023) |
 | `optikit_jalali_machine_formats` | filter ( `array` ) | date formats Jalali Dates keeps Gregorian (ADR-0024) |
+| `wp_theme_json_data_theme` (core) | filter | font modules add their front-end fonts to block themes' font families (ADR-0027) |
 | `optikit_display_conversions` | filter ( `bool` ) | run the Persian digit/letter display conversions on this request (ADR-0024) |
 | `optikit_module_dirs` | filter ( `array` ) | directories add-on module files may live in |
 | `optikit_admin_tabs` | filter ( `array` ) | tabs of the OptiKit screen: id → `label`, `script` (URL), `data` (callable returning plain data), optional `version` (added as `?ver=`); see FRONTEND.md |

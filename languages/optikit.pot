@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T21:12:23+00:00\n"
-"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.5.0\n"
+"POT-Creation-Date: 2026-12-26T21:38:41+00:00\n"
+"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/optikit\n"
 "X-Domain: optikit\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -117,6 +117,67 @@ msgstr ""
 
 #: modules/disable-xmlrpc/module.php:36
 msgid "Pingbacks only"
+msgstr ""
+
+#: modules/fonts-arabic/module.php:44
+msgid "Arabic-Script Fonts"
+msgstr ""
+
+#: modules/fonts-arabic/module.php:45
+msgid "Choose a font for Persian, Arabic, Urdu and other Arabic-script text and use it in the admin screens, while writing in the block and classic editors and, if you like, on your site. Latin text keeps its own font. The fonts come with OptiKit and load from your own site, never from another server."
+msgstr ""
+
+#: modules/fonts-arabic/module.php:47
+#: modules/fonts-hebrew/module.php:46
+#: modules/fonts/module.php:45
+msgid "Font"
+msgstr ""
+
+#: modules/fonts-arabic/module.php:48
+#: modules/fonts-hebrew/module.php:47
+#: modules/fonts/module.php:46
+msgid "Use it in the admin screens"
+msgstr ""
+
+#: modules/fonts-arabic/module.php:49
+#: modules/fonts-hebrew/module.php:48
+#: modules/fonts/module.php:47
+msgid "Use it for the content in the block editor and the classic editor"
+msgstr ""
+
+#: modules/fonts-arabic/module.php:50
+#: modules/fonts-hebrew/module.php:49
+#: modules/fonts/module.php:48
+msgid "Use it for the text of your site (front end)"
+msgstr ""
+
+#: modules/fonts-arabic/module.php:61
+#: modules/fonts-hebrew/module.php:60
+#: modules/fonts/module.php:59
+msgid "The fonts come with OptiKit (SIL Open Font License) and load from your own site; no other server is contacted."
+msgstr ""
+
+#: modules/fonts-arabic/module.php:62
+#: modules/fonts-hebrew/module.php:61
+#: modules/fonts/module.php:60
+msgid "Changes the text of your pages and form fields. Themes that set their own font for headings keep it. On block themes the font can also be chosen in Appearance › Editor › Styles › Typography."
+msgstr ""
+
+#: modules/fonts-hebrew/module.php:43
+msgid "Hebrew Fonts"
+msgstr ""
+
+#: modules/fonts-hebrew/module.php:44
+msgid "Choose a font for Hebrew and Yiddish text and use it in the admin screens, while writing in the block and classic editors and, if you like, on your site. Latin text keeps its own font. The fonts come with OptiKit and load from your own site, never from another server."
+msgstr ""
+
+#: modules/fonts/module.php:42
+#: src/Admin/Tabs/Tab.php:277
+msgid "Fonts"
+msgstr ""
+
+#: modules/fonts/module.php:43
+msgid "Choose a modern font for Latin, Greek and Cyrillic text and use it in the admin screens, while writing in the block and classic editors and, if you like, on your site. The fonts come with OptiKit and load from your own site, never from another server."
 msgstr ""
 
 #: modules/heartbeat-control/module.php:65
@@ -1106,10 +1167,6 @@ msgstr ""
 msgid "Letters"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:277
-msgid "Fonts"
-msgstr ""
-
 #: src/Admin/Tabs/Tab.php:279
 msgid "Store"
 msgstr ""
@@ -1278,101 +1335,109 @@ msgstr ""
 msgid "This value is not valid."
 msgstr ""
 
-#: src/Core/Languages.php:206
+#: src/Core/Languages.php:217
 msgctxt "language name"
 msgid "Arabic"
 msgstr ""
 
-#: src/Core/Languages.php:208
+#: src/Core/Languages.php:219
 msgctxt "language name"
 msgid "Azerbaijani"
 msgstr ""
 
-#: src/Core/Languages.php:210
+#: src/Core/Languages.php:221
 msgctxt "language name"
 msgid "Central Kurdish"
 msgstr ""
 
-#: src/Core/Languages.php:212
+#: src/Core/Languages.php:223
 msgctxt "language name"
 msgid "German"
 msgstr ""
 
-#: src/Core/Languages.php:214
+#: src/Core/Languages.php:225
 msgctxt "language name"
 msgid "English"
 msgstr ""
 
-#: src/Core/Languages.php:216
+#: src/Core/Languages.php:227
 msgctxt "language name"
 msgid "Spanish"
 msgstr ""
 
-#: src/Core/Languages.php:218
+#: src/Core/Languages.php:229
 msgctxt "language name"
 msgid "Persian"
 msgstr ""
 
-#: src/Core/Languages.php:220
+#: src/Core/Languages.php:231
 msgctxt "language name"
 msgid "French"
 msgstr ""
 
-#: src/Core/Languages.php:222
+#: src/Core/Languages.php:233
 msgctxt "language name"
 msgid "Hebrew"
 msgstr ""
 
-#: src/Core/Languages.php:224
+#: src/Core/Languages.php:235
 msgctxt "language name"
 msgid "Italian"
 msgstr ""
 
-#: src/Core/Languages.php:226
+#: src/Core/Languages.php:237
 msgctxt "language name"
 msgid "Japanese"
 msgstr ""
 
-#: src/Core/Languages.php:228
+#: src/Core/Languages.php:239
 msgctxt "language name"
 msgid "Dutch"
 msgstr ""
 
-#: src/Core/Languages.php:230
+#: src/Core/Languages.php:241
 msgctxt "language name"
 msgid "Pashto"
 msgstr ""
 
-#: src/Core/Languages.php:232
+#: src/Core/Languages.php:243
 msgctxt "language name"
 msgid "Portuguese"
 msgstr ""
 
-#: src/Core/Languages.php:234
+#: src/Core/Languages.php:245
 msgid "Right-to-left languages"
 msgstr ""
 
-#: src/Core/Languages.php:236
+#: src/Core/Languages.php:247
+msgid "Arabic-script languages"
+msgstr ""
+
+#: src/Core/Languages.php:249
+msgid "Hebrew-script languages"
+msgstr ""
+
+#: src/Core/Languages.php:251
 msgctxt "language name"
 msgid "Dari"
 msgstr ""
 
-#: src/Core/Languages.php:238
+#: src/Core/Languages.php:253
 msgctxt "language name"
 msgid "Russian"
 msgstr ""
 
-#: src/Core/Languages.php:240
+#: src/Core/Languages.php:255
 msgctxt "language name"
 msgid "Turkish"
 msgstr ""
 
-#: src/Core/Languages.php:242
+#: src/Core/Languages.php:257
 msgctxt "language name"
 msgid "Urdu"
 msgstr ""
 
-#: src/Core/Languages.php:244
+#: src/Core/Languages.php:259
 msgctxt "language name"
 msgid "Chinese"
 msgstr ""

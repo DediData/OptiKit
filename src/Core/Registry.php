@@ -23,7 +23,7 @@ final class Registry {
 	 *             modules/manifest.php (tools/build-manifest.php, ADR-0020).
 	 *             Kept for code that read it; build-manifest.php checks it matches.
 	 */
-	const CORE_MODULES = array( 'clean-head', 'disable-embeds', 'disable-emojis', 'disable-self-pingbacks', 'disable-xmlrpc', 'heartbeat-control', 'hide-wp-version', 'jalali-admin-filters', 'jalali-archives', 'jalali-date-picker', 'jalali-dates', 'persian-digit-input', 'persian-digits', 'persian-letters', 'remove-jquery-migrate', 'rtl-editor-text' );
+	const CORE_MODULES = array( 'clean-head', 'disable-embeds', 'disable-emojis', 'disable-self-pingbacks', 'disable-xmlrpc', 'fonts', 'fonts-arabic', 'fonts-hebrew', 'heartbeat-control', 'hide-wp-version', 'jalali-admin-filters', 'jalali-archives', 'jalali-date-picker', 'jalali-dates', 'persian-digit-input', 'persian-digits', 'persian-letters', 'remove-jquery-migrate', 'rtl-editor-text' );
 
 	/**
 	 * Request contexts a module may declare (ADR-0020).

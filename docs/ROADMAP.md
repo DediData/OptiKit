@@ -103,6 +103,16 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | LTR Text Tab in the Classic Editor (RTL languages) | R68 | Done |
 | Pro catalogue cards (metadata only) | R69 | Done |
 
+## 1.6.0: Font manager (feat/font-manager-1-6-0)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Font manager core (`Optikit\Fonts`), bundled OFL fonts and catalogue, CSS for admin, editor canvas, classic editor, front end | R70, R71 | Done |
+| Module Fonts (Latin, Greek, Cyrillic; every language) | R70 | Done |
+| Module Arabic-script fonts (fa, ar, ur, ps, ckb …) | R70 | Done |
+| Module Hebrew fonts (he, yi) | R70 | Done |
+| ADR-0026: fonts are bundled (bundle vs download decided) | R71 | Done |
+
 ## Pro (OptiKit Pro add-on, planned; locked cards in the core catalogue)
 
 | Item | Requirement | Status |

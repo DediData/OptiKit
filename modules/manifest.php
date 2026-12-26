@@ -46,6 +46,27 @@ return array(
 			'subgroup'  => '',
 			'languages' => array(),
 		),
+		'fonts'                  => array(
+			'meta'      => 'fonts/module.php',
+			'version'   => '',
+			'category'  => 'appearance',
+			'subgroup'  => 'fonts',
+			'languages' => array(),
+		),
+		'fonts-arabic'           => array(
+			'meta'      => 'fonts-arabic/module.php',
+			'version'   => '',
+			'category'  => 'appearance',
+			'subgroup'  => 'fonts',
+			'languages' => array( 'arab' ),
+		),
+		'fonts-hebrew'           => array(
+			'meta'      => 'fonts-hebrew/module.php',
+			'version'   => '',
+			'category'  => 'appearance',
+			'subgroup'  => 'fonts',
+			'languages' => array( 'hebr' ),
+		),
 		'heartbeat-control'      => array(
 			'meta'      => 'heartbeat-control/module.php',
 			'version'   => '',
