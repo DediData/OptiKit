@@ -24,3 +24,5 @@ Index of Architecture Decision Records. Full records live in `docs/adr/` (format
 | [0018](adr/0018-module-api-v2-settings-fields.md) | Module API v2: settings field types, sections, conditions and validation | Accepted | 2026-12-26 |
 | [0019](adr/0019-module-metadata-v2-requirements-source-assets.md) | Module metadata v2: requirements, conflicts, source label, asset helpers | Accepted | 2026-12-26 |
 | [0020](adr/0020-request-contexts-v2-and-module-manifest.md) | Request contexts ajax, cli, login; generated module manifest | Accepted | 2026-12-26 |
+| [0021](adr/0021-language-scoped-modules.md) | Language-scoped modules | Accepted | 2026-12-26 |
+| [0022](adr/0022-category-grouped-module-screens.md) | Category-grouped Modules and Settings tabs | Accepted | 2026-12-26 |

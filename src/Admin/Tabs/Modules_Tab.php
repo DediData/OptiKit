@@ -63,6 +63,8 @@ final class Modules_Tab extends Tab {
 				'cannotOn'    => __( 'Cannot be turned on:', 'optikit' ),
 				/* translators: %s: add-on name. */
 				'from'        => __( 'From %s', 'optikit' ),
+				'language'    => __( 'Language', 'optikit' ),
+				'nav'         => __( 'Categories', 'optikit' ),
 			),
 		);
 	}

@@ -28,9 +28,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Module_Command {
 
 	/**
-	 * Lists every module.
+	 * Lists every module. Language modules whose language is not active on
+	 * this site are hidden unless --all is given (ADR-0021).
 	 *
 	 * ## OPTIONS
+	 *
+	 * [--all]
+	 * : Also list hidden language modules (status "hidden").
 	 *
 	 * [--format=<format>]
 	 * : table, csv, json, yaml, ids or count.
@@ -47,25 +51,37 @@ final class Module_Command {
 		$registry = optikit()->registry();
 		$settings = optikit()->settings();
 		$registry->load_catalogue();
+		$all  = isset( $assoc_args['all'] );
 		$rows = array();
 		foreach ( $registry->all() as $id => $meta ) {
+			$shown = $registry->language_available( $meta );
+			if ( ! $shown && ! $all ) {
+				continue;
+			}
+			$status = $settings->is_enabled( (string) $id ) ? 'on' : 'off';
 			$rows[] = array(
-				'id'       => $id,
-				'name'     => Module::labels( $meta )['name'],
-				'category' => $meta['category'],
-				'tier'     => $meta['tier'],
-				'version'  => $meta['version'],
-				'status'   => $settings->is_enabled( (string) $id ) ? 'on' : 'off',
+				'id'        => $id,
+				'name'      => Module::labels( $meta )['name'],
+				'category'  => $meta['category'],
+				'tier'      => $meta['tier'],
+				'version'   => $meta['version'],
+				'languages' => implode( ',', (array) $meta['languages'] ),
+				'status'    => $shown ? $status : 'hidden (' . $status . ')',
 			);
 		}
 		foreach ( $registry->locked_pro_modules() as $id => $meta ) {
+			$shown = $registry->language_available( $meta );
+			if ( ! $shown && ! $all ) {
+				continue;
+			}
 			$rows[] = array(
-				'id'       => $id,
-				'name'     => Module::labels( $meta )['name'],
-				'category' => isset( $meta['category'] ) ? (string) $meta['category'] : '',
-				'tier'     => 'pro',
-				'version'  => '',
-				'status'   => 'locked',
+				'id'        => $id,
+				'name'      => Module::labels( $meta )['name'],
+				'category'  => isset( $meta['category'] ) ? (string) $meta['category'] : '',
+				'tier'      => 'pro',
+				'version'   => '',
+				'languages' => implode( ',', (array) $meta['languages'] ),
+				'status'    => $shown ? 'locked' : 'hidden (locked)',
 			);
 		}
 		$format = isset( $assoc_args['format'] ) ? $assoc_args['format'] : 'table';
@@ -73,7 +89,7 @@ final class Module_Command {
 			\WP_CLI::line( implode( ' ', wp_list_pluck( $rows, 'id' ) ) );
 			return;
 		}
-		\WP_CLI\Utils\format_items( $format, $rows, array( 'id', 'name', 'category', 'tier', 'version', 'status' ) );
+		\WP_CLI\Utils\format_items( $format, $rows, array( 'id', 'name', 'category', 'tier', 'version', 'languages', 'status' ) );
 	}
 
 	/**
@@ -177,6 +193,12 @@ final class Module_Command {
 		list( $id, $key, $raw ) = $args;
 		$meta                   = $this->meta( $id );
 		$schema                 = (array) $meta['settings'];
+		$transfer               = optikit()->get( 'transfer' );
+		assert( $transfer instanceof Settings_Transfer );
+		$language = $transfer->language_error( $meta );
+		if ( null !== $language ) {
+			\WP_CLI::error( $language->get_error_message() );
+		}
 		if ( ! isset( $schema[ $key ] ) ) {
 			\WP_CLI::error( sprintf( 'Module "%1$s" has no setting "%2$s".', $id, $key ) );
 		}

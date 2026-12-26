@@ -13,7 +13,7 @@
 		return;
 	}
 
-	const REPORT_KEYS = [ 'enabled', 'disabled', 'updated', 'skipped', 'failed', 'invalid' ];
+	const REPORT_KEYS = [ 'enabled', 'disabled', 'updated', 'skipped', 'failed', 'invalid', 'language' ];
 
 	/**
 	 * Starts a download of a JSON document. The link points to a Blob URL this
@@ -136,28 +136,36 @@
 				run( false );
 			} );
 
-			// Keep data on uninstall.
-			const keepId = 'optikit-keep-data';
-			const keepStatus = el( 'span', { class: 'optikit-form__status', attrs: { 'aria-live': 'polite' } } );
-			const keep = el( 'input', { class: 'optikit-switch__input', attrs: { type: 'checkbox', id: keepId, role: 'switch' } } );
-			keep.checked = !! data.keepData;
-			keep.addEventListener( 'change', function () {
-				const wanted = keep.checked;
-				keep.disabled = true;
-				keepStatus.textContent = ctx.l10n.saving;
-				ctx.api( rest.general, 'POST', { keep_data: wanted } )
-					.then( function ( response ) {
-						keep.checked = !! response.keep_data;
-						keepStatus.textContent = ctx.l10n.saved;
-					} )
-					.catch( function ( error ) {
-						keep.checked = ! wanted;
-						keepStatus.textContent = ( error && error.message ) || ctx.l10n.failed;
-					} )
-					.finally( function () {
-						keep.disabled = false;
-					} );
-			} );
+			// Plugin-wide switches: keep data on uninstall, show modules for all languages (ADR-0014, ADR-0021).
+			function generalSwitch( id, key, checked, label, savedText ) {
+				const status = el( 'span', { class: 'optikit-form__status', attrs: { 'aria-live': 'polite' } } );
+				const input = el( 'input', { class: 'optikit-switch__input', attrs: { type: 'checkbox', id: id, role: 'switch' } } );
+				input.checked = !! checked;
+				input.addEventListener( 'change', function () {
+					const wanted = input.checked;
+					const body = {};
+					body[ key ] = wanted;
+					input.disabled = true;
+					status.textContent = ctx.l10n.saving;
+					ctx.api( rest.general, 'POST', body )
+						.then( function ( response ) {
+							input.checked = !! response[ key ];
+							status.textContent = savedText;
+						} )
+						.catch( function ( error ) {
+							input.checked = ! wanted;
+							status.textContent = ( error && error.message ) || ctx.l10n.failed;
+						} )
+						.finally( function () {
+							input.disabled = false;
+						} );
+				} );
+				return el( 'div', { class: 'optikit-field optikit-field--bool' }, [
+					el( 'label', { class: 'optikit-switch', attrs: { for: id } }, [ input, el( 'span', { class: 'optikit-switch__track', attrs: { 'aria-hidden': 'true' } } ) ] ),
+					el( 'label', { class: 'optikit-field__label', text: label, attrs: { for: id } } ),
+					status,
+				] );
+			}
 
 			root.appendChild(
 				el( 'div', { class: 'optikit-cards optikit-cards--wide' }, [
@@ -169,12 +177,11 @@
 						el( 'div', { class: 'optikit-form__actions' }, [ checkButton, importButton ] ),
 						result,
 					] ),
+					card( ctx, i18n.langTitle, i18n.langText, [
+						generalSwitch( 'optikit-all-languages', 'all_languages', data.allLanguages, i18n.allLanguages, i18n.reloadNote ),
+					] ),
 					card( ctx, i18n.dataTitle, i18n.dataText, [
-						el( 'div', { class: 'optikit-field optikit-field--bool' }, [
-							el( 'label', { class: 'optikit-switch', attrs: { for: keepId } }, [ keep, el( 'span', { class: 'optikit-switch__track', attrs: { 'aria-hidden': 'true' } } ) ] ),
-							el( 'label', { class: 'optikit-field__label', text: i18n.keepData, attrs: { for: keepId } } ),
-							keepStatus,
-						] ),
+						generalSwitch( 'optikit-keep-data', 'keep_data', data.keepData, i18n.keepData, ctx.l10n.saved ),
 					] ),
 				] )
 			);

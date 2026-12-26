@@ -18,12 +18,15 @@ if ( ! defined( 'ABSPATH' ) ) {
  *   "exported_at": "2026-12-26T10:00:00+00:00",
  *   "enabled": [ "disable-emojis" ],
  *   "modules": { "disable-xmlrpc": { "mode": "all" } },
- *   "general": { "keep_data": false }
+ *   "general": { "keep_data": false, "all_languages": false }
  * }
  * Import validates everything through the module schemas: ids that are not
  * registered on this site are skipped (and reported), unknown setting keys are
  * dropped, values are sanitized. Modules turned on or off by an import run
  * on_enable()/on_disable() through the fail-safe, like a switch on the screen.
+ * Language modules whose language is not active here (ADR-0021) are left
+ * untouched and reported under `language`; the document's `all_languages`
+ * value is applied first, so a file that turns it on imports them too.
  */
 final class Settings_Transfer {
 
@@ -84,7 +87,10 @@ final class Settings_Transfer {
 			'exported_at'    => gmdate( 'c' ),
 			'enabled'        => $this->settings->enabled_ids(),
 			'modules'        => (object) $modules,
-			'general'        => array( 'keep_data' => (bool) $this->settings->general( 'keep_data' ) ),
+			'general'        => array(
+				'keep_data'     => (bool) $this->settings->general( 'keep_data' ),
+				'all_languages' => (bool) $this->settings->general( 'all_languages' ),
+			),
 		);
 	}
 
@@ -93,7 +99,7 @@ final class Settings_Transfer {
 	 *
 	 * @param mixed $document Decoded JSON.
 	 * @param bool  $dry_run  Only validate and report.
-	 * @return array{enabled: array<int, string>, disabled: array<int, string>, updated: array<int, string>, skipped: array<int, string>, failed: array<int, string>, invalid: array<int, string>}|\WP_Error
+	 * @return array{enabled: array<int, string>, disabled: array<int, string>, updated: array<int, string>, skipped: array<int, string>, failed: array<int, string>, invalid: array<int, string>, language: array<int, string>}|\WP_Error
 	 */
 	public function import( $document, bool $dry_run = false ) {
 		if ( ! is_array( $document ) || ! isset( $document['format'] ) || self::FORMAT !== $document['format'] ) {
@@ -110,15 +116,29 @@ final class Settings_Transfer {
 			'skipped'  => array(),
 			'failed'   => array(),
 			'invalid'  => array(),
+			'language' => array(),
 		);
-		$wanted  = isset( $document['enabled'] ) && is_array( $document['enabled'] ) ? array_values( array_filter( $document['enabled'], 'is_string' ) ) : array();
-		$modules = isset( $document['modules'] ) && is_array( $document['modules'] ) ? $document['modules'] : array();
-		$values  = array();
+		$general = array();
+		if ( isset( $document['general'] ) && is_array( $document['general'] ) ) {
+			foreach ( Settings::GENERAL_KEYS as $key ) {
+				if ( array_key_exists( $key, $document['general'] ) ) {
+					$general[ $key ] = (bool) $document['general'][ $key ];
+				}
+			}
+		}
+		$show_all = array_key_exists( 'all_languages', $general ) ? $general['all_languages'] : (bool) $this->settings->general( 'all_languages' );
+		$wanted   = isset( $document['enabled'] ) && is_array( $document['enabled'] ) ? array_values( array_filter( $document['enabled'], 'is_string' ) ) : array();
+		$modules  = isset( $document['modules'] ) && is_array( $document['modules'] ) ? $document['modules'] : array();
+		$values   = array();
 		foreach ( $modules as $id => $input ) {
 			$id   = (string) $id;
 			$meta = $this->registry->get( $id );
 			if ( null === $meta || ! is_array( $input ) ) {
 				$report['skipped'][] = $id;
+				continue;
+			}
+			if ( ! $this->language_ok( $meta, $show_all ) ) {
+				$report['language'][] = $id;
 				continue;
 			}
 			$schema = (array) $meta['settings'];
@@ -135,6 +155,12 @@ final class Settings_Transfer {
 		foreach ( $this->registry->all() as $id => $meta ) {
 			$id = (string) $id;
 			$on = in_array( $id, $wanted, true );
+			if ( $on && ! $this->language_ok( $meta, $show_all ) ) {
+				if ( ! in_array( $id, $report['language'], true ) ) {
+					$report['language'][] = $id;
+				}
+				continue;
+			}
 			if ( $on !== $this->settings->is_enabled( $id ) ) {
 				$states[ $id ] = $on;
 			}
@@ -143,10 +169,6 @@ final class Settings_Transfer {
 			if ( null === $this->registry->get( $id ) && ! in_array( $id, $report['skipped'], true ) ) {
 				$report['skipped'][] = $id;
 			}
-		}
-		$general = array();
-		if ( isset( $document['general'] ) && is_array( $document['general'] ) && array_key_exists( 'keep_data', $document['general'] ) ) {
-			$general['keep_data'] = (bool) $document['general']['keep_data'];
 		}
 		if ( $dry_run ) {
 			foreach ( $states as $id => $on ) {
@@ -181,6 +203,12 @@ final class Settings_Transfer {
 		}
 		if ( $on === $this->settings->is_enabled( $id ) ) {
 			return true;
+		}
+		if ( $on ) {
+			$language = $this->language_error( $meta );
+			if ( null !== $language ) {
+				return $language;
+			}
 		}
 		// Requirements and conflicts (ADR-0019): refuse with messages that say what to do.
 		$problems = $on
@@ -227,5 +255,44 @@ final class Settings_Transfer {
 			return new \WP_Error( 'optikit_busy', __( 'The settings are being saved by another request. Please try again.', 'optikit' ), array( 'status' => 503 ) );
 		}
 		return true;
+	}
+
+	/**
+	 * The error for a language module whose language is not active here
+	 * (ADR-0021), or null when the module may be used. Turning a module off is
+	 * never refused for this reason.
+	 *
+	 * @param array<string, mixed> $meta Module metadata.
+	 * @return \WP_Error|null
+	 */
+	public function language_error( array $meta ): ?\WP_Error {
+		if ( $this->registry->language_available( $meta ) ) {
+			return null;
+		}
+		$message = sprintf(
+			/* translators: %s: language names, e.g. "فارسی / Persian". */
+			__( 'This module is only for sites in %s, and that language is not active here. Turn on "Show modules for all languages" on the Tools tab to use it anyway.', 'optikit' ),
+			implode( ', ', Languages::labels( (array) $meta['languages'] ) )
+		);
+		return new \WP_Error(
+			'optikit_language_inactive',
+			$message,
+			array(
+				'status'   => 409,
+				'problems' => array( $message ),
+			)
+		);
+	}
+
+	/**
+	 * Whether an import may touch a module, given the would-be "all languages" value.
+	 *
+	 * @param array<string, mixed> $meta     Module metadata.
+	 * @param bool                 $show_all "Show modules for all languages" after the import.
+	 * @return bool
+	 */
+	private function language_ok( array $meta, bool $show_all ): bool {
+		$codes = isset( $meta['languages'] ) ? (array) $meta['languages'] : array();
+		return Languages::available( array_values( array_map( 'strval', $codes ) ), $show_all, true );
 	}
 }

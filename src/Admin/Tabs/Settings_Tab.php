@@ -47,7 +47,8 @@ final class Settings_Tab extends Tab {
 		$modules = array();
 		foreach ( $this->registry->all() as $id => $meta ) {
 			$schema = (array) $meta['settings'];
-			if ( array() === $schema ) {
+			if ( array() === $schema || ! $this->registry->language_available( $meta ) ) {
+				// No settings, or a language module hidden on this site (ADR-0021).
 				continue;
 			}
 			$id       = (string) $id;
@@ -66,23 +67,31 @@ final class Settings_Tab extends Tab {
 				$sections[ $section ]['fields'][] = self::field( (string) $key, (array) $field, $values[ $key ], $labels );
 			}
 			$modules[] = array(
-				'id'       => $id,
-				'name'     => $labels['name'],
-				'tier'     => (string) $meta['tier'],
-				'addon'    => 'core' === $meta['source'] ? '' : (string) $meta['addon'],
-				'enabled'  => $this->settings->is_enabled( $id ),
-				'sections' => array_values( $sections ),
+				$meta,
+				array(
+					'id'        => $id,
+					'name'      => $labels['name'],
+					'tier'      => (string) $meta['tier'],
+					'addon'     => 'core' === $meta['source'] ? '' : (string) $meta['addon'],
+					'languages' => \Optikit\Core\Languages::labels( (array) $meta['languages'] ),
+					'enabled'   => $this->settings->is_enabled( $id ),
+					'sections'  => array_values( $sections ),
+				),
 			);
 		}
-		usort(
+		// Enabled modules first inside each group; ties keep catalogue order (usort is not stable before PHP 8).
+		$order = array_flip( array_keys( $modules ) );
+		uksort(
 			$modules,
-			static function ( array $a, array $b ): int {
-				return (int) $b['enabled'] - (int) $a['enabled'];
+			static function ( $a, $b ) use ( $modules, $order ): int {
+				return array( (int) $modules[ $b ][1]['enabled'], $order[ $a ] ) <=> array( (int) $modules[ $a ][1]['enabled'], $order[ $b ] );
 			}
 		);
+		$modules = array_values( $modules );
 		return array(
-			'modules' => $modules,
-			'i18n'    => array(
+			// Same category grouping as the Modules tab (ADR-0022).
+			'categories' => $this->group_entries( $modules ),
+			'i18n'       => array(
 				'intro'   => __( 'Settings of each module. A module keeps its settings while it is off.', 'optikit' ),
 				'empty'   => __( 'No module has settings yet.', 'optikit' ),
 				'save'    => __( 'Save settings', 'optikit' ),
@@ -95,6 +104,9 @@ final class Settings_Tab extends Tab {
 				'item'    => __( 'Item %s', 'optikit' ),
 				'remove'  => __( 'Remove', 'optikit' ),
 				'maxRows' => __( 'The list is full.', 'optikit' ),
+				'search'  => __( 'Search settings', 'optikit' ),
+				'noMatch' => __( 'No module matches your search.', 'optikit' ),
+				'nav'     => __( 'Categories', 'optikit' ),
 			),
 		);
 	}

@@ -65,7 +65,9 @@ return array(
 	'id'       => 'disable-xmlrpc',                       // lowercase, digits, dashes; ≤ 64 chars
 	'class'    => 'Optikit\\Modules\\Disable_Xmlrpc',     // extends Optikit\Core\Module
 	'file'     => __DIR__ . '/class-disable-xmlrpc.php',  // required only when the module boots
-	'category' => 'security',                             // performance | security | localization | utilities | (filter optikit_categories)
+	'category' => 'security',                             // performance | security | cleanup | editor | localization | appearance | developer | woocommerce | utilities (ADR-0022)
+	'subgroup' => '',                                     // optional group inside the category (ADR-0022)
+	'languages'=> array(),                                // optional; language module, e.g. array( 'fa' ) (ADR-0021)
 	'contexts' => array( 'all' ),                         // admin | frontend | rest | cron | all
 	'version'  => '1.0.0',                                // optional; enables migrate( $from ) (ADR-0012)
 	'requires' => array( 'php_extensions' => array( 'intl' ), 'modules' => array(), 'wp' => '6.4', 'php' => '7.4' ), // optional (ADR-0019)
@@ -127,6 +129,7 @@ Asset helpers (ADR-0019): `$this->enqueue_style( $handle, $path, $args )` and `$
 - Free modules are the directories listed in the generated `modules/manifest.php` (`php tools/build-manifest.php`; `tools/release.sh` checks it is current); without a manifest, `modules/*/module.php` is scanned. Only files inside `modules/` are read. `Registry::CORE_MODULES` is deprecated and kept equal to the manifest (ADR-0020).
 - Requirements and conflicts (ADR-0019, `Core\Dependencies`): turning a module on is refused (409 `optikit_requirements`) while a requirement or conflict is not met; turning off a module required by an enabled module is refused (409 `optikit_required_by`); an enabled module with unmet requirements does not boot.
 - Add-on modules: `$registry->register( $meta )` from `optikit_register_modules`. Rejected (with `_doing_it_wrong`) when the id is invalid or taken (including any free module id), the class is missing, `labels` is not callable, or `file` is not a readable `.php` file inside `WP_PLUGIN_DIR`/`WPMU_PLUGIN_DIR` (filter `optikit_module_dirs`). "Inside" is checked by path and by real path, and symlinked plugin folders registered in `$GLOBALS['wp_plugin_paths']` are followed (ADR-0010).
+- Language modules (ADR-0021, `Core\Languages`): metadata `languages`; `Registry::language_available( $meta, $with_user )` decides visibility and booting. `boot_enabled()` counts the user's admin language only for `admin`/`ajax` requests; everything else boots by the site language. `general.all_languages` makes every language module available. Hidden modules keep their stored state; enabling/configuring answers 409 `optikit_language_inactive` (`Settings_Transfer::language_error()`).
 - `Registry::locked_pro_modules()` returns entries of `pro-modules.php` whose id is not registered; the dashboard shows them as locked cards.
 - An enabled id whose module is not registered (Pro add-on deactivated) stays in the enabled list, and its settings are kept; it does not boot and boots again when the add-on returns. Only the add-on's uninstall removes them (`Settings::forget_module()`, ADR-0008).
 
@@ -163,11 +166,11 @@ Per-user: user meta `optikit_dismissed_upsell` (Pro notice dismissed). Uninstall
 
 | Method and route | Body | Result |
 |---|---|---|
-| `POST /modules/{id}` | `enabled` (bool, optional), `settings` (object, optional) | `{ id, enabled, settings }`; 404 unknown id; 403 `optikit_pro_required` for a locked Pro module; 400 `optikit_invalid_settings` (`data.errors`: key → message) when a `validate` callback refused a value (nothing saved); 409 `optikit_requirements` / `optikit_required_by` (`data.problems`); 500 when `on_enable`/`on_disable` failed (module turned off) |
+| `POST /modules/{id}` | `enabled` (bool, optional), `settings` (object, optional) | `{ id, enabled, settings }`; 404 unknown id; 403 `optikit_pro_required` for a locked Pro module; 400 `optikit_invalid_settings` (`data.errors`: key → message) when a `validate` callback refused a value (nothing saved); 409 `optikit_language_inactive` when enabling/configuring a language module whose language is not active (ADR-0021); 409 `optikit_requirements` / `optikit_required_by` (`data.problems`); 500 when `on_enable`/`on_disable` failed (module turned off) |
 | `POST /notices/{notice}/dismiss` | — | `notice` = `upsell` or `fault-{id}` |
 | `GET /settings/export` | — | settings document (ADR-0014) |
-| `POST /settings/import` | `document` (object), `dry_run` (bool) | `{ report: { enabled, disabled, updated, skipped, failed, invalid } }`; 400 `optikit_import_format` / `optikit_import_version` |
-| `POST /settings/general` | `keep_data` (bool) | `{ keep_data }` |
+| `POST /settings/import` | `document` (object), `dry_run` (bool) | `{ report: { enabled, disabled, updated, skipped, failed, invalid, language } }`; 400 `optikit_import_format` / `optikit_import_version` |
+| `POST /settings/general` | `keep_data` and/or `all_languages` (bool) | `{ keep_data, all_languages }`; 400 `optikit_nothing_to_save` when neither is given |
 | `GET /site-health/xmlrpc` | — | async Site Health test result (capability `view_site_health_checks`) |
 | `GET /admin/tabs/{tab}` | — | `{ tab, data }`: structured data of one screen tab (plain values, no markup; `Cache-Control: no-store`); 404 `optikit_unknown_tab`; 500 `optikit_tab_failed` when the tab's data callback threw |
 
@@ -180,7 +183,9 @@ Every route: `permission_callback` = `current_user_can( Plugin::capability() )` 
 | `optikit_register_modules` | action ( `Registry` ) | add-ons register module metadata |
 | `optikit_loaded` | action ( `Plugin` ) | after enabled modules booted |
 | `optikit_module_failed` | action ( `string $id, Throwable $error` ) | a module was turned off by the fail-safe |
-| `optikit_categories` | filter ( `array` ) | category id → label on the screen |
+| `optikit_categories` | filter ( `array` ) | category id → label on the screen, in display order (ADR-0022) |
+| `optikit_subgroups` | filter ( `array` ) | sub-group id → label, in display order (ADR-0022) |
+| `optikit_language_label` | filter ( `string $label, string $code` ) | badge text of a module language (ADR-0021) |
 | `optikit_pro_url` | filter ( `string` ) | "Learn about / Upgrade" link |
 | `optikit_module_dirs` | filter ( `array` ) | directories add-on module files may live in |
 | `optikit_admin_tabs` | filter ( `array` ) | tabs of the OptiKit screen: id → `label`, `script` (URL), `data` (callable returning plain data), optional `version` (added as `?ver=`); see FRONTEND.md |
@@ -192,7 +197,7 @@ Constants: `OPTIKIT_SAFE_MODE` (boot no module), `OPTIKIT_DEBUG` (log module fai
 
 ## WP-CLI (ADR-0016)
 
-`wp optikit module list|enable|disable|get|set`, `wp optikit faults [--clear]`, `wp optikit settings export [<file>]|import <file|-> [--dry-run]`. Classes in `src/Cli/`, registered only under WP-CLI.
+`wp optikit module list [--all]|enable|disable|get|set`, `wp optikit faults [--clear]`, `wp optikit settings export [<file>]|import <file|-> [--dry-run]|general [<key>] [on|off]`. Classes in `src/Cli/`, registered only under WP-CLI.
 
 ## Uninstall (ADR-0014)
 
@@ -200,7 +205,7 @@ Constants: `OPTIKIT_SAFE_MODE` (boot no module), `OPTIKIT_DEBUG` (log module fai
 
 ## Admin screen
 
-`Admin\Dashboard` renders a shell (header with version badge, real tab links, empty panels); `Admin\Tab_Registry` holds the tabs (`Admin\Tabs\*_Tab` classes, filter `optikit_admin_tabs`); each tab's script builds its panel from structured data with safe DOM APIs. Details: `docs/FRONTEND.md`, ADR-0007.
+`Admin\Dashboard` renders a shell (header with version badge, real tab links, empty panels); `Admin\Tab_Registry` holds the tabs (`Admin\Tabs\*_Tab` classes, filter `optikit_admin_tabs`); each tab's script builds its panel from structured data with safe DOM APIs. The Modules and Settings tabs share `ctx.categoryView()` (admin.js): category sections with counts, sub-groups, a sticky category bar of real links and search (ADR-0022). Details: `docs/FRONTEND.md`, ADR-0007.
 
 ## Tooling and release (ADR-0006)
 

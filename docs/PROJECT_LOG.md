@@ -3,6 +3,7 @@
 Chronological project-level events (newest first).
 
 ## 2026-12-26
+- 1.4.0 (PR #6): language-scoped modules (ADR-0021; owner accepted the rule that the user's admin language counts only on admin screens), category-grouped Modules/Settings tabs (owner request R58, ADR-0022) and six optimization modules.
 - Release C: Module API v2 (PR #5) squash-merged and released as `v1.3.0`. ADR-0018 to ADR-0020 accepted; `docs/MODULE_API.md` is the module contract for agents.
 - Release B: PR #4 squash-merged and released as `v1.2.0` with `tools/release.sh` (first release made with the script). ADR-0012 to ADR-0017 accepted. A minimal PHPUnit suite is now committed (R43, refines R23).
 - Owner approved executing the read-only audit of 1.1.1 in three releases (A fixes 1.1.2, B infrastructure 1.2.0, C Module API v2). Release A: PR #3 squash-merged and released as `v1.1.2` with OptiKit Pro `v1.1.2`. ADR-0008 to ADR-0011 accepted.

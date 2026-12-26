@@ -1,5 +1,5 @@
 /**
- * OptiKit screen, Settings tab: one form per module with settings.
+ * OptiKit screen, Settings tab: one form per module with settings, grouped by category (ADR-0022).
  * Module API v2 fields (ADR-0018): bool, int, string, enum/select, textarea,
  * multiselect, list (repeater), color, url, email; sections, help text,
  * placeholders, show_if conditions and server-side validation errors.
@@ -428,8 +428,11 @@
 				el( 'h3', { class: 'optikit-card__title', text: module.name } ),
 				'pro' === module.tier ? el( 'span', { class: 'optikit-badge optikit-badge--pro', text: i18n.pro } ) : null,
 				module.addon ? el( 'span', { class: 'optikit-badge optikit-badge--addon', text: module.addon } ) : null,
+			].concat( ( module.languages || [] ).map( function ( language ) {
+				return el( 'span', { class: 'optikit-badge optikit-badge--language', text: language, attrs: { dir: 'auto' } } );
+			} ), [
 				badge,
-			] ),
+			] ) ),
 			form,
 		] );
 	}
@@ -439,16 +442,29 @@
 			const el = ctx.el;
 			const i18n = data.i18n || {};
 			const badges = {};
-			root.appendChild( el( 'p', { class: 'optikit-intro', text: i18n.intro } ) );
-			if ( ! data.modules || ! data.modules.length ) {
+			if ( ! data.categories || ! data.categories.length ) {
+				root.appendChild( el( 'p', { class: 'optikit-intro', text: i18n.intro } ) );
 				root.appendChild( el( 'p', { class: 'optikit-empty', text: i18n.empty } ) );
 				return;
 			}
-			const list = el( 'div', { class: 'optikit-cards optikit-cards--wide' } );
-			data.modules.forEach( function ( module ) {
-				list.appendChild( moduleCard( ctx, module, i18n, badges ) );
+			// Same category grouping as the Modules tab (ADR-0022).
+			ctx.categoryView( root, data.categories, {
+				prefix: 'optikit-scat-',
+				intro: i18n.intro,
+				gridClass: 'optikit-cards optikit-cards--wide',
+				i18n: i18n,
+				build: function ( module ) {
+					const node = moduleCard( ctx, module, i18n, badges );
+					const labels = [];
+					( module.sections || [] ).forEach( function ( section ) {
+						labels.push( section.title || '' );
+						( section.fields || [] ).forEach( function ( field ) {
+							labels.push( field.label || '' );
+						} );
+					} );
+					return { node: node, text: module.name + ' ' + labels.join( ' ' ) + ' ' + ( module.languages || [] ).join( ' ' ) };
+				},
 			} );
-			root.appendChild( list );
 
 			// A module switched on the Modules tab: update the badge only, keep the forms.
 			ctx.on( 'optikit:module-changed', function ( event ) {

@@ -4,7 +4,7 @@ Tags: performance, optimization, security, emoji, xml-rpc
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -16,8 +16,26 @@ OptiKit bundles small, focused tools as **modules**. Open the OptiKit screen, sw
 
 = Modules in this version =
 
-* **Disable Emojis** (Performance): removes the emoji detection script and styles WordPress adds to every page, feed and email. Browsers still show emojis natively. Option: also remove the emoji CDN DNS prefetch hint that older WordPress versions add.
-* **Disable XML-RPC** (Security): turns off the legacy XML-RPC API, a common target for brute-force and pingback attacks. Option: disable the whole API (requests to `xmlrpc.php` get HTTP 403) or pingbacks only. Both options also close pingbacks and trackbacks on all posts.
+Modules are grouped by category on the OptiKit screen, with a category bar and search.
+
+Performance:
+
+* **Disable Emojis**: removes the emoji detection script and styles WordPress adds to every page, feed and email. Browsers still show emojis natively. Option: also remove the emoji CDN DNS prefetch hint that older WordPress versions add.
+* **Disable Embeds**: stops other sites from embedding your posts (oEmbed discovery links, the wp-embed script, the /embed/ addresses, the classic editor embed button). Options: keep embedding YouTube and other providers in your own posts (on by default); also remove the oEmbed REST endpoint.
+* **Heartbeat Control**: turn off or slow down the WordPress Heartbeat separately on the front end, the admin screens and the post editor (the editor can only be slowed, because autosave and post locking need it).
+* **Remove jQuery Migrate**: stops loading the jQuery Migrate compatibility script on the front end (optionally in the admin too). jQuery itself still loads.
+
+Security:
+
+* **Disable XML-RPC**: turns off the legacy XML-RPC API, a common target for brute-force and pingback attacks. Option: disable the whole API (requests to `xmlrpc.php` get HTTP 403) or pingbacks only. Both options also close pingbacks and trackbacks on all posts.
+* **Hide WordPress Version**: removes the WordPress version from the page source and feeds, and optionally from style and script addresses.
+
+Cleanup:
+
+* **Clean Head**: removes rarely used links from the page head (RSD, Windows Live Writer, shortlink, previous/next post links; optionally the REST API link).
+* **Disable Self Pingbacks**: no more pingbacks from your own posts to your own posts.
+
+Some modules are made for one language (for example Persian). They are only shown when your site, or your own admin language, uses that language; the Tools tab has an option to show modules for all languages.
 
 More modules are planned. The OptiKit screen also lists the modules of the separate OptiKit Pro add-on, marked "Pro"; they need that add-on and are not part of this plugin.
 
@@ -89,6 +107,12 @@ Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
 
+= 1.4.0 =
+* New modules: Disable Embeds, Heartbeat Control, Remove jQuery Migrate, Hide WordPress Version, Clean Head and Disable Self Pingbacks.
+* The Modules and Settings tabs are grouped by category (Performance, Security, Cleanup and more), with counts, a category bar that stays at the top and search.
+* Language modules: modules made for one language are shown only when the site (or your admin language) uses it, with a language badge. New option on the Tools tab: show modules for all languages.
+* WP-CLI: `wp optikit settings general` and `wp optikit module list --all`.
+
 = 1.3.0 =
 * Module settings can now use text areas, multiple choices, colours, web and e-mail addresses and lists of items, grouped in sections, with help texts and fields that only show when they apply.
 * Settings that a module rejects are explained right under the field, and nothing is saved until they are fixed.
@@ -133,6 +157,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Six new performance, security and cleanup modules, and a tidier screen grouped by category. Existing modules and settings keep working.
 
 = 1.3.0 =
 Richer module settings, clear messages when a module cannot run on this site, and lighter loading. Existing modules and settings keep working.

@@ -369,6 +369,136 @@
 		listeners[ id ] = [];
 	}
 
+	/**
+	 * Category view shared by the Modules and Settings tabs (ADR-0022): a sticky
+	 * bar with a search box and one real link (<a href="…#id">) per category with
+	 * its count, then one section per category (heading + count), each with
+	 * optional sub-group headings. Search hides non-matching items, updates the
+	 * counts and hides empty sections and their links.
+	 *
+	 * @param {string}      tab        Tab id (for the link URLs).
+	 * @param {HTMLElement} root       Container.
+	 * @param {Array}       categories [{ id, label, count, groups: [{ id, label, language, sublabel, modules: [] }] }].
+	 * @param {Object}      options    prefix (id prefix), build( module ) => { node, text }, gridClass, i18n { search, noMatch, nav }, intro.
+	 */
+	function categoryView( tab, root, categories, options ) {
+		const i18n = options.i18n || {};
+		const base = tabs[ tab ] ? tabs[ tab ].url : window.location.href.split( '#' )[ 0 ];
+		const sections = [];
+		const empty = el( 'p', { class: 'optikit-empty', text: i18n.noMatch, attrs: { hidden: true } } );
+		const search = el( 'input', {
+			class: 'optikit-search',
+			attrs: { type: 'search', 'aria-label': i18n.search, placeholder: i18n.search, dir: 'auto' },
+		} );
+		const links = el( 'ul', { class: 'optikit-catnav__list' } );
+		const nav = el( 'nav', { class: 'optikit-catnav', attrs: { 'aria-label': i18n.nav } }, [ links, search ] );
+
+		function countNode( value ) {
+			return el( 'span', { class: 'optikit-count', text: String( value ) } );
+		}
+
+		( categories || [] ).forEach( function ( category ) {
+			const id = options.prefix + String( category.id ).replace( /_/g, '-' );
+			if ( ! ID_PATTERN.test( id ) ) {
+				return;
+			}
+			const headCount = countNode( category.count );
+			const linkCount = countNode( category.count );
+			const heading = el( 'h3', { class: 'optikit-category__title', attrs: { id: id + '-title', tabindex: '-1' } }, [ el( 'span', { text: category.label } ), headCount ] );
+			const section = el( 'section', { class: 'optikit-category', attrs: { id: id, 'aria-labelledby': id + '-title' } }, [ heading ] );
+			const link = el( 'a', { class: 'optikit-catnav__link', attrs: { href: base + '#' + id } }, [ el( 'span', { text: category.label } ), linkCount ] );
+			link.addEventListener( 'click', function ( event ) {
+				if ( 0 !== event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ) {
+					return;
+				}
+				event.preventDefault();
+				section.scrollIntoView( { block: 'start' } );
+				heading.focus( { preventScroll: true } );
+				window.history.replaceState( window.history.state, '', base + '#' + id );
+			} );
+			const item = el( 'li', {}, [ link ] );
+			links.appendChild( item );
+			const groups = [];
+			( category.groups || [] ).forEach( function ( group ) {
+				const grid = el( 'div', { class: options.gridClass || 'optikit-cards' } );
+				const groupCount = countNode( ( group.modules || [] ).length );
+				// Language as its own badge (isolated bidi run), then the sub-group: reads well in LTR and RTL.
+				const groupHeading = group.label
+					? el( 'h4', { class: 'optikit-group__title' }, [
+						group.language ? el( 'span', { class: 'optikit-badge optikit-badge--language', text: group.language, attrs: { dir: 'auto' } } ) : null,
+						group.sublabel ? el( 'span', { text: group.sublabel } ) : null,
+						group.language || group.sublabel ? null : el( 'span', { text: group.label } ),
+						groupCount,
+					] )
+					: null;
+				const wrap = el( 'div', { class: 'optikit-group' }, [ groupHeading, grid ] );
+				const cards = ( group.modules || [] ).map( function ( module ) {
+					const built = options.build( module );
+					grid.appendChild( built.node );
+					return { node: built.node, text: String( built.text || '' ).toLowerCase() };
+				} );
+				groups.push( { node: wrap, count: groupCount, cards: cards } );
+				section.appendChild( wrap );
+			} );
+			sections.push( { node: section, item: item, counts: [ headCount, linkCount ], groups: groups } );
+			root.appendChild( section );
+		} );
+
+		search.addEventListener( 'input', function () {
+			const term = search.value.trim().toLowerCase();
+			let visible = 0;
+			sections.forEach( function ( section ) {
+				let inSection = 0;
+				section.groups.forEach( function ( group ) {
+					let shown = 0;
+					group.cards.forEach( function ( card ) {
+						const match = '' === term || -1 !== card.text.indexOf( term );
+						card.node.hidden = ! match;
+						shown += match ? 1 : 0;
+					} );
+					group.node.hidden = 0 === shown;
+					group.count.textContent = String( shown );
+					inSection += shown;
+				} );
+				section.node.hidden = 0 === inSection;
+				section.item.hidden = 0 === inSection;
+				section.counts.forEach( function ( node ) {
+					node.textContent = String( inSection );
+				} );
+				visible += inSection;
+			} );
+			empty.hidden = 0 !== visible;
+		} );
+
+		// The current category is marked in the bar while scrolling.
+		if ( 'IntersectionObserver' in window ) {
+			const observer = new window.IntersectionObserver( function ( entries ) {
+				entries.forEach( function ( entry ) {
+					if ( ! entry.isIntersecting ) {
+						return;
+					}
+					sections.forEach( function ( section ) {
+						const link = section.item.firstChild;
+						if ( section.node === entry.target ) {
+							link.setAttribute( 'aria-current', 'location' );
+						} else {
+							link.removeAttribute( 'aria-current' );
+						}
+					} );
+				} );
+			}, { rootMargin: '-35% 0px -60% 0px' } );
+			sections.forEach( function ( section ) {
+				observer.observe( section.node );
+			} );
+		}
+
+		root.insertBefore( nav, root.firstChild );
+		if ( options.intro ) {
+			root.insertBefore( el( 'p', { class: 'optikit-intro', text: options.intro } ), nav );
+		}
+		root.appendChild( empty );
+	}
+
 	function context( id ) {
 		return {
 			id: id,
@@ -389,6 +519,9 @@
 			api: api,
 			saveModule: saveModule,
 			emit: emit,
+			categoryView: function ( root, categories, options ) {
+				categoryView( id, root, categories, options );
+			},
 			tabUrl: function ( tab ) {
 				return tabs[ tab ] ? tabs[ tab ].url : '';
 			},

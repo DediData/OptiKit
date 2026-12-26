@@ -93,6 +93,52 @@ final class Settings_Command {
 	}
 
 	/**
+	 * Shows or changes a plugin-wide option.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [<key>]
+	 * : keep_data (keep data on uninstall) or all_languages (show modules for all languages).
+	 *
+	 * [<value>]
+	 * : on or off.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp optikit settings general
+	 *     wp optikit settings general all_languages on
+	 *
+	 * @param array<int, string>    $args       Key and value.
+	 * @param array<string, string> $assoc_args Options.
+	 * @return void
+	 */
+	public function general( array $args, array $assoc_args ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- WP-CLI command signature.
+		$settings = optikit()->settings();
+		if ( array() === $args ) {
+			foreach ( \Optikit\Core\Settings::GENERAL_KEYS as $key ) {
+				\WP_CLI::log( sprintf( '%1$s: %2$s', $key, $settings->general( $key ) ? 'on' : 'off' ) );
+			}
+			return;
+		}
+		$key = $args[0];
+		if ( ! in_array( $key, \Optikit\Core\Settings::GENERAL_KEYS, true ) ) {
+			\WP_CLI::error( sprintf( 'Unknown option "%1$s". Use one of: %2$s.', $key, implode( ', ', \Optikit\Core\Settings::GENERAL_KEYS ) ) );
+		}
+		if ( ! isset( $args[1] ) ) {
+			\WP_CLI::log( $settings->general( $key ) ? 'on' : 'off' );
+			return;
+		}
+		$value = filter_var( $args[1], FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE );
+		if ( null === $value ) {
+			\WP_CLI::error( 'The value must be on or off.' );
+		}
+		if ( ! $settings->set_general( $key, (bool) $value ) ) {
+			\WP_CLI::error( 'The settings are being saved by another request. Try again.' );
+		}
+		\WP_CLI::success( sprintf( '%1$s = %2$s', $key, $value ? 'on' : 'off' ) );
+	}
+
+	/**
 	 * Transfer service.
 	 *
 	 * @return Settings_Transfer

@@ -32,9 +32,17 @@ foreach ( glob( $optikit_root . '/modules/*/module.php' ) as $optikit_file ) {
 		fwrite( STDERR, "modules/$optikit_id/module.php: id must equal the directory name\n" );
 		exit( 1 );
 	}
+	// Every module must name its category (ADR-0022); the manifest records it for tools and readers.
+	if ( ! isset( $optikit_meta['category'] ) || ! is_string( $optikit_meta['category'] ) || 1 !== preg_match( '/^[a-z0-9_-]+$/', $optikit_meta['category'] ) ) {
+		fwrite( STDERR, "modules/$optikit_id/module.php: category is required (lowercase id, e.g. performance)\n" );
+		exit( 1 );
+	}
 	$optikit_modules[ $optikit_id ] = array(
-		'meta'    => $optikit_id . '/module.php',
-		'version' => isset( $optikit_meta['version'] ) ? (string) $optikit_meta['version'] : '',
+		'meta'      => $optikit_id . '/module.php',
+		'version'   => isset( $optikit_meta['version'] ) ? (string) $optikit_meta['version'] : '',
+		'category'  => $optikit_meta['category'],
+		'subgroup'  => isset( $optikit_meta['subgroup'] ) ? (string) $optikit_meta['subgroup'] : '',
+		'languages' => isset( $optikit_meta['languages'] ) ? array_values( (array) $optikit_meta['languages'] ) : array(),
 	);
 }
 ksort( $optikit_modules );
@@ -52,6 +60,13 @@ function optikit_export( $value, int $depth ): string {
 	if ( ! is_array( $value ) ) {
 		return var_export( $value, true );
 	}
+	if ( array() === $value ) {
+		return 'array()';
+	}
+	if ( array_keys( $value ) === range( 0, count( $value ) - 1 ) ) {
+		// A list on one line: array( 'fa' ).
+		return 'array( ' . implode( ', ', array_map( 'optikit_export_scalar', $value ) ) . ' )';
+	}
 	$pad   = str_repeat( "\t", $depth + 1 );
 	$width = 0;
 	foreach ( array_keys( $value ) as $key ) {
@@ -62,6 +77,16 @@ function optikit_export( $value, int $depth ): string {
 		$lines[] = $pad . str_pad( var_export( $key, true ), $width ) . ' => ' . optikit_export( $item, $depth + 1 ) . ',';
 	}
 	return "array(\n" . implode( "\n", $lines ) . "\n" . str_repeat( "\t", $depth ) . ')';
+}
+
+/**
+ * Exports a scalar list item.
+ *
+ * @param mixed $value Value.
+ * @return string
+ */
+function optikit_export_scalar( $value ): string {
+	return var_export( $value, true );
 }
 
 $optikit_target = $optikit_root . '/modules/manifest.php';

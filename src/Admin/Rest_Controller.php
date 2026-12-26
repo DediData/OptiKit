@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * - GET  optikit/v1/admin/tabs/{tab}           structured data of one screen tab (ADR-0007)
  * - GET  optikit/v1/settings/export            settings as a JSON document (ADR-0014)
  * - POST optikit/v1/settings/import            document (object), dry_run (bool)
- * - POST optikit/v1/settings/general           keep_data (bool)
+ * - POST optikit/v1/settings/general           keep_data (bool) and/or all_languages (bool)
  * - GET  optikit/v1/site-health/xmlrpc         async Site Health test (view_site_health_checks)
  *
  * Every route requires the OptiKit capability (manage_options, filter optikit_capability). Cookie-authenticated requests must send
@@ -164,9 +164,11 @@ final class Rest_Controller {
 				'callback'            => array( $this, 'update_general' ),
 				'permission_callback' => array( $this, 'can_manage' ),
 				'args'                => array(
-					'keep_data' => array(
-						'type'     => 'boolean',
-						'required' => true,
+					'keep_data'     => array(
+						'type' => 'boolean',
+					),
+					'all_languages' => array(
+						'type' => 'boolean',
 					),
 				),
 			)
@@ -230,6 +232,13 @@ final class Rest_Controller {
 
 		$schema   = (array) $meta['settings'];
 		$settings = $request->get_param( 'settings' );
+		if ( is_array( $settings ) || true === $request->get_param( 'enabled' ) ) {
+			// Language module whose language is not active here: hidden, cannot be turned on or configured (ADR-0021).
+			$language = $this->transfer->language_error( $meta );
+			if ( null !== $language ) {
+				return $language;
+			}
+		}
 		if ( is_array( $settings ) ) {
 			// Validate callbacks run on the would-be values; nothing is saved while one fails (ADR-0018).
 			$errors = Fields::errors( $schema, $this->settings->candidate_settings( $id, $schema, $settings ) );
@@ -315,16 +324,32 @@ final class Rest_Controller {
 	}
 
 	/**
-	 * Saves plugin-wide options (keep data on uninstall).
+	 * Saves plugin-wide options (keep data on uninstall, show modules for all languages).
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function update_general( WP_REST_Request $request ) {
-		if ( ! $this->settings->set_general( 'keep_data', (bool) $request->get_param( 'keep_data' ) ) ) {
-			return new WP_Error( 'optikit_busy', __( 'The settings are being saved by another request. Please try again.', 'optikit' ), array( 'status' => 503 ) );
+		$changed = false;
+		foreach ( Settings::GENERAL_KEYS as $key ) {
+			$value = $request->get_param( $key );
+			if ( null === $value ) {
+				continue;
+			}
+			$changed = true;
+			if ( ! $this->settings->set_general( $key, (bool) $value ) ) {
+				return new WP_Error( 'optikit_busy', __( 'The settings are being saved by another request. Please try again.', 'optikit' ), array( 'status' => 503 ) );
+			}
 		}
-		return new WP_REST_Response( array( 'keep_data' => (bool) $this->settings->general( 'keep_data' ) ) );
+		if ( ! $changed ) {
+			return new WP_Error( 'optikit_nothing_to_save', __( 'No option was given.', 'optikit' ), array( 'status' => 400 ) );
+		}
+		return new WP_REST_Response(
+			array(
+				'keep_data'     => (bool) $this->settings->general( 'keep_data' ),
+				'all_languages' => (bool) $this->settings->general( 'all_languages' ),
+			)
+		);
 	}
 
 	/**

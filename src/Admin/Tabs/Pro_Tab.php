@@ -42,23 +42,25 @@ final class Pro_Tab extends Tab {
 	public function data(): array {
 		$active  = defined( 'OPTIKIT_PRO_VERSION' );
 		$modules = array();
-		foreach ( $this->grouped_modules() as $group ) {
-			foreach ( $group['modules'] as $module ) {
-				if ( 'pro' !== $module['tier'] ) {
-					continue;
+		foreach ( $this->grouped_modules() as $category ) {
+			foreach ( $category['groups'] as $group ) {
+				foreach ( $group['modules'] as $module ) {
+					if ( 'pro' !== $module['tier'] ) {
+						continue;
+					}
+					if ( $module['locked'] ) {
+						$status = 'locked';
+					} else {
+						$status = $module['enabled'] ? 'on' : 'off';
+					}
+					$modules[] = array(
+						'id'          => $module['id'],
+						'name'        => $module['name'],
+						'description' => $module['description'],
+						'category'    => '' === $group['label'] ? $category['label'] : $category['label'] . ' › ' . $group['label'],
+						'status'      => $status,
+					);
 				}
-				if ( $module['locked'] ) {
-					$status = 'locked';
-				} else {
-					$status = $module['enabled'] ? 'on' : 'off';
-				}
-				$modules[] = array(
-					'id'          => $module['id'],
-					'name'        => $module['name'],
-					'description' => $module['description'],
-					'category'    => $group['label'],
-					'status'      => $status,
-				);
 			}
 		}
 		return array(

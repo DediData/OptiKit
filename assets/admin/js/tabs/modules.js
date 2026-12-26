@@ -1,5 +1,5 @@
 /**
- * OptiKit screen, Modules tab: cards by category with on/off switches.
+ * OptiKit screen, Modules tab: cards grouped by category (ADR-0022) with on/off switches.
  * Builds DOM with safe APIs only (ADR-0007).
  *
  * @package Optikit
@@ -67,15 +67,27 @@
 			attrs: { id: 'optikit-module-' + module.id, 'data-module': module.id },
 		} );
 		const status = el( 'p', { class: 'optikit-card__status', attrs: { 'aria-live': 'polite' } } );
+		// Language modules (ADR-0021): one badge per language, e.g. "فارسی / Persian".
+		const languages = ( module.languages || [] ).map( function ( language ) {
+			return el( 'span', {
+				class: 'optikit-badge optikit-badge--language',
+				text: language,
+				attrs: { dir: 'auto', title: i18n.language },
+			} );
+		} );
 		const header = el( 'header', { class: 'optikit-card__header' }, [
 			el( 'h3', { class: 'optikit-card__title', text: module.name } ),
 			'pro' === module.tier ? el( 'span', { class: 'optikit-badge optikit-badge--pro', text: i18n.pro } ) : null,
+		].concat( languages, [
 			module.locked ? null : switchControl( ctx, module, i18n, node, status ),
-		] );
+		] ) );
 		node.appendChild( header );
 		node.appendChild( el( 'p', { class: 'optikit-card__description', text: module.description } ) );
 		if ( module.addon ) {
 			node.appendChild( el( 'p', { class: 'optikit-card__source', text: ctx.sprintf( i18n.from, module.addon ) } ) );
+		}
+		if ( module.languageNote ) {
+			node.appendChild( el( 'p', { class: 'optikit-card__note', text: module.languageNote } ) );
 		}
 		if ( module.problems && module.problems.length ) {
 			node.appendChild(
@@ -123,52 +135,18 @@
 
 	admin.registerTab( 'modules', {
 		mount: function ( root, data, ctx ) {
-			const el = ctx.el;
-			const i18n = data.i18n || {};
-			const sections = [];
-			const empty = el( 'p', { class: 'optikit-empty', text: i18n.noMatch, attrs: { hidden: true } } );
-
-			const search = el( 'input', {
-				class: 'optikit-search',
-				attrs: { type: 'search', 'aria-label': i18n.search, placeholder: i18n.search, dir: 'auto' },
+			// Grouped by category with a sticky category bar and search (ADR-0022).
+			ctx.categoryView( root, data.categories || [], {
+				prefix: 'optikit-cat-',
+				intro: ( data.i18n || {} ).intro,
+				i18n: data.i18n || {},
+				build: function ( module ) {
+					return {
+						node: card( ctx, module, data ),
+						text: module.name + ' ' + module.description + ' ' + ( module.languages || [] ).join( ' ' ),
+					};
+				},
 			} );
-			search.addEventListener( 'input', function () {
-				const term = search.value.trim().toLowerCase();
-				let visible = 0;
-				sections.forEach( function ( section ) {
-					let shown = 0;
-					section.cards.forEach( function ( item ) {
-						const match = '' === term || -1 !== item.text.indexOf( term );
-						item.node.hidden = ! match;
-						shown += match ? 1 : 0;
-					} );
-					section.node.hidden = 0 === shown;
-					visible += shown;
-				} );
-				empty.hidden = 0 !== visible;
-			} );
-
-			root.appendChild(
-				el( 'div', { class: 'optikit-intro-row' }, [ el( 'p', { class: 'optikit-intro', text: i18n.intro } ), search ] )
-			);
-
-			( data.categories || [] ).forEach( function ( category ) {
-				const headingId = 'optikit-cat-' + category.id;
-				const grid = el( 'div', { class: 'optikit-cards' } );
-				const section = el( 'section', { class: 'optikit-category', attrs: { 'aria-labelledby': headingId } }, [
-					el( 'h3', { class: 'optikit-category__title', text: category.label, attrs: { id: headingId } } ),
-					grid,
-				] );
-				const cards = [];
-				( category.modules || [] ).forEach( function ( module ) {
-					const node = card( ctx, module, data );
-					grid.appendChild( node );
-					cards.push( { node: node, text: ( module.name + ' ' + module.description ).toLowerCase() } );
-				} );
-				sections.push( { node: section, cards: cards } );
-				root.appendChild( section );
-			} );
-			root.appendChild( empty );
 		},
 	} );
 }() );

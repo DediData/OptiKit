@@ -11,13 +11,61 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 return array(
 	'modules' => array(
-		'disable-emojis' => array(
-			'meta'    => 'disable-emojis/module.php',
-			'version' => '',
+		'clean-head'             => array(
+			'meta'      => 'clean-head/module.php',
+			'version'   => '',
+			'category'  => 'cleanup',
+			'subgroup'  => '',
+			'languages' => array(),
 		),
-		'disable-xmlrpc' => array(
-			'meta'    => 'disable-xmlrpc/module.php',
-			'version' => '',
+		'disable-embeds'         => array(
+			'meta'      => 'disable-embeds/module.php',
+			'version'   => '',
+			'category'  => 'performance',
+			'subgroup'  => '',
+			'languages' => array(),
+		),
+		'disable-emojis'         => array(
+			'meta'      => 'disable-emojis/module.php',
+			'version'   => '',
+			'category'  => 'performance',
+			'subgroup'  => '',
+			'languages' => array(),
+		),
+		'disable-self-pingbacks' => array(
+			'meta'      => 'disable-self-pingbacks/module.php',
+			'version'   => '',
+			'category'  => 'cleanup',
+			'subgroup'  => '',
+			'languages' => array(),
+		),
+		'disable-xmlrpc'         => array(
+			'meta'      => 'disable-xmlrpc/module.php',
+			'version'   => '',
+			'category'  => 'security',
+			'subgroup'  => '',
+			'languages' => array(),
+		),
+		'heartbeat-control'      => array(
+			'meta'      => 'heartbeat-control/module.php',
+			'version'   => '',
+			'category'  => 'performance',
+			'subgroup'  => '',
+			'languages' => array(),
+		),
+		'hide-wp-version'        => array(
+			'meta'      => 'hide-wp-version/module.php',
+			'version'   => '',
+			'category'  => 'security',
+			'subgroup'  => '',
+			'languages' => array(),
+		),
+		'remove-jquery-migrate'  => array(
+			'meta'      => 'remove-jquery-migrate/module.php',
+			'version'   => '',
+			'category'  => 'performance',
+			'subgroup'  => '',
+			'languages' => array(),
 		),
 	),
 );

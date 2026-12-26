@@ -1,6 +1,6 @@
-# Writing an OptiKit module (Module API v2, OptiKit ≥ 1.3.0)
+# Writing an OptiKit module (Module API v2, OptiKit ≥ 1.3.0; `languages`, `subgroup` ≥ 1.4.0)
 
-A practical guide for AI agents and humans who write OptiKit modules, free (in this repository) or in an add-on. Read `AGENTS.md` first for the workflow rules; this file is the contract of the module API. Decisions behind it: ADR-0001, ADR-0012, ADR-0013, ADR-0018, ADR-0019, ADR-0020.
+A practical guide for AI agents and humans who write OptiKit modules, free (in this repository) or in an add-on. Read `AGENTS.md` first for the workflow rules; this file is the contract of the module API. Decisions behind it: ADR-0001, ADR-0012, ADR-0013, ADR-0018, ADR-0019, ADR-0020, ADR-0021, ADR-0022.
 
 ## 1. The shape of a module
 
@@ -34,7 +34,9 @@ return array(
 	'id'        => 'redirects',                          // required; lowercase letters, digits, dashes; ≤ 64; = directory name for free modules
 	'class'     => 'Optikit\\Modules\\Redirects',        // required; extends Optikit\Core\Module
 	'file'      => __DIR__ . '/class-redirects.php',     // required; readable .php inside the module/plugins directory
-	'category'  => 'utilities',                          // performance | security | localization | utilities | (filter optikit_categories)
+	'category'  => 'utilities',                          // required for free modules; see §2.1 (filter optikit_categories)
+	'subgroup'  => 'dates',                              // optional; group inside the category, see §2.1 (filter optikit_subgroups)
+	'languages' => array( 'fa' ),                        // optional; language module, see §2.2 (≥ 1.4.0)
 	'contexts'  => array( 'frontend' ),                  // see §4; default all
 	'version'   => '1.0.0',                              // optional; enables migrate( $from ) (ADR-0012)
 	'failsafe'  => 'threshold',                          // optional; 'immediate' = off at the first error (ADR-0013)
@@ -66,6 +68,34 @@ return array(
 ```
 
 Add-on modules use their own text domain in `labels`.
+
+### 2.1 Category and sub-group (ADR-0022)
+
+The Modules and Settings tabs group modules by `category`, then by `subgroup`, with headings, counts, a sticky category bar and search. Empty categories are not shown.
+
+| `category` | Heading | Put here |
+|---|---|---|
+| `performance` | Performance | fewer requests, scripts, queries (emojis, embeds, heartbeat, jQuery Migrate) |
+| `security` | Security | attack surface, information leaks (XML-RPC, version) |
+| `cleanup` | Cleanup | clutter in `<head>`, feeds, pings |
+| `editor` | Editor | block/classic editor behaviour |
+| `localization` | Language & Localization | language-specific modules (dates, digits, letters) |
+| `appearance` | Fonts & Appearance | fonts, admin/editor look |
+| `developer` | Developer | tools for developers |
+| `woocommerce` | WooCommerce | store modules |
+| `utilities` | Utilities | anything else (default) |
+
+`subgroup` ids: `dates`, `digits`, `letters`, `editor`, `fonts`, `forms`, `store` (add more with the `optikit_subgroups` filter; unknown ids are shown humanized). In `localization`, a module with exactly one language is shown under that language: `'languages' => array( 'fa' ), 'subgroup' => 'digits'` appears under Language & Localization › "فارسی / Persian" Digits. Add-ons can add categories with `optikit_categories` (id => translated label, in display order). The same keys work on entries of `pro-modules.php` (locked cards).
+
+### 2.2 Language modules (ADR-0021)
+
+A module that only makes sense for some languages declares them: `'languages' => array( 'fa' )` (prefix: matches `fa_IR`, `fa_AF`) or exact locales (`array( 'fa_IR' )`). Such a module is shown, can be turned on and boots only when one of its languages is active:
+
+- the site language (`get_locale()`) counts on every request;
+- the current user's admin language counts on that user's admin screens, admin AJAX, and the OptiKit screen/REST actions — never for the front end, REST booting, cron, login or WP-CLI, so public output does not depend on who is logged in;
+- the "Show modules for all languages" option (Tools tab; `wp optikit settings general all_languages on`) makes every language module available everywhere.
+
+Otherwise the module is hidden everywhere, enabling or configuring it answers 409 `optikit_language_inactive`, import reports it under `language`; turning it off always works. Its card shows a language badge ("فارسی / Persian"). For RTL-script features that apply to many languages, list them all (`array( 'fa', 'ar', 'he', 'ur', 'ps', 'ckb', 'prs', 'ug', 'yi', 'sd', 'dv' )`) or check `is_rtl()` inside the module.
 
 ## 3. Settings schema
 
@@ -186,7 +216,7 @@ Loading the class, `boot()`, `on_enable()`, `on_disable()` and `migrate()` run i
 ## 8. Checklist before the PR
 
 1. Requirement recorded (REQUIREMENTS, ROADMAP) before code.
-2. `module.php` + class; free modules: `php tools/build-manifest.php`.
+2. `module.php` + class (with `category`, and `languages` if language-specific); free modules: `php tools/build-manifest.php`.
 3. `docs/FEATURES.md`, `readme.txt`, POT (`wp i18n make-pot`).
 4. `composer check` clean; `tools/build-assets.sh` if you have assets.
 5. On a local site: on/off, settings save (each field, a failing `validate`, `show_if`), requirements message, the declared contexts, a forced error (fail-safe).

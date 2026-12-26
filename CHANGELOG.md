@@ -4,6 +4,19 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-26
+
+### Added
+- Language-scoped modules (R51, ADR-0021): metadata `languages`; a language module is shown, can be turned on and boots only when its language is the site language (or, on admin screens and admin AJAX, the user's admin language); "Show modules for all languages" option on the Tools tab (`general.all_languages`, REST `settings/general`, `wp optikit settings general`, export/import); language badges; 409 `optikit_language_inactive`; `wp optikit module list --all`; import report `language`.
+- Modules and Settings tabs grouped by category and sub-group with counts, a sticky category bar of real links and search (R58, ADR-0022); metadata `subgroup`; categories Performance, Security, Cleanup, Editor, Language & Localization, Fonts & Appearance, Developer, WooCommerce, Utilities (filters `optikit_categories`, `optikit_subgroups`); `modules/manifest.php` records category, sub-group and languages.
+- Free modules: Disable Embeds (R52), Remove jQuery Migrate (R53), Heartbeat Control (R54), Hide WordPress Version (R55), Clean Head (R56), Disable Self Pingbacks (R57).
+
+### Changed
+- Category "Persian & localization" is now "Language & Localization"; Clean Head and Disable Self Pingbacks are in the new Cleanup category (R58).
+- Tab data: `categories[].groups[]` replaces `categories[].modules[]`; the Settings tab sends `categories` instead of `modules` (only OptiKit's scripts read them).
+- `POST settings/general` accepts `keep_data` and/or `all_languages` (400 `optikit_nothing_to_save` when neither).
+- `tools/build-manifest.php` refuses a module without `category`.
+
 ## [1.3.0] - 2026-12-26
 
 ### Added

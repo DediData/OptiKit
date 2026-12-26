@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-25T21:38:56+00:00\n"
-"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.3.0\n"
+"POT-Creation-Date: 2026-12-26T20:36:59+00:00\n"
+"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/optikit\n"
 "X-Domain: optikit\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -39,6 +39,46 @@ msgstr ""
 msgid "https://profiles.wordpress.org/dedidata/"
 msgstr ""
 
+#: modules/clean-head/module.php:26
+msgid "Clean Head"
+msgstr ""
+
+#: modules/clean-head/module.php:27
+msgid "Removes rarely used links from the <head> of every page: Really Simple Discovery (RSD), Windows Live Writer manifest, shortlink (tag and HTTP header) and previous/next post links."
+msgstr ""
+
+#: modules/clean-head/module.php:29
+msgid "Also remove the REST API discovery link (tag and HTTP header)"
+msgstr ""
+
+#: modules/clean-head/module.php:32
+msgid "The REST API keeps working; only the link that announces its address is removed."
+msgstr ""
+
+#: modules/disable-embeds/module.php:31
+msgid "Disable Embeds"
+msgstr ""
+
+#: modules/disable-embeds/module.php:32
+msgid "Stops other sites from embedding your posts: removes the oEmbed discovery links, the wp-embed script, the /embed/ addresses and the embed button in the classic editor."
+msgstr ""
+
+#: modules/disable-embeds/module.php:34
+msgid "Keep embedding content from other sites (YouTube, Vimeo, X and other providers)"
+msgstr ""
+
+#: modules/disable-embeds/module.php:35
+msgid "Also remove the oEmbed REST API endpoint"
+msgstr ""
+
+#: modules/disable-embeds/module.php:38
+msgid "Turn off to also stop pasted links from turning into embedded videos and posts; they stay plain links."
+msgstr ""
+
+#: modules/disable-embeds/module.php:39
+msgid "The block editor uses this endpoint to preview embeds. Leave it off if you embed content from other sites."
+msgstr ""
+
 #: modules/disable-emojis/module.php:26
 msgid "Disable Emojis"
 msgstr ""
@@ -49,6 +89,14 @@ msgstr ""
 
 #: modules/disable-emojis/module.php:29
 msgid "Also remove the emoji CDN DNS prefetch hint (added by older WordPress versions)"
+msgstr ""
+
+#: modules/disable-self-pingbacks/module.php:21
+msgid "Disable Self Pingbacks"
+msgstr ""
+
+#: modules/disable-self-pingbacks/module.php:22
+msgid "Stops WordPress from sending a pingback to your own site when a post links to another of your posts, so no \"pingback\" comments from yourself appear."
 msgstr ""
 
 #: modules/disable-xmlrpc/module.php:28
@@ -71,11 +119,108 @@ msgstr ""
 msgid "Pingbacks only"
 msgstr ""
 
-#: pro-modules.php:21
+#: modules/heartbeat-control/module.php:65
+msgid "Leave as is"
+msgstr ""
+
+#: modules/heartbeat-control/module.php:66
+msgid "Turn off"
+msgstr ""
+
+#: modules/heartbeat-control/module.php:67
+msgid "Set the interval"
+msgstr ""
+
+#: modules/heartbeat-control/module.php:70
+msgid "Heartbeat Control"
+msgstr ""
+
+#: modules/heartbeat-control/module.php:71
+msgid "Controls the WordPress Heartbeat, the background requests a page sends every 15–60 seconds, separately for the front end, the admin screens and the post editor. Fewer requests mean less server load."
+msgstr ""
+
+#: modules/heartbeat-control/module.php:73
+msgid "Front end"
+msgstr ""
+
+#: modules/heartbeat-control/module.php:74
+msgid "Admin screens (dashboard and other pages)"
+msgstr ""
+
+#: modules/heartbeat-control/module.php:75
+msgid "Post editor"
+msgstr ""
+
+#: modules/heartbeat-control/module.php:78
+msgid "Heartbeat on the front end"
+msgstr ""
+
+#: modules/heartbeat-control/module.php:79
+#: modules/heartbeat-control/module.php:81
+msgid "Interval in seconds (15–300)"
+msgstr ""
+
+#: modules/heartbeat-control/module.php:80
+msgid "Heartbeat on admin screens"
+msgstr ""
+
+#: modules/heartbeat-control/module.php:82
+msgid "Heartbeat in the post editor"
+msgstr ""
+
+#: modules/heartbeat-control/module.php:83
+msgid "Interval in seconds (15–120)"
+msgstr ""
+
+#: modules/heartbeat-control/module.php:94
+msgid "Turning it off on admin screens also turns off the \"session expired\" login prompt and live updates of plugins such as stores or forms."
+msgstr ""
+
+#: modules/heartbeat-control/module.php:95
+msgid "The editor cannot be turned off: autosave and post locking (warning when someone else edits the same post) need the Heartbeat. At most 120 seconds, because post locks expire after 150 seconds."
+msgstr ""
+
+#: modules/heartbeat-control/module.php:96
+msgid "Most sites do not use the Heartbeat on the front end; turning it off is usually safe."
+msgstr ""
+
+#: modules/hide-wp-version/module.php:27
+msgid "Hide WordPress Version"
+msgstr ""
+
+#: modules/hide-wp-version/module.php:28
+msgid "Removes the WordPress version from the page source: the generator meta tag and the generator line of RSS and Atom feeds."
+msgstr ""
+
+#: modules/hide-wp-version/module.php:30
+msgid "Also remove ?ver= from styles and scripts when it equals the WordPress version"
+msgstr ""
+
+#: modules/hide-wp-version/module.php:33
+msgid "Version numbers of plugins and themes stay, so their files still refresh after an update. WordPress core files may come from the browser cache for a while after a WordPress update."
+msgstr ""
+
+#: modules/remove-jquery-migrate/module.php:26
+msgid "Remove jQuery Migrate"
+msgstr ""
+
+#: modules/remove-jquery-migrate/module.php:27
+msgid "Stops loading jQuery Migrate, a compatibility layer for old jQuery code, on the front end. jQuery itself still loads when a theme or plugin needs it."
+msgstr ""
+
+#: modules/remove-jquery-migrate/module.php:29
+msgid "Also remove it in the WordPress admin"
+msgstr ""
+
+#: modules/remove-jquery-migrate/module.php:32
+msgid "Only if every plugin you use works without it; check the browser console for errors after turning this on."
+msgstr ""
+
+#: pro-modules.php:25
 msgid "Persian Date (Jalali)"
 msgstr ""
 
-#: pro-modules.php:22
+#: pro-modules.php:26
 msgid "Shows dates in the Persian (Jalali / Solar Hijri) calendar with a shortcode, with Persian or Latin digits."
 msgstr ""
 
@@ -148,7 +293,7 @@ msgid "OptiKit Pro adds more modules, such as the Persian (Jalali) date."
 msgstr ""
 
 #: src/Admin/Dashboard.php:249
-#: src/Admin/Tabs/Pro_Tab.php:75
+#: src/Admin/Tabs/Pro_Tab.php:77
 msgid "Learn about OptiKit Pro"
 msgstr ""
 
@@ -170,29 +315,33 @@ msgstr ""
 msgid "Your site keeps working; you can turn the module on again from the OptiKit screen."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:226
+#: src/Admin/Rest_Controller.php:228
 msgid "This module needs OptiKit Pro."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:228
-#: src/Core/Settings_Transfer.php:180
+#: src/Admin/Rest_Controller.php:230
+#: src/Core/Settings_Transfer.php:202
 msgid "Unknown module."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:239
+#: src/Admin/Rest_Controller.php:248
 msgid "Please correct the highlighted fields."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:277
+#: src/Admin/Rest_Controller.php:286
 msgid "Unknown tab."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:325
-#: src/Core/Settings_Transfer.php:227
+#: src/Admin/Rest_Controller.php:341
+#: src/Core/Settings_Transfer.php:255
 msgid "The settings are being saved by another request. Please try again."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:357
+#: src/Admin/Rest_Controller.php:345
+msgid "No option was given."
+msgstr ""
+
+#: src/Admin/Rest_Controller.php:382
 msgid "Unknown notice."
 msgstr ""
 
@@ -285,15 +434,15 @@ msgstr ""
 
 #: src/Admin/Site_Health.php:200
 #: src/Admin/Tabs/Modules_Tab.php:60
-#: src/Admin/Tabs/Pro_Tab.php:80
-#: src/Admin/Tabs/Settings_Tab.php:89
+#: src/Admin/Tabs/Pro_Tab.php:82
+#: src/Admin/Tabs/Settings_Tab.php:98
 msgid "On"
 msgstr ""
 
 #: src/Admin/Site_Health.php:200
 #: src/Admin/Tabs/Modules_Tab.php:61
-#: src/Admin/Tabs/Pro_Tab.php:81
-#: src/Admin/Tabs/Settings_Tab.php:90
+#: src/Admin/Tabs/Pro_Tab.php:83
+#: src/Admin/Tabs/Settings_Tab.php:99
 msgid "Off"
 msgstr ""
 
@@ -367,7 +516,7 @@ msgstr ""
 
 #: src/Admin/Tabs/About_Tab.php:91
 #: src/Admin/Tabs/Modules_Tab.php:59
-#: src/Admin/Tabs/Pro_Tab.php:76
+#: src/Admin/Tabs/Pro_Tab.php:78
 msgid "(opens in a new tab)"
 msgstr ""
 
@@ -384,6 +533,7 @@ msgid "Search modules"
 msgstr ""
 
 #: src/Admin/Tabs/Modules_Tab.php:52
+#: src/Admin/Tabs/Settings_Tab.php:108
 msgid "No module matches your search."
 msgstr ""
 
@@ -395,7 +545,7 @@ msgstr ""
 
 #: src/Admin/Tabs/Modules_Tab.php:56
 #: src/Admin/Tabs/Pro_Tab.php:34
-#: src/Admin/Tabs/Settings_Tab.php:91
+#: src/Admin/Tabs/Settings_Tab.php:100
 msgid "Pro"
 msgstr ""
 
@@ -421,188 +571,274 @@ msgstr ""
 msgid "From %s"
 msgstr ""
 
+#: src/Admin/Tabs/Modules_Tab.php:66
+msgid "Language"
+msgstr ""
+
+#: src/Admin/Tabs/Modules_Tab.php:67
+#: src/Admin/Tabs/Settings_Tab.php:109
+msgid "Categories"
+msgstr ""
+
 #. translators: %s: OptiKit Pro version.
-#: src/Admin/Tabs/Pro_Tab.php:71
+#: src/Admin/Tabs/Pro_Tab.php:73
 #, php-format
 msgid "OptiKit Pro %s is active"
 msgstr ""
 
-#: src/Admin/Tabs/Pro_Tab.php:72
+#: src/Admin/Tabs/Pro_Tab.php:74
 msgid "Pro modules are listed below and appear on the Modules tab, where you turn them on."
 msgstr ""
 
-#: src/Admin/Tabs/Pro_Tab.php:73
+#: src/Admin/Tabs/Pro_Tab.php:75
 msgid "Get more with OptiKit Pro"
 msgstr ""
 
-#: src/Admin/Tabs/Pro_Tab.php:74
+#: src/Admin/Tabs/Pro_Tab.php:76
 msgid "OptiKit Pro is a separate add-on that adds the modules below to this screen."
 msgstr ""
 
-#: src/Admin/Tabs/Pro_Tab.php:77
+#: src/Admin/Tabs/Pro_Tab.php:79
 msgid "Module"
 msgstr ""
 
-#: src/Admin/Tabs/Pro_Tab.php:78
+#: src/Admin/Tabs/Pro_Tab.php:80
 msgid "Category"
 msgstr ""
 
-#: src/Admin/Tabs/Pro_Tab.php:79
+#: src/Admin/Tabs/Pro_Tab.php:81
 msgid "Status"
 msgstr ""
 
-#: src/Admin/Tabs/Pro_Tab.php:82
+#: src/Admin/Tabs/Pro_Tab.php:84
 msgid "Locked"
 msgstr ""
 
-#: src/Admin/Tabs/Pro_Tab.php:83
+#: src/Admin/Tabs/Pro_Tab.php:85
 msgid "No Pro modules yet."
 msgstr ""
 
-#: src/Admin/Tabs/Settings_Tab.php:86
+#: src/Admin/Tabs/Settings_Tab.php:95
 msgid "Settings of each module. A module keeps its settings while it is off."
 msgstr ""
 
-#: src/Admin/Tabs/Settings_Tab.php:87
+#: src/Admin/Tabs/Settings_Tab.php:96
 msgid "No module has settings yet."
 msgstr ""
 
-#: src/Admin/Tabs/Settings_Tab.php:88
+#: src/Admin/Tabs/Settings_Tab.php:97
 msgid "Save settings"
 msgstr ""
 
-#: src/Admin/Tabs/Settings_Tab.php:92
+#: src/Admin/Tabs/Settings_Tab.php:101
 msgid "Please check the highlighted field."
 msgstr ""
 
-#: src/Admin/Tabs/Settings_Tab.php:93
+#: src/Admin/Tabs/Settings_Tab.php:102
 msgid "Add item"
 msgstr ""
 
 #. translators: %s: item number in a list of settings.
-#: src/Admin/Tabs/Settings_Tab.php:95
+#: src/Admin/Tabs/Settings_Tab.php:104
 #, php-format
 msgid "Item %s"
 msgstr ""
 
-#: src/Admin/Tabs/Settings_Tab.php:96
+#: src/Admin/Tabs/Settings_Tab.php:105
 msgid "Remove"
 msgstr ""
 
-#: src/Admin/Tabs/Settings_Tab.php:97
+#: src/Admin/Tabs/Settings_Tab.php:106
 msgid "The list is full."
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:87
+#: src/Admin/Tabs/Settings_Tab.php:107
+msgid "Search settings"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:94
 msgid "Add-on"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:139
+#: src/Admin/Tabs/Tab.php:233
+msgid "The site language is different; this module is shown because \"Show modules for all languages\" is on."
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:235
+msgid "The site language is different; this module runs only on admin screens of users whose admin language matches."
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:245
 msgid "Performance"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:140
+#: src/Admin/Tabs/Tab.php:246
 msgid "Security"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:141
-msgid "Persian & localization"
+#: src/Admin/Tabs/Tab.php:247
+msgid "Cleanup"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:142
+#: src/Admin/Tabs/Tab.php:248
+#: src/Admin/Tabs/Tab.php:274
+msgid "Editor"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:249
+msgid "Language & Localization"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:250
+msgid "Fonts & Appearance"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:251
+msgid "Developer"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:252
+msgid "WooCommerce"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:253
 msgid "Utilities"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:271
+msgid "Dates"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:272
+msgid "Digits"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:273
+msgid "Letters"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:275
+msgid "Fonts"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:276
+msgid "Forms"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:277
+msgid "Store"
 msgstr ""
 
 #: src/Admin/Tabs/Tools_Tab.php:34
 msgid "Tools"
 msgstr ""
 
-#: src/Admin/Tabs/Tools_Tab.php:51
+#: src/Admin/Tabs/Tools_Tab.php:52
 msgid "Export settings"
 msgstr ""
 
-#: src/Admin/Tabs/Tools_Tab.php:52
+#: src/Admin/Tabs/Tools_Tab.php:53
 msgid "Download every OptiKit setting (enabled modules and their options) as a JSON file, for a backup or another site."
 msgstr ""
 
-#: src/Admin/Tabs/Tools_Tab.php:53
+#: src/Admin/Tabs/Tools_Tab.php:54
 msgid "Download settings file"
 msgstr ""
 
-#: src/Admin/Tabs/Tools_Tab.php:54
+#: src/Admin/Tabs/Tools_Tab.php:55
 msgid "Import settings"
 msgstr ""
 
-#: src/Admin/Tabs/Tools_Tab.php:55
+#: src/Admin/Tabs/Tools_Tab.php:56
 msgid "Choose a settings file exported by OptiKit. Every value is checked; modules that are not installed here are skipped."
 msgstr ""
 
-#: src/Admin/Tabs/Tools_Tab.php:56
+#: src/Admin/Tabs/Tools_Tab.php:57
 msgid "Settings file (.json)"
 msgstr ""
 
-#: src/Admin/Tabs/Tools_Tab.php:57
+#: src/Admin/Tabs/Tools_Tab.php:58
 msgid "Check file"
 msgstr ""
 
-#: src/Admin/Tabs/Tools_Tab.php:58
+#: src/Admin/Tabs/Tools_Tab.php:59
 msgid "Import"
 msgstr ""
 
-#: src/Admin/Tabs/Tools_Tab.php:59
+#: src/Admin/Tabs/Tools_Tab.php:60
 msgid "Choose a file first."
 msgstr ""
 
-#: src/Admin/Tabs/Tools_Tab.php:60
+#: src/Admin/Tabs/Tools_Tab.php:61
 msgid "This file is not valid JSON."
 msgstr ""
 
-#: src/Admin/Tabs/Tools_Tab.php:61
+#: src/Admin/Tabs/Tools_Tab.php:62
 msgid "The file is valid. Importing it would make these changes:"
 msgstr ""
 
-#: src/Admin/Tabs/Tools_Tab.php:62
+#: src/Admin/Tabs/Tools_Tab.php:63
 msgid "Imported."
 msgstr ""
 
-#: src/Admin/Tabs/Tools_Tab.php:63
+#: src/Admin/Tabs/Tools_Tab.php:64
 msgid "No changes."
 msgstr ""
 
-#: src/Admin/Tabs/Tools_Tab.php:64
+#: src/Admin/Tabs/Tools_Tab.php:65
 msgid "Turned on"
 msgstr ""
 
-#: src/Admin/Tabs/Tools_Tab.php:65
+#: src/Admin/Tabs/Tools_Tab.php:66
 msgid "Turned off"
 msgstr ""
 
-#: src/Admin/Tabs/Tools_Tab.php:66
+#: src/Admin/Tabs/Tools_Tab.php:67
 msgid "Settings updated"
 msgstr ""
 
-#: src/Admin/Tabs/Tools_Tab.php:67
+#: src/Admin/Tabs/Tools_Tab.php:68
 msgid "Skipped (not installed here)"
 msgstr ""
 
-#: src/Admin/Tabs/Tools_Tab.php:68
+#: src/Admin/Tabs/Tools_Tab.php:69
 msgid "Failed"
 msgstr ""
 
-#: src/Admin/Tabs/Tools_Tab.php:69
+#: src/Admin/Tabs/Tools_Tab.php:70
 msgid "Not imported (invalid settings)"
 msgstr ""
 
-#: src/Admin/Tabs/Tools_Tab.php:70
+#: src/Admin/Tabs/Tools_Tab.php:71
 msgid "Data on uninstall"
 msgstr ""
 
-#: src/Admin/Tabs/Tools_Tab.php:71
+#: src/Admin/Tabs/Tools_Tab.php:72
 msgid "By default, deleting OptiKit from the Plugins screen removes all of its settings. Turn this on to keep them, for example before reinstalling."
 msgstr ""
 
-#: src/Admin/Tabs/Tools_Tab.php:72
+#: src/Admin/Tabs/Tools_Tab.php:73
 msgid "Keep OptiKit data when the plugin is deleted"
+msgstr ""
+
+#: src/Admin/Tabs/Tools_Tab.php:74
+msgid "Skipped (language not active on this site)"
+msgstr ""
+
+#: src/Admin/Tabs/Tools_Tab.php:75
+msgid "Language modules"
+msgstr ""
+
+#: src/Admin/Tabs/Tools_Tab.php:76
+msgid "Some modules are only for sites in a certain language (for example Persian). They are hidden unless the site language, or your admin language, is one of theirs. Turn this on to show and run them anyway."
+msgstr ""
+
+#: src/Admin/Tabs/Tools_Tab.php:77
+msgid "Show modules for all languages"
+msgstr ""
+
+#: src/Admin/Tabs/Tools_Tab.php:78
+msgid "Saved. Use Refresh on the Modules and Settings tabs, or reload the page, to see the changed list."
 msgstr ""
 
 #. translators: %s: PHP extension name, e.g. intl.
@@ -657,15 +893,111 @@ msgstr ""
 msgid "This value is not valid."
 msgstr ""
 
-#: src/Core/Settings_Transfer.php:100
+#: src/Core/Languages.php:193
+msgctxt "language name"
+msgid "Arabic"
+msgstr ""
+
+#: src/Core/Languages.php:195
+msgctxt "language name"
+msgid "Azerbaijani"
+msgstr ""
+
+#: src/Core/Languages.php:197
+msgctxt "language name"
+msgid "Central Kurdish"
+msgstr ""
+
+#: src/Core/Languages.php:199
+msgctxt "language name"
+msgid "German"
+msgstr ""
+
+#: src/Core/Languages.php:201
+msgctxt "language name"
+msgid "English"
+msgstr ""
+
+#: src/Core/Languages.php:203
+msgctxt "language name"
+msgid "Spanish"
+msgstr ""
+
+#: src/Core/Languages.php:205
+msgctxt "language name"
+msgid "Persian"
+msgstr ""
+
+#: src/Core/Languages.php:207
+msgctxt "language name"
+msgid "French"
+msgstr ""
+
+#: src/Core/Languages.php:209
+msgctxt "language name"
+msgid "Hebrew"
+msgstr ""
+
+#: src/Core/Languages.php:211
+msgctxt "language name"
+msgid "Italian"
+msgstr ""
+
+#: src/Core/Languages.php:213
+msgctxt "language name"
+msgid "Japanese"
+msgstr ""
+
+#: src/Core/Languages.php:215
+msgctxt "language name"
+msgid "Dutch"
+msgstr ""
+
+#: src/Core/Languages.php:217
+msgctxt "language name"
+msgid "Pashto"
+msgstr ""
+
+#: src/Core/Languages.php:219
+msgctxt "language name"
+msgid "Portuguese"
+msgstr ""
+
+#: src/Core/Languages.php:221
+msgctxt "language name"
+msgid "Russian"
+msgstr ""
+
+#: src/Core/Languages.php:223
+msgctxt "language name"
+msgid "Turkish"
+msgstr ""
+
+#: src/Core/Languages.php:225
+msgctxt "language name"
+msgid "Urdu"
+msgstr ""
+
+#: src/Core/Languages.php:227
+msgctxt "language name"
+msgid "Chinese"
+msgstr ""
+
+#: src/Core/Settings_Transfer.php:106
 msgid "This is not an OptiKit settings file."
 msgstr ""
 
-#: src/Core/Settings_Transfer.php:103
+#: src/Core/Settings_Transfer.php:109
 msgid "This settings file was made by a newer OptiKit. Update OptiKit first."
 msgstr ""
 
-#: src/Core/Settings_Transfer.php:208
-#: src/Core/Settings_Transfer.php:224
+#: src/Core/Settings_Transfer.php:236
+#: src/Core/Settings_Transfer.php:252
 msgid "The module reported an error and was turned off."
+msgstr ""
+
+#. translators: %s: language names, e.g. "فارسی / Persian".
+#: src/Core/Settings_Transfer.php:274
+#, php-format
+msgid "This module is only for sites in %s, and that language is not active here. Turn on \"Show modules for all languages\" on the Tools tab to use it anyway."
 msgstr ""

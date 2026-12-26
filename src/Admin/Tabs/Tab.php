@@ -7,6 +7,7 @@
 
 namespace Optikit\Admin\Tabs;
 
+use Optikit\Core\Languages;
 use Optikit\Core\Registry;
 use Optikit\Core\Settings;
 
@@ -68,65 +69,170 @@ abstract class Tab {
 
 	/**
 	 * Module entries grouped by category, in category order, including locked
-	 * Pro catalogue entries.
+	 * Pro catalogue entries (ADR-0022).
 	 *
-	 * @return array<int, array{id: string, label: string, modules: array<int, array<string, mixed>>}>
+	 * @return array<int, array{id: string, label: string, count: int, groups: array<int, array{id: string, label: string, language: string, sublabel: string, modules: array<int, array<string, mixed>>}>}>
 	 */
 	protected function grouped_modules(): array {
 		$this->registry->load_catalogue();
-		$groups = array();
+		$items = array();
 		foreach ( $this->registry->all() as $id => $meta ) {
-			$labels                                 = \Optikit\Core\Module::labels( $meta );
-			$enabled                                = $this->settings->is_enabled( (string) $id );
-			$problems                               = \Optikit\Core\Dependencies::unmet( $meta, $this->registry, $this->settings, ! $enabled );
-			$groups[ (string) $meta['category'] ][] = array(
-				'id'          => (string) $id,
-				'name'        => $labels['name'],
-				'description' => $labels['description'],
-				'tier'        => (string) $meta['tier'],
-				'addon'       => 'core' === $meta['source'] ? '' : ( '' !== (string) $meta['addon'] ? (string) $meta['addon'] : __( 'Add-on', 'optikit' ) ),
-				'enabled'     => $enabled,
-				'locked'      => false,
-				'hasSettings' => array() !== (array) $meta['settings'],
-				// Turning on is refused while these hold; an enabled module with problems does not run (ADR-0019).
-				'problems'    => \Optikit\Core\Dependencies::messages( $problems, $this->registry ),
+			if ( ! $this->registry->language_available( $meta ) ) {
+				// Language module whose language is not active here: completely hidden (ADR-0021).
+				continue;
+			}
+			$labels   = \Optikit\Core\Module::labels( $meta );
+			$enabled  = $this->settings->is_enabled( (string) $id );
+			$problems = \Optikit\Core\Dependencies::unmet( $meta, $this->registry, $this->settings, ! $enabled );
+			$items[]  = array(
+				$meta,
+				array(
+					'id'           => (string) $id,
+					'name'         => $labels['name'],
+					'description'  => $labels['description'],
+					'tier'         => (string) $meta['tier'],
+					'addon'        => 'core' === $meta['source'] ? '' : ( '' !== (string) $meta['addon'] ? (string) $meta['addon'] : __( 'Add-on', 'optikit' ) ),
+					'enabled'      => $enabled,
+					'locked'       => false,
+					'hasSettings'  => array() !== (array) $meta['settings'],
+					// Turning on is refused while these hold; an enabled module with problems does not run (ADR-0019).
+					'problems'     => \Optikit\Core\Dependencies::messages( $problems, $this->registry ),
+					'languages'    => Languages::labels( (array) $meta['languages'] ),
+					'languageNote' => $this->language_note( (array) $meta['languages'] ),
+				),
 			);
 		}
 		foreach ( $this->registry->locked_pro_modules() as $id => $meta ) {
-			$category              = isset( $meta['category'] ) ? sanitize_key( (string) $meta['category'] ) : 'utilities';
-			$labels                = \Optikit\Core\Module::labels( $meta );
-			$groups[ $category ][] = array(
-				'id'          => (string) $id,
-				'name'        => $labels['name'],
-				'description' => $labels['description'],
-				'tier'        => 'pro',
-				'addon'       => '',
-				'enabled'     => false,
-				'locked'      => true,
-				'hasSettings' => false,
-				'problems'    => array(),
-			);
-		}
-		$out = array();
-		foreach ( self::categories() as $category => $label ) {
-			if ( empty( $groups[ $category ] ) ) {
+			if ( ! $this->registry->language_available( $meta ) ) {
 				continue;
 			}
-			$out[] = array(
-				'id'      => (string) $category,
-				'label'   => (string) $label,
-				'modules' => $groups[ $category ],
+			$labels  = \Optikit\Core\Module::labels( $meta );
+			$items[] = array(
+				$meta,
+				array(
+					'id'           => (string) $id,
+					'name'         => $labels['name'],
+					'description'  => $labels['description'],
+					'tier'         => 'pro',
+					'addon'        => '',
+					'enabled'      => false,
+					'locked'       => true,
+					'hasSettings'  => false,
+					'problems'     => array(),
+					'languages'    => Languages::labels( (array) $meta['languages'] ),
+					'languageNote' => '',
+				),
 			);
-			unset( $groups[ $category ] );
 		}
-		foreach ( $groups as $category => $modules ) {
+		return $this->group_entries( $items );
+	}
+
+	/**
+	 * Groups tab entries by category, then by sub-group (ADR-0022).
+	 *
+	 * Categories come in the order of categories(); unknown ones follow,
+	 * empty ones are left out. Inside a category, entries without a sub-group
+	 * come first. In the `localization` category an entry for exactly one
+	 * language is grouped under that language ("فارسی / Persian"), and under
+	 * "language: sub-group" when it also has a `subgroup`; elsewhere only
+	 * `subgroup` makes groups.
+	 *
+	 * @param array<int, array{0: array<string, mixed>, 1: array<string, mixed>}> $items Metadata and entry pairs, in display order.
+	 * @return array<int, array{id: string, label: string, count: int, groups: array<int, array{id: string, label: string, language: string, sublabel: string, modules: array<int, array<string, mixed>>}>}>
+	 */
+	protected function group_entries( array $items ): array {
+		$categories = self::categories();
+		$subgroups  = self::subgroups();
+		$sub_order  = array_flip( array_keys( $subgroups ) );
+		$buckets    = array();
+		foreach ( $items as $item ) {
+			list( $meta, $entry ) = $item;
+			$category             = \Optikit\Core\Registry::category_id( $meta );
+			$subgroup             = isset( $meta['subgroup'] ) && is_string( $meta['subgroup'] ) ? sanitize_key( $meta['subgroup'] ) : '';
+			$language             = '';
+			if ( 'localization' === $category ) {
+				$bases = array();
+				foreach ( Languages::normalize( isset( $meta['languages'] ) ? $meta['languages'] : array() ) as $code ) {
+					$bases[ (string) strtok( $code, '_' ) ] = true;
+				}
+				$bases    = array_keys( $bases );
+				$language = 1 === count( $bases ) ? (string) $bases[0] : '';
+			}
+			$key = $language . '|' . $subgroup;
+			if ( ! isset( $buckets[ $category ][ $key ] ) ) {
+				$language_label = '' === $language ? '' : Languages::label( $language );
+				$sub_label      = '';
+				if ( '' !== $subgroup ) {
+					$sub_label = isset( $subgroups[ $subgroup ] ) ? $subgroups[ $subgroup ] : ucfirst( str_replace( '-', ' ', $subgroup ) );
+				}
+				$buckets[ $category ][ $key ] = array(
+					'id'       => trim( $language . '-' . $subgroup, '-' ),
+					'label'    => implode( ': ', array_filter( array( $language_label, $sub_label ) ) ),
+					'language' => $language_label,
+					'sublabel' => $sub_label,
+					'order'    => '' === $subgroup ? -1 : ( isset( $sub_order[ $subgroup ] ) ? (int) $sub_order[ $subgroup ] : PHP_INT_MAX ),
+					'modules'  => array(),
+				);
+			}
+			$buckets[ $category ][ $key ]['modules'][] = $entry;
+		}
+		$order = array_keys( $categories );
+		foreach ( array_keys( $buckets ) as $category ) {
+			if ( ! in_array( $category, $order, true ) ) {
+				$order[] = $category;
+			}
+		}
+		$out = array();
+		foreach ( $order as $category ) {
+			if ( empty( $buckets[ $category ] ) ) {
+				continue;
+			}
+			$groups = array_values( $buckets[ $category ] );
+			usort(
+				$groups,
+				static function ( array $a, array $b ): int {
+					// General entries first, then by language, then by sub-group order.
+					return array( '' !== $a['label'], $a['language'], $a['order'], $a['label'] ) <=> array( '' !== $b['label'], $b['language'], $b['order'], $b['label'] );
+				}
+			);
+			$count = 0;
+			foreach ( $groups as $i => $group ) {
+				$count       += count( $group['modules'] );
+				$groups[ $i ] = array(
+					'id'       => $group['id'],
+					// Combined text ("فارسی / Persian: Dates"); the screen shows language (as a badge) and sub-group separately.
+					'label'    => $group['label'],
+					'language' => $group['language'],
+					'sublabel' => $group['sublabel'],
+					'modules'  => $group['modules'],
+				);
+			}
 			$out[] = array(
-				'id'      => (string) $category,
-				'label'   => ucfirst( (string) $category ),
-				'modules' => $modules,
+				'id'     => (string) $category,
+				'label'  => isset( $categories[ $category ] ) ? (string) $categories[ $category ] : ucfirst( str_replace( '-', ' ', (string) $category ) ),
+				'count'  => $count,
+				'groups' => $groups,
 			);
 		}
 		return $out;
+	}
+
+	/**
+	 * A note for a shown language module whose language is not the site
+	 * language: it is available through the user's admin language or the
+	 * "all languages" option, and boots accordingly (ADR-0021).
+	 *
+	 * @param array<int, string> $codes Module languages.
+	 * @return string
+	 */
+	protected function language_note( array $codes ): string {
+		if ( array() === $codes || Languages::site_matches( $codes ) ) {
+			return '';
+		}
+		if ( (bool) $this->settings->general( 'all_languages' ) ) {
+			return __( 'The site language is different; this module is shown because "Show modules for all languages" is on.', 'optikit' );
+		}
+		return __( 'The site language is different; this module runs only on admin screens of users whose admin language matches.', 'optikit' );
 	}
 
 	/**
@@ -138,15 +244,44 @@ abstract class Tab {
 		$categories = array(
 			'performance'  => __( 'Performance', 'optikit' ),
 			'security'     => __( 'Security', 'optikit' ),
-			'localization' => __( 'Persian & localization', 'optikit' ),
+			'cleanup'      => __( 'Cleanup', 'optikit' ),
+			'editor'       => __( 'Editor', 'optikit' ),
+			'localization' => __( 'Language & Localization', 'optikit' ),
+			'appearance'   => __( 'Fonts & Appearance', 'optikit' ),
+			'developer'    => __( 'Developer', 'optikit' ),
+			'woocommerce'  => __( 'WooCommerce', 'optikit' ),
 			'utilities'    => __( 'Utilities', 'optikit' ),
 		);
 		/**
-		 * Filters the module categories shown on the OptiKit screen.
+		 * Filters the module categories shown on the OptiKit screen (ADR-0022).
 		 *
-		 * @param array<string, string> $categories Category id => label.
+		 * @param array<string, string> $categories Category id => label, in display order.
 		 */
 		return array_map( 'strval', (array) apply_filters( 'optikit_categories', $categories ) );
+	}
+
+	/**
+	 * Sub-group labels, in display order (metadata `subgroup`, ADR-0022).
+	 * Filterable for add-ons.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function subgroups(): array {
+		$subgroups = array(
+			'dates'   => __( 'Dates', 'optikit' ),
+			'digits'  => __( 'Digits', 'optikit' ),
+			'letters' => __( 'Letters', 'optikit' ),
+			'editor'  => __( 'Editor', 'optikit' ),
+			'fonts'   => __( 'Fonts', 'optikit' ),
+			'forms'   => __( 'Forms', 'optikit' ),
+			'store'   => __( 'Store', 'optikit' ),
+		);
+		/**
+		 * Filters the module sub-groups shown inside a category (ADR-0022).
+		 *
+		 * @param array<string, string> $subgroups Sub-group id => label, in display order.
+		 */
+		return array_map( 'strval', (array) apply_filters( 'optikit_subgroups', $subgroups ) );
 	}
 
 	/**

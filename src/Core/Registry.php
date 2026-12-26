@@ -23,7 +23,7 @@ final class Registry {
 	 *             modules/manifest.php (tools/build-manifest.php, ADR-0020).
 	 *             Kept for code that read it; build-manifest.php checks it matches.
 	 */
-	const CORE_MODULES = array( 'disable-emojis', 'disable-xmlrpc' );
+	const CORE_MODULES = array( 'clean-head', 'disable-embeds', 'disable-emojis', 'disable-self-pingbacks', 'disable-xmlrpc', 'heartbeat-control', 'hide-wp-version', 'remove-jquery-migrate' );
 
 	/**
 	 * Request contexts a module may declare (ADR-0020).
@@ -197,9 +197,12 @@ final class Registry {
 			if ( ! is_string( $id ) || ! is_array( $meta ) || isset( $this->modules[ $id ] ) ) {
 				continue;
 			}
-			$meta['id']    = $id;
-			$meta['tier']  = 'pro';
-			$locked[ $id ] = $meta;
+			$meta['id']        = $id;
+			$meta['tier']      = 'pro';
+			$meta['languages'] = Languages::normalize( isset( $meta['languages'] ) ? $meta['languages'] : array() );
+			$meta['category']  = self::category_id( $meta );
+			$meta['subgroup']  = isset( $meta['subgroup'] ) && is_string( $meta['subgroup'] ) ? sanitize_key( $meta['subgroup'] ) : '';
+			$locked[ $id ]     = $meta;
 		}
 		return $locked;
 	}
@@ -220,6 +223,10 @@ final class Registry {
 			if ( null === $meta || ! self::context_matches( (array) $meta['contexts'], $context ) ) {
 				continue;
 			}
+			if ( array() !== $meta['languages'] && ! $this->language_available( $meta, in_array( $context, array( 'admin', 'ajax' ), true ) ) ) {
+				// Language module whose language is not active here (ADR-0021).
+				continue;
+			}
 			if ( ( array() !== $meta['requires']['modules'] || array() !== $meta['requires']['php_extensions'] || '' !== $meta['requires']['wp'] || '' !== $meta['requires']['php'] )
 				&& array() !== Dependencies::unmet( $meta, $this, $this->settings, false ) ) {
 				// Requirements no longer met (extension removed, required module off): do not run (ADR-0019).
@@ -232,6 +239,33 @@ final class Registry {
 				}
 			);
 		}
+	}
+
+	/**
+	 * The category id of raw metadata (ADR-0022): `sanitize_key()` of
+	 * `category`, `utilities` when missing or empty.
+	 *
+	 * @param array<string, mixed> $meta Raw metadata.
+	 * @return string
+	 */
+	public static function category_id( array $meta ): string {
+		$category = isset( $meta['category'] ) && is_string( $meta['category'] ) ? sanitize_key( $meta['category'] ) : '';
+		return '' === $category ? 'utilities' : $category;
+	}
+
+	/**
+	 * Whether a module's languages allow it here (ADR-0021): a general module
+	 * always; a language module when one of its languages is the site language
+	 * (or, with `$with_user`, the current user's admin language), or when the
+	 * "Show modules for all languages" option is on.
+	 *
+	 * @param array<string, mixed> $meta      Module metadata (registered or catalogue).
+	 * @param bool                 $with_user Also count the current user's admin language.
+	 * @return bool
+	 */
+	public function language_available( array $meta, bool $with_user = true ): bool {
+		$codes = isset( $meta['languages'] ) ? Languages::normalize( $meta['languages'] ) : array();
+		return Languages::available( $codes, (bool) $this->settings->general( 'all_languages' ), $with_user );
 	}
 
 	/**
@@ -533,13 +567,15 @@ final class Registry {
 			'id'        => $id,
 			'class'     => ltrim( $meta['class'], '\\' ),
 			'file'      => $file,
-			'category'  => isset( $meta['category'] ) ? sanitize_key( (string) $meta['category'] ) : 'utilities',
+			'category'  => self::category_id( $meta ),
+			'subgroup'  => isset( $meta['subgroup'] ) && is_string( $meta['subgroup'] ) ? sanitize_key( $meta['subgroup'] ) : '',
 			'tier'      => $tier,
 			'source'    => $is_core ? 'core' : 'addon',
 			'addon'     => $addon,
 			'requires'  => Dependencies::normalize_requires( isset( $meta['requires'] ) ? $meta['requires'] : array() ),
 			'conflicts' => Dependencies::normalize_conflicts( isset( $meta['conflicts'] ) ? $meta['conflicts'] : array() ),
 			'contexts'  => $contexts,
+			'languages' => Languages::normalize( isset( $meta['languages'] ) ? $meta['languages'] : array() ),
 			'settings'  => $schema,
 			'labels'    => $meta['labels'],
 			'version'   => $version,

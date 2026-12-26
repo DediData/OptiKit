@@ -20,13 +20,19 @@ if ( ! defined( 'ABSPATH' ) ) {
  * - modules: array<string, array<string, mixed>>, per-module settings.
  * - faults:  array<string, array{message, time, file, line, first, count, disabled}>, module errors;
  *            `disabled` true once the fail-safe turned the module off (ADR-0013).
- * - general: array{keep_data: bool}, plugin-wide options (keep data on uninstall, ADR-0014).
+ * - general: array{keep_data: bool, all_languages: bool}, plugin-wide options (keep data on
+ *            uninstall, ADR-0014; show modules for all languages, ADR-0021).
  */
 final class Settings {
 
 	const OPTION = 'optikit_settings';
 
 	const VERSION = 1;
+
+	/**
+	 * Plugin-wide boolean options (`general`), all default false.
+	 */
+	const GENERAL_KEYS = array( 'keep_data', 'all_languages' );
 
 	/**
 	 * Option holding the short write lock (not autoloaded).
@@ -51,7 +57,7 @@ final class Settings {
 	/**
 	 * Current settings.
 	 *
-	 * @var array{version: int, enabled: array<int, string>, modules: array<string, array<string, mixed>>, faults: array<string, array{message: string, time: int, file: string, line: int, first: int, count: int, disabled: bool}>, general: array{keep_data: bool}}
+	 * @var array{version: int, enabled: array<int, string>, modules: array<string, array<string, mixed>>, faults: array<string, array{message: string, time: int, file: string, line: int, first: int, count: int, disabled: bool}>, general: array{keep_data: bool, all_languages: bool}}
 	 */
 	private $data;
 
@@ -302,7 +308,7 @@ final class Settings {
 	/**
 	 * A plugin-wide option.
 	 *
-	 * @param string $key Option key (keep_data).
+	 * @param string $key Option key (keep_data, all_languages).
 	 * @return mixed Null when unknown.
 	 */
 	public function general( string $key ) {
@@ -312,18 +318,18 @@ final class Settings {
 	/**
 	 * Changes a plugin-wide option.
 	 *
-	 * @param string $key   Option key (keep_data).
+	 * @param string $key   Option key (keep_data, all_languages).
 	 * @param mixed  $value New value.
 	 * @return bool
 	 */
 	public function set_general( string $key, $value ): bool {
-		if ( 'keep_data' !== $key ) {
+		if ( ! in_array( $key, self::GENERAL_KEYS, true ) ) {
 			return false;
 		}
 		$value = (bool) $value;
 		return $this->mutate(
-			static function ( array $data ) use ( $value ): array {
-				$data['general']['keep_data'] = $value;
+			static function ( array $data ) use ( $key, $value ): array {
+				$data['general'][ $key ] = $value;
 				return $data;
 			}
 		);
@@ -344,7 +350,7 @@ final class Settings {
 	 *
 	 * @param array<string, bool>                 $states  Module id => enabled.
 	 * @param array<string, array<string, mixed>> $modules Module id => validated settings.
-	 * @param array<string, mixed>                $general Plugin-wide options (keep_data).
+	 * @param array<string, mixed>                $general Plugin-wide options (keep_data, all_languages).
 	 * @return bool
 	 */
 	public function apply_import( array $states, array $modules, array $general ): bool {
@@ -361,8 +367,10 @@ final class Settings {
 				foreach ( $modules as $id => $values ) {
 					$data['modules'][ $id ] = $values;
 				}
-				if ( array_key_exists( 'keep_data', $general ) ) {
-					$data['general']['keep_data'] = (bool) $general['keep_data'];
+				foreach ( self::GENERAL_KEYS as $key ) {
+					if ( array_key_exists( $key, $general ) ) {
+						$data['general'][ $key ] = (bool) $general[ $key ];
+					}
 				}
 				return $data;
 			}
@@ -551,7 +559,7 @@ final class Settings {
 	 * Brings a stored value into the expected structure.
 	 *
 	 * @param mixed $raw Stored option value.
-	 * @return array{version: int, enabled: array<int, string>, modules: array<string, array<string, mixed>>, faults: array<string, array{message: string, time: int, file: string, line: int, first: int, count: int, disabled: bool}>, general: array{keep_data: bool}}
+	 * @return array{version: int, enabled: array<int, string>, modules: array<string, array<string, mixed>>, faults: array<string, array{message: string, time: int, file: string, line: int, first: int, count: int, disabled: bool}>, general: array{keep_data: bool, all_languages: bool}}
 	 */
 	private static function normalize( $raw ): array {
 		$raw  = is_array( $raw ) ? $raw : array();
@@ -560,7 +568,10 @@ final class Settings {
 			'enabled' => array(),
 			'modules' => array(),
 			'faults'  => array(),
-			'general' => array( 'keep_data' => false ),
+			'general' => array(
+				'keep_data'     => false,
+				'all_languages' => false,
+			),
 		);
 		if ( isset( $raw['enabled'] ) && is_array( $raw['enabled'] ) ) {
 			foreach ( $raw['enabled'] as $id ) {
@@ -594,8 +605,12 @@ final class Settings {
 				}
 			}
 		}
-		if ( isset( $raw['general'] ) && is_array( $raw['general'] ) && isset( $raw['general']['keep_data'] ) ) {
-			$data['general']['keep_data'] = (bool) $raw['general']['keep_data'];
+		if ( isset( $raw['general'] ) && is_array( $raw['general'] ) ) {
+			foreach ( self::GENERAL_KEYS as $key ) {
+				if ( isset( $raw['general'][ $key ] ) ) {
+					$data['general'][ $key ] = (bool) $raw['general'][ $key ];
+				}
+			}
 		}
 		return $data;
 	}
