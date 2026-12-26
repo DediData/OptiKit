@@ -60,6 +60,7 @@ Column headers (`thead th`) are centered; numeric/status columns use `.optikit-t
 
 - Clean cards (12px radius, soft shadow), generous spacing, pill tab bar, pill badges, 38×22 switches, 160ms colour/transform transitions only (cheap; disabled with `prefers-reduced-motion`).
 - Colours follow the admin colour scheme via `var(--wp-admin-theme-color)` (fallback `#2271b1`). No UI libraries, no icon fonts beyond Dashicons.
+- Fluid layout (R72): `.optikit` has no maximum width; it uses all the width WordPress gives the screen. Card grids are `repeat(auto-fill, minmax(min(100%, var(--optikit-card-min)), 1fr))` (280px; wide/settings cards `--optikit-card-wide-min` 380px; both a bit larger from 2200px), so wide screens get more columns and phones one full-width column. Settings cards align to the top (`align-items: start`) instead of stretching to the tallest card of the row. Only running text keeps a readable measure (`--optikit-measure`, 75ch): card descriptions, field help, intro and hero paragraphs. Check LTR and RTL at 1920px and at phone width (≤ 600px) after layout changes.
 
 ## RTL
 

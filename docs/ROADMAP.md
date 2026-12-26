@@ -113,6 +113,13 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Module Hebrew fonts (he, yi) | R70 | Done |
 | ADR-0026: fonts are bundled (bundle vs download decided) | R71 | Done |
 
+## 1.6.1: full-width admin screen, category order (fix/admin-full-width-category-order-1-6-1)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Fluid full-width admin screen, responsive card grids, readable text measure | R72 | Done |
+| Category order: Performance, Security, Cleanup, Editor, Fonts & Appearance, WooCommerce, Developer, Language & Localization last | R73 | Done (ADR-0028) |
+
 ## Pro (OptiKit Pro add-on, planned; locked cards in the core catalogue)
 
 | Item | Requirement | Status |

@@ -19,7 +19,11 @@
 	--optikit-radius: 12px;
 	--optikit-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
 	--optikit-ease: 160ms ease;
-	max-width: 1280px;
+	/* Fluid (R72): the screen uses the full width WordPress gives it; card grids add columns on wide screens and only text keeps a readable measure. */
+	--optikit-card-min: 280px;
+	--optikit-card-wide-min: 380px;
+	--optikit-measure: 75ch;
+	max-width: none;
 }
 
 /* Header and version badge */
@@ -157,7 +161,6 @@
 }
 
 .optikit-intro {
-	max-width: 60em;
 	margin-block: 4px 12px;
 	color: var(--optikit-muted);
 	font-size: 14px;
@@ -290,12 +293,32 @@
 
 .optikit-cards {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	/* min() keeps one full-width column on screens narrower than a card. */
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--optikit-card-min)), 1fr));
 	gap: 16px;
 }
 
 .optikit-cards--wide {
-	grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--optikit-card-wide-min)), 1fr));
+	/* Settings cards differ a lot in height; do not stretch short ones to the tallest of the row. */
+	align-items: start;
+}
+
+/* Very wide screens: slightly larger cards so a row does not become a strip of narrow columns. */
+@media (min-width: 2200px) {
+	.optikit {
+		--optikit-card-min: 320px;
+		--optikit-card-wide-min: 420px;
+	}
+}
+
+/* Readable line length for running text only; cards, grids and tables use the full width. */
+.optikit-card__description,
+.optikit-field__help,
+.optikit-hero p,
+.optikit-panel__content > p,
+.optikit-intro {
+	max-width: var(--optikit-measure);
 }
 
 .optikit-card {

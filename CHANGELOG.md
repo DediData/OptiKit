@@ -4,6 +4,12 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-26
+
+### Changed
+- The OptiKit screen uses the full width of the admin area (no 1280px limit): card grids add columns on wide screens and become one column on phones; only running text keeps a readable line length (R72).
+- Category order by importance and usage: Performance, Security, Cleanup, Editor, Fonts & Appearance, WooCommerce, Developer, Utilities, and Language & Localization last, on the Modules, Settings and Pro tabs; categories added by add-ons come before Language & Localization (R73, ADR-0028).
+
 ## [1.6.0] - 2026-12-27
 
 ### Added

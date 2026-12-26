@@ -72,7 +72,7 @@ Add-on modules use their own text domain in `labels`.
 
 ### 2.1 Category and sub-group (ADR-0022)
 
-The Modules and Settings tabs group modules by `category`, then by `subgroup`, with headings, counts, a sticky category bar and search. Empty categories are not shown.
+The Modules and Settings tabs group modules by `category`, then by `subgroup`, with headings, counts, a sticky category bar and search. Empty categories are not shown. Categories appear in the order of the table below (ADR-0028); categories added by add-ons come before Language & Localization, which is always last.
 
 | `category` | Heading | Put here |
 |---|---|---|
@@ -80,11 +80,11 @@ The Modules and Settings tabs group modules by `category`, then by `subgroup`, w
 | `security` | Security | attack surface, information leaks (XML-RPC, version) |
 | `cleanup` | Cleanup | clutter in `<head>`, feeds, pings |
 | `editor` | Editor | block/classic editor behaviour |
-| `localization` | Language & Localization | language-specific modules (dates, digits, letters) |
 | `appearance` | Fonts & Appearance | fonts, admin/editor look |
-| `developer` | Developer | tools for developers |
 | `woocommerce` | WooCommerce | store modules |
+| `developer` | Developer | tools for developers |
 | `utilities` | Utilities | anything else (default) |
+| `localization` | Language & Localization | language-specific modules (dates, digits, letters); always shown last (ADR-0028) |
 
 `subgroup` ids: `dates`, `digits`, `letters`, `editor`, `fonts`, `forms`, `store` (add more with the `optikit_subgroups` filter; unknown ids are shown humanized). In `localization`, a module with exactly one language is shown under that language: `'languages' => array( 'fa' ), 'subgroup' => 'digits'` appears under Language & Localization › "فارسی / Persian" Digits. Add-ons can add categories with `optikit_categories` (id => translated label, in display order). The same keys work on entries of `pro-modules.php` (locked cards).
 

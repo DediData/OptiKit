@@ -65,7 +65,7 @@ return array(
 	'id'       => 'disable-xmlrpc',                       // lowercase, digits, dashes; ≤ 64 chars
 	'class'    => 'Optikit\\Modules\\Disable_Xmlrpc',     // extends Optikit\Core\Module
 	'file'     => __DIR__ . '/class-disable-xmlrpc.php',  // required only when the module boots
-	'category' => 'security',                             // performance | security | cleanup | editor | localization | appearance | developer | woocommerce | utilities (ADR-0022)
+	'category' => 'security',                             // performance | security | cleanup | editor | appearance | woocommerce | developer | utilities | localization (display order, ADR-0022, ADR-0028)
 	'subgroup' => '',                                     // optional group inside the category (ADR-0022)
 	'languages'=> array(),                                // optional; language module, e.g. array( 'fa' ) or array( 'rtl' ) (ADR-0021)
 	'docs_url' => '',                                     // optional https documentation link on the card (ADR-0023)

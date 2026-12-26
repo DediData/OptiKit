@@ -4,7 +4,7 @@ Tags: performance, optimization, persian, jalali, fonts
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -134,6 +134,10 @@ OptiKit turns a module off when it causes errors. If you cannot reach the admin 
 Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
+
+= 1.6.1 =
+* The OptiKit screen now uses the full width of the admin area, with more module columns on wide screens.
+* Module categories are ordered by importance: Performance, Security, Cleanup, Editor, Fonts & Appearance, WooCommerce, Developer, and Language & Localization last.
 
 = 1.6.0 =
 * New font modules: Fonts (Latin, Greek, Cyrillic), Arabic-Script Fonts and Hebrew Fonts. Choose a font per script and use it in the admin screens, the editors and optionally on your site. Fonts are open-source (SIL Open Font License), included in the plugin and served from your own site.

@@ -133,6 +133,7 @@ abstract class Tab {
 	 * Groups tab entries by category, then by sub-group (ADR-0022).
 	 *
 	 * Categories come in the order of categories(); unknown ones follow,
+	 * before Language & Localization, which is always last (ADR-0028);
 	 * empty ones are left out. Inside a category, entries without a sub-group
 	 * come first. In the `localization` category an entry for exactly one
 	 * language is grouped under that language ("فارسی / Persian"), and under
@@ -179,12 +180,16 @@ abstract class Tab {
 			$buckets[ $category ][ $key ]['modules'][] = $entry;
 		}
 		$order = array_keys( $categories );
+		// Unknown (add-on) categories go before Language & Localization, which stays last (ADR-0028).
+		$last = array_search( 'localization', $order, true );
+		$last = false === $last ? array() : array_splice( $order, (int) $last, 1 );
 		foreach ( array_keys( $buckets ) as $category ) {
-			if ( ! in_array( $category, $order, true ) ) {
+			if ( ! in_array( $category, $order, true ) && ! in_array( $category, $last, true ) ) {
 				$order[] = $category;
 			}
 		}
-		$out = array();
+		$order = array_merge( $order, $last );
+		$out   = array();
 		foreach ( $order as $category ) {
 			if ( empty( $buckets[ $category ] ) ) {
 				continue;
@@ -244,15 +249,16 @@ abstract class Tab {
 	 */
 	public static function categories(): array {
 		$categories = array(
+			// Order by importance and usage (R73, ADR-0028); Language & Localization is always last.
 			'performance'  => __( 'Performance', 'optikit' ),
 			'security'     => __( 'Security', 'optikit' ),
 			'cleanup'      => __( 'Cleanup', 'optikit' ),
 			'editor'       => __( 'Editor', 'optikit' ),
-			'localization' => __( 'Language & Localization', 'optikit' ),
 			'appearance'   => __( 'Fonts & Appearance', 'optikit' ),
-			'developer'    => __( 'Developer', 'optikit' ),
 			'woocommerce'  => __( 'WooCommerce', 'optikit' ),
+			'developer'    => __( 'Developer', 'optikit' ),
 			'utilities'    => __( 'Utilities', 'optikit' ),
+			'localization' => __( 'Language & Localization', 'optikit' ),
 		);
 		/**
 		 * Filters the module categories shown on the OptiKit screen (ADR-0022).

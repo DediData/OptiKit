@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T21:38:41+00:00\n"
-"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.6.0\n"
+"POT-Creation-Date: 2026-12-26T22:32:42+00:00\n"
+"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/optikit\n"
 "X-Domain: optikit\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -172,7 +172,7 @@ msgid "Choose a font for Hebrew and Yiddish text and use it in the admin screens
 msgstr ""
 
 #: modules/fonts/module.php:42
-#: src/Admin/Tabs/Tab.php:277
+#: src/Admin/Tabs/Tab.php:283
 msgid "Fonts"
 msgstr ""
 
@@ -365,7 +365,7 @@ msgid "Show the Jalali picker in"
 msgstr ""
 
 #: modules/jalali-date-picker/module.php:45
-#: src/Admin/Tabs/Tab.php:274
+#: src/Admin/Tabs/Tab.php:280
 msgid "Digits"
 msgstr ""
 
@@ -432,7 +432,7 @@ msgid "Visitors often type numbers with a Persian keyboard (۰۹۱۲…). This m
 msgstr ""
 
 #: modules/persian-digit-input/module.php:35
-#: src/Admin/Tabs/Tab.php:278
+#: src/Admin/Tabs/Tab.php:284
 msgid "Forms"
 msgstr ""
 
@@ -1114,60 +1114,60 @@ msgstr ""
 msgid "Add-on"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:235
+#: src/Admin/Tabs/Tab.php:240
 msgid "The site language is different; this module is shown because \"Show modules for all languages\" is on."
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:237
+#: src/Admin/Tabs/Tab.php:242
 msgid "The site language is different; this module runs only on admin screens of users whose admin language matches."
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:247
+#: src/Admin/Tabs/Tab.php:253
 msgid "Performance"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:248
+#: src/Admin/Tabs/Tab.php:254
 msgid "Security"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:249
+#: src/Admin/Tabs/Tab.php:255
 msgid "Cleanup"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:250
-#: src/Admin/Tabs/Tab.php:276
+#: src/Admin/Tabs/Tab.php:256
+#: src/Admin/Tabs/Tab.php:282
 msgid "Editor"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:251
-msgid "Language & Localization"
-msgstr ""
-
-#: src/Admin/Tabs/Tab.php:252
+#: src/Admin/Tabs/Tab.php:257
 msgid "Fonts & Appearance"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:253
-msgid "Developer"
-msgstr ""
-
-#: src/Admin/Tabs/Tab.php:254
+#: src/Admin/Tabs/Tab.php:258
 msgid "WooCommerce"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:255
+#: src/Admin/Tabs/Tab.php:259
+msgid "Developer"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:260
 msgid "Utilities"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:273
-msgid "Dates"
-msgstr ""
-
-#: src/Admin/Tabs/Tab.php:275
-msgid "Letters"
+#: src/Admin/Tabs/Tab.php:261
+msgid "Language & Localization"
 msgstr ""
 
 #: src/Admin/Tabs/Tab.php:279
+msgid "Dates"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:281
+msgid "Letters"
+msgstr ""
+
+#: src/Admin/Tabs/Tab.php:285
 msgid "Store"
 msgstr ""
 
