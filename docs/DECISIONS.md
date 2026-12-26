@@ -26,3 +26,6 @@ Index of Architecture Decision Records. Full records live in `docs/adr/` (format
 | [0020](adr/0020-request-contexts-v2-and-module-manifest.md) | Request contexts ajax, cli, login; generated module manifest | Accepted | 2026-12-26 |
 | [0021](adr/0021-language-scoped-modules.md) | Language-scoped modules | Accepted | 2026-12-26 |
 | [0022](adr/0022-category-grouped-module-screens.md) | Category-grouped Modules and Settings tabs | Accepted | 2026-12-26 |
+| [0023](adr/0023-jalali-engine-and-developer-api.md) | Jalali engine and developer API in the core | Accepted | 2026-12-27 |
+| [0024](adr/0024-display-layer-only-conversions.md) | Persian conversions only in the display layer | Accepted | 2026-12-27 |
+| [0025](adr/0025-jalali-date-pickers.md) | Jalali date pickers write core's Gregorian fields | Accepted | 2026-12-27 |

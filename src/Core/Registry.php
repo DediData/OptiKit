@@ -23,7 +23,7 @@ final class Registry {
 	 *             modules/manifest.php (tools/build-manifest.php, ADR-0020).
 	 *             Kept for code that read it; build-manifest.php checks it matches.
 	 */
-	const CORE_MODULES = array( 'clean-head', 'disable-embeds', 'disable-emojis', 'disable-self-pingbacks', 'disable-xmlrpc', 'heartbeat-control', 'hide-wp-version', 'remove-jquery-migrate' );
+	const CORE_MODULES = array( 'clean-head', 'disable-embeds', 'disable-emojis', 'disable-self-pingbacks', 'disable-xmlrpc', 'heartbeat-control', 'hide-wp-version', 'jalali-admin-filters', 'jalali-archives', 'jalali-date-picker', 'jalali-dates', 'persian-digit-input', 'persian-digits', 'persian-letters', 'remove-jquery-migrate', 'rtl-editor-text' );
 
 	/**
 	 * Request contexts a module may declare (ADR-0020).
@@ -239,6 +239,18 @@ final class Registry {
 				}
 			);
 		}
+	}
+
+	/**
+	 * The documentation link of raw metadata (`docs_url`, ADR-0023): an
+	 * https URL, or '' when missing or not https.
+	 *
+	 * @param array<string, mixed> $meta Raw metadata.
+	 * @return string
+	 */
+	public static function docs_url( array $meta ): string {
+		$url = isset( $meta['docs_url'] ) && is_string( $meta['docs_url'] ) ? esc_url_raw( $meta['docs_url'], array( 'https' ) ) : '';
+		return 0 === strpos( $url, 'https://' ) ? $url : '';
 	}
 
 	/**
@@ -576,6 +588,7 @@ final class Registry {
 			'conflicts' => Dependencies::normalize_conflicts( isset( $meta['conflicts'] ) ? $meta['conflicts'] : array() ),
 			'contexts'  => $contexts,
 			'languages' => Languages::normalize( isset( $meta['languages'] ) ? $meta['languages'] : array() ),
+			'docs_url'  => self::docs_url( $meta ),
 			'settings'  => $schema,
 			'labels'    => $meta['labels'],
 			'version'   => $version,

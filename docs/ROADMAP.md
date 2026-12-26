@@ -87,12 +87,48 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Disable Self Pingbacks | R57 | Done |
 | Modules and Settings tabs grouped by category (metadata `category`/`subgroup`, per-language sub-groups, counts, sticky category navigation, search) | R58 | Done |
 
+## 1.5.0: Persian toolkit (feat/persian-toolkit-1-5-0)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Jalali engine, developer API, `docs/DEVELOPER_API.md`, metadata `docs_url` | R59 | Done |
+| Display-layer rule for Persian modules (ADR) | R60 | Done |
+| Jalali Dates | R61 | Done |
+| Jalali Admin Filters | R62 | Done |
+| Jalali Archives (block + widget) | R63 | Done |
+| Persian Digits | R64 | Done |
+| Latin Digits in Forms | R65 | Done |
+| Persian Letters (display + search) | R66 | Done |
+| Jalali Date Picker (block editor, classic, Quick Edit) | R67 | Done |
+| LTR Text Tab in the Classic Editor (RTL languages) | R68 | Done |
+| Pro catalogue cards (metadata only) | R69 | Done |
+
+## Pro (OptiKit Pro add-on, planned; locked cards in the core catalogue)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Regional Jalali month names (Dari, Kurdish, Pashto) | R69 | Planned |
+| Dual date (Jalali + Gregorian) | R69 | Planned |
+| Jalali URL archives (`/1405/10/`) | R69 | Planned |
+| Jalali calendar widget | R69 | Planned |
+| Persian digits in `number_format_i18n` | R69 | Planned |
+| WooCommerce Persian prices and e-mails | R69 | Planned |
+| WooCommerce Jalali date pickers (display/input layer only, round-trip tested) | R69 | Planned |
+| Iran mobile and postcode validation | R69 | Planned |
+| Iran provinces and cities | R69 | Planned |
+| Easy Digital Downloads Toman | R69 | Planned |
+| Rank Math schema IRT → IRR | R69 | Planned |
+| Jalali date fields for ACF, Elementor Forms, JetEngine, Dokan | R69 | Planned |
+| Persian half-space (ZWNJ) fixer | R69 | Planned |
+| Iran official holidays calendar | R69 | Planned |
+| Normalize-on-save tool with preview | R69 | Planned |
+| Persian Date reuses the core's Jalali engine | R59 | Planned (note) |
+
 ## Next (proposed, not yet requested)
 
 | Item | Status | Notes |
 |---|---|---|
 | More free modules beyond 1.4.0 | Proposed | Owner to choose the list. |
-| Persian helpers in free (e.g. Persian digits in content, Arabic → Persian ya/kaf) vs. Pro | Proposed | Owner to decide the free/Pro split per module. |
 | Screenshots and banner/icon assets for WordPress.org | Proposed | |
 
 ## Open questions for the owner

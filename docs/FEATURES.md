@@ -14,7 +14,29 @@ Module catalogue and features that must keep working. Keep this file in sync wit
 | `hide-wp-version` | Hide WordPress Version | security | free | frontend, login | `asset_versions` (bool, default on) | Done | 1.4.0 |
 | `clean-head` | Clean Head | cleanup | free | frontend | `rest_link` (bool, default off) | Done | 1.4.0 |
 | `disable-self-pingbacks` | Disable Self Pingbacks | cleanup | free | all | — | Done | 1.4.0 |
+| `jalali-dates` | Jalali Dates | localization › fa › dates | free | frontend, admin | `digits` (persian\|latin), `admin` (bool, on), `archive_titles` (bool, on), `admin_bar` (bool, on) | Done | 1.5.0 |
+| `jalali-admin-filters` | Jalali Month Filters | localization › fa › dates | free | admin | — | Done | 1.5.0 |
+| `jalali-archives` | Jalali Archives | localization › fa › dates | free | frontend, admin, rest (block preview) | — (block attributes / widget options) | Done | 1.5.0 |
+| `jalali-date-picker` | Jalali Date Picker | localization › fa › dates | free | admin | `editors` (block, classic, quick_edit), `digits` (persian\|latin) | Done | 1.5.0 |
+| `persian-digits` | Persian Digits | localization › fa › digits | free | frontend | `areas` (content, titles, excerpts, comments, terms, comment_counts, document_title), `separators` (bool, off) | Done | 1.5.0 |
+| `persian-digit-input` | Latin Digits in Forms | localization › fa › forms | free | all | `forms` (login, search, woocommerce) | Done | 1.5.0 |
+| `persian-letters` | Persian Letters | localization › fa › letters | free | frontend, admin | `display` (bool, on), `search` (bool, on) | Done | 1.5.0 |
+| `rtl-editor-text` | Left-to-Right Text Tab | editor (languages `rtl`) | free | admin | — | Done | 1.5.0 |
+| Pro catalogue (locked cards, metadata only): `jalali-dual-date`, `jalali-url-archives`, `jalali-calendar-widget`, `jalali-regional-months` (prs, fa_AF, ckb, ps), `iran-holidays-calendar`, `persian-number-format`, `persian-zwnj-fixer`, `persian-normalize-tool`, `woocommerce-persian-prices`, `woocommerce-jalali-pickers`, `iran-checkout-validation`, `iran-provinces-cities`, `edd-toman`, `rank-math-irt`, `jalali-form-fields` | — | localization / woocommerce | pro | (add-on) | (add-on) | Catalogue entries (R69); code planned in OptiKit Pro | 1.5.0 |
 | `persian-date` | Persian Date (Jalali) | localization › fa › dates | pro | (add-on) | (add-on) | Catalogue entry here (`languages` fa); code in OptiKit Pro | 1.1.0 |
+
+### Persian toolkit (1.5.0; ADR-0023…0025; developer API: DEVELOPER_API.md)
+
+All Persian modules are language modules (`fa`; the LTR text tab: `rtl`) and are hidden on sites where the language is not active (ADR-0021). They convert only in the display layer (ADR-0024): saved data, REST, feeds, sitemaps, machine date formats, `datetime` attributes, HTML attributes and URLs never change.
+
+- **jalali-dates**: Jalali display of post/modified/comment dates through `get_the_date`-family filters and the Post Date block (WordPress 6.9+ renders it with `wp_date()`; only the text inside `<time>` changes); date-archive titles show the Gregorian period with its Jalali range; today's Jalali date in the admin bar.
+- **jalali-admin-filters**: the "All dates" dropdown of post/page and media lists (list and grid) shows Jalali months; filtering uses exact Jalali-month boundaries in the site timezone (`optikit_jmonth=YYYYMM`).
+- **jalali-archives**: block `optikit/jalali-archives` and a classic widget listing Jalali months with counts (one grouped, cached query), linking to `/?optikit_jmonth=YYYYMM` listings marked `noindex` (pretty `/1405/10/` URLs are a Pro catalogue item).
+- **jalali-date-picker**: Jalali fields for the publish date in the block editor (Summary panel slot), the classic publish box and Quick Edit; they write core's own Gregorian fields, invalid Jalali dates are refused (ADR-0025).
+- **persian-digits**: Persian digits in text nodes of the chosen areas; optional ٫/٬ separators.
+- **persian-digit-input**: Persian/Arabic digits typed in login user names, searches and WooCommerce checkout phone/postcode become Latin before validation.
+- **persian-letters**: Arabic ي/ك shown as ی/ک (display) and searches match both forms.
+- **rtl-editor-text**: the classic editor's Text tab is left-to-right on RTL admin screens.
 
 ### disable-emojis
 

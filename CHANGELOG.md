@@ -4,6 +4,18 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-27
+
+### Added
+- Jalali engine `Optikit\I18n\Jalali` (exact algorithm, timezone-correct), `Optikit\I18n\Digits` (digits, letters, HTML text-node walker), `Optikit\I18n\Display` (shared display-hook whitelist), `Optikit\I18n\Jalali_Months`; global functions `optikit_jalali_date()`, `optikit_gregorian_to_jalali()`, `optikit_jalali_to_gregorian()`, `optikit_jalali_to_datetime()`, `optikit_jalali_is_leap()`, `optikit_jalali_month_days()`, `optikit_digits_to_persian()`, `optikit_digits_to_latin()`; filters `optikit_jalali_month_names`, `optikit_jalali_machine_formats`, `optikit_display_conversions`; `docs/DEVELOPER_API.md` (R59, ADR-0023).
+- Module metadata `docs_url` ("Documentation" link on cards) and the pseudo-language `rtl` (R59, R68).
+- Free Persian modules (language fa, display layer only, ADR-0024): Jalali Dates (R61; including the WordPress 6.9+ Post Date block), Jalali Month Filters (R62; post/page lists, media list and grid), Jalali Archives (R63; block and widget, `?optikit_jmonth=` listings with `noindex`), Persian Digits (R64), Latin Digits in Forms (R65), Persian Letters (R66; display and search), Jalali Date Picker (R67, ADR-0025; block editor, classic publish box, Quick Edit).
+- Free editor module Left-to-Right Text Tab for RTL admin languages (R68).
+- Pro catalogue cards (metadata only, R69): dual dates, Jalali archive addresses, Jalali calendar widget, regional month names (Dari, Kurdish, Pashto), Iran official holidays, Persian digits in formatted numbers, ZWNJ fixer, normalize existing content, WooCommerce Persian prices and e-mails, WooCommerce Jalali date pickers, Iran mobile/postcode validation, Iran provinces and cities, EDD Toman, Rank Math Toman schema fix, Jalali date fields for ACF/Elementor Forms/JetEngine/Dokan.
+
+### Changed
+- `tools/build-assets.sh` also builds `modules/*/assets`.
+
 ## [1.4.0] - 2026-12-26
 
 ### Added

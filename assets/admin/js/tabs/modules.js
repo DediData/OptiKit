@@ -101,6 +101,14 @@
 		}
 
 		const footer = el( 'footer', { class: 'optikit-card__footer' } );
+		// Optional documentation link (metadata docs_url, https only, ADR-0023); opens in a new tab.
+		const docs = module.docsUrl
+			? el( 'a', {
+				class: 'optikit-link optikit-card__docs',
+				text: i18n.docs,
+				attrs: { href: module.docsUrl, target: '_blank', rel: 'noopener noreferrer' },
+			}, [ el( 'span', { class: 'screen-reader-text', text: ' ' + i18n.newTab } ) ] )
+			: null;
 		if ( module.locked ) {
 			footer.appendChild(
 				el( 'p', { class: 'optikit-card__locked' }, [
@@ -114,8 +122,14 @@
 					}, [ el( 'span', { class: 'screen-reader-text', text: ' ' + i18n.newTab } ) ] ),
 				] )
 			);
+			if ( docs ) {
+				footer.appendChild( docs );
+			}
 		} else {
 			footer.appendChild( status );
+			if ( docs ) {
+				footer.appendChild( docs );
+			}
 			if ( module.hasSettings ) {
 				footer.appendChild(
 					el( 'a', {

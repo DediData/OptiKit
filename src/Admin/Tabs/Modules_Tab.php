@@ -65,6 +65,7 @@ final class Modules_Tab extends Tab {
 				'from'        => __( 'From %s', 'optikit' ),
 				'language'    => __( 'Language', 'optikit' ),
 				'nav'         => __( 'Categories', 'optikit' ),
+				'docs'        => __( 'Documentation', 'optikit' ),
 			),
 		);
 	}

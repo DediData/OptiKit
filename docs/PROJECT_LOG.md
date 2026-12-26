@@ -2,6 +2,10 @@
 
 Chronological project-level events (newest first).
 
+## 2026-12-27
+
+- Version 1.5.0: Persian toolkit (7 free Persian modules and the LTR text tab for RTL languages), Jalali engine and public developer API (`docs/DEVELOPER_API.md`), 15 Pro catalogue cards. ADR-0023…0025 accepted.
+
 ## 2026-12-26
 - 1.4.0 (PR #6): language-scoped modules (ADR-0021; owner accepted the rule that the user's admin language counts only on admin screens), category-grouped Modules/Settings tabs (owner request R58, ADR-0022) and six optimization modules.
 - Release C: Module API v2 (PR #5) squash-merged and released as `v1.3.0`. ADR-0018 to ADR-0020 accepted; `docs/MODULE_API.md` is the module contract for agents.

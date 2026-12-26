@@ -67,7 +67,8 @@ return array(
 	'file'     => __DIR__ . '/class-disable-xmlrpc.php',  // required only when the module boots
 	'category' => 'security',                             // performance | security | cleanup | editor | localization | appearance | developer | woocommerce | utilities (ADR-0022)
 	'subgroup' => '',                                     // optional group inside the category (ADR-0022)
-	'languages'=> array(),                                // optional; language module, e.g. array( 'fa' ) (ADR-0021)
+	'languages'=> array(),                                // optional; language module, e.g. array( 'fa' ) or array( 'rtl' ) (ADR-0021)
+	'docs_url' => '',                                     // optional https documentation link on the card (ADR-0023)
 	'contexts' => array( 'all' ),                         // admin | frontend | rest | cron | all
 	'version'  => '1.0.0',                                // optional; enables migrate( $from ) (ADR-0012)
 	'requires' => array( 'php_extensions' => array( 'intl' ), 'modules' => array(), 'wp' => '6.4', 'php' => '7.4' ), // optional (ADR-0019)
@@ -187,6 +188,9 @@ Every route: `permission_callback` = `current_user_can( Plugin::capability() )` 
 | `optikit_subgroups` | filter ( `array` ) | sub-group id → label, in display order (ADR-0022) |
 | `optikit_language_label` | filter ( `string $label, string $code` ) | badge text of a module language (ADR-0021) |
 | `optikit_pro_url` | filter ( `string` ) | "Learn about / Upgrade" link |
+| `optikit_jalali_month_names` | filter ( `array` ) | Jalali month names (ADR-0023) |
+| `optikit_jalali_machine_formats` | filter ( `array` ) | date formats Jalali Dates keeps Gregorian (ADR-0024) |
+| `optikit_display_conversions` | filter ( `bool` ) | run the Persian digit/letter display conversions on this request (ADR-0024) |
 | `optikit_module_dirs` | filter ( `array` ) | directories add-on module files may live in |
 | `optikit_admin_tabs` | filter ( `array` ) | tabs of the OptiKit screen: id → `label`, `script` (URL), `data` (callable returning plain data), optional `version` (added as `?ver=`); see FRONTEND.md |
 | `optikit_capability` | filter ( `string` ) | capability for the screen, REST routes and notices (default `manage_options`) |

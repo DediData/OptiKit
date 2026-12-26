@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * A module may declare `languages` (locale codes or prefixes, e.g. `fa` for
- * fa_IR and fa_AF). Such a module is available only when one of its languages
+ * fa_IR and fa_AF; the pseudo-code `rtl` for every right-to-left language). Such a module is available only when one of its languages
  * is active:
  *
  * - the site language (`get_locale()`, Settings > General, as filtered by
@@ -45,6 +45,7 @@ final class Languages {
 		'it'  => 'Italiano',
 		'ja'  => '日本語',
 		'nl'  => 'Nederlands',
+		'prs' => 'دری',
 		'ps'  => 'پښتو',
 		'pt'  => 'Português',
 		'ru'  => 'Русский',
@@ -52,6 +53,12 @@ final class Languages {
 		'ur'  => 'اردو',
 		'zh'  => '中文',
 	);
+
+	/**
+	 * Language codes of right-to-left WordPress locales. The pseudo-code `rtl`
+	 * in a module's `languages` matches any of them.
+	 */
+	const RTL = array( 'ar', 'arq', 'ary', 'azb', 'ckb', 'dv', 'fa', 'haz', 'he', 'ps', 'prs', 'sd', 'skr', 'ug', 'ur', 'yi' );
 
 	/**
 	 * Valid language codes from raw metadata: `fa`, `ckb`, `fa_IR`, `de_DE_formal`.
@@ -83,6 +90,12 @@ final class Languages {
 			return false;
 		}
 		foreach ( $codes as $code ) {
+			if ( 'rtl' === $code ) {
+				if ( self::matches( self::RTL, $locale ) ) {
+					return true;
+				}
+				continue;
+			}
 			if ( $locale === $code || 0 === strpos( $locale, $code . '_' ) ) {
 				return true;
 			}
@@ -217,6 +230,10 @@ final class Languages {
 				return _x( 'Pashto', 'language name', 'optikit' );
 			case 'pt':
 				return _x( 'Portuguese', 'language name', 'optikit' );
+			case 'rtl':
+				return __( 'Right-to-left languages', 'optikit' );
+			case 'prs':
+				return _x( 'Dari', 'language name', 'optikit' );
 			case 'ru':
 				return _x( 'Russian', 'language name', 'optikit' );
 			case 'tr':

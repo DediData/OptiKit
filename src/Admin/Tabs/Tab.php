@@ -99,6 +99,7 @@ abstract class Tab {
 					'problems'     => \Optikit\Core\Dependencies::messages( $problems, $this->registry ),
 					'languages'    => Languages::labels( (array) $meta['languages'] ),
 					'languageNote' => $this->language_note( (array) $meta['languages'] ),
+					'docsUrl'      => (string) $meta['docs_url'],
 				),
 			);
 		}
@@ -121,6 +122,7 @@ abstract class Tab {
 					'problems'     => array(),
 					'languages'    => Languages::labels( (array) $meta['languages'] ),
 					'languageNote' => '',
+					'docsUrl'      => \Optikit\Core\Registry::docs_url( $meta ),
 				),
 			);
 		}

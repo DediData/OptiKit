@@ -6,13 +6,15 @@
 # the repository and in the release zip (WordPress.org guideline 4); commit the
 # generated .min and .map files together with the sources.
 #
+# Covers assets/ and every modules/<id>/assets/ directory.
+#
 # Usage: tools/build-assets.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 ESBUILD="npx --yes esbuild@0.24.2"
 
-find assets -type f \( -name '*.js' -o -name '*.css' \) ! -name '*.min.js' ! -name '*.min.css' | sort | while read -r src; do
+find assets $(ls -d modules/*/assets 2>/dev/null) -type f \( -name '*.js' -o -name '*.css' \) ! -name '*.min.js' ! -name '*.min.css' | sort | while read -r src; do
 	ext="${src##*.}"
 	out="${src%.*}.min.${ext}"
 	if [ "$ext" = "js" ]; then

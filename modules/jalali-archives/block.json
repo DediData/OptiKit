@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "optikit/jalali-archives",
+	"title": "Jalali Archives",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "Jalali months that have posts, with links.",
+	"textdomain": "optikit",
+	"attributes": {
+		"showCount": { "type": "boolean", "default": true },
+		"limit": { "type": "integer", "default": 0 }
+	},
+	"supports": { "html": false, "align": true, "spacing": { "margin": true, "padding": true }, "typography": { "fontSize": true } },
+	"editorScript": "optikit-jalali-archives-editor"
+}

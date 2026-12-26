@@ -1,4 +1,4 @@
-# Writing an OptiKit module (Module API v2, OptiKit ≥ 1.3.0; `languages`, `subgroup` ≥ 1.4.0)
+# Writing an OptiKit module (Module API v2, OptiKit ≥ 1.3.0; `languages`, `subgroup` ≥ 1.4.0; `docs_url`, `rtl` ≥ 1.5.0)
 
 A practical guide for AI agents and humans who write OptiKit modules, free (in this repository) or in an add-on. Read `AGENTS.md` first for the workflow rules; this file is the contract of the module API. Decisions behind it: ADR-0001, ADR-0012, ADR-0013, ADR-0018, ADR-0019, ADR-0020, ADR-0021, ADR-0022.
 
@@ -50,6 +50,7 @@ return array(
 		'modules' => array( 'other-module' ),            // checked in both directions
 		'plugins' => array( 'redirection/redirection.php' ),
 	),
+	'docs_url'  => 'https://github.com/DediData/OptiKit/blob/main/docs/DEVELOPER_API.md', // optional, https only: "Documentation" link on the card (≥ 1.5.0)
 	'tier'      => 'pro',                                // add-ons only: free | pro (default: pro only when the id is in the core's Pro catalogue)
 	'addon'     => 'OptiKit Pro',                        // add-ons only: name shown as "From …" on the cards
 	'settings'  => array( /* §3 */ ),
@@ -95,7 +96,15 @@ A module that only makes sense for some languages declares them: `'languages' =>
 - the current user's admin language counts on that user's admin screens, admin AJAX, and the OptiKit screen/REST actions — never for the front end, REST booting, cron, login or WP-CLI, so public output does not depend on who is logged in;
 - the "Show modules for all languages" option (Tools tab; `wp optikit settings general all_languages on`) makes every language module available everywhere.
 
-Otherwise the module is hidden everywhere, enabling or configuring it answers 409 `optikit_language_inactive`, import reports it under `language`; turning it off always works. Its card shows a language badge ("فارسی / Persian"). For RTL-script features that apply to many languages, list them all (`array( 'fa', 'ar', 'he', 'ur', 'ps', 'ckb', 'prs', 'ug', 'yi', 'sd', 'dv' )`) or check `is_rtl()` inside the module.
+Otherwise the module is hidden everywhere, enabling or configuring it answers 409 `optikit_language_inactive`, import reports it under `language`; turning it off always works. Its card shows a language badge ("فارسی / Persian"). For features that apply to every right-to-left language, use the pseudo-language `'languages' => array( 'rtl' )` (≥ 1.5.0; matches every locale in `Optikit\Core\Languages::RTL`: ar, arq, ary, azb, ckb, dv, fa, haz, he, ps, prs, sd, skr, ug, ur, yi; badge "Right-to-left languages"), and still check `is_rtl()` inside the module when the admin user's language may differ.
+
+### 2.3 Documentation link (`docs_url`, ≥ 1.5.0)
+
+Optional `https://` URL of the module's documentation (for developers or users). It is sanitized with `esc_url_raw()` (https only; anything else is dropped) and shown as a "Documentation" link on the module card (opens in a new tab). The Persian modules link `docs/DEVELOPER_API.md`. Works on locked Pro catalogue entries too.
+
+### 2.4 Shared code for language modules
+
+Use the core classes instead of your own copies: `Optikit\I18n\Jalali`, `Optikit\I18n\Digits`, `Optikit\I18n\Display` (one whitelist of display hooks for text conversions; `Display::add( $id, $areas, $convert )`), `Optikit\I18n\Jalali_Months`. Follow ADR-0024: convert only in the display layer, never stored data, REST, feeds or attributes. Public API for theme/plugin developers: `docs/DEVELOPER_API.md`.
 
 ## 3. Settings schema
 

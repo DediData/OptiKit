@@ -65,8 +65,8 @@ composer check
 if [ -f phpunit.xml.dist ]; then
 	if [ -n "${OPTIKIT_WP_PATH:-}" ]; then composer test; else echo "OPTIKIT_WP_PATH not set: PHPUnit skipped"; fi
 fi
-for f in $(find assets -name '*.js' ! -name '*.min.js' 2>/dev/null); do node --check "$f"; done
-if grep -rnE "innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function|set(Timeout|Interval)\( *['\"]" assets 2>/dev/null; then
+for f in $(find assets $(ls -d modules/*/assets 2>/dev/null) -name '*.js' ! -name '*.min.js' 2>/dev/null); do node --check "$f"; done
+if grep -rnE "innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function|set(Timeout|Interval)\( *['\"]" assets $(ls -d modules/*/assets 2>/dev/null) 2>/dev/null; then
 	fail "anti-XSS rule (ADR-0007): forbidden API in assets"
 fi
 
@@ -74,7 +74,7 @@ step "2b. Module manifest (ADR-0020)"
 php tools/build-manifest.php --check
 
 step "3. Assets (no-diff check)"
-sum_assets() { find assets \( -name '*.min.js' -o -name '*.min.css' -o -name '*.map' \) -type f -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum; }
+sum_assets() { find assets $(ls -d modules/*/assets 2>/dev/null) \( -name '*.min.js' -o -name '*.min.css' -o -name '*.map' \) -type f -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum; }
 before="$(sum_assets)"
 tools/build-assets.sh >/dev/null
 [ "$before" = "$(sum_assets)" ] || fail "committed .min/.map files were stale; they are rebuilt now, review and commit them."

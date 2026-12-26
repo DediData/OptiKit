@@ -1,10 +1,10 @@
 === OptiKit - Performance Optimization & Utility Toolkit ===
 Contributors: dedidata, farhad0
-Tags: performance, optimization, security, emoji, xml-rpc
+Tags: performance, optimization, security, persian, jalali
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -34,6 +34,22 @@ Cleanup:
 
 * **Clean Head**: removes rarely used links from the page head (RSD, Windows Live Writer, shortlink, previous/next post links; optionally the REST API link).
 * **Disable Self Pingbacks**: no more pingbacks from your own posts to your own posts.
+
+Language & Localization (Persian; shown only on Persian sites or for Persian admin users):
+
+* **Jalali Dates**: dates of posts, pages and comments in the Persian (Jalali / Solar Hijri) calendar, Persian month names, Persian date-archive titles and today's Jalali date in the admin bar. Saved dates, feeds, the REST API and machine-readable dates stay Gregorian.
+* **Jalali Month Filters**: the month filter of the post, page and media lists shows Jalali months.
+* **Jalali Archives**: a monthly archive block and widget in Jalali months.
+* **Jalali Date Picker**: pick the publish date in the Jalali calendar in the block editor, the classic editor and Quick Edit.
+* **Persian Digits**: Persian digits in content, titles, excerpts, comments, categories and tags, without touching links, code or your saved content.
+* **Latin Digits in Forms**: numbers typed with a Persian keyboard work in logins, searches and WooCommerce checkout phone numbers and postcodes.
+* **Persian Letters**: Arabic ي and ك shown as Persian ی and ک, and searches find both spellings.
+
+Editor:
+
+* **Left-to-Right Text Tab**: in right-to-left admin languages, the classic editor's Text (HTML) tab is written left to right.
+
+Developers can use the Jalali calendar and Persian digit functions in their own code (`optikit_jalali_date()` and more): see https://github.com/DediData/OptiKit/blob/main/docs/DEVELOPER_API.md
 
 Some modules are made for one language (for example Persian). They are only shown when your site, or your own admin language, uses that language; the Tools tab has an option to show modules for all languages.
 
@@ -107,6 +123,12 @@ Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
 
+= 1.5.0 =
+* New Persian toolkit (shown only when Persian is used): Jalali Dates, Jalali Month Filters, Jalali Archives (block and widget), Jalali Date Picker (block editor, classic editor, Quick Edit), Persian Digits, Latin Digits in Forms, Persian Letters.
+* New editor module for right-to-left languages: Left-to-Right Text Tab.
+* Developer API: Jalali calendar and Persian digit functions (`optikit_jalali_date()` and more) with documentation.
+* Module cards can link to their documentation.
+
 = 1.4.0 =
 * New modules: Disable Embeds, Heartbeat Control, Remove jQuery Migrate, Hide WordPress Version, Clean Head and Disable Self Pingbacks.
 * The Modules and Settings tabs are grouped by category (Performance, Security, Cleanup and more), with counts, a category bar that stays at the top and search.
@@ -157,6 +179,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.5.0 =
+New Persian toolkit (Jalali dates, month filters, archives, date picker, Persian digits and letters) and a developer API. Nothing changes until you turn a module on.
 
 = 1.4.0 =
 Six new performance, security and cleanup modules, and a tidier screen grouped by category. Existing modules and settings keep working.

@@ -811,3 +811,7 @@ fieldset.optikit-field > legend {
 		position: static;
 	}
 }
+
+.optikit .optikit-card__docs {
+	margin-inline-start: auto;
+}
