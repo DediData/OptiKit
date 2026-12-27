@@ -30,13 +30,15 @@ Module catalogue and features that must keep working. Keep this file in sync wit
 | `persian-number-format` | Persian Digits in Formatted Numbers | localization › fa › digits | free | frontend (admin opt-in) | `separators` (on), `admin` (off) | Done | 1.7.0 |
 | `persian-zwnj-fixer` | Persian Half-Space (ZWNJ) Fixer | localization › fa › letters | free | frontend | `areas` (content, titles, excerpts; also comments, terms), `rules` (prefixes, plurals, comparatives, endings, cleanup) | Done | 1.7.0 |
 | Pro catalogue (locked cards, metadata only): `jalali-regional-months` (prs, fa_AF, ckb, ps), `iran-holidays-calendar`, `persian-normalize-tool`, `woocommerce-persian-prices`, `woocommerce-jalali-pickers`, `iran-checkout-validation`, `iran-provinces-cities`, `edd-toman`, `rank-math-irt`, `jalali-form-fields` | — | localization / woocommerce | pro | (add-on) | (add-on) | Catalogue entries (R69); the four WooCommerce ones move to the free core in 1.8.0 (R80) | 1.5.0 |
-| `fonts` | Fonts | appearance › fonts | free | admin, frontend | `font` (inter, noto-sans, open-sans, source-sans-3), `admin` (on), `editor` (on), `frontend` (off) | Done | 1.6.0 |
-| `fonts-arabic` | Arabic-Script Fonts | appearance › fonts (languages: Arabic-script) | free | admin, frontend | `font` (vazirmatn, noto-sans-arabic, noto-naskh-arabic, noto-kufi-arabic), areas as above | Done | 1.6.0 |
-| `fonts-hebrew` | Hebrew Fonts | appearance › fonts (languages he, yi) | free | admin, frontend | `font` (heebo, rubik, assistant, noto-sans-hebrew), areas as above | Done | 1.6.0 |
+| `fonts` | Fonts | appearance › fonts | free | admin, frontend | `font` (inter, noto-sans, open-sans, source-sans-3; downloaded on demand), `admin` (on), `editor` (on), `frontend` (off) | Done | 1.6.0 (on demand 1.9.0) |
+| `fonts-arabic` | Arabic-Script Fonts | appearance › fonts (languages: Arabic-script) | free | admin, frontend | `font` (vazirmatn (bundled), estedad, sahel, samim, shabnam, mikhak, ibm-plex-sans-arabic, noto-sans-arabic, noto-kufi-arabic, noto-naskh-arabic, markazi-text, parastoo), areas as above, `letter_spacing` (on) | Done | 1.6.0 (12 fonts, letter-spacing 1.9.0) |
+| `fonts-hebrew` | Hebrew Fonts | appearance › fonts (languages he, yi) | free | admin, frontend | `font` (heebo, rubik, assistant, noto-sans-hebrew; downloaded on demand), areas as above | Done | 1.6.0 (on demand 1.9.0) |
 
-### Fonts (1.6.0; ADR-0026, ADR-0027; docs/FONTS.md)
+### Fonts (1.6.0, font library 1.9.0; ADR-0034, ADR-0027, ADR-0035; docs/FONTS.md)
 
-Per-script font modules; each applies its font to the admin screens, the block/classic editor content and, optionally, the front end. Twelve OFL fonts are bundled with their licenses and served from the site; icon fonts (Dashicons …) and code areas are never changed. Script modules are language modules (ADR-0021).
+Per-script font modules; each applies its font to the admin screens, the block/classic editor content and, optionally, the front end. 20 OFL fonts (12 for the Arabic script); only Vazirmatn is bundled, the others are downloaded on demand from the OptiKit font release (SHA-256 checked) into `uploads/optikit-fonts` and served from the site. The Fonts tab lists them with state, size and use, installs, repairs and deletes them (fonts in use cannot be deleted). Arabic-Script Fonts resets letter-spacing of Arabic-script text (by language). Icon fonts (Dashicons …) and code areas are never changed. Script modules are language modules (ADR-0021).
+
+Must keep working: a selected font that is missing falls back to Vazirmatn (Arabic script) or the system fonts; saving a font module with a font that is not installed installs it in the same request; uninstall removes the fonts folder unless data is kept.
 
 ### Persian toolkit (1.5.0; ADR-0023…0025; developer API: DEVELOPER_API.md)
 
@@ -92,7 +94,7 @@ Drops links to this site (any scheme, exact host: `home_url()` followed by end, 
 
 ## Core features that must keep working
 
-- OptiKit menu (top level, `manage_options` or the `optikit_capability` filter) with tabs Modules, Settings, Tools, Pro, About & Help; every tab is a real link (`admin.php?page=optikit&tab=<id>`), deep links open that tab, Back/Forward work.
+- OptiKit menu (top level, `manage_options` or the `optikit_capability` filter) with tabs Modules, Settings, Fonts, Tools, Pro, About & Help; every tab is a real link (`admin.php?page=optikit&tab=<id>`), deep links open that tab, Back/Forward work.
 - Each tab's script and data load once, on first open (script URL with `?ver=`); switching tabs keeps data and half-filled forms; Refresh button per tab; a tab whose script or data fails shows an error with Retry.
 - Modules tab: cards grouped by category and sub-group (headings with counts), sticky category bar of real anchor links, search that updates counts and hides empty sections (ADR-0022), switch saves instantly, status text announced (`aria-live`), Settings link to the module's form.
 - Settings tab: same category grouping, bar and search; one form per module with settings, Save per form, Latin inputs `dir="ltr"`.

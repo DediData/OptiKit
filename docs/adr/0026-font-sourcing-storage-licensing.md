@@ -1,6 +1,6 @@
 # ADR-0026: Fonts are bundled in the plugin (OFL only, with license files)
 
-- Status: Accepted
+- Status: Superseded by ADR-0034 (2026-12-28)
 - Date: 2026-12-27
 
 ## Context

@@ -66,6 +66,11 @@ final class Migrations {
 			// 1.2.0: the version moved out of the settings option into optikit_db_version; nothing to convert.
 			'1.2.0' => static function (): void {
 			},
+			// 1.9.0: only Vazirmatn is bundled; other selected fonts are downloaded once (ADR-0034).
+			// Until then their script's bundled font (or the system font) is used.
+			'1.9.0' => static function (): void {
+				\Optikit\Fonts\Library::schedule_missing();
+			},
 		);
 	}
 

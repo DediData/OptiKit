@@ -19,7 +19,8 @@ Rules for every change. A PR that breaks one of them is not ready.
 - **Module loading:** free module ids are whitelisted (`Registry::CORE_MODULES`); add-on module files must be readable `.php` files without `..` inside `WP_PLUGIN_DIR`/`WPMU_PLUGIN_DIR` (by path, by real path, or inside a symlinked plugin folder registered by WordPress; ADR-0010); classes must extend `Optikit\Core\Module`.
 - **Direct database queries:** only the settings lock row (`optikit_lock`) uses `$wpdb` directly, always through `$wpdb->prepare()`.
 - No `eval`, `create_function`, `unserialize` of user data, `extract`, shell functions, or dynamic includes from input.
-- No external HTTP requests, no remote assets, no tracking, no data sent anywhere (WordPress.org guidelines 7 and 8). The only HTTP request is the Site Health loopback to the site itself.
+- No remote assets, no tracking, no data sent anywhere (WordPress.org guidelines 7 and 8). Two HTTP requests exist: the Site Health loopback to the site itself, and the **font library** download (ADR-0034): only catalogue files, only over HTTPS with `wp_safe_remote_get()` (30 s timeout, 5 redirects, response size limited to the expected size), only on an admin action (saving/turning on a font module, Install/Repair, WP-CLI) or the WP-CLI/cron install of a font already selected; each file must match its pinned size and SHA-256 (faces also the `wOF2` signature) before it is moved into place. Disclosed in readme.txt (External services).
+- **Font files on disk:** written only below the fonts folder (`uploads/optikit-fonts`, filter `optikit_fonts_location` must give an absolute path without `..`), through `WP_Filesystem` when it can write directly; slugs and file names come from the catalogue and match strict patterns; folders are swapped atomically from a staging folder; deletion only of a `<slug>` folder that is a real directory inside the fonts folder (real-path check, no symlinks) and not used by an enabled module; `DISALLOW_FILE_MODS` disables installs; REST routes `optikit/v1/fonts…` need the OptiKit capability and the REST nonce.
 - Error messages stored by the fail-safe are plain text (`sanitize_text_field`, 300 characters) and escaped on output.
 
 ## JavaScript
@@ -33,6 +34,6 @@ Rules for every change. A PR that breaks one of them is not ready.
 ## WordPress.org guidelines that shape the code
 
 - 5: no locked or trial code in the free plugin; Pro modules are metadata only (`pro-modules.php`).
-- 8: the free plugin never installs or updates code from outside WordPress.org.
+- 8: the free plugin never installs or updates code from outside WordPress.org. Fonts downloaded by the font library are data files (WOFF2 + licence text), never code, and are checked against pinned SHA-256 values.
 - 11: upsell only on the OptiKit screen; notices dismissible and remembered.
 - Ship no development files in the release zip (`.distignore`).

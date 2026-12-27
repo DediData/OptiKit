@@ -160,6 +160,9 @@ final class Plugin {
 			Command::register();
 		}
 
+		// Font library: on-demand installs, its REST routes and notices (ADR-0034).
+		\Optikit\Fonts\Library::register();
+
 		add_action(
 			'rest_api_init',
 			function (): void {

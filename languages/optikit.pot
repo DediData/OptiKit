@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-27T20:17:50+00:00\n"
-"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.8.0\n"
+"POT-Creation-Date: 2026-12-27T21:31:15+00:00\n"
+"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/optikit\n"
 "X-Domain: optikit\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -119,48 +119,57 @@ msgstr ""
 msgid "Pingbacks only"
 msgstr ""
 
-#: modules/fonts-arabic/module.php:44
+#: modules/fonts-arabic/module.php:49
 msgid "Arabic-Script Fonts"
 msgstr ""
 
-#: modules/fonts-arabic/module.php:45
-msgid "Choose a font for Persian, Arabic, Urdu and other Arabic-script text and use it in the admin screens, while writing in the block and classic editors and, if you like, on your site. Latin text keeps its own font. The fonts come with OptiKit and load from your own site, never from another server."
+#: modules/fonts-arabic/module.php:50
+msgid "Choose a font for Persian, Arabic, Urdu and other Arabic-script text and use it in the admin screens, while writing in the block and classic editors and, if you like, on your site. Latin text keeps its own font. The fonts are served from your own site, never from another server."
 msgstr ""
 
-#: modules/fonts-arabic/module.php:47
+#: modules/fonts-arabic/module.php:52
 #: modules/fonts-hebrew/module.php:46
 #: modules/fonts/module.php:45
+#: src/Admin/Tabs/Fonts_Tab.php:76
 msgid "Font"
 msgstr ""
 
-#: modules/fonts-arabic/module.php:48
+#: modules/fonts-arabic/module.php:53
 #: modules/fonts-hebrew/module.php:47
 #: modules/fonts/module.php:46
 msgid "Use it in the admin screens"
 msgstr ""
 
-#: modules/fonts-arabic/module.php:49
+#: modules/fonts-arabic/module.php:54
 #: modules/fonts-hebrew/module.php:48
 #: modules/fonts/module.php:47
 msgid "Use it for the content in the block editor and the classic editor"
 msgstr ""
 
-#: modules/fonts-arabic/module.php:50
+#: modules/fonts-arabic/module.php:55
 #: modules/fonts-hebrew/module.php:49
 #: modules/fonts/module.php:48
 msgid "Use it for the text of your site (front end)"
 msgstr ""
 
-#: modules/fonts-arabic/module.php:61
-#: modules/fonts-hebrew/module.php:60
-#: modules/fonts/module.php:59
-msgid "The fonts come with OptiKit (SIL Open Font License) and load from your own site; no other server is contacted."
+#: modules/fonts-arabic/module.php:56
+msgid "Reset letter-spacing for Persian/Arabic text"
 msgstr ""
 
 #: modules/fonts-arabic/module.php:62
-#: modules/fonts-hebrew/module.php:61
-#: modules/fonts/module.php:60
+#: modules/fonts-hebrew/module.php:55
+#: modules/fonts/module.php:54
+msgid "Open-source fonts (SIL Open Font License). A font that is not on your site yet is downloaded once when you save with the module on (or from the Fonts tab), checked, and then served from your own site; visitors never load fonts from another server."
+msgstr ""
+
+#: modules/fonts-arabic/module.php:63
+#: modules/fonts-hebrew/module.php:56
+#: modules/fonts/module.php:55
 msgid "Changes the text of your pages and form fields. Themes that set their own font for headings keep it. On block themes the font can also be chosen in Appearance › Editor › Styles › Typography."
+msgstr ""
+
+#: modules/fonts-arabic/module.php:64
+msgid "Extra space between letters breaks the joined letters of Persian and Arabic words. In the areas chosen above, text in an Arabic-script language (by the page or element language) gets normal letter spacing; Latin text with its own language keeps the theme’s spacing."
 msgstr ""
 
 #: modules/fonts-hebrew/module.php:43
@@ -168,16 +177,17 @@ msgid "Hebrew Fonts"
 msgstr ""
 
 #: modules/fonts-hebrew/module.php:44
-msgid "Choose a font for Hebrew and Yiddish text and use it in the admin screens, while writing in the block and classic editors and, if you like, on your site. Latin text keeps its own font. The fonts come with OptiKit and load from your own site, never from another server."
+msgid "Choose a font for Hebrew and Yiddish text and use it in the admin screens, while writing in the block and classic editors and, if you like, on your site. Latin text keeps its own font. The fonts are served from your own site, never from another server."
 msgstr ""
 
 #: modules/fonts/module.php:42
+#: src/Admin/Tabs/Fonts_Tab.php:39
 #: src/Admin/Tabs/Tab.php:283
 msgid "Fonts"
 msgstr ""
 
 #: modules/fonts/module.php:43
-msgid "Choose a modern font for Latin, Greek and Cyrillic text and use it in the admin screens, while writing in the block and classic editors and, if you like, on your site. The fonts come with OptiKit and load from your own site, never from another server."
+msgid "Choose a modern font for Latin, Greek and Cyrillic text and use it in the admin screens, while writing in the block and classic editors and, if you like, on your site. The fonts are served from your own site, never from another server."
 msgstr ""
 
 #: modules/heartbeat-control/module.php:65
@@ -934,7 +944,7 @@ msgid "Loading…"
 msgstr ""
 
 #: src/Admin/Dashboard.php:160
-#: src/Admin/Tab_Registry.php:161
+#: src/Admin/Tab_Registry.php:162
 msgid "This tab could not be loaded."
 msgstr ""
 
@@ -1018,20 +1028,20 @@ msgstr ""
 msgid "Please correct the highlighted fields."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:286
+#: src/Admin/Rest_Controller.php:310
 msgid "Unknown tab."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:341
+#: src/Admin/Rest_Controller.php:365
 #: src/Core/Settings_Transfer.php:255
 msgid "The settings are being saved by another request. Please try again."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:345
+#: src/Admin/Rest_Controller.php:369
 msgid "No option was given."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:382
+#: src/Admin/Rest_Controller.php:406
 msgid "Unknown notice."
 msgstr ""
 
@@ -1210,6 +1220,169 @@ msgstr ""
 msgid "(opens in a new tab)"
 msgstr ""
 
+#: src/Admin/Tabs/Fonts_Tab.php:59
+msgid "Latin, Greek and Cyrillic"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:60
+msgid "Arabic script (Persian, Arabic, Urdu …)"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:61
+msgid "Hebrew"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:62
+msgid "No longer offered"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:70
+msgid "Fonts used by the font modules. Only the default Arabic-script font comes with OptiKit; every other font is downloaded once, when you choose it (or install it here), checked against its published SHA-256 checksum and stored on your site, so visitors always load it from your own server. All fonts are open-source (SIL Open Font License); the license is saved next to each font."
+msgstr ""
+
+#. translators: %s: folder, e.g. wp-content/uploads/optikit-fonts.
+#: src/Admin/Tabs/Fonts_Tab.php:72
+#, php-format
+msgid "Folder: %s"
+msgstr ""
+
+#. translators: %s: total size, e.g. 312 KB.
+#: src/Admin/Tabs/Fonts_Tab.php:74
+#, php-format
+msgid "Installed fonts use %s."
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:75
+msgid "Downloaded from the OptiKit releases on GitHub (DediData/OptiKit)."
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:77
+#: src/Admin/Tabs/Pro_Tab.php:81
+msgid "Status"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:78
+msgid "Used by"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:79
+msgid "Size"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:80
+msgid "Actions"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:81
+msgid "Included"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:82
+msgid "Installed"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:83
+msgid "Not installed"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:84
+msgid "Damaged"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:85
+msgid "Not in the catalogue"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:86
+msgid "Not used"
+msgstr ""
+
+#. translators: %s: module name.
+#: src/Admin/Tabs/Fonts_Tab.php:88
+#, php-format
+msgid "Selected in %s (module off)"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:89
+msgid "Install"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:90
+msgid "Repair"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:91
+msgid "Delete"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:92
+msgid "Downloading and checking…"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:93
+msgid "Deleting…"
+msgstr ""
+
+#. translators: %s: font name.
+#: src/Admin/Tabs/Fonts_Tab.php:95
+#, php-format
+msgid "%s is installed."
+msgstr ""
+
+#. translators: %s: font name.
+#: src/Admin/Tabs/Fonts_Tab.php:97
+#, php-format
+msgid "%s was deleted."
+msgstr ""
+
+#. translators: %s: font name.
+#: src/Admin/Tabs/Fonts_Tab.php:99
+#, php-format
+msgid "Delete %s from this site? You can install it again later."
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:100
+msgid "In use: choose another font in its module before deleting it."
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:101
+msgid "Comes with OptiKit and cannot be deleted."
+msgstr ""
+
+#. translators: %s: download size, e.g. 54 KB.
+#: src/Admin/Tabs/Fonts_Tab.php:103
+#, php-format
+msgid "Download: %s"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:104
+msgid "License"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:105
+msgid "Font project"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:107
+msgid "Sans-serif"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:108
+msgid "Serif"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:109
+msgid "Rounded"
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:111
+msgid "Choose the font of each script on the Settings tab (Fonts & Appearance)."
+msgstr ""
+
+#: src/Admin/Tabs/Fonts_Tab.php:112
+msgid "No font module is available for the languages of this site."
+msgstr ""
+
 #: src/Admin/Tabs/Modules_Tab.php:36
 msgid "Modules"
 msgstr ""
@@ -1298,10 +1471,6 @@ msgstr ""
 
 #: src/Admin/Tabs/Pro_Tab.php:80
 msgid "Category"
-msgstr ""
-
-#: src/Admin/Tabs/Pro_Tab.php:81
-msgid "Status"
 msgstr ""
 
 #: src/Admin/Tabs/Pro_Tab.php:84
@@ -1699,6 +1868,143 @@ msgstr ""
 #: src/Core/Settings_Transfer.php:274
 #, php-format
 msgid "This module is only for sites in %s, and that language is not active here. Turn on \"Show modules for all languages\" on the Tools tab to use it anyway."
+msgstr ""
+
+#: src/Fonts/Installer.php:59
+#: src/Fonts/Installer.php:144
+#: src/Fonts/Library.php:454
+msgid "Unknown font."
+msgstr ""
+
+#: src/Fonts/Installer.php:65
+#: src/Fonts/Installer.php:179
+msgid "File changes are disabled on this site (DISALLOW_FILE_MODS), so fonts cannot be downloaded."
+msgstr ""
+
+#: src/Fonts/Installer.php:72
+#: src/Fonts/Installer.php:159
+msgid "Another font is being installed or deleted. Please try again in a moment."
+msgstr ""
+
+#: src/Fonts/Installer.php:81
+#: src/Fonts/Installer.php:97
+#: src/Fonts/Installer.php:114
+msgid "The fonts folder is not writable."
+msgstr ""
+
+#: src/Fonts/Installer.php:107
+msgid "The installed copy of the font could not be replaced."
+msgstr ""
+
+#: src/Fonts/Installer.php:149
+msgid "This font is not installed."
+msgstr ""
+
+#: src/Fonts/Installer.php:152
+msgid "The font folder is not where OptiKit expects it, so it was not deleted."
+msgstr ""
+
+#: src/Fonts/Installer.php:163
+msgid "The font folder could not be deleted."
+msgstr ""
+
+#: src/Fonts/Installer.php:183
+#: src/Fonts/Installer.php:335
+msgid "The uploads folder is not available."
+msgstr ""
+
+#: src/Fonts/Installer.php:191
+#: src/Fonts/Installer.php:343
+#: src/Fonts/Installer.php:347
+msgid "WordPress cannot write to the uploads folder directly, so fonts cannot be installed."
+msgstr ""
+
+#: src/Fonts/Installer.php:279
+msgid "The font catalogue entry is invalid."
+msgstr ""
+
+#: src/Fonts/Installer.php:283
+msgid "Fonts are only downloaded over HTTPS."
+msgstr ""
+
+#: src/Fonts/Installer.php:287
+msgid "No temporary file could be created."
+msgstr ""
+
+#. translators: 1: file name, 2: error message.
+#: src/Fonts/Installer.php:304
+#, php-format
+msgid "Downloading %1$s failed: %2$s"
+msgstr ""
+
+#. translators: 1: file name, 2: HTTP status code.
+#: src/Fonts/Installer.php:310
+#, php-format
+msgid "Downloading %1$s failed (HTTP %2$d)."
+msgstr ""
+
+#. translators: %s: file name.
+#: src/Fonts/Installer.php:321
+#, php-format
+msgid "The downloaded file %s did not match its checksum, so it was not installed."
+msgstr ""
+
+#: src/Fonts/Installer.php:338
+msgid "The fonts folder could not be created in the uploads folder."
+msgstr ""
+
+#. translators: %s: module names.
+#: src/Fonts/Library.php:159
+#, php-format
+msgid "This font is in use by %s. Choose another font there (or turn the module off) first."
+msgstr ""
+
+#. translators: 1: font name, 2: error message.
+#: src/Fonts/Library.php:226
+#, php-format
+msgid "%1$s could not be downloaded: %2$s"
+msgstr ""
+
+#: src/Fonts/Library.php:229
+msgid "The bundled default font is used until it is installed; try again on the Fonts tab."
+msgstr ""
+
+#: src/Fonts/Library.php:229
+msgid "Try again on the Fonts tab."
+msgstr ""
+
+#. translators: 1: font name, 2: size, e.g. 54 KB.
+#: src/Fonts/Library.php:236
+#, php-format
+msgid "%1$s was downloaded and installed (%2$s)."
+msgstr ""
+
+#. translators: %s: font names.
+#: src/Fonts/Library.php:269
+#, php-format
+msgid "OptiKit: the selected font %s is not installed yet; the default font is used until it is."
+msgstr ""
+
+#: src/Fonts/Library.php:274
+msgid "Install it on the Fonts tab"
+msgstr ""
+
+#: src/Fonts/Library.php:389
+msgid "sans-serif"
+msgstr ""
+
+#: src/Fonts/Library.php:390
+msgid "serif"
+msgstr ""
+
+#: src/Fonts/Library.php:391
+msgid "rounded"
+msgstr ""
+
+#. translators: 1: font name, 2: download size, e.g. 54 KB.
+#: src/Fonts/Library.php:399
+#, php-format
+msgid "%1$s – downloads %2$s"
 msgstr ""
 
 #: modules/jalali-archives/assets/block.js:44

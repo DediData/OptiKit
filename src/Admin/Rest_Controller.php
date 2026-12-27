@@ -263,11 +263,35 @@ final class Rest_Controller {
 			}
 		}
 
+		$enabled = $this->settings->is_enabled( $id );
+		$values  = $this->settings->module_settings( $id, $schema );
+		/**
+		 * Filters the notices shown after a module was turned on/off or its
+		 * settings were saved on the OptiKit screen. Listeners may act on the
+		 * change (the font library installs a newly selected font) and add
+		 * array( 'type' => 'success'|'error'|'info', 'message' => plain text ).
+		 *
+		 * @param array<int, array{type: string, message: string}> $notices  Notices.
+		 * @param string                                           $id       Module id.
+		 * @param bool                                             $enabled  Whether the module is on now.
+		 * @param array<string, mixed>                             $settings Saved settings.
+		 */
+		$notices = array();
+		foreach ( (array) apply_filters( 'optikit_module_saved_notices', array(), $id, $enabled, $values ) as $notice ) {
+			if ( is_array( $notice ) && isset( $notice['message'] ) && is_scalar( $notice['message'] ) ) {
+				$notices[] = array(
+					'type'    => isset( $notice['type'] ) && in_array( $notice['type'], array( 'success', 'error', 'info' ), true ) ? (string) $notice['type'] : 'info',
+					'message' => wp_strip_all_tags( (string) $notice['message'] ),
+				);
+			}
+		}
+
 		return new WP_REST_Response(
 			array(
 				'id'       => $id,
-				'enabled'  => $this->settings->is_enabled( $id ),
-				'settings' => $this->settings->module_settings( $id, $schema ),
+				'enabled'  => $enabled,
+				'settings' => $values,
+				'notices'  => $notices,
 			)
 		);
 	}

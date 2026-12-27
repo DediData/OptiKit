@@ -140,6 +140,14 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Feature layer for components bigger than a module: ADR, AGENTS.md and ARCHITECTURE.md rules (docs only) | R82 | Done (ADR-0033) |
 | Implement the Feature layer (core classes, Features tab, submenu shell, capabilities, migrations) with the first Feature | R82 | Planned (with the first Feature) |
 
+## 1.9.0: font library (feat/font-library-1-9-0)
+
+| Item | Requirement | Status |
+|---|---|---|
+| More free Persian/Arabic-script fonts (licences verified; Yekan not added) | R84 | Done |
+| Reset letter-spacing for Arabic-script text | R85 | Done (ADR-0035) |
+| On-demand font installation into uploads, Fonts tab (installed fonts, size, used/unused, install, delete), SHA-256-pinned downloads, migration of bundled fonts | R86 | Done (ADR-0034) |
+
 ## Free WooCommerce modules (on hold since 2026-12-27; version to be decided)
 
 The owner first reviews a study of his own WooCommerce plugins, which overlap these modules; this list may change.

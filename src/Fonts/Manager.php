@@ -7,6 +7,8 @@
 
 namespace Optikit\Fonts;
 
+use Optikit\Core\Languages;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -15,7 +17,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Font modules add a slot (one font for one script) with the areas it covers.
  * Each area gets one font stack: the slots' families in order, each limited to
  * its script by `unicode-range` in @font-face, then the system fonts. CSS is
- * built from the files on disk only; a slot whose font is missing is skipped.
+ * built from the files on disk only; a slot whose font is missing uses the
+ * bundled font of its script (ADR-0034), or is skipped when there is none.
+ * Modules may also ask to reset letter-spacing for Arabic-script text in their
+ * areas (ADR-0035).
  */
 final class Manager {
 
@@ -43,6 +48,13 @@ final class Manager {
 	private static $slots = array();
 
 	/**
+	 * Areas where letter-spacing of Arabic-script text is reset (ADR-0035).
+	 *
+	 * @var array<int, string>
+	 */
+	private static $spacing = array();
+
+	/**
 	 * Whether the hooks were added.
 	 *
 	 * @var bool
@@ -59,14 +71,58 @@ final class Manager {
 	 * @return void
 	 */
 	public static function add( string $id, string $slug, array $areas, int $order = 20 ): void {
-		if ( null === Files::font( $slug ) || array() === $areas ) {
+		$font = Files::font( $slug );
+		if ( null === $font || array() === $areas ) {
 			return;
+		}
+		if ( ! Files::is_available( $slug ) ) {
+			// Not installed (yet): the script's bundled font keeps the text readable meanwhile.
+			$fallback = Files::bundled_for( (string) $font['script'] );
+			if ( '' === $fallback || ! Files::is_available( $fallback ) ) {
+				return;
+			}
+			$slug = $fallback;
 		}
 		self::$slots[ $id ] = array(
 			'slug'  => $slug,
-			'areas' => array_values( array_intersect( array( 'admin', 'editor', 'frontend' ), $areas ) ),
+			'areas' => self::areas( $areas ),
 			'order' => $order,
 		);
+		self::hook();
+	}
+
+	/**
+	 * Resets letter-spacing of Arabic-script text in these areas: letter-spacing
+	 * separates the joined letters of a cursive script (ADR-0035).
+	 *
+	 * @param array<int, string> $areas admin | editor | frontend.
+	 * @return void
+	 */
+	public static function reset_letter_spacing( array $areas ): void {
+		$areas = self::areas( $areas );
+		if ( array() === $areas ) {
+			return;
+		}
+		self::$spacing = array_values( array_unique( array_merge( self::$spacing, $areas ) ) );
+		self::hook();
+	}
+
+	/**
+	 * Valid areas, in a fixed order.
+	 *
+	 * @param array<int, string> $areas Areas.
+	 * @return array<int, string>
+	 */
+	private static function areas( array $areas ): array {
+		return array_values( array_intersect( array( 'admin', 'editor', 'frontend' ), $areas ) );
+	}
+
+	/**
+	 * Adds the output hooks once.
+	 *
+	 * @return void
+	 */
+	private static function hook(): void {
 		if ( self::$hooked ) {
 			return;
 		}
@@ -79,18 +135,50 @@ final class Manager {
 	}
 
 	/**
+	 * CSS that resets letter-spacing of Arabic-script text in an area ('' when
+	 * not asked for). Elements count by their language (`lang`, inherited from
+	 * the page): :lang() of every Arabic-script language (Languages::GROUPS
+	 * 'arab'), with their ::before/::after. Editor content has no language of
+	 * its own, so in the editors the whole canvas counts when the site language
+	 * is written in the Arabic script. Zero specificity, `!important` to win over
+	 * themes and component styles.
+	 *
+	 * @param string $area Area.
+	 * @param string $root Editor root selector ('' outside the editors).
+	 * @return string
+	 */
+	public static function letter_spacing_css( string $area, string $root = '' ): string {
+		if ( ! in_array( $area, self::$spacing, true ) ) {
+			return '';
+		}
+		$langs = array();
+		foreach ( Languages::GROUPS['arab'] as $code ) {
+			$langs[] = ':lang(' . $code . ')';
+		}
+		$scope = ':where(' . implode( ', ', $langs ) . ')';
+		if ( '' !== $root && Languages::site_matches( array( 'arab' ) ) ) {
+			$scope = ':where(' . $root . ', ' . $root . ' *, ' . implode( ', ', $langs ) . ')';
+		}
+		return $scope . ', ' . $scope . '::before, ' . $scope . '::after{letter-spacing:normal !important}';
+	}
+
+	/**
 	 * Admin screens (including the block editor's interface).
 	 *
 	 * @return void
 	 */
 	public static function admin(): void {
 		$stack = self::stack( 'admin' );
-		if ( '' === $stack ) {
+		$css   = self::letter_spacing_css( 'admin' );
+		if ( '' !== $stack ) {
+			$css = self::font_faces( 'admin' )
+				. ':where(body.wp-admin, body.wp-admin :not(' . self::ADMIN_EXCLUDE . ')){font-family:' . $stack . ' !important}'
+				. ':where(body.wp-admin) :is(code, pre, .code, textarea.code, .wp-editor-area){font-family:' . self::MONOSPACE . ' !important}'
+				. $css;
+		}
+		if ( '' === $css ) {
 			return;
 		}
-		$css = self::font_faces( 'admin' )
-			. ':where(body.wp-admin, body.wp-admin :not(' . self::ADMIN_EXCLUDE . ')){font-family:' . $stack . ' !important}'
-			. ':where(body.wp-admin) :is(code, pre, .code, textarea.code, .wp-editor-area){font-family:' . self::MONOSPACE . ' !important}';
 		wp_register_style( 'optikit-fonts-admin', false, array(), OPTIKIT_VERSION );
 		wp_enqueue_style( 'optikit-fonts-admin' );
 		wp_add_inline_style( 'optikit-fonts-admin', $css );
@@ -104,12 +192,13 @@ final class Manager {
 	 */
 	public static function block_editor( $settings ) {
 		$stack = self::stack( 'editor' );
-		if ( '' === $stack || ! is_array( $settings ) ) {
+		$css   = ( '' === $stack ? '' : self::font_faces( 'editor' ) . self::content_rules( 'body', $stack ) ) . self::letter_spacing_css( 'editor', 'body' );
+		if ( '' === $css || ! is_array( $settings ) ) {
 			return $settings;
 		}
 		$styles             = isset( $settings['styles'] ) && is_array( $settings['styles'] ) ? $settings['styles'] : array();
 		$styles[]           = array(
-			'css' => self::font_faces( 'editor' ) . self::content_rules( 'body', $stack ),
+			'css' => $css,
 		);
 		$settings['styles'] = $styles;
 		return $settings;
@@ -124,10 +213,10 @@ final class Manager {
 	 */
 	public static function classic_editor( $init ) {
 		$stack = self::stack( 'editor' );
-		if ( '' === $stack || ! is_array( $init ) ) {
+		$css   = ( '' === $stack ? '' : self::font_faces( 'editor' ) . self::content_rules( 'body#tinymce', $stack ) ) . self::letter_spacing_css( 'editor', 'body#tinymce' );
+		if ( '' === $css || ! is_array( $init ) ) {
 			return $init;
 		}
-		$css                   = self::font_faces( 'editor' ) . self::content_rules( 'body#tinymce', $stack );
 		$init['content_style'] = trim( ( isset( $init['content_style'] ) ? (string) $init['content_style'] . ' ' : '' ) . str_replace( array( '"', "\n", "\r", '\\' ), '', $css ) );
 		return $init;
 	}
@@ -140,12 +229,16 @@ final class Manager {
 	 */
 	public static function frontend(): void {
 		$stack = self::stack( 'frontend' );
-		if ( '' === $stack ) {
+		$css   = self::letter_spacing_css( 'frontend' );
+		if ( '' !== $stack ) {
+			$css = self::font_faces( 'frontend' )
+				. 'html body{font-family:' . $stack . '}'
+				. ':where(button, input, select, textarea){font-family:inherit}'
+				. $css;
+		}
+		if ( '' === $css ) {
 			return;
 		}
-		$css = self::font_faces( 'frontend' )
-			. 'html body{font-family:' . $stack . '}'
-			. ':where(button, input, select, textarea){font-family:inherit}';
 		wp_register_style( 'optikit-fonts', false, array(), OPTIKIT_VERSION );
 		wp_enqueue_style( 'optikit-fonts' );
 		wp_add_inline_style( 'optikit-fonts', $css );
