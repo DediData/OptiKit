@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-27T21:31:15+00:00\n"
-"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.9.0\n"
+"POT-Creation-Date: 2026-12-27T22:11:14+00:00\n"
+"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.10.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/optikit\n"
 "X-Domain: optikit\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -760,6 +760,248 @@ msgstr ""
 msgid "The fixes are conservative: only these common patterns between Persian letters, inside one piece of text. Words split by formatting (bold, links) are left as they are."
 msgstr ""
 
+#: modules/refund-bank-details/class-refund-bank-details.php:159
+#: modules/refund-bank-details/module.php:115
+#: modules/refund-bank-details/module.php:141
+msgid "Account holder name"
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:161
+#: modules/refund-bank-details/module.php:142
+msgid "Sheba number for refunds"
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:163
+#: modules/refund-bank-details/module.php:143
+msgid "Bank card number for refunds"
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:176
+msgid "Account holder"
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:178
+msgid "Sheba"
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:180
+msgid "Card number"
+msgstr ""
+
+#. translators: %s: field label.
+#: modules/refund-bank-details/class-refund-bank-details.php:248
+#, php-format
+msgid "%s: enter the name as it is registered at the bank (letters only)."
+msgstr ""
+
+#. translators: %s: field label.
+#: modules/refund-bank-details/class-refund-bank-details.php:251
+#, php-format
+msgid "%s is not a valid Sheba number. It is IR followed by 24 digits, for example IR12 3456 7890 1234 5678 9012 34."
+msgstr ""
+
+#. translators: %s: field label.
+#: modules/refund-bank-details/class-refund-bank-details.php:254
+#, php-format
+msgid "%s is not a valid bank card number (16 digits)."
+msgstr ""
+
+#. translators: %s: field label.
+#: modules/refund-bank-details/class-refund-bank-details.php:273
+#: modules/refund-bank-details/class-refund-bank-details.php:338
+#: modules/refund-bank-details/class-refund-bank-details.php:481
+#, php-format
+msgid "%s is a required field."
+msgstr ""
+
+#. translators: %s: field label.
+#: modules/refund-bank-details/class-refund-bank-details.php:325
+#, php-format
+msgid "%s (optional)"
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:583
+#: modules/refund-bank-details/class-refund-bank-details.php:615
+#: modules/refund-bank-details/class-refund-bank-details.php:621
+#: modules/refund-bank-details/class-refund-bank-details.php:643
+#: modules/refund-bank-details/class-refund-bank-details.php:934
+msgid "Bank details for refunds"
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:645
+msgid "None given."
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:654
+msgid "Edit bank details"
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:661
+msgid "Empty a field to remove it. Saved with the order."
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:739
+msgid "Add bank details for refunds"
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:739
+msgid "Change bank details"
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:766
+msgid "Save bank details"
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:805
+msgid "The customer changed the bank details for refunds."
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:807
+msgid "Your bank details were saved."
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:855
+#: modules/refund-bank-details/class-refund-bank-details.php:871
+msgid "Bank details for refunds (OptiKit)"
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:922
+msgid "Order number"
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:962
+msgid "Bank details for refunds were removed from the orders."
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:975
+#: modules/refund-bank-details/module.php:106
+msgid "Refund Bank Details"
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:976
+msgid "When you place an order we ask for the bank account a refund would be paid to (account holder name and Sheba number, possibly a bank card number). We use these details only to pay refunds for that order. They are stored with the order, shown in full only to our store managers, and erased automatically after the order is finished or when you ask us to erase your data."
+msgstr ""
+
+#: modules/refund-bank-details/module.php:43
+msgid "Collect at least the Sheba number or the card number."
+msgstr ""
+
+#: modules/refund-bank-details/module.php:101
+msgid "Required"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:102
+msgid "Optional"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:103
+#: src/Admin/Site_Health.php:200
+#: src/Admin/Tabs/Modules_Tab.php:61
+#: src/Admin/Tabs/Pro_Tab.php:83
+#: src/Admin/Tabs/Settings_Tab.php:99
+msgid "Off"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:107
+msgid "Asks customers at checkout for the bank account a refund should be paid to: Sheba number and account holder, optionally a bank card number. Works on the classic and the block checkout, checks the numbers, accepts Persian digits, shows customers and e-mails only the last 4 digits, and erases the details automatically."
+msgstr ""
+
+#: modules/refund-bank-details/module.php:109
+msgid "Fields at checkout"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:110
+msgid "Field labels"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:111
+msgid "Display"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:112
+msgid "Privacy"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:116
+msgid "Sheba number (IBAN)"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:117
+msgid "Bank card number"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:118
+msgid "Label of the account holder field"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:119
+msgid "Label of the Sheba field"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:120
+msgid "Label of the card number field"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:121
+msgid "In order e-mails"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:122
+msgid "Customers can add or correct the details on My Account › Orders"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:123
+msgid "Erase the details automatically"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:124
+msgid "Days after the order is finished"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:131
+msgid "Show them with only the last 4 digits"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:132
+msgid "Do not show them"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:135
+msgid "Some days after the order is finished"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:136
+msgid "As soon as the order is refunded"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:137
+msgid "Never"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:146
+msgid "IR followed by 24 digits; the check digits are verified."
+msgstr ""
+
+#: modules/refund-bank-details/module.php:147
+msgid "16 digits, checked with the Luhn algorithm. A card number is more sensitive than a Sheba number; collect it only if you really refund to cards."
+msgstr ""
+
+#: modules/refund-bank-details/module.php:148
+msgid "Leave empty to use the default label."
+msgstr ""
+
+#: modules/refund-bank-details/module.php:149
+msgid "Customers on the order page see only the last 4 digits too. The full numbers are shown only on the order screen in the admin, to users who manage WooCommerce."
+msgstr ""
+
+#: modules/refund-bank-details/module.php:150
+msgid "Not for refunded orders. An order note records that the customer changed the details (without the numbers)."
+msgstr ""
+
+#: modules/refund-bank-details/module.php:151
+msgid "Finished means Completed, Refunded or Cancelled. Checked once a day."
+msgstr ""
+
 #: modules/remove-jquery-migrate/module.php:26
 msgid "Remove jQuery Migrate"
 msgstr ""
@@ -1020,7 +1262,7 @@ msgid "This module needs OptiKit Pro."
 msgstr ""
 
 #: src/Admin/Rest_Controller.php:230
-#: src/Core/Settings_Transfer.php:202
+#: src/Core/Settings_Transfer.php:213
 msgid "Unknown module."
 msgstr ""
 
@@ -1033,7 +1275,7 @@ msgid "Unknown tab."
 msgstr ""
 
 #: src/Admin/Rest_Controller.php:365
-#: src/Core/Settings_Transfer.php:255
+#: src/Core/Settings_Transfer.php:266
 msgid "The settings are being saved by another request. Please try again."
 msgstr ""
 
@@ -1137,13 +1379,6 @@ msgstr ""
 #: src/Admin/Tabs/Pro_Tab.php:82
 #: src/Admin/Tabs/Settings_Tab.php:98
 msgid "On"
-msgstr ""
-
-#: src/Admin/Site_Health.php:200
-#: src/Admin/Tabs/Modules_Tab.php:61
-#: src/Admin/Tabs/Pro_Tab.php:83
-#: src/Admin/Tabs/Settings_Tab.php:99
-msgid "Off"
 msgstr ""
 
 #: src/Admin/Site_Health.php:204
@@ -1677,65 +1912,75 @@ msgid "Skipped (language not active on this site)"
 msgstr ""
 
 #: src/Admin/Tabs/Tools_Tab.php:75
-msgid "Language modules"
+msgid "Skipped (a plugin it needs is not active)"
 msgstr ""
 
 #: src/Admin/Tabs/Tools_Tab.php:76
-msgid "Some modules are only for sites in a certain language (for example Persian). They are hidden unless the site language, or your admin language, is one of theirs. Turn this on to show and run them anyway."
+msgid "Language modules"
 msgstr ""
 
 #: src/Admin/Tabs/Tools_Tab.php:77
-msgid "Show modules for all languages"
+msgid "Some modules are only for sites in a certain language (for example Persian). They are hidden unless the site language, or your admin language, is one of theirs. Turn this on to show and run them anyway."
 msgstr ""
 
 #: src/Admin/Tabs/Tools_Tab.php:78
+msgid "Show modules for all languages"
+msgstr ""
+
+#: src/Admin/Tabs/Tools_Tab.php:79
 msgid "Saved. Use Refresh on the Modules and Settings tabs, or reload the page, to see the changed list."
 msgstr ""
 
 #. translators: %s: PHP extension name, e.g. intl.
-#: src/Core/Dependencies.php:147
+#: src/Core/Dependencies.php:281
 #, php-format
 msgid "Needs the PHP extension \"%s\". Ask your host to enable it."
 msgstr ""
 
 #. translators: 1: required PHP version, 2: current PHP version.
-#: src/Core/Dependencies.php:151
+#: src/Core/Dependencies.php:285
 #, php-format
 msgid "Needs PHP %1$s or newer (this site runs %2$s)."
 msgstr ""
 
 #. translators: 1: required WordPress version, 2: current WordPress version.
-#: src/Core/Dependencies.php:155
+#: src/Core/Dependencies.php:289
 #, php-format
 msgid "Needs WordPress %1$s or newer (this site runs %2$s)."
 msgstr ""
 
+#. translators: 1: plugin name, e.g. WooCommerce, 2: required version, 3: installed version.
+#: src/Core/Dependencies.php:294
+#, php-format
+msgid "Needs %1$s %2$s or newer (this site runs %3$s)."
+msgstr ""
+
 #. translators: %s: module id.
-#: src/Core/Dependencies.php:159
+#: src/Core/Dependencies.php:298
 #, php-format
 msgid "Needs the module \"%s\", which is not installed."
 msgstr ""
 
 #. translators: %s: module name.
-#: src/Core/Dependencies.php:163
+#: src/Core/Dependencies.php:302
 #, php-format
 msgid "Turn on \"%s\" first."
 msgstr ""
 
 #. translators: %s: module name.
-#: src/Core/Dependencies.php:167
+#: src/Core/Dependencies.php:306
 #, php-format
 msgid "Cannot run together with \"%s\". Turn that module off first."
 msgstr ""
 
 #. translators: %s: plugin file, e.g. some-plugin/some-plugin.php.
-#: src/Core/Dependencies.php:171
+#: src/Core/Dependencies.php:310
 #, php-format
 msgid "Cannot run together with the active plugin \"%s\". Deactivate it first."
 msgstr ""
 
 #. translators: %s: module name.
-#: src/Core/Dependencies.php:175
+#: src/Core/Dependencies.php:314
 #, php-format
 msgid "\"%s\" needs this module. Turn it off first."
 msgstr ""
@@ -1859,15 +2104,21 @@ msgstr ""
 msgid "This settings file was made by a newer OptiKit. Update OptiKit first."
 msgstr ""
 
-#: src/Core/Settings_Transfer.php:236
-#: src/Core/Settings_Transfer.php:252
+#: src/Core/Settings_Transfer.php:247
+#: src/Core/Settings_Transfer.php:263
 msgid "The module reported an error and was turned off."
 msgstr ""
 
 #. translators: %s: language names, e.g. "فارسی / Persian".
-#: src/Core/Settings_Transfer.php:274
+#: src/Core/Settings_Transfer.php:285
 #, php-format
 msgid "This module is only for sites in %s, and that language is not active here. Turn on \"Show modules for all languages\" on the Tools tab to use it anyway."
+msgstr ""
+
+#. translators: %s: plugin name, e.g. WooCommerce.
+#: src/Core/Settings_Transfer.php:318
+#, php-format
+msgid "This module needs %s. Install and activate it first."
 msgstr ""
 
 #: src/Fonts/Installer.php:59

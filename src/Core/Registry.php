@@ -23,7 +23,7 @@ final class Registry {
 	 *             modules/manifest.php (tools/build-manifest.php, ADR-0020).
 	 *             Kept for code that read it; build-manifest.php checks it matches.
 	 */
-	const CORE_MODULES = array( 'clean-head', 'disable-embeds', 'disable-emojis', 'disable-self-pingbacks', 'disable-xmlrpc', 'fonts', 'fonts-arabic', 'fonts-hebrew', 'heartbeat-control', 'hide-wp-version', 'jalali-admin-filters', 'jalali-archives', 'jalali-calendar-widget', 'jalali-date-picker', 'jalali-dates', 'jalali-dual-date', 'jalali-url-archives', 'persian-date', 'persian-digit-input', 'persian-digits', 'persian-letters', 'persian-number-format', 'persian-zwnj-fixer', 'remove-jquery-migrate', 'rtl-editor-text', 'wide-editor' );
+	const CORE_MODULES = array( 'clean-head', 'disable-embeds', 'disable-emojis', 'disable-self-pingbacks', 'disable-xmlrpc', 'fonts', 'fonts-arabic', 'fonts-hebrew', 'heartbeat-control', 'hide-wp-version', 'jalali-admin-filters', 'jalali-archives', 'jalali-calendar-widget', 'jalali-date-picker', 'jalali-dates', 'jalali-dual-date', 'jalali-url-archives', 'persian-date', 'persian-digit-input', 'persian-digits', 'persian-letters', 'persian-number-format', 'persian-zwnj-fixer', 'refund-bank-details', 'remove-jquery-migrate', 'rtl-editor-text', 'wide-editor' );
 
 	/**
 	 * Modules that were (or were announced as) OptiKit Pro modules and are free
@@ -235,7 +235,11 @@ final class Registry {
 				// Language module whose language is not active here (ADR-0021).
 				continue;
 			}
-			if ( ( array() !== $meta['requires']['modules'] || array() !== $meta['requires']['php_extensions'] || '' !== $meta['requires']['wp'] || '' !== $meta['requires']['php'] )
+			if ( array() !== $meta['requires']['plugins'] && ! Dependencies::plugins_active( $meta ) ) {
+				// A plugin the module needs is not active (ADR-0036).
+				continue;
+			}
+			if ( ( array() !== $meta['requires']['modules'] || array() !== $meta['requires']['php_extensions'] || '' !== $meta['requires']['wp'] || '' !== $meta['requires']['php'] || array() !== $meta['requires']['plugins'] )
 				&& array() !== Dependencies::unmet( $meta, $this, $this->settings, false ) ) {
 				// Requirements no longer met (extension removed, required module off): do not run (ADR-0019).
 				continue;
@@ -286,6 +290,19 @@ final class Registry {
 	public function language_available( array $meta, bool $with_user = true ): bool {
 		$codes = isset( $meta['languages'] ) ? Languages::normalize( $meta['languages'] ) : array();
 		return Languages::available( $codes, (bool) $this->settings->general( 'all_languages' ), $with_user );
+	}
+
+	/**
+	 * Whether a module may be shown and used here: its language is active
+	 * (ADR-0021) and every plugin it requires is active (ADR-0036). Modules
+	 * that are not available are hidden everywhere and never boot.
+	 *
+	 * @param array<string, mixed> $meta      Module metadata (registered or catalogue).
+	 * @param bool                 $with_user Also count the current user's admin language.
+	 * @return bool
+	 */
+	public function available( array $meta, bool $with_user = true ): bool {
+		return $this->language_available( $meta, $with_user ) && Dependencies::plugins_active( $meta );
 	}
 
 	/**

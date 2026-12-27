@@ -5,7 +5,8 @@
  * Kept because these rules are the contract every module (and add-on author)
  * relies on: values reaching module code must have the declared shape, a
  * failed requirement must block turning a module on, and modules written for
- * 1.2 must keep booting in the same requests (ADR-0018 to ADR-0020).
+ * 1.2 must keep booting in the same requests (ADR-0018 to ADR-0020); a module
+ * whose required plugin is missing must stay hidden and off (ADR-0036).
  *
  * @package Optikit
  */
@@ -91,6 +92,36 @@ final class ModuleApiTest extends Test_Case {
 		$types = array_column( Dependencies::unmet( (array) $registry->get( 'needs-things' ), $registry, $settings, true ), 'type' );
 		$this->assertSame( array( 'php_extension', 'wp', 'module_off', 'module_missing', 'conflict_plugin' ), $types );
 		$this->assertSame( 'free', $registry->get( 'needs-things' )['tier'], 'a hook module outside the Pro catalogue is not Pro' );
+	}
+
+	public function test_required_plugins_hide_or_block(): void {
+		$meta    = array(
+			'id'       => 'shop-thing',
+			'requires' => Dependencies::normalize_requires( array( 'plugins' => array( 'some-shop' => '8.9', 'Bad Slug' => '1' ) ) ),
+		);
+		$version = null;
+		$filter  = static function ( $detected, $slug ) use ( &$version ) {
+			return 'some-shop' === $slug ? $version : $detected;
+		};
+		add_filter( 'optikit_plugin_version', $filter, 10, 2 );
+		$this->assertSame( array( 'some-shop' => '8.9' ), $meta['requires']['plugins'] );
+
+		Dependencies::reset_plugin_cache();
+		$this->assertFalse( Dependencies::plugins_active( $meta ), 'not active: hidden' );
+		$this->assertSame( 'some-shop', Dependencies::inactive_plugin( $meta ) );
+
+		$version = '8.5.0';
+		Dependencies::reset_plugin_cache();
+		$this->assertTrue( Dependencies::plugins_active( $meta ) );
+		$problems = Dependencies::unmet( $meta, optikit()->registry(), optikit()->settings(), true );
+		$this->assertSame( 'plugin_version', $problems[0]['type'], 'too old: cannot be turned on' );
+
+		$version = '9.0';
+		Dependencies::reset_plugin_cache();
+		$this->assertSame( array(), Dependencies::unmet( $meta, optikit()->registry(), optikit()->settings(), true ) );
+
+		remove_filter( 'optikit_plugin_version', $filter, 10 );
+		Dependencies::reset_plugin_cache();
 	}
 
 	public function test_contexts_keep_12_behaviour(): void {

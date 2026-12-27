@@ -77,7 +77,7 @@ abstract class Tab {
 		$this->registry->load_catalogue();
 		$items = array();
 		foreach ( $this->registry->all() as $id => $meta ) {
-			if ( ! $this->registry->language_available( $meta ) ) {
+			if ( ! $this->registry->available( $meta ) ) {
 				// Language module whose language is not active here: completely hidden (ADR-0021).
 				continue;
 			}
@@ -104,7 +104,7 @@ abstract class Tab {
 			);
 		}
 		foreach ( $this->registry->locked_pro_modules() as $id => $meta ) {
-			if ( ! $this->registry->language_available( $meta ) ) {
+			if ( ! $this->registry->available( $meta ) ) {
 				continue;
 			}
 			$labels  = \Optikit\Core\Module::labels( $meta );

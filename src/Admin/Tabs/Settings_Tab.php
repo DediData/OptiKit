@@ -47,7 +47,7 @@ final class Settings_Tab extends Tab {
 		$modules = array();
 		foreach ( $this->registry->all() as $id => $meta ) {
 			$schema = (array) $meta['settings'];
-			if ( array() === $schema || ! $this->registry->language_available( $meta ) ) {
+			if ( array() === $schema || ! $this->registry->available( $meta ) ) {
 				// No settings, or a language module hidden on this site (ADR-0021).
 				continue;
 			}

@@ -4,7 +4,7 @@ Tags: performance, optimization, persian, jalali, fonts
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.0
+Stable tag: 1.10.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -50,6 +50,10 @@ Language & Localization (Persian; shown only on Persian sites or for Persian adm
 * **Jalali Calendar Widget**: a Jalali month calendar block and widget linking the days that have posts.
 * **Persian Digits in Formatted Numbers**: Persian digits in counts and other numbers WordPress and plugins format, on your site's pages.
 * **Persian Half-Space Fixer**: shows common words with a half-space (می‌شود, کتاب‌ها, بزرگ‌تر) without changing your saved content.
+
+WooCommerce (shown only when WooCommerce is active):
+
+* **Refund Bank Details** (Persian stores): asks customers at checkout for the bank account a refund should go to: Sheba number and account holder (card number optional, off by default). Works on the classic and the block checkout, accepts Persian digits, checks the Sheba (mod-97) and card (Luhn) numbers, shows customers and e-mails only the last 4 digits (full numbers only to store managers in the admin), optional editing on My Account, privacy export/erase and automatic erasure (default 90 days after the order is finished).
 
 Fonts & Appearance:
 
@@ -99,6 +103,10 @@ The admin CSS and JavaScript ship minified (`*.min.css`, `*.min.js`) with source
 
 The Tools tab exports all OptiKit settings to a JSON file and imports such a file (every value is checked first). The same works on the command line: `wp optikit module list|enable|disable|get|set`, `wp optikit faults`, `wp optikit settings export|import`, `wp optikit font list|install|delete`.
 
+= Translations =
+
+OptiKit comes with a Persian (fa_IR) translation. If a translation for your language is installed from translate.wordpress.org, that one is used.
+
 = Settings storage =
 
 All settings live in one option, `optikit_settings`. Deleting the plugin from the Plugins screen removes OptiKit's data, unless you turn on "Keep OptiKit data when the plugin is deleted" on the Tools tab.
@@ -145,6 +153,11 @@ OptiKit turns a module off when it causes errors. If you cannot reach the admin 
 Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
+
+= 1.10.0 =
+* New WooCommerce module: Refund Bank Details. Customers enter the Sheba number and account holder (optionally a bank card number) for refunds on the classic or block checkout; numbers are checked, Persian digits accepted, only the last 4 digits are shown to customers and in e-mails, and the details are erased automatically (privacy export and erase included).
+* WooCommerce modules are shown only when WooCommerce is active. OptiKit declares compatibility with WooCommerce's High-Performance Order Storage and the Cart/Checkout blocks.
+* Persian translation included (used when no translation from translate.wordpress.org is installed).
 
 = 1.9.0 =
 * Font library: only Vazirmatn comes with OptiKit now (the download is about 1.3 MB smaller). Any other font is downloaded once when you choose it (or click Install on the new Fonts tab), checked against its published checksum and stored in your uploads folder with its license; your site keeps serving fonts itself. Fonts you selected before the update are downloaded automatically; until then Vazirmatn or the system font is used.
@@ -222,6 +235,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.10.0 =
+New Refund Bank Details module for Persian WooCommerce stores, and a Persian translation of OptiKit. Nothing changes until you turn the module on.
 
 = 1.9.0 =
 Fonts are now downloaded on demand (smaller plugin). Fonts you selected are downloaded again automatically after the update; your server needs to reach github.com once for that.

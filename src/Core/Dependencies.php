@@ -13,30 +13,158 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Metadata keys:
- * - `requires`:  array{ modules?: list<id>, php_extensions?: list<string>, wp?: '6.4', php?: '8.0' }
+ * - `requires`:  array{ modules?: list<id>, php_extensions?: list<string>, wp?: '6.4', php?: '8.0', plugins?: array<slug, version|''> }
  * - `conflicts`: array{ modules?: list<id>, plugins?: list<'dir/file.php'> }
  *
  * A module whose requirements or conflicts are not met cannot be turned on;
  * an enabled module whose requirements stop being met (extension removed,
  * required module turned off) does not boot. Conflicts are checked when the
  * module is turned on and shown on the Modules tab, not on every request.
+ * A required plugin that is not active hides the module (ADR-0036); one that
+ * is active but too old is an unmet requirement.
  */
 final class Dependencies {
+
+	/**
+	 * Versions of plugins detected in this request (slug => version, '' = active
+	 * with unknown version, null = not active).
+	 *
+	 * @var array<string, string|null>
+	 */
+	private static $plugin_versions = array();
 
 	/**
 	 * Normalized `requires` metadata.
 	 *
 	 * @param mixed $raw Raw value.
-	 * @return array{modules: array<int, string>, php_extensions: array<int, string>, wp: string, php: string}
+	 * @return array{modules: array<int, string>, php_extensions: array<int, string>, wp: string, php: string, plugins: array<string, string>}
 	 */
 	public static function normalize_requires( $raw ): array {
-		$raw = is_array( $raw ) ? $raw : array();
+		$raw     = is_array( $raw ) ? $raw : array();
+		$plugins = array();
+		foreach ( ( isset( $raw['plugins'] ) && is_array( $raw['plugins'] ) ? $raw['plugins'] : array() ) as $slug => $version ) {
+			if ( is_string( $slug ) && 1 === preg_match( '/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/', $slug ) ) {
+				$plugins[ $slug ] = self::version( $version );
+			}
+		}
 		return array(
 			'modules'        => self::ids( isset( $raw['modules'] ) ? $raw['modules'] : array() ),
 			'php_extensions' => self::names( isset( $raw['php_extensions'] ) ? $raw['php_extensions'] : array(), '/^[A-Za-z0-9_]{1,40}$/' ),
 			'wp'             => self::version( isset( $raw['wp'] ) ? $raw['wp'] : '' ),
 			'php'            => self::version( isset( $raw['php'] ) ? $raw['php'] : '' ),
+			'plugins'        => $plugins,
 		);
+	}
+
+	/**
+	 * Whether every plugin a module requires is active (ADR-0036). A module
+	 * whose plugin is not active is hidden like a language module whose
+	 * language is not active.
+	 *
+	 * @param array<string, mixed> $meta Module metadata.
+	 * @return bool
+	 */
+	public static function plugins_active( array $meta ): bool {
+		foreach ( self::required_plugins( $meta ) as $slug => $minimum ) {
+			if ( null === self::plugin_version( (string) $slug, '' !== $minimum ) ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * The first required plugin that is not active, or ''.
+	 *
+	 * @param array<string, mixed> $meta Module metadata.
+	 * @return string
+	 */
+	public static function inactive_plugin( array $meta ): string {
+		foreach ( self::required_plugins( $meta ) as $slug => $minimum ) {
+			if ( null === self::plugin_version( (string) $slug, '' !== $minimum ) ) {
+				return (string) $slug;
+			}
+		}
+		return '';
+	}
+
+	/**
+	 * Version of an active plugin: a version string, '' when active but the
+	 * version is unknown (only looked up when `$need_version`), or null when
+	 * not active. Filter `optikit_plugin_version` adds detection for other
+	 * plugins.
+	 *
+	 * @param string $slug         Plugin slug (directory name).
+	 * @param bool   $need_version Read the version from the plugin header when no faster source exists.
+	 * @return string|null
+	 */
+	public static function plugin_version( string $slug, bool $need_version = false ): ?string {
+		$key = $slug . ( $need_version ? ':v' : '' );
+		if ( array_key_exists( $key, self::$plugin_versions ) ) {
+			return self::$plugin_versions[ $key ];
+		}
+		$version = null;
+		if ( 'woocommerce' === $slug ) {
+			// Defined as soon as WooCommerce is loaded (also network-activated or in a renamed folder).
+			$version = defined( 'WC_VERSION' ) ? (string) constant( 'WC_VERSION' ) : null;
+		} else {
+			foreach ( self::active_plugins() as $basename ) {
+				if ( 0 === strpos( $basename, $slug . '/' ) ) {
+					$version = '';
+					if ( $need_version && defined( 'WP_PLUGIN_DIR' ) && is_readable( WP_PLUGIN_DIR . '/' . $basename ) ) {
+						$header  = get_file_data( WP_PLUGIN_DIR . '/' . $basename, array( 'version' => 'Version' ) );
+						$version = (string) $header['version'];
+					}
+					break;
+				}
+			}
+		}
+		/**
+		 * Filters the detected version of a plugin a module requires (ADR-0036).
+		 *
+		 * @param string|null $version Version, '' when active with unknown version, null when not active.
+		 * @param string      $slug    Plugin slug.
+		 */
+		$version = apply_filters( 'optikit_plugin_version', $version, $slug );
+		$version = is_string( $version ) ? $version : null;
+
+		self::$plugin_versions[ $key ] = $version;
+		return $version;
+	}
+
+	/**
+	 * Forgets detected plugin versions (tests, plugins activated in this request).
+	 *
+	 * @return void
+	 */
+	public static function reset_plugin_cache(): void {
+		self::$plugin_versions = array();
+	}
+
+	/**
+	 * A plugin's display name for messages.
+	 *
+	 * @param string $slug Plugin slug.
+	 * @return string
+	 */
+	public static function plugin_name( string $slug ): string {
+		$names = array( 'woocommerce' => 'WooCommerce' );
+		return isset( $names[ $slug ] ) ? $names[ $slug ] : $slug;
+	}
+
+	/**
+	 * Required plugins of metadata (slug => minimum version or '').
+	 *
+	 * @param array<string, mixed> $meta Module metadata.
+	 * @return array<string, string>
+	 */
+	private static function required_plugins( array $meta ): array {
+		$plugins = isset( $meta['requires']['plugins'] ) && is_array( $meta['requires']['plugins'] ) ? $meta['requires']['plugins'] : array();
+		$out     = array();
+		foreach ( $plugins as $slug => $minimum ) {
+			$out[ (string) $slug ] = is_string( $minimum ) ? $minimum : '';
+		}
+		return $out;
 	}
 
 	/**
@@ -76,6 +204,12 @@ final class Dependencies {
 		}
 		if ( '' !== $requires['wp'] && version_compare( self::wp_version(), (string) $requires['wp'], '<' ) ) {
 			$problems[] = self::problem( 'wp', (string) $requires['wp'] );
+		}
+		foreach ( self::required_plugins( $meta ) as $slug => $minimum ) {
+			$version = self::plugin_version( $slug, '' !== $minimum );
+			if ( null !== $version && '' !== $minimum && '' !== $version && version_compare( $version, $minimum, '<' ) ) {
+				$problems[] = self::problem( 'plugin_version', $slug . '|' . $minimum . '|' . $version );
+			}
 		}
 		foreach ( (array) $requires['modules'] as $other ) {
 			$other = (string) $other;
@@ -153,6 +287,11 @@ final class Dependencies {
 				case 'wp':
 					/* translators: 1: required WordPress version, 2: current WordPress version. */
 					$messages[] = sprintf( __( 'Needs WordPress %1$s or newer (this site runs %2$s).', 'optikit' ), $value, self::wp_version() );
+					break;
+				case 'plugin_version':
+					$parts = explode( '|', $value ) + array( '', '', '' );
+					/* translators: 1: plugin name, e.g. WooCommerce, 2: required version, 3: installed version. */
+					$messages[] = sprintf( __( 'Needs %1$s %2$s or newer (this site runs %3$s).', 'optikit' ), self::plugin_name( $parts[0] ), $parts[1], $parts[2] );
 					break;
 				case 'module_missing':
 					/* translators: %s: module id. */

@@ -4,6 +4,7 @@ Chronological project-level events (newest first).
 
 ## 2026-12-28
 
+- Version 1.10.0: Refund Bank Details (first WooCommerce module; owner's old woo-iran-shetab-card-field rebuilt, R87), `requires.plugins` (ADR-0036) and a bundled Persian translation of the whole plugin (R88, ADR-0038).
 - Owner direction: the owner's old plugins are obsolete; only their ideas are taken and rebuilt our own way; the owner picks items one by one (R83). First two items: font manager improvements (1.9.0) and the Refund Bank Details module (1.10.0).
 - Version 1.9.0: on-demand font library (ADR-0034 supersedes ADR-0026: fonts downloaded from our own `fonts-1` GitHub release, SHA-256-pinned, into uploads; only Vazirmatn bundled), eight more Arabic-script fonts, letter-spacing reset (ADR-0035).
 

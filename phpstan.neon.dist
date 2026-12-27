@@ -15,3 +15,4 @@ parameters:
 	scanFiles:
 		- vendor/php-stubs/wp-cli-stubs/wp-cli-stubs.php
 		- vendor/php-stubs/wp-cli-stubs/wp-cli-tools-stubs.php
+		- vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php

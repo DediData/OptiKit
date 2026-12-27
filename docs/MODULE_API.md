@@ -1,4 +1,4 @@
-# Writing an OptiKit module (Module API v2, OptiKit ≥ 1.3.0; `languages`, `subgroup` ≥ 1.4.0; `docs_url`, `rtl` ≥ 1.5.0)
+# Writing an OptiKit module (Module API v2, OptiKit ≥ 1.3.0; `languages`, `subgroup` ≥ 1.4.0; `docs_url`, `rtl` ≥ 1.5.0; `requires.plugins` ≥ 1.10.0)
 
 A practical guide for AI agents and humans who write OptiKit modules, free (in this repository) or in an add-on. Read `AGENTS.md` first for the workflow rules; this file is the contract of the module API. Decisions behind it: ADR-0001, ADR-0012, ADR-0013, ADR-0018, ADR-0019, ADR-0020, ADR-0021, ADR-0022.
 
@@ -45,6 +45,7 @@ return array(
 		'php_extensions' => array( 'intl' ),
 		'wp'             => '6.4',                       // minimum WordPress
 		'php'            => '8.0',                       // minimum PHP
+		'plugins'        => array( 'woocommerce' => '8.9' ), // other plugins: slug => minimum version or '' (≥ 1.10.0, ADR-0036)
 	),
 	'conflicts' => array(                                // optional (ADR-0019)
 		'modules' => array( 'other-module' ),            // checked in both directions
@@ -188,6 +189,8 @@ Example:
 Choose the smallest set: a module that only filters AJAX should declare `array( 'ajax' )`. Compatibility: a module that declares none of `ajax`, `cli`, `login` behaves as in 1.2 (AJAX counts as `admin`, login and WP-CLI as `frontend`). Once you use one of them, matching is exact.
 
 ## 5. Requirements and conflicts
+
+**Required plugins (`requires.plugins`, ≥ 1.10.0, ADR-0036).** While a required plugin is not active, the module is hidden exactly like a language module whose language is not active (not on the Modules/Settings tabs, `wp optikit module list --all` shows `hidden`, turning on/configuring answers 409 `optikit_plugin_inactive`, import reports it under `plugin`, never boots; turning off always works). When the plugin is active but older than the minimum, the card shows "Needs WooCommerce 8.9 or newer (this site runs 8.5)" and the module cannot be turned on. WooCommerce is detected by `WC_VERSION`; other slugs by an active plugin in the folder `<slug>/` (version from its header, only when a minimum is set). Add detection for other plugins with the filter `optikit_plugin_version( ?string $version, string $slug )` (`''` = active, version unknown; `null` = not active). Language scoping still applies on top. OptiKit declares WooCommerce HPOS and Cart/Checkout blocks compatibility for the whole plugin: store modules must touch orders only through the WooCommerce CRUD (`$order->get_meta()`/`update_meta_data()`), never post meta.
 
 When `requires` or `conflicts` is not met the module cannot be turned on; the Modules card lists what to do (e.g. "Needs the PHP extension "intl". Ask your host to enable it."), and REST/WP-CLI answer with the same messages (409). A module that is on but whose requirements stop being met is not booted until they are met again. A module that another enabled module requires cannot be turned off first.
 

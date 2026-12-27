@@ -52,6 +52,7 @@ Also maintained: `docs/REQUIREMENTS.md` (owner requests and their status), `docs
 | `src/Core/Settings.php` | The single option `optikit_settings` and schema-based sanitizing. |
 | `src/I18n/` | Jalali engine (`Jalali`), digits/letters and the HTML text-node walker (`Digits`), the shared display-hook whitelist (`Display`), Jalali month lists/queries (`Jalali_Months`), links to Jalali archives (`Jalali_Urls`) and the `?optikit_jmonth=` listing (`Jalali_Listing`) (ADR-0023, ADR-0024, ADR-0030). |
 | `src/Fonts/` | Font manager: generated `Catalogue` (every OFL font with its release tag, files, sizes and SHA-256), `Files` (bundled `assets/fonts/vazirmatn/` or downloaded `uploads/optikit-fonts/<slug>/`), `Installer` (download, verify, atomic install/delete), `Library` (state, in-use detection, auto-install hooks, REST `optikit/v1/fonts`), `Manager` (CSS per area, letter-spacing reset), `Font_Module` base (ADR-0034, ADR-0027, ADR-0035; docs/FONTS.md). The Fonts tab is `src/Admin/Tabs/Fonts_Tab.php` + `assets/admin/js/tabs/fonts.js`. `tools/build-font-catalogue.php` regenerates `assets/fonts/` and the catalogue. |
+| `src/I18n/Iran_Bank.php` | Sheba (IR + 24 digits, mod-97) and Shetab card (Luhn) normalizing, validation, formatting and masking (ADR-0037). |
 | `src/Core/Css.php` | Strict parsers for CSS values typed by site owners (`Css::length()`), used on save and again on output (ADR-0032). |
 | `src/functions.php` | Global developer functions `optikit_*` (docs/DEVELOPER_API.md). |
 | `src/Admin/Dashboard.php` | Top-level "OptiKit" admin screen shell (header, version badge, real tab links, empty panels), Plugins-screen "Settings" link. |
@@ -67,6 +68,7 @@ Also maintained: `docs/REQUIREMENTS.md` (owner requests and their status), `docs
 | `assets/admin/` | Admin CSS (one file, LTR + RTL via logical properties), shell JS `js/admin.js`, one script per tab `js/tabs/<id>.js`, `js/notices.js`; each with a committed `.min` file and `.map`. `assets/images/logo.webp` is the menu icon. |
 | `tools/` | Local scripts: `build-assets.sh` (minify + source maps), `build-zip.sh` (release zip), `release.sh` (whole release, ADR-0017), `smoke.sh` (runtime smoke test), `build-manifest.php` (module manifest). |
 | `languages/optikit.pot` | Translation template (`wp i18n make-pot`). |
+| `languages/optikit-fa_IR.po`, `.mo` | Bundled Persian translation, used only when WordPress.org has no language pack installed (ADR-0038). Update the `.po` in the same PR when strings change (`tools/release.sh` merges the POT and rebuilds the `.mo`; untranslated strings stay English). |
 | `uninstall.php` | Uninstall policy (ADR-0014): keeps data when "keep data" is on, otherwise runs free modules' `on_uninstall()` and deletes OptiKit's options and user meta. |
 | `src/Core/Migrations.php`, `Fail_Safe.php`, `Settings_Transfer.php` | Data upgrades, fatal-error fail-safe, export/import (ADR-0012–0014). |
 | `src/Admin/Site_Health.php`, `src/Cli/` | Site Health tests/debug info, WP-CLI commands (ADR-0015, ADR-0016). |

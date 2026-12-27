@@ -54,7 +54,7 @@ final class Module_Command {
 		$all  = isset( $assoc_args['all'] );
 		$rows = array();
 		foreach ( $registry->all() as $id => $meta ) {
-			$shown = $registry->language_available( $meta );
+			$shown = $registry->available( $meta );
 			if ( ! $shown && ! $all ) {
 				continue;
 			}
@@ -70,7 +70,7 @@ final class Module_Command {
 			);
 		}
 		foreach ( $registry->locked_pro_modules() as $id => $meta ) {
-			$shown = $registry->language_available( $meta );
+			$shown = $registry->available( $meta );
 			if ( ! $shown && ! $all ) {
 				continue;
 			}
@@ -195,7 +195,7 @@ final class Module_Command {
 		$schema                 = (array) $meta['settings'];
 		$transfer               = optikit()->get( 'transfer' );
 		assert( $transfer instanceof Settings_Transfer );
-		$language = $transfer->language_error( $meta );
+		$language = $transfer->availability_error( $meta );
 		if ( null !== $language ) {
 			\WP_CLI::error( $language->get_error_message() );
 		}

@@ -148,6 +148,14 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Reset letter-spacing for Arabic-script text | R85 | Done (ADR-0035) |
 | On-demand font installation into uploads, Fonts tab (installed fonts, size, used/unused, install, delete), SHA-256-pinned downloads, migration of bundled fonts | R86 | Done (ADR-0034) |
 
+## 1.10.0: Refund Bank Details (feat/refund-bank-details-1-10-0)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Module requirement `requires.plugins` (hidden unless the plugin is active, minimum version) | R87 | Done (ADR-0036) |
+| Refund Bank Details module: Sheba, holder, card; classic and block checkout; masking; privacy exporter/eraser; automatic erasure | R87 | Done (ADR-0037) |
+| Persian (fa_IR) translation in `languages/` | R88 | Done (ADR-0038) |
+
 ## Free WooCommerce modules (on hold since 2026-12-27; version to be decided)
 
 The owner first reviews a study of his own WooCommerce plugins, which overlap these modules; this list may change.

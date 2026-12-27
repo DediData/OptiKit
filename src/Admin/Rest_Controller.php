@@ -233,8 +233,8 @@ final class Rest_Controller {
 		$schema   = (array) $meta['settings'];
 		$settings = $request->get_param( 'settings' );
 		if ( is_array( $settings ) || true === $request->get_param( 'enabled' ) ) {
-			// Language module whose language is not active here: hidden, cannot be turned on or configured (ADR-0021).
-			$language = $this->transfer->language_error( $meta );
+			// Module whose language or required plugin is not active here: hidden, cannot be turned on or configured (ADR-0021, ADR-0036).
+			$language = $this->transfer->availability_error( $meta );
 			if ( null !== $language ) {
 				return $language;
 			}

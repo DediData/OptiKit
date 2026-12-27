@@ -8,7 +8,7 @@ OptiKit free core, version 1.3.0. Decisions behind this design: ADR-0001 to ADR-
 2. `plugins_loaded` → `optikit()->boot()` (`Optikit\Core\Plugin`):
    1. Register the fail-safe (`Core\Fail_Safe`: `wp_php_error_message` filter + shutdown function) before any module code runs (ADR-0013).
    2. `Registry::load_enabled()`: read `modules/<id>/module.php` only for **enabled** free modules (intersection of `Registry::core_ids()`, from the generated `modules/manifest.php` or a directory scan, and the enabled list; ADR-0020), then fire `optikit_register_modules` once so add-ons register their metadata.
-   3. `Registry::boot_enabled( Plugin::request_context() )`: unless `OPTIKIT_SAFE_MODE`, for each enabled, registered module whose `contexts` match the request and whose `requires` are met (ADR-0019), require its class file, build it, call `boot()`, all inside the fail-safe.
+   3. `Registry::boot_enabled( Plugin::request_context() )`: unless `OPTIKIT_SAFE_MODE`, for each enabled, registered module whose `contexts` match the request, whose language (ADR-0021) and required plugins (ADR-0036) are active and whose `requires` are met (ADR-0019), require its class file, build it, call `boot()`, all inside the fail-safe.
    4. Hook `Migrations::maybe_upgrade()` on `admin_init` (and on `init` in WP-CLI, where the `wp optikit` commands are registered) (ADR-0012, ADR-0016).
    5. Register the REST routes on `rest_api_init`; on admin requests register the dashboard, notices and Site Health (ADR-0015).
    6. Fire `optikit_loaded` with the plugin object.
@@ -71,7 +71,7 @@ return array(
 	'docs_url' => '',                                     // optional https documentation link on the card (ADR-0023)
 	'contexts' => array( 'all' ),                         // admin | frontend | rest | cron | all
 	'version'  => '1.0.0',                                // optional; enables migrate( $from ) (ADR-0012)
-	'requires' => array( 'php_extensions' => array( 'intl' ), 'modules' => array(), 'wp' => '6.4', 'php' => '7.4' ), // optional (ADR-0019)
+	'requires' => array( 'php_extensions' => array( 'intl' ), 'modules' => array(), 'wp' => '6.4', 'php' => '7.4', 'plugins' => array( 'woocommerce' => '8.9' ) ), // optional (ADR-0019; plugins: hidden while not active, ADR-0036)
 	'conflicts'=> array( 'modules' => array(), 'plugins' => array( 'dir/file.php' ) ),                         // optional (ADR-0019)
 	'failsafe' => 'threshold',                            // optional; 'immediate' = off at the first error (ADR-0013)
 	'settings' => array(                                  // schema, see below
@@ -237,3 +237,10 @@ Constants: `OPTIKIT_SAFE_MODE` (boot no module), `OPTIKIT_DEBUG` (log module fai
 - Translation template: `wp i18n make-pot . languages/optikit.pot --exclude=vendor,docs,.phpstan,tools,build`.
 - Release zip: `tools/build-zip.sh [dir]` → `<dir>/optikit-<version>.zip` (needs `rsync` and `zip`), excluding the paths in `.distignore`, top folder `optikit/`.
 - Release: after the squash-merge, GitHub release `v<version>` on the merge commit with notes from `CHANGELOG.md` and the zip attached.
+
+## Store modules and translations (1.10.0)
+
+- `requires.plugins` (ADR-0036): `Dependencies::plugins_active()` / `inactive_plugin()` / `plugin_version()` (filter `optikit_plugin_version`); `Registry::available()` = language available and required plugins active, used by the Modules/Settings tabs, WP-CLI `module list`, and `Settings_Transfer::availability_error()` (409 `optikit_language_inactive` / `optikit_plugin_inactive`) for REST, WP-CLI and import (report key `plugin`). `Plugin::declare_woocommerce_compatibility()` declares HPOS (`custom_order_tables`) and `cart_checkout_blocks` on `before_woocommerce_init`.
+- `Optikit\I18n\Iran_Bank` (ADR-0037): Sheba (mod-97) and card (Luhn) normalizing, validation, `format()` and `mask()`; used by the Refund Bank Details module (`modules/refund-bank-details/`: block checkout via the Additional Checkout Fields API, classic checkout via the billing fields, order meta `_optikit_refund_{holder,sheba,card}`, masked displays, admin edit for `manage_woocommerce`, My Account edit, privacy exporter/eraser, cron `optikit_refund_bank_details_erase`).
+- Bundled translations (ADR-0038): `languages/optikit-fa_IR.po/.mo`; `Plugin::bundled_language_dir()` on `lang_dir_for_domain` (WordPress ≥ 6.6) and `Plugin::load_bundled_translation()` (6.0–6.5) use them only when no language pack exists in `wp-content/languages/plugins/`. `tools/release.sh` updates the `.po` from the POT and rebuilds the `.mo`.
+

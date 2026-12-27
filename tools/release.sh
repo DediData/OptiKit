@@ -8,7 +8,8 @@
 #   2. composer check (php -l, PHPCS, PHPStan) and, when OPTIKIT_WP_PATH is set, PHPUnit;
 #   3. check modules/manifest.php (tools/build-manifest.php --check); rebuild minified
 #      assets and fail when the committed outputs were stale;
-#   4. regenerate the POT (wp i18n make-pot; its header takes the new version);
+#   4. regenerate the POT (wp i18n make-pot; its header takes the new version), update the
+#      bundled .po files from it and rebuild their .mo files (ADR-0038);
 #   5. build the zip (tools/build-zip.sh) and run Plugin Check on its contents;
 #   6. with --publish: create the GitHub release vX.Y.Z on the current commit
 #      (git HEAD or --target=<sha>) with the notes of CHANGELOG.md and upload the zip.
@@ -82,6 +83,16 @@ tools/build-assets.sh >/dev/null
 step "4. POT"
 wp i18n make-pot . "languages/${DOMAIN}.pot" --domain="$DOMAIN" --exclude=vendor,docs,.phpstan,tools,build,tests --quiet
 grep -q "Project-Id-Version: .* ${VERSION}\\\\n" "languages/${DOMAIN}.pot" || fail "POT header does not show ${VERSION}"
+
+step "4b. Bundled translations (ADR-0038)"
+if ls languages/${DOMAIN}-*.po >/dev/null 2>&1; then
+	wp i18n update-po "languages/${DOMAIN}.pot" languages/ --quiet
+	wp i18n make-mo languages/ --quiet
+	for po in languages/${DOMAIN}-*.po; do
+		untranslated="$(php -r '$s=file_get_contents($argv[1]); preg_match_all("/\nmsgstr \"\"\n\n/", $s, $m); echo max(0, count($m[0]));' "$po")"
+		echo "$po: ${untranslated} untranslated string(s) (shown in English)"
+	done
+fi
 
 step "5. Zip and Plugin Check"
 ZIP="$(tools/build-zip.sh build)"

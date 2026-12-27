@@ -99,7 +99,7 @@ final class Settings_Transfer {
 	 *
 	 * @param mixed $document Decoded JSON.
 	 * @param bool  $dry_run  Only validate and report.
-	 * @return array{enabled: array<int, string>, disabled: array<int, string>, updated: array<int, string>, skipped: array<int, string>, failed: array<int, string>, invalid: array<int, string>, language: array<int, string>}|\WP_Error
+	 * @return array{enabled: array<int, string>, disabled: array<int, string>, updated: array<int, string>, skipped: array<int, string>, failed: array<int, string>, invalid: array<int, string>, language: array<int, string>, plugin: array<int, string>}|\WP_Error
 	 */
 	public function import( $document, bool $dry_run = false ) {
 		if ( ! is_array( $document ) || ! isset( $document['format'] ) || self::FORMAT !== $document['format'] ) {
@@ -117,6 +117,7 @@ final class Settings_Transfer {
 			'failed'   => array(),
 			'invalid'  => array(),
 			'language' => array(),
+			'plugin'   => array(),
 		);
 		$general = array();
 		if ( isset( $document['general'] ) && is_array( $document['general'] ) ) {
@@ -141,6 +142,10 @@ final class Settings_Transfer {
 				$report['language'][] = $id;
 				continue;
 			}
+			if ( ! Dependencies::plugins_active( $meta ) ) {
+				$report['plugin'][] = $id;
+				continue;
+			}
 			$schema = (array) $meta['settings'];
 			$clean  = $this->settings->candidate_settings( $id, $schema, $input );
 			if ( array() !== Fields::errors( $schema, $clean ) ) {
@@ -158,6 +163,12 @@ final class Settings_Transfer {
 			if ( $on && ! $this->language_ok( $meta, $show_all ) ) {
 				if ( ! in_array( $id, $report['language'], true ) ) {
 					$report['language'][] = $id;
+				}
+				continue;
+			}
+			if ( $on && ! Dependencies::plugins_active( $meta ) ) {
+				if ( ! in_array( $id, $report['plugin'], true ) ) {
+					$report['plugin'][] = $id;
 				}
 				continue;
 			}
@@ -205,9 +216,9 @@ final class Settings_Transfer {
 			return true;
 		}
 		if ( $on ) {
-			$language = $this->language_error( $meta );
-			if ( null !== $language ) {
-				return $language;
+			$unavailable = $this->availability_error( $meta );
+			if ( null !== $unavailable ) {
+				return $unavailable;
 			}
 		}
 		// Requirements and conflicts (ADR-0019): refuse with messages that say what to do.
@@ -276,6 +287,39 @@ final class Settings_Transfer {
 		);
 		return new \WP_Error(
 			'optikit_language_inactive',
+			$message,
+			array(
+				'status'   => 409,
+				'problems' => array( $message ),
+			)
+		);
+	}
+
+	/**
+	 * The error for a module that is not available here: its language is not
+	 * active (ADR-0021) or a plugin it needs is not active (ADR-0036); null
+	 * when the module may be used. Turning a module off is never refused for
+	 * these reasons.
+	 *
+	 * @param array<string, mixed> $meta Module metadata.
+	 * @return \WP_Error|null
+	 */
+	public function availability_error( array $meta ): ?\WP_Error {
+		$language = $this->language_error( $meta );
+		if ( null !== $language ) {
+			return $language;
+		}
+		$plugin = Dependencies::inactive_plugin( $meta );
+		if ( '' === $plugin ) {
+			return null;
+		}
+		$message = sprintf(
+			/* translators: %s: plugin name, e.g. WooCommerce. */
+			__( 'This module needs %s. Install and activate it first.', 'optikit' ),
+			Dependencies::plugin_name( $plugin )
+		);
+		return new \WP_Error(
+			'optikit_plugin_inactive',
 			$message,
 			array(
 				'status'   => 409,

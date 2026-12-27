@@ -13,7 +13,7 @@
 		return;
 	}
 
-	const REPORT_KEYS = [ 'enabled', 'disabled', 'updated', 'skipped', 'failed', 'invalid', 'language' ];
+	const REPORT_KEYS = [ 'enabled', 'disabled', 'updated', 'skipped', 'failed', 'invalid', 'language', 'plugin' ];
 
 	/**
 	 * Starts a download of a JSON document. The link points to a Blob URL this

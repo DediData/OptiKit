@@ -4,6 +4,19 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-27
+
+### Added
+- Free module Refund Bank Details (category WooCommerce, Persian sites; R87, ADR-0037): account holder and Sheba (on by default) and card number (off by default) for refunds, each required/optional/off, custom labels; classic checkout (billing fields) and block checkout (Additional Checkout Fields API, WooCommerce's copies removed at placement); Persian/Arabic digits normalized, Sheba mod-97 and card Luhn checks; order meta `_optikit_refund_holder|sheba|card` through the WooCommerce CRUD (HPOS and legacy); masked (last 4) on the thank-you page, My Account and in e-mails (or hidden in e-mails), full and editable on the admin order screen for `manage_woocommerce`; optional My Account editing; privacy exporter/eraser, `woocommerce_privacy_remove_order_personal_data`, suggested privacy-policy text; automatic erasure when refunded or N days (default 90) after Completed/Refunded/Cancelled by a batched daily cron.
+- Module requirement `requires.plugins` (ADR-0036): a module whose plugin is not active is hidden like an inactive-language module (409 `optikit_plugin_inactive`, import report `plugin`); an older version is an unmet requirement ("Needs WooCommerce 8.9 or newer"). Filter `optikit_plugin_version`.
+- `Optikit\I18n\Iran_Bank`: Sheba/card normalizing, validation, formatting and masking.
+- Persian (fa_IR) translation of every string in `languages/` (R88, ADR-0038), used when no WordPress.org language pack is installed; `tools/release.sh` keeps it merged with the POT.
+- WooCommerce HPOS and Cart/Checkout blocks compatibility declared.
+- Tests: `tests/IranBankTest.php`, required-plugin case in `tests/ModuleApiTest.php`.
+
+### Changed
+- Development: `php-stubs/woocommerce-stubs` for PHPStan; `manage_woocommerce` known to PHPCS.
+
 ## [1.9.0] - 2026-12-27
 
 ### Added

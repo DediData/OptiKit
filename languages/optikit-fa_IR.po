@@ -1,0 +1,2284 @@
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fa_IR\n"
+"Language-Team: Persian (Iran)\n"
+"Last-Translator: DediData\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-27T22:11:15+00:00\n"
+"POT-Creation-Date: 2026-12-27T21:53:26+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.9.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/optikit\n"
+"X-Domain: optikit\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: optikit.php:3
+msgid "OptiKit - Performance Optimization & Utility Toolkit"
+msgstr "OptiKit - جعبه‌ابزار بهینه‌سازی کارایی و ابزارهای کاربردی"
+
+#. Plugin URI of the plugin
+#: optikit.php:4
+msgid "https://wordpress.org/plugins/optikit/"
+msgstr "https://wordpress.org/plugins/optikit/"
+
+#. Description of the plugin
+#: optikit.php:5
+msgid "A modular WordPress toolkit: turn small performance, security and utility tools on or off from one screen instead of installing many small plugins."
+msgstr "جعبه‌ابزار ماژولار وردپرس: ابزارهای کوچک کارایی، امنیت و کاربردی را از یک صفحه روشن یا خاموش کنید، به‌جای نصب افزونه‌های کوچک فراوان."
+
+#. Author of the plugin
+#: optikit.php:9
+msgid "DediData"
+msgstr "DediData"
+
+#. Author URI of the plugin
+#: optikit.php:10
+msgid "https://profiles.wordpress.org/dedidata/"
+msgstr "https://profiles.wordpress.org/dedidata/"
+
+#: modules/clean-head/module.php:26
+msgid "Clean Head"
+msgstr "پاک‌سازی هِد"
+
+#: modules/clean-head/module.php:27
+msgid "Removes rarely used links from the <head> of every page: Really Simple Discovery (RSD), Windows Live Writer manifest, shortlink (tag and HTTP header) and previous/next post links."
+msgstr "پیوندهای کم‌کاربرد را از <head> همهٔ صفحه‌ها حذف می‌کند: Really Simple Discovery (RSD)، مانیفست Windows Live Writer، پیوند کوتاه (برچسب و سرایند HTTP) و پیوندهای نوشتهٔ قبلی/بعدی."
+
+#: modules/clean-head/module.php:29
+msgid "Also remove the REST API discovery link (tag and HTTP header)"
+msgstr "پیوند کشف REST API را هم حذف کن (برچسب و سرایند HTTP)"
+
+#: modules/clean-head/module.php:32
+msgid "The REST API keeps working; only the link that announces its address is removed."
+msgstr "REST API همچنان کار می‌کند؛ فقط پیوندی که نشانی آن را اعلام می‌کند حذف می‌شود."
+
+#: modules/disable-embeds/module.php:31
+msgid "Disable Embeds"
+msgstr "غیرفعال‌سازی جاسازی‌ها"
+
+#: modules/disable-embeds/module.php:32
+msgid "Stops other sites from embedding your posts: removes the oEmbed discovery links, the wp-embed script, the /embed/ addresses and the embed button in the classic editor."
+msgstr "جلوی جاسازی نوشته‌های شما در سایت‌های دیگر را می‌گیرد: پیوندهای کشف oEmbed، اسکریپت wp-embed، نشانی‌های /embed/ و دکمهٔ جاسازی در ویرایشگر کلاسیک حذف می‌شوند."
+
+#: modules/disable-embeds/module.php:34
+msgid "Keep embedding content from other sites (YouTube, Vimeo, X and other providers)"
+msgstr "جاسازی محتوا از سایت‌های دیگر (یوتیوب، Vimeo، X و دیگر سرویس‌ها) همچنان ممکن باشد"
+
+#: modules/disable-embeds/module.php:35
+msgid "Also remove the oEmbed REST API endpoint"
+msgstr "نقطهٔ پایانی oEmbed در REST API را هم حذف کن"
+
+#: modules/disable-embeds/module.php:38
+msgid "Turn off to also stop pasted links from turning into embedded videos and posts; they stay plain links."
+msgstr "اگر خاموش شود، پیوندهای چسبانده‌شده هم دیگر به ویدیو و نوشتهٔ جاسازی‌شده تبدیل نمی‌شوند و پیوند ساده می‌مانند."
+
+#: modules/disable-embeds/module.php:39
+msgid "The block editor uses this endpoint to preview embeds. Leave it off if you embed content from other sites."
+msgstr "ویرایشگر بلوک برای پیش‌نمایش جاسازی‌ها از این نقطهٔ پایانی استفاده می‌کند. اگر محتوای سایت‌های دیگر را جاسازی می‌کنید، آن را خاموش بگذارید."
+
+#: modules/disable-emojis/module.php:26
+msgid "Disable Emojis"
+msgstr "غیرفعال‌سازی ایموجی‌ها"
+
+#: modules/disable-emojis/module.php:27
+msgid "Removes the WordPress emoji detection script and styles from every page, feed and email. Browsers still show emojis natively."
+msgstr "اسکریپت و استایل‌های تشخیص ایموجی وردپرس را از همهٔ صفحه‌ها، خوراک‌ها و ایمیل‌ها حذف می‌کند. مرورگرها همچنان ایموجی‌ها را خودشان نمایش می‌دهند."
+
+#: modules/disable-emojis/module.php:29
+msgid "Also remove the emoji CDN DNS prefetch hint (added by older WordPress versions)"
+msgstr "راهنمای پیش‌واکشی DNS برای CDN ایموجی را هم حذف کن (در نسخه‌های قدیمی‌تر وردپرس)"
+
+#: modules/disable-self-pingbacks/module.php:21
+msgid "Disable Self Pingbacks"
+msgstr "غیرفعال‌سازی پینگ‌بک به خود"
+
+#: modules/disable-self-pingbacks/module.php:22
+msgid "Stops WordPress from sending a pingback to your own site when a post links to another of your posts, so no \"pingback\" comments from yourself appear."
+msgstr "وقتی نوشته‌ای به نوشتهٔ دیگری از سایت خودتان پیوند می‌دهد، وردپرس دیگر به سایت خودتان پینگ‌بک نمی‌فرستد؛ بنابراین دیدگاه «پینگ‌بک» از خودتان نمایش داده نمی‌شود."
+
+#: modules/disable-xmlrpc/module.php:28
+msgid "Disable XML-RPC"
+msgstr "غیرفعال‌سازی XML-RPC"
+
+#: modules/disable-xmlrpc/module.php:29
+msgid "Turns off the legacy XML-RPC API (xmlrpc.php), a common target for brute-force and pingback attacks. Keep it on only if an app such as Jetpack or the old mobile apps needs it."
+msgstr "رابط قدیمی XML-RPC (xmlrpc.php) را که هدف رایج حمله‌های brute-force و پینگ‌بک است خاموش می‌کند. فقط اگر برنامه‌ای مانند Jetpack یا اپ‌های موبایل قدیمی به آن نیاز دارد، آن را روشن نگه دارید."
+
+#: modules/disable-xmlrpc/module.php:31
+msgid "What to disable"
+msgstr "چه چیزی غیرفعال شود"
+
+#: modules/disable-xmlrpc/module.php:35
+msgid "The whole XML-RPC API"
+msgstr "کل رابط XML-RPC"
+
+#: modules/disable-xmlrpc/module.php:36
+msgid "Pingbacks only"
+msgstr "فقط پینگ‌بک‌ها"
+
+#: modules/fonts-arabic/module.php:49
+msgid "Arabic-Script Fonts"
+msgstr "فونت‌های خط عربی"
+
+#: modules/fonts-arabic/module.php:50
+msgid "Choose a font for Persian, Arabic, Urdu and other Arabic-script text and use it in the admin screens, while writing in the block and classic editors and, if you like, on your site. Latin text keeps its own font. The fonts are served from your own site, never from another server."
+msgstr "برای متن فارسی، عربی، اردو و دیگر زبان‌های خط عربی فونتی انتخاب کنید و آن را در صفحه‌های مدیریت، هنگام نوشتن در ویرایشگر بلوک و کلاسیک و در صورت تمایل در سایت به کار ببرید. متن لاتین فونت خودش را نگه می‌دارد. فونت‌ها از خود سایت شما ارائه می‌شوند، هرگز از سرور دیگر."
+
+#: modules/fonts-arabic/module.php:52
+#: modules/fonts-hebrew/module.php:46
+#: modules/fonts/module.php:45
+#: src/Admin/Tabs/Fonts_Tab.php:76
+msgid "Font"
+msgstr "فونت"
+
+#: modules/fonts-arabic/module.php:53
+#: modules/fonts-hebrew/module.php:47
+#: modules/fonts/module.php:46
+msgid "Use it in the admin screens"
+msgstr "در صفحه‌های مدیریت استفاده شود"
+
+#: modules/fonts-arabic/module.php:54
+#: modules/fonts-hebrew/module.php:48
+#: modules/fonts/module.php:47
+msgid "Use it for the content in the block editor and the classic editor"
+msgstr "برای محتوا در ویرایشگر بلوک و ویرایشگر کلاسیک استفاده شود"
+
+#: modules/fonts-arabic/module.php:55
+#: modules/fonts-hebrew/module.php:49
+#: modules/fonts/module.php:48
+msgid "Use it for the text of your site (front end)"
+msgstr "برای متن سایت (نمای کاربری) استفاده شود"
+
+#: modules/fonts-arabic/module.php:56
+msgid "Reset letter-spacing for Persian/Arabic text"
+msgstr "بازنشانی فاصلهٔ حروف برای متن فارسی/عربی"
+
+#: modules/fonts-arabic/module.php:62
+#: modules/fonts-hebrew/module.php:55
+#: modules/fonts/module.php:54
+msgid "Open-source fonts (SIL Open Font License). A font that is not on your site yet is downloaded once when you save with the module on (or from the Fonts tab), checked, and then served from your own site; visitors never load fonts from another server."
+msgstr "فونت‌های متن‌باز (SIL Open Font License). فونتی که هنوز روی سایت شما نیست، یک بار هنگام ذخیره با ماژول روشن (یا از زبانهٔ فونت‌ها) دانلود و بررسی می‌شود و سپس از خود سایت شما ارائه می‌شود؛ بازدیدکنندگان هرگز فونت را از سرور دیگری بارگذاری نمی‌کنند."
+
+#: modules/fonts-arabic/module.php:63
+#: modules/fonts-hebrew/module.php:56
+#: modules/fonts/module.php:55
+msgid "Changes the text of your pages and form fields. Themes that set their own font for headings keep it. On block themes the font can also be chosen in Appearance › Editor › Styles › Typography."
+msgstr "متن صفحه‌ها و فیلدهای فرم را تغییر می‌دهد. پوسته‌هایی که برای عنوان‌ها فونت خودشان را تعیین می‌کنند آن را نگه می‌دارند. در پوسته‌های بلوکی فونت را می‌توان در نمایش › ویرایشگر › سبک‌ها › تایپوگرافی هم انتخاب کرد."
+
+#: modules/fonts-arabic/module.php:64
+msgid "Extra space between letters breaks the joined letters of Persian and Arabic words. In the areas chosen above, text in an Arabic-script language (by the page or element language) gets normal letter spacing; Latin text with its own language keeps the theme’s spacing."
+msgstr "فاصلهٔ اضافه بین حروف، حروف پیوستهٔ واژه‌های فارسی و عربی را از هم جدا می‌کند. در بخش‌هایی که بالا انتخاب شده، متنی که زبانش (زبان صفحه یا عنصر) از خط عربی استفاده می‌کند فاصلهٔ حروف عادی می‌گیرد؛ متن لاتین با زبان خودش فاصلهٔ پوسته را نگه می‌دارد."
+
+#: modules/fonts-hebrew/module.php:43
+msgid "Hebrew Fonts"
+msgstr "فونت‌های عبری"
+
+#: modules/fonts-hebrew/module.php:44
+msgid "Choose a font for Hebrew and Yiddish text and use it in the admin screens, while writing in the block and classic editors and, if you like, on your site. Latin text keeps its own font. The fonts are served from your own site, never from another server."
+msgstr "برای متن عبری و ییدیش فونتی انتخاب کنید و آن را در صفحه‌های مدیریت، هنگام نوشتن در ویرایشگر بلوک و کلاسیک و در صورت تمایل در سایت به کار ببرید. متن لاتین فونت خودش را نگه می‌دارد. فونت‌ها از خود سایت شما ارائه می‌شوند، هرگز از سرور دیگر."
+
+#: modules/fonts/module.php:42
+#: src/Admin/Tabs/Fonts_Tab.php:39
+#: src/Admin/Tabs/Tab.php:283
+msgid "Fonts"
+msgstr "فونت‌ها"
+
+#: modules/fonts/module.php:43
+msgid "Choose a modern font for Latin, Greek and Cyrillic text and use it in the admin screens, while writing in the block and classic editors and, if you like, on your site. The fonts are served from your own site, never from another server."
+msgstr "برای متن لاتین، یونانی و سیریلیک یک فونت مدرن انتخاب کنید و آن را در صفحه‌های مدیریت، هنگام نوشتن در ویرایشگر بلوک و کلاسیک و در صورت تمایل در سایت به کار ببرید. فونت‌ها از خود سایت شما ارائه می‌شوند، هرگز از سرور دیگر."
+
+#: modules/heartbeat-control/module.php:65
+msgid "Leave as is"
+msgstr "بدون تغییر"
+
+#: modules/heartbeat-control/module.php:66
+msgid "Turn off"
+msgstr "خاموش"
+
+#: modules/heartbeat-control/module.php:67
+msgid "Set the interval"
+msgstr "تعیین فاصلهٔ زمانی"
+
+#: modules/heartbeat-control/module.php:70
+msgid "Heartbeat Control"
+msgstr "کنترل ضربان (Heartbeat)"
+
+#: modules/heartbeat-control/module.php:71
+msgid "Controls the WordPress Heartbeat, the background requests a page sends every 15–60 seconds, separately for the front end, the admin screens and the post editor. Fewer requests mean less server load."
+msgstr "Heartbeat وردپرس را کنترل می‌کند؛ درخواست‌های پس‌زمینه‌ای که صفحه هر ۱۵ تا ۶۰ ثانیه می‌فرستد، جداگانه برای نمای کاربری، صفحه‌های مدیریت و ویرایشگر نوشته. درخواست کمتر یعنی بار کمتر روی سرور."
+
+#: modules/heartbeat-control/module.php:73
+msgid "Front end"
+msgstr "نمای کاربری"
+
+#: modules/heartbeat-control/module.php:74
+msgid "Admin screens (dashboard and other pages)"
+msgstr "صفحه‌های مدیریت (پیشخوان و صفحه‌های دیگر)"
+
+#: modules/heartbeat-control/module.php:75
+msgid "Post editor"
+msgstr "ویرایشگر نوشته"
+
+#: modules/heartbeat-control/module.php:78
+msgid "Heartbeat on the front end"
+msgstr "Heartbeat در نمای کاربری"
+
+#: modules/heartbeat-control/module.php:79
+#: modules/heartbeat-control/module.php:81
+msgid "Interval in seconds (15–300)"
+msgstr "فاصلهٔ زمانی به ثانیه (۱۵ تا ۳۰۰)"
+
+#: modules/heartbeat-control/module.php:80
+msgid "Heartbeat on admin screens"
+msgstr "Heartbeat در صفحه‌های مدیریت"
+
+#: modules/heartbeat-control/module.php:82
+msgid "Heartbeat in the post editor"
+msgstr "Heartbeat در ویرایشگر نوشته"
+
+#: modules/heartbeat-control/module.php:83
+msgid "Interval in seconds (15–120)"
+msgstr "فاصلهٔ زمانی به ثانیه (۱۵ تا ۱۲۰)"
+
+#: modules/heartbeat-control/module.php:94
+msgid "Turning it off on admin screens also turns off the \"session expired\" login prompt and live updates of plugins such as stores or forms."
+msgstr "خاموش کردن آن در صفحه‌های مدیریت، پیام ورود «نشست منقضی شد» و به‌روزرسانی زندهٔ افزونه‌هایی مانند فروشگاه‌ها یا فرم‌ها را هم خاموش می‌کند."
+
+#: modules/heartbeat-control/module.php:95
+msgid "The editor cannot be turned off: autosave and post locking (warning when someone else edits the same post) need the Heartbeat. At most 120 seconds, because post locks expire after 150 seconds."
+msgstr "در ویرایشگر نمی‌توان آن را خاموش کرد: ذخیرهٔ خودکار و قفل نوشته (هشدار وقتی کس دیگری همان نوشته را ویرایش می‌کند) به Heartbeat نیاز دارند. حداکثر ۱۲۰ ثانیه، چون قفل نوشته پس از ۱۵۰ ثانیه منقضی می‌شود."
+
+#: modules/heartbeat-control/module.php:96
+msgid "Most sites do not use the Heartbeat on the front end; turning it off is usually safe."
+msgstr "بیشتر سایت‌ها در نمای کاربری از Heartbeat استفاده نمی‌کنند؛ خاموش کردن آن معمولاً بی‌خطر است."
+
+#: modules/hide-wp-version/module.php:27
+msgid "Hide WordPress Version"
+msgstr "پنهان کردن نسخهٔ وردپرس"
+
+#: modules/hide-wp-version/module.php:28
+msgid "Removes the WordPress version from the page source: the generator meta tag and the generator line of RSS and Atom feeds."
+msgstr "نسخهٔ وردپرس را از کد صفحه حذف می‌کند: متاتگ generator و خط generator در خوراک‌های RSS و Atom."
+
+#: modules/hide-wp-version/module.php:30
+msgid "Also remove ?ver= from styles and scripts when it equals the WordPress version"
+msgstr "?ver= را هم از استایل‌ها و اسکریپت‌ها حذف کن وقتی برابر نسخهٔ وردپرس است"
+
+#: modules/hide-wp-version/module.php:33
+msgid "Version numbers of plugins and themes stay, so their files still refresh after an update. WordPress core files may come from the browser cache for a while after a WordPress update."
+msgstr "شمارهٔ نسخهٔ افزونه‌ها و پوسته‌ها می‌ماند تا پرونده‌هایشان پس از به‌روزرسانی تازه شوند. پرونده‌های هستهٔ وردپرس ممکن است تا مدتی پس از به‌روزرسانی وردپرس از حافظهٔ پنهان مرورگر بیایند."
+
+#: modules/jalali-admin-filters/class-jalali-admin-filters.php:62
+msgid "Filter by Jalali month"
+msgstr "صافی بر اساس ماه شمسی"
+
+#: modules/jalali-admin-filters/class-jalali-admin-filters.php:64
+msgid "All dates"
+msgstr "همهٔ تاریخ‌ها"
+
+#: modules/jalali-admin-filters/module.php:23
+msgid "Jalali Month Filters"
+msgstr "صافی ماه‌های شمسی"
+
+#: modules/jalali-admin-filters/module.php:24
+msgid "Replaces the \"All dates\" month filter of the post, page and media lists, and the months of the media library grid, with Jalali months: choosing \"دی ۱۴۰۵\" shows exactly the items of that Jalali month."
+msgstr "صافی ماهِ «همهٔ تاریخ‌ها» در فهرست نوشته‌ها، برگه‌ها و رسانه‌ها و ماه‌های نمای شبکه‌ای کتابخانهٔ رسانه را با ماه‌های شمسی جایگزین می‌کند: انتخاب «دی ۱۴۰۵» دقیقاً موارد همان ماه شمسی را نشان می‌دهد."
+
+#: modules/jalali-archives/class-jalali-archives-widget.php:25
+#: modules/jalali-archives/module.php:23
+#: modules/jalali-archives/assets/block.js:22
+#: modules/jalali-archives/assets/block.min.js:22
+msgid "Jalali Archives"
+msgstr "بایگانی شمسی"
+
+#: modules/jalali-archives/class-jalali-archives-widget.php:27
+#: modules/jalali-archives/assets/block.js:23
+#: modules/jalali-archives/assets/block.min.js:23
+msgid "Jalali months that have posts, with links."
+msgstr "ماه‌های شمسی دارای نوشته، با پیوند."
+
+#: modules/jalali-archives/class-jalali-archives-widget.php:66
+#: modules/jalali-calendar-widget/class-jalali-calendar-widget-widget.php:61
+msgid "Title:"
+msgstr "عنوان:"
+
+#: modules/jalali-archives/class-jalali-archives-widget.php:69
+#: modules/jalali-archives/assets/block.js:37
+#: modules/jalali-archives/assets/block.min.js:37
+msgid "Show post counts"
+msgstr "نمایش تعداد نوشته‌ها"
+
+#: modules/jalali-archives/class-jalali-archives-widget.php:70
+msgid "Number of months (0 = all):"
+msgstr "تعداد ماه‌ها (۰ = همه):"
+
+#: modules/jalali-archives/module.php:24
+msgid "Adds a \"Jalali Archives\" block and widget: a list of Jalali months that have posts (for example \"دی ۱۴۰۵ (۱۲)\"), each linking to the posts of that month."
+msgstr "بلوک و ابزارک «بایگانی شمسی» را اضافه می‌کند: فهرستی از ماه‌های شمسی دارای نوشته (برای نمونه «دی ۱۴۰۵ (۱۲)») که هر کدام به نوشته‌های همان ماه پیوند دارد."
+
+#: modules/jalali-calendar-widget/class-jalali-calendar-widget-widget.php:25
+#: modules/jalali-calendar-widget/assets/block.js:21
+#: modules/jalali-calendar-widget/assets/block.min.js:21
+msgid "Jalali Calendar"
+msgstr "تقویم شمسی"
+
+#: modules/jalali-calendar-widget/class-jalali-calendar-widget-widget.php:27
+#: modules/jalali-calendar-widget/assets/block.js:22
+#: modules/jalali-calendar-widget/assets/block.min.js:22
+msgid "A Jalali month calendar that links the days with posts."
+msgstr "تقویم ماه شمسی که روزهای دارای نوشته را پیوند می‌دهد."
+
+#: modules/jalali-calendar-widget/class-jalali-calendar-widget.php:229
+msgid "Previous and next months"
+msgstr "ماه‌های قبلی و بعدی"
+
+#: modules/jalali-calendar-widget/module.php:30
+msgid "Jalali Calendar Widget"
+msgstr "ابزارک تقویم شمسی"
+
+#: modules/jalali-calendar-widget/module.php:31
+msgid "Adds a \"Jalali Calendar\" block and widget: a Jalali month calendar (weeks start on Saturday) that links the days that have posts, with links to the previous and next months that have posts (pretty addresses when Jalali Archive Addresses is on)."
+msgstr "بلوک و ابزارک «تقویم شمسی» را اضافه می‌کند: تقویم ماه شمسی (هفته از شنبه آغاز می‌شود) که روزهای دارای نوشته را پیوند می‌دهد، با پیوند به ماه‌های قبلی و بعدی دارای نوشته (با نشانی‌های زیبا وقتی «نشانی‌های بایگانی شمسی» روشن است)."
+
+#: modules/jalali-calendar-widget/module.php:33
+#: modules/jalali-date-picker/module.php:45
+#: modules/persian-date/module.php:48
+#: src/Admin/Tabs/Tab.php:280
+msgid "Digits"
+msgstr "ارقام"
+
+#: modules/jalali-calendar-widget/module.php:37
+#: modules/jalali-date-picker/module.php:54
+#: modules/jalali-dates/module.php:53
+#: modules/jalali-url-archives/module.php:56
+#: modules/persian-date/module.php:53
+msgid "Persian (۱۴۰۵)"
+msgstr "فارسی (۱۴۰۵)"
+
+#: modules/jalali-calendar-widget/module.php:38
+#: modules/jalali-date-picker/module.php:55
+#: modules/jalali-dates/module.php:54
+#: modules/jalali-url-archives/module.php:57
+#: modules/persian-date/module.php:54
+msgid "Latin (1405)"
+msgstr "لاتین (1405)"
+
+#: modules/jalali-date-picker/class-jalali-date-picker.php:131
+msgid "Jalali date"
+msgstr "تاریخ شمسی"
+
+#: modules/jalali-date-picker/class-jalali-date-picker.php:132
+msgid "Day"
+msgstr "روز"
+
+#: modules/jalali-date-picker/class-jalali-date-picker.php:133
+msgid "Month"
+msgstr "ماه"
+
+#: modules/jalali-date-picker/class-jalali-date-picker.php:134
+msgid "Year"
+msgstr "سال"
+
+#: modules/jalali-date-picker/class-jalali-date-picker.php:135
+msgid "Hour"
+msgstr "ساعت"
+
+#: modules/jalali-date-picker/class-jalali-date-picker.php:136
+msgid "Minute"
+msgstr "دقیقه"
+
+#: modules/jalali-date-picker/class-jalali-date-picker.php:137
+msgid "Apply"
+msgstr "اعمال"
+
+#: modules/jalali-date-picker/class-jalali-date-picker.php:138
+msgid "Cancel"
+msgstr "لغو"
+
+#: modules/jalali-date-picker/class-jalali-date-picker.php:139
+msgid "Change"
+msgstr "تغییر"
+
+#: modules/jalali-date-picker/class-jalali-date-picker.php:140
+msgid "Immediately"
+msgstr "بی‌درنگ"
+
+#: modules/jalali-date-picker/class-jalali-date-picker.php:141
+msgid "This Jalali date does not exist."
+msgstr "این تاریخ شمسی وجود ندارد."
+
+#: modules/jalali-date-picker/module.php:41
+msgid "Jalali Date Picker"
+msgstr "انتخابگر تاریخ شمسی"
+
+#: modules/jalali-date-picker/module.php:42
+msgid "Choose the publish date of posts and pages in the Jalali calendar: in the block editor, in the classic editor's publish box and in Quick Edit. WordPress still saves the same Gregorian date it always does."
+msgstr "تاریخ انتشار نوشته‌ها و برگه‌ها را در تقویم شمسی انتخاب کنید: در ویرایشگر بلوک، در جعبهٔ انتشار ویرایشگر کلاسیک و در ویرایش سریع. وردپرس همچنان همان تاریخ میلادی همیشگی را ذخیره می‌کند."
+
+#: modules/jalali-date-picker/module.php:44
+msgid "Show the Jalali picker in"
+msgstr "نمایش انتخابگر شمسی در"
+
+#: modules/jalali-date-picker/module.php:49
+msgid "Block editor (Summary panel)"
+msgstr "ویرایشگر بلوک (پنل خلاصه)"
+
+#: modules/jalali-date-picker/module.php:50
+msgid "Classic editor (publish box)"
+msgstr "ویرایشگر کلاسیک (جعبهٔ انتشار)"
+
+#: modules/jalali-date-picker/module.php:51
+msgid "Quick Edit in post and page lists"
+msgstr "ویرایش سریع در فهرست نوشته‌ها و برگه‌ها"
+
+#: modules/jalali-date-picker/module.php:59
+msgid "You can type Persian, Arabic or Latin digits in the fields."
+msgstr "می‌توانید ارقام فارسی، عربی یا لاتین را در فیلدها وارد کنید."
+
+#: modules/jalali-dates/module.php:43
+msgid "Jalali Dates"
+msgstr "تاریخ‌های شمسی"
+
+#: modules/jalali-dates/module.php:44
+msgid "Shows the dates of posts, pages and comments in the Persian (Jalali / Solar Hijri) calendar, with Persian month names. Only what visitors and editors see changes: saved dates, feeds, the REST API and machine-readable dates stay Gregorian."
+msgstr "تاریخ نوشته‌ها، برگه‌ها و دیدگاه‌ها را در تقویم شمسی (هجری خورشیدی) با نام ماه‌های فارسی نشان می‌دهد. فقط آنچه بازدیدکنندگان و ویرایشگران می‌بینند تغییر می‌کند: تاریخ‌های ذخیره‌شده، خوراک‌ها، REST API و تاریخ‌های ماشین‌خوان میلادی می‌مانند."
+
+#: modules/jalali-dates/module.php:46
+msgid "Digits in dates"
+msgstr "ارقام در تاریخ‌ها"
+
+#: modules/jalali-dates/module.php:47
+msgid "Also in the admin (post and comment lists)"
+msgstr "در بخش مدیریت هم (فهرست نوشته‌ها و دیدگاه‌ها)"
+
+#: modules/jalali-dates/module.php:48
+msgid "Date archive titles in Persian (for example the \"December 2026\" archive)"
+msgstr "عنوان بایگانی‌های تاریخ به فارسی (برای نمونه بایگانی «December 2026»)"
+
+#: modules/jalali-dates/module.php:49
+msgid "Show today's Jalali date in the admin bar"
+msgstr "نمایش تاریخ شمسی امروز در نوار مدیریت"
+
+#: modules/jalali-dates/module.php:58
+msgid "Date archives cover Gregorian days, months and years, so their titles show the Gregorian period in Persian with its Jalali dates, for example \"دسامبر ۲۰۲۶ (۱۰ آذر – ۱۰ دی ۱۴۰۵)\"."
+msgstr "بایگانی‌های تاریخ، روزها و ماه‌ها و سال‌های میلادی را در بر می‌گیرند؛ بنابراین عنوانشان دورهٔ میلادی را به فارسی همراه با تاریخ‌های شمسی آن نشان می‌دهد، برای نمونه «دسامبر ۲۰۲۶ (۱۰ آذر – ۱۰ دی ۱۴۰۵)»."
+
+#: modules/jalali-dual-date/module.php:42
+msgid "Use only the date letters d j D l N S w z F M m n Y y, spaces and , . / -"
+msgstr "فقط حروف تاریخ d j D l N S w z F M m n Y y، فاصله و , . / - را به کار ببرید"
+
+#: modules/jalali-dual-date/module.php:62
+msgid "Dual Dates (Jalali + Gregorian)"
+msgstr "تاریخ دوگانه (شمسی + میلادی)"
+
+#: modules/jalali-dual-date/module.php:63
+msgid "Shows the Gregorian date next to the Jalali date wherever Jalali Dates shows one, for example \"۴ دی ۱۴۰۵ (۲۵ دسامبر ۲۰۲۶)\", with your choice of order and separator. Only what people see changes."
+msgstr "هر جا «تاریخ‌های شمسی» تاریخی نشان می‌دهد، تاریخ میلادی را هم کنار آن نشان می‌دهد، برای نمونه «۴ دی ۱۴۰۵ (۲۵ دسامبر ۲۰۲۶)»، با ترتیب و جداکنندهٔ دلخواه شما. فقط آنچه افراد می‌بینند تغییر می‌کند."
+
+#: modules/jalali-dual-date/module.php:65
+msgid "Order"
+msgstr "ترتیب"
+
+#: modules/jalali-dual-date/module.php:66
+msgid "How the two dates are joined"
+msgstr "شیوهٔ پیوستن دو تاریخ"
+
+#: modules/jalali-dual-date/module.php:67
+msgid "Format of the Gregorian date (PHP date letters)"
+msgstr "قالب تاریخ میلادی (حروف تاریخ PHP)"
+
+#: modules/jalali-dual-date/module.php:68
+msgid "Gregorian month names"
+msgstr "نام ماه‌های میلادی"
+
+#: modules/jalali-dual-date/module.php:69
+msgid "Show both dates for"
+msgstr "نمایش هر دو تاریخ برای"
+
+#: modules/jalali-dual-date/module.php:70
+msgid "Also on admin screens (post and comment lists)"
+msgstr "در صفحه‌های مدیریت هم (فهرست نوشته‌ها و دیدگاه‌ها)"
+
+#: modules/jalali-dual-date/module.php:74
+msgid "Jalali first: ۴ دی ۱۴۰۵ (۲۵ دسامبر ۲۰۲۶)"
+msgstr "اول شمسی: ۴ دی ۱۴۰۵ (۲۵ دسامبر ۲۰۲۶)"
+
+#: modules/jalali-dual-date/module.php:75
+msgid "Gregorian first: ۲۵ دسامبر ۲۰۲۶ (۴ دی ۱۴۰۵)"
+msgstr "اول میلادی: ۲۵ دسامبر ۲۰۲۶ (۴ دی ۱۴۰۵)"
+
+#: modules/jalali-dual-date/module.php:78
+msgid "Parentheses: A (B)"
+msgstr "پرانتز: A (B)"
+
+#: modules/jalali-dual-date/module.php:79
+msgid "Slash: A / B"
+msgstr "خط مورب: A / B"
+
+#: modules/jalali-dual-date/module.php:80
+msgid "Dash: A – B"
+msgstr "خط تیره: A – B"
+
+#: modules/jalali-dual-date/module.php:81
+msgid "Bar: A | B"
+msgstr "خط عمودی: A | B"
+
+#: modules/jalali-dual-date/module.php:84
+msgid "Persian (دسامبر)"
+msgstr "فارسی (دسامبر)"
+
+#: modules/jalali-dual-date/module.php:85
+msgid "English (December)"
+msgstr "انگلیسی (December)"
+
+#: modules/jalali-dual-date/module.php:88
+msgid "Publish dates"
+msgstr "تاریخ‌های انتشار"
+
+#: modules/jalali-dual-date/module.php:89
+msgid "Last modified dates"
+msgstr "تاریخ‌های آخرین ویرایش"
+
+#: modules/jalali-dual-date/module.php:90
+msgid "Comment dates"
+msgstr "تاریخ‌های دیدگاه"
+
+#: modules/jalali-dual-date/module.php:94
+msgid "For example j F Y (25 December 2026) or Y/m/d (2026/12/25). Times are not repeated. The digits follow the Jalali Dates setting."
+msgstr "برای نمونه j F Y (25 December 2026) یا Y/m/d (2026/12/25). زمان تکرار نمی‌شود. ارقام از تنظیم «تاریخ‌های شمسی» پیروی می‌کنند."
+
+#: modules/jalali-url-archives/module.php:29
+msgid "Use lowercase Latin letters, digits, dashes and slashes only, for example archive or date."
+msgstr "فقط حروف کوچک لاتین، رقم، خط تیره و خط مورب به کار ببرید، برای نمونه archive یا date."
+
+#: modules/jalali-url-archives/module.php:44
+msgid "Jalali Archive Addresses"
+msgstr "نشانی‌های بایگانی شمسی"
+
+#: modules/jalali-url-archives/module.php:45
+msgid "Real Jalali archive pages with pretty addresses: /1405/ for a year, /1405/10/ for a month and /1405/10/04/ for a day, with Jalali titles. Each address shows exactly the posts of that Jalali period in your site's timezone. Needs pretty permalinks."
+msgstr "برگه‌های واقعی بایگانی شمسی با نشانی‌های زیبا: /1405/ برای سال، /1405/10/ برای ماه و /1405/10/04/ برای روز، با عنوان‌های شمسی. هر نشانی دقیقاً نوشته‌های همان دورهٔ شمسی را در منطقهٔ زمانی سایت شما نشان می‌دهد. به پیوندهای یکتای زیبا نیاز دارد."
+
+#: modules/jalali-url-archives/module.php:47
+msgid "Address prefix (optional)"
+msgstr "پیشوند نشانی (اختیاری)"
+
+#: modules/jalali-url-archives/module.php:48
+msgid "Digits in archive titles"
+msgstr "ارقام در عنوان بایگانی‌ها"
+
+#: modules/jalali-url-archives/module.php:49
+msgid "Send the old Jalali month links (?optikit_jmonth=) to the new addresses"
+msgstr "پیوندهای قدیمی ماه شمسی (?optikit_jmonth=) به نشانی‌های جدید فرستاده شوند"
+
+#: modules/jalali-url-archives/module.php:61
+msgid "Empty: /1405/10/. With \"archive\": /archive/1405/10/. Use a prefix if a page or category is named like a year. Gregorian date archives (/2026/12/) keep working."
+msgstr "خالی: /1405/10/. با «archive»: /archive/1405/10/. اگر برگه یا دسته‌ای هم‌نام یک سال است، از پیشوند استفاده کنید. بایگانی‌های تاریخ میلادی (/2026/12/) همچنان کار می‌کنند."
+
+#: modules/persian-date/module.php:39
+msgid "Use only ICU date letters (y M d E H h m s a), spaces and / - . , :"
+msgstr "فقط حروف تاریخ ICU (y M d E H h m s a)، فاصله و / - . , : را به کار ببرید"
+
+#: modules/persian-date/module.php:45
+msgid "Persian Date (Jalali) Shortcode"
+msgstr "کد کوتاه تاریخ شمسی"
+
+#: modules/persian-date/module.php:46
+msgid "Adds the [optikit_jalali_date] shortcode that shows a date in the Persian (Jalali / Solar Hijri) calendar anywhere shortcodes work: today, the post date, the modified date or a given date."
+msgstr "کد کوتاه [optikit_jalali_date] را اضافه می‌کند که هر جا کد کوتاه کار می‌کند، تاریخی را در تقویم شمسی (هجری خورشیدی) نشان می‌دهد: امروز، تاریخ نوشته، تاریخ ویرایش یا تاریخی دلخواه."
+
+#: modules/persian-date/module.php:49
+msgid "Default format (ICU pattern, for example d MMMM y)"
+msgstr "قالب پیش‌فرض (الگوی ICU، برای نمونه d MMMM y)"
+
+#: modules/persian-date/module.php:58
+msgid "y = year, M = month number, MM = two-digit month, MMMM = month name, d = day, dd = two-digit day, EEEE = weekday, HH:mm = time, a = before/after noon. Examples: [optikit_jalali_date], [optikit_jalali_date date=\"post\" pattern=\"EEEE d MMMM y\"], [optikit_jalali_date date=\"2026-12-25\" digits=\"latin\"]."
+msgstr "y = سال، M = شمارهٔ ماه، MM = ماه دورقمی، MMMM = نام ماه، d = روز، dd = روز دورقمی، EEEE = روز هفته، HH:mm = زمان، a = پیش/پس از ظهر. نمونه‌ها: [optikit_jalali_date]، [optikit_jalali_date date=\"post\" pattern=\"EEEE d MMMM y\"]، [optikit_jalali_date date=\"2026-12-25\" digits=\"latin\"]."
+
+#: modules/persian-digit-input/module.php:32
+msgid "Latin Digits in Forms"
+msgstr "ارقام لاتین در فرم‌ها"
+
+#: modules/persian-digit-input/module.php:33
+msgid "Visitors often type numbers with a Persian keyboard (۰۹۱۲…). This module turns Persian and Arabic digits into Latin digits in the chosen forms before WordPress checks them, so logins, searches and checkout phone numbers and postcodes just work."
+msgstr "بازدیدکنندگان اغلب اعداد را با صفحه‌کلید فارسی تایپ می‌کنند (۰۹۱۲…). این ماژول ارقام فارسی و عربی را در فرم‌های انتخاب‌شده پیش از بررسی وردپرس به ارقام لاتین تبدیل می‌کند تا ورود، جست‌وجو و شمارهٔ تلفن و کد پستی صورت‌حساب بی‌دردسر کار کنند."
+
+#: modules/persian-digit-input/module.php:35
+#: src/Admin/Tabs/Tab.php:284
+msgid "Forms"
+msgstr "فرم‌ها"
+
+#: modules/persian-digit-input/module.php:39
+msgid "Login and registration user names"
+msgstr "نام کاربری ورود و ثبت‌نام"
+
+#: modules/persian-digit-input/module.php:40
+msgid "Search (site and admin lists)"
+msgstr "جست‌وجو (سایت و فهرست‌های مدیریت)"
+
+#: modules/persian-digit-input/module.php:41
+msgid "WooCommerce checkout phone numbers and postcodes"
+msgstr "شمارهٔ تلفن و کد پستی صورت‌حساب ووکامرس"
+
+#: modules/persian-digit-input/module.php:45
+msgid "Passwords are never changed. Comment forms are not included: WordPress checks the comment e-mail before any filter can run."
+msgstr "گذرواژه‌ها هرگز تغییر نمی‌کنند. فرم دیدگاه شامل نمی‌شود: وردپرس ایمیل دیدگاه را پیش از اجرای هر صافی بررسی می‌کند."
+
+#: modules/persian-digits/module.php:37
+msgid "Persian Digits"
+msgstr "ارقام فارسی"
+
+#: modules/persian-digits/module.php:38
+msgid "Shows numbers with Persian digits (۰۱۲۳۴۵۶۷۸۹) on your site: in posts, titles, excerpts, comments, categories and tags, comment counts and the browser tab title. Only visible text changes; links, attributes, code and your saved content stay as they are."
+msgstr "اعداد را با ارقام فارسی (۰۱۲۳۴۵۶۷۸۹) در سایت شما نشان می‌دهد: در نوشته‌ها، عنوان‌ها، چکیده‌ها، دیدگاه‌ها، دسته‌ها و برچسب‌ها، تعداد دیدگاه‌ها و عنوان زبانهٔ مرورگر. فقط متن نمایان تغییر می‌کند؛ پیوندها، ویژگی‌ها، کد و محتوای ذخیره‌شدهٔ شما همان‌طور می‌مانند."
+
+#: modules/persian-digits/module.php:40
+msgid "Where to show Persian digits"
+msgstr "کجا ارقام فارسی نمایش داده شود"
+
+#: modules/persian-digits/module.php:41
+msgid "Use the Persian decimal (٫) and thousands (٬) separators"
+msgstr "جداکنندهٔ اعشار (٫) و هزارگان (٬) فارسی به کار رود"
+
+#: modules/persian-digits/module.php:45
+#: modules/persian-zwnj-fixer/module.php:47
+msgid "Post and page content"
+msgstr "محتوای نوشته و برگه"
+
+#: modules/persian-digits/module.php:46
+#: modules/persian-zwnj-fixer/module.php:48
+msgid "Titles (posts, menus, archive headings)"
+msgstr "عنوان‌ها (نوشته‌ها، فهرست‌ها، عنوان بایگانی‌ها)"
+
+#: modules/persian-digits/module.php:47
+#: modules/persian-zwnj-fixer/module.php:49
+msgid "Excerpts"
+msgstr "چکیده‌ها"
+
+#: modules/persian-digits/module.php:48
+#: modules/persian-zwnj-fixer/module.php:50
+msgid "Comments and comment authors"
+msgstr "دیدگاه‌ها و نویسندگان دیدگاه"
+
+#: modules/persian-digits/module.php:49
+#: modules/persian-zwnj-fixer/module.php:51
+msgid "Categories and tags"
+msgstr "دسته‌ها و برچسب‌ها"
+
+#: modules/persian-digits/module.php:50
+msgid "Comment counts"
+msgstr "تعداد دیدگاه‌ها"
+
+#: modules/persian-digits/module.php:51
+msgid "Browser tab title"
+msgstr "عنوان زبانهٔ مرورگر"
+
+#: modules/persian-digits/module.php:55
+msgid "For example 1,234.5 becomes ۱٬۲۳۴٫۵. Numbers with more than one dot, such as versions (1.2.3) or IP addresses, keep their dots."
+msgstr "برای نمونه 1,234.5 به ۱٬۲۳۴٫۵ تبدیل می‌شود. اعداد دارای بیش از یک نقطه، مانند نسخه‌ها (1.2.3) یا نشانی‌های IP، نقطه‌هایشان را نگه می‌دارند."
+
+#: modules/persian-letters/module.php:33
+msgid "Persian Letters"
+msgstr "حروف فارسی"
+
+#: modules/persian-letters/module.php:34
+msgid "Shows the Arabic letters ي and ك as the Persian ی and ک in visible text, and makes search find words written with either form. Your saved content is not changed."
+msgstr "حروف عربی ي و ك را در متن نمایان به شکل ی و ک فارسی نشان می‌دهد و کاری می‌کند که جست‌وجو واژه‌های نوشته‌شده با هر دو شکل را پیدا کند. محتوای ذخیره‌شدهٔ شما تغییر نمی‌کند."
+
+#: modules/persian-letters/module.php:36
+msgid "Show ی and ک instead of ي and ك in posts, titles, excerpts, comments, categories and tags"
+msgstr "نمایش ی و ک به‌جای ي و ك در نوشته‌ها، عنوان‌ها، چکیده‌ها، دیدگاه‌ها، دسته‌ها و برچسب‌ها"
+
+#: modules/persian-letters/module.php:37
+msgid "Search finds both forms (site search and admin lists)"
+msgstr "جست‌وجو هر دو شکل را پیدا کند (جست‌وجوی سایت و فهرست‌های مدیریت)"
+
+#: modules/persian-letters/module.php:40
+msgid "Only the letters ي and ك are changed; ة and other letters stay. Links, attributes and code are left as they are."
+msgstr "فقط حروف ي و ك تغییر می‌کنند؛ ة و حروف دیگر می‌مانند. پیوندها، ویژگی‌ها و کد دست‌نخورده می‌مانند."
+
+#: modules/persian-number-format/module.php:33
+msgid "Persian Digits in Formatted Numbers"
+msgstr "ارقام فارسی در اعداد قالب‌بندی‌شده"
+
+#: modules/persian-number-format/module.php:34
+msgid "Persian digits in numbers that WordPress, themes and plugins format with number_format_i18n(), such as comment and post counts, on your site's pages. Never in the REST API, feeds, AJAX answers or admin screens unless you turn the admin option on."
+msgstr "ارقام فارسی در اعدادی که وردپرس، پوسته‌ها و افزونه‌ها با number_format_i18n() قالب‌بندی می‌کنند، مانند تعداد دیدگاه‌ها و نوشته‌ها، در صفحه‌های سایت شما. هرگز در REST API، خوراک‌ها، پاسخ‌های AJAX یا صفحه‌های مدیریت، مگر گزینهٔ مدیریت را روشن کنید."
+
+#: modules/persian-number-format/module.php:36
+msgid "Use the Persian thousands (٬) and decimal (٫) separators"
+msgstr "جداکنندهٔ هزارگان (٬) و اعشار (٫) فارسی به کار رود"
+
+#: modules/persian-number-format/module.php:37
+msgid "Also on admin screens (not recommended)"
+msgstr "در صفحه‌های مدیریت هم (توصیه نمی‌شود)"
+
+#: modules/persian-number-format/module.php:40
+msgid "Some plugins put formatted numbers into form fields, links or attributes, or read them back as numbers; Persian digits there can break them. Turn this on only if every screen still works."
+msgstr "برخی افزونه‌ها اعداد قالب‌بندی‌شده را در فیلدهای فرم، پیوندها یا ویژگی‌ها می‌گذارند یا آن‌ها را دوباره به‌عنوان عدد می‌خوانند؛ ارقام فارسی در آنجا ممکن است کارشان را خراب کند. فقط اگر همهٔ صفحه‌ها همچنان کار می‌کنند آن را روشن کنید."
+
+#: modules/persian-zwnj-fixer/module.php:39
+msgid "Persian Half-Space (ZWNJ) Fixer"
+msgstr "اصلاح نیم‌فاصلهٔ فارسی"
+
+#: modules/persian-zwnj-fixer/module.php:40
+msgid "Shows common Persian words with a half-space (ZWNJ) instead of a space, for example \"می شود\" as \"می‌شود\" and \"کتاب ها\" as \"کتاب‌ها\", in the text visitors see. Your saved content, links, attributes and code are not changed."
+msgstr "واژه‌های رایج فارسی را در متنی که بازدیدکنندگان می‌بینند با نیم‌فاصله به‌جای فاصله نشان می‌دهد، برای نمونه «می شود» به شکل «می‌شود» و «کتاب ها» به شکل «کتاب‌ها». محتوای ذخیره‌شده، پیوندها، ویژگی‌ها و کد شما تغییر نمی‌کنند."
+
+#: modules/persian-zwnj-fixer/module.php:42
+msgid "Where to fix half-spaces"
+msgstr "کجا نیم‌فاصله اصلاح شود"
+
+#: modules/persian-zwnj-fixer/module.php:43
+msgid "Fixes"
+msgstr "اصلاح‌ها"
+
+#: modules/persian-zwnj-fixer/module.php:54
+msgid "می / نمی before verbs: می شود → می‌شود"
+msgstr "می / نمی پیش از فعل: می شود → می‌شود"
+
+#: modules/persian-zwnj-fixer/module.php:55
+msgid "ها / های after words: کتاب ها → کتاب‌ها, کتاب های → کتاب‌های"
+msgstr "ها / های پس از واژه: کتاب ها → کتاب‌ها، کتاب های → کتاب‌های"
+
+#: modules/persian-zwnj-fixer/module.php:56
+msgid "تر / ترین: بزرگ تر → بزرگ‌تر, بزرگ ترین → بزرگ‌ترین"
+msgstr "تر / ترین: بزرگ تر → بزرگ‌تر، بزرگ ترین → بزرگ‌ترین"
+
+#: modules/persian-zwnj-fixer/module.php:57
+msgid "ام / ای / ایم / اید / اند after ه: رفته ام → رفته‌ام, خانه ای → خانه‌ای"
+msgstr "ام / ای / ایم / اید / اند پس از ه: رفته ام → رفته‌ام، خانه ای → خانه‌ای"
+
+#: modules/persian-zwnj-fixer/module.php:58
+msgid "Remove spaces around half-spaces and repeated half-spaces"
+msgstr "حذف فاصله‌های دو طرف نیم‌فاصله و نیم‌فاصله‌های تکراری"
+
+#: modules/persian-zwnj-fixer/module.php:62
+msgid "The fixes are conservative: only these common patterns between Persian letters, inside one piece of text. Words split by formatting (bold, links) are left as they are."
+msgstr "اصلاح‌ها محتاطانه‌اند: فقط همین الگوهای رایج بین حروف فارسی، درون یک تکه متن. واژه‌هایی که با قالب‌بندی (درشت، پیوند) جدا شده‌اند دست‌نخورده می‌مانند."
+
+#: modules/refund-bank-details/class-refund-bank-details.php:159
+#: modules/refund-bank-details/module.php:115
+#: modules/refund-bank-details/module.php:141
+msgid "Account holder name"
+msgstr "نام صاحب حساب"
+
+#: modules/refund-bank-details/class-refund-bank-details.php:161
+#: modules/refund-bank-details/module.php:142
+msgid "Sheba number for refunds"
+msgstr "شماره شبا برای بازگشت وجه"
+
+#: modules/refund-bank-details/class-refund-bank-details.php:163
+#: modules/refund-bank-details/module.php:143
+msgid "Bank card number for refunds"
+msgstr "شماره کارت بانکی برای بازگشت وجه"
+
+#: modules/refund-bank-details/class-refund-bank-details.php:176
+msgid "Account holder"
+msgstr "صاحب حساب"
+
+#: modules/refund-bank-details/class-refund-bank-details.php:178
+msgid "Sheba"
+msgstr "شبا"
+
+#: modules/refund-bank-details/class-refund-bank-details.php:180
+msgid "Card number"
+msgstr "شماره کارت"
+
+#. translators: %s: field label.
+#: modules/refund-bank-details/class-refund-bank-details.php:248
+#, php-format
+msgid "%s: enter the name as it is registered at the bank (letters only)."
+msgstr "%s: نام را همان‌طور که در بانک ثبت شده وارد کنید (فقط حروف)."
+
+#. translators: %s: field label.
+#: modules/refund-bank-details/class-refund-bank-details.php:251
+#, php-format
+msgid "%s is not a valid Sheba number. It is IR followed by 24 digits, for example IR12 3456 7890 1234 5678 9012 34."
+msgstr "%s یک شماره شبای معتبر نیست. شماره شبا IR و پس از آن ۲۴ رقم است، برای نمونه IR12 3456 7890 1234 5678 9012 34."
+
+#. translators: %s: field label.
+#: modules/refund-bank-details/class-refund-bank-details.php:254
+#, php-format
+msgid "%s is not a valid bank card number (16 digits)."
+msgstr "%s یک شماره کارت بانکی معتبر نیست (۱۶ رقم)."
+
+#. translators: %s: field label.
+#: modules/refund-bank-details/class-refund-bank-details.php:273
+#: modules/refund-bank-details/class-refund-bank-details.php:338
+#: modules/refund-bank-details/class-refund-bank-details.php:481
+#, php-format
+msgid "%s is a required field."
+msgstr "%s یک فیلد الزامی است."
+
+#. translators: %s: field label.
+#: modules/refund-bank-details/class-refund-bank-details.php:325
+#, php-format
+msgid "%s (optional)"
+msgstr "%s (اختیاری)"
+
+#: modules/refund-bank-details/class-refund-bank-details.php:583
+#: modules/refund-bank-details/class-refund-bank-details.php:615
+#: modules/refund-bank-details/class-refund-bank-details.php:621
+#: modules/refund-bank-details/class-refund-bank-details.php:643
+#: modules/refund-bank-details/class-refund-bank-details.php:934
+msgid "Bank details for refunds"
+msgstr "اطلاعات بانکی برای بازگشت وجه"
+
+#: modules/refund-bank-details/class-refund-bank-details.php:645
+msgid "None given."
+msgstr "وارد نشده است."
+
+#: modules/refund-bank-details/class-refund-bank-details.php:654
+msgid "Edit bank details"
+msgstr "ویرایش اطلاعات بانکی"
+
+#: modules/refund-bank-details/class-refund-bank-details.php:661
+msgid "Empty a field to remove it. Saved with the order."
+msgstr "برای حذف، فیلد را خالی کنید. همراه سفارش ذخیره می‌شود."
+
+#: modules/refund-bank-details/class-refund-bank-details.php:739
+msgid "Add bank details for refunds"
+msgstr "افزودن اطلاعات بانکی برای بازگشت وجه"
+
+#: modules/refund-bank-details/class-refund-bank-details.php:739
+msgid "Change bank details"
+msgstr "تغییر اطلاعات بانکی"
+
+#: modules/refund-bank-details/class-refund-bank-details.php:766
+msgid "Save bank details"
+msgstr "ذخیرهٔ اطلاعات بانکی"
+
+#: modules/refund-bank-details/class-refund-bank-details.php:805
+msgid "The customer changed the bank details for refunds."
+msgstr "مشتری اطلاعات بانکی بازگشت وجه را تغییر داد."
+
+#: modules/refund-bank-details/class-refund-bank-details.php:807
+msgid "Your bank details were saved."
+msgstr "اطلاعات بانکی شما ذخیره شد."
+
+#: modules/refund-bank-details/class-refund-bank-details.php:855
+#: modules/refund-bank-details/class-refund-bank-details.php:871
+msgid "Bank details for refunds (OptiKit)"
+msgstr "اطلاعات بانکی برای بازگشت وجه (OptiKit)"
+
+#: modules/refund-bank-details/class-refund-bank-details.php:922
+msgid "Order number"
+msgstr "شماره سفارش"
+
+#: modules/refund-bank-details/class-refund-bank-details.php:962
+msgid "Bank details for refunds were removed from the orders."
+msgstr "اطلاعات بانکی بازگشت وجه از سفارش‌ها حذف شد."
+
+#: modules/refund-bank-details/class-refund-bank-details.php:975
+#: modules/refund-bank-details/module.php:106
+msgid "Refund Bank Details"
+msgstr "اطلاعات بانکی بازگشت وجه"
+
+#: modules/refund-bank-details/class-refund-bank-details.php:976
+msgid "When you place an order we ask for the bank account a refund would be paid to (account holder name and Sheba number, possibly a bank card number). We use these details only to pay refunds for that order. They are stored with the order, shown in full only to our store managers, and erased automatically after the order is finished or when you ask us to erase your data."
+msgstr "هنگام ثبت سفارش، حسابی را که در صورت بازگشت وجه به آن واریز می‌شود از شما می‌پرسیم (نام صاحب حساب و شماره شبا و شاید شماره کارت بانکی). این اطلاعات را فقط برای پرداخت بازگشت وجه همان سفارش به کار می‌بریم. همراه سفارش ذخیره می‌شود، فقط به مدیران فروشگاه ما به‌طور کامل نشان داده می‌شود و پس از پایان سفارش یا وقتی درخواست پاک کردن اطلاعاتتان را بدهید، خودکار پاک می‌شود."
+
+#: modules/refund-bank-details/module.php:43
+msgid "Collect at least the Sheba number or the card number."
+msgstr "دست‌کم شماره شبا یا شماره کارت را دریافت کنید."
+
+#: modules/refund-bank-details/module.php:101
+msgid "Required"
+msgstr "الزامی"
+
+#: modules/refund-bank-details/module.php:102
+msgid "Optional"
+msgstr "اختیاری"
+
+#: modules/refund-bank-details/module.php:103
+#: src/Admin/Site_Health.php:200
+#: src/Admin/Tabs/Modules_Tab.php:61
+#: src/Admin/Tabs/Pro_Tab.php:83
+#: src/Admin/Tabs/Settings_Tab.php:99
+msgid "Off"
+msgstr "خاموش"
+
+#: modules/refund-bank-details/module.php:107
+msgid "Asks customers at checkout for the bank account a refund should be paid to: Sheba number and account holder, optionally a bank card number. Works on the classic and the block checkout, checks the numbers, accepts Persian digits, shows customers and e-mails only the last 4 digits, and erases the details automatically."
+msgstr "هنگام تسویه‌حساب، حسابی را که بازگشت وجه باید به آن واریز شود از مشتری می‌پرسد: شماره شبا و صاحب حساب و در صورت نیاز شماره کارت بانکی. با صفحهٔ پرداخت کلاسیک و بلوکی کار می‌کند، شماره‌ها را بررسی می‌کند، ارقام فارسی را می‌پذیرد، به مشتری و در ایمیل‌ها فقط ۴ رقم آخر را نشان می‌دهد و اطلاعات را خودکار پاک می‌کند."
+
+#: modules/refund-bank-details/module.php:109
+msgid "Fields at checkout"
+msgstr "فیلدهای صفحهٔ پرداخت"
+
+#: modules/refund-bank-details/module.php:110
+msgid "Field labels"
+msgstr "برچسب فیلدها"
+
+#: modules/refund-bank-details/module.php:111
+msgid "Display"
+msgstr "نمایش"
+
+#: modules/refund-bank-details/module.php:112
+msgid "Privacy"
+msgstr "حریم خصوصی"
+
+#: modules/refund-bank-details/module.php:116
+msgid "Sheba number (IBAN)"
+msgstr "شماره شبا (IBAN)"
+
+#: modules/refund-bank-details/module.php:117
+msgid "Bank card number"
+msgstr "شماره کارت بانکی"
+
+#: modules/refund-bank-details/module.php:118
+msgid "Label of the account holder field"
+msgstr "برچسب فیلد صاحب حساب"
+
+#: modules/refund-bank-details/module.php:119
+msgid "Label of the Sheba field"
+msgstr "برچسب فیلد شبا"
+
+#: modules/refund-bank-details/module.php:120
+msgid "Label of the card number field"
+msgstr "برچسب فیلد شماره کارت"
+
+#: modules/refund-bank-details/module.php:121
+msgid "In order e-mails"
+msgstr "در ایمیل‌های سفارش"
+
+#: modules/refund-bank-details/module.php:122
+msgid "Customers can add or correct the details on My Account › Orders"
+msgstr "مشتریان بتوانند اطلاعات را در حساب کاربری من › سفارش‌ها اضافه یا اصلاح کنند"
+
+#: modules/refund-bank-details/module.php:123
+msgid "Erase the details automatically"
+msgstr "پاک کردن خودکار اطلاعات"
+
+#: modules/refund-bank-details/module.php:124
+msgid "Days after the order is finished"
+msgstr "چند روز پس از پایان سفارش"
+
+#: modules/refund-bank-details/module.php:131
+msgid "Show them with only the last 4 digits"
+msgstr "فقط با ۴ رقم آخر نمایش داده شود"
+
+#: modules/refund-bank-details/module.php:132
+msgid "Do not show them"
+msgstr "نمایش داده نشود"
+
+#: modules/refund-bank-details/module.php:135
+msgid "Some days after the order is finished"
+msgstr "چند روز پس از پایان سفارش"
+
+#: modules/refund-bank-details/module.php:136
+msgid "As soon as the order is refunded"
+msgstr "به محض بازگشت وجه سفارش"
+
+#: modules/refund-bank-details/module.php:137
+msgid "Never"
+msgstr "هرگز"
+
+#: modules/refund-bank-details/module.php:146
+msgid "IR followed by 24 digits; the check digits are verified."
+msgstr "IR و پس از آن ۲۴ رقم؛ رقم‌های کنترلی بررسی می‌شوند."
+
+#: modules/refund-bank-details/module.php:147
+msgid "16 digits, checked with the Luhn algorithm. A card number is more sensitive than a Sheba number; collect it only if you really refund to cards."
+msgstr "۱۶ رقم، بررسی‌شده با الگوریتم لون (Luhn). شماره کارت از شماره شبا حساس‌تر است؛ فقط اگر واقعاً به کارت بازپرداخت می‌کنید آن را دریافت کنید."
+
+#: modules/refund-bank-details/module.php:148
+msgid "Leave empty to use the default label."
+msgstr "برای برچسب پیش‌فرض خالی بگذارید."
+
+#: modules/refund-bank-details/module.php:149
+msgid "Customers on the order page see only the last 4 digits too. The full numbers are shown only on the order screen in the admin, to users who manage WooCommerce."
+msgstr "مشتریان در صفحهٔ سفارش هم فقط ۴ رقم آخر را می‌بینند. شماره‌های کامل فقط در صفحهٔ سفارش در بخش مدیریت و به کاربرانی که ووکامرس را مدیریت می‌کنند نشان داده می‌شوند."
+
+#: modules/refund-bank-details/module.php:150
+msgid "Not for refunded orders. An order note records that the customer changed the details (without the numbers)."
+msgstr "نه برای سفارش‌های بازپرداخت‌شده. یک یادداشت سفارش ثبت می‌کند که مشتری اطلاعات را تغییر داده است (بدون شماره‌ها)."
+
+#: modules/refund-bank-details/module.php:151
+msgid "Finished means Completed, Refunded or Cancelled. Checked once a day."
+msgstr "پایان سفارش یعنی تکمیل‌شده، بازپرداخت‌شده یا لغوشده. روزی یک بار بررسی می‌شود."
+
+#: modules/remove-jquery-migrate/module.php:26
+msgid "Remove jQuery Migrate"
+msgstr "حذف jQuery Migrate"
+
+#: modules/remove-jquery-migrate/module.php:27
+msgid "Stops loading jQuery Migrate, a compatibility layer for old jQuery code, on the front end. jQuery itself still loads when a theme or plugin needs it."
+msgstr "بارگذاری jQuery Migrate، لایهٔ سازگاری برای کدهای قدیمی jQuery، را در نمای کاربری متوقف می‌کند. خود jQuery همچنان وقتی پوسته یا افزونه‌ای به آن نیاز دارد بارگذاری می‌شود."
+
+#: modules/remove-jquery-migrate/module.php:29
+msgid "Also remove it in the WordPress admin"
+msgstr "در بخش مدیریت وردپرس هم حذف شود"
+
+#: modules/remove-jquery-migrate/module.php:32
+msgid "Only if every plugin you use works without it; check the browser console for errors after turning this on."
+msgstr "فقط اگر همهٔ افزونه‌هایتان بدون آن کار می‌کنند؛ پس از روشن کردن، کنسول مرورگر را برای خطاها بررسی کنید."
+
+#: modules/rtl-editor-text/module.php:22
+msgid "Left-to-Right Text Tab"
+msgstr "زبانهٔ متن چپ‌به‌راست"
+
+#: modules/rtl-editor-text/module.php:23
+msgid "In right-to-left admin languages, writes the Text (HTML) tab of the classic editor from left to right, so HTML code is easy to read and edit. The Visual tab and the block editor are not changed."
+msgstr "در زبان‌های راست‌به‌چپ مدیریت، زبانهٔ متن (HTML) ویرایشگر کلاسیک را چپ‌به‌راست می‌نویسد تا خواندن و ویرایش کد HTML آسان باشد. زبانهٔ دیداری و ویرایشگر بلوک تغییر نمی‌کنند."
+
+#: modules/wide-editor/module.php:34
+#: modules/wide-editor/module.php:51
+msgid "Enter a number with px (320–3840), % (30–100) or rem (20–240), for example 1200px, 90% or 75rem."
+msgstr "عددی با px (۳۲۰ تا ۳۸۴۰)، % (۳۰ تا ۱۰۰) یا rem (۲۰ تا ۲۴۰) وارد کنید، برای نمونه 1200px، 90% یا 75rem."
+
+#: modules/wide-editor/module.php:57
+msgid "Theme default (no change)"
+msgstr "پیش‌فرض پوسته (بدون تغییر)"
+
+#: modules/wide-editor/module.php:58
+msgid "Custom width"
+msgstr "عرض دلخواه"
+
+#: modules/wide-editor/module.php:59
+msgid "Full width"
+msgstr "تمام‌عرض"
+
+#: modules/wide-editor/module.php:62
+msgid "Wide Editor"
+msgstr "ویرایشگر عریض"
+
+#: modules/wide-editor/module.php:63
+msgid "Makes the writing area of the post editor wider: a custom width or the full width of the screen, instead of the narrow column of the theme. Only the editor changes; your site looks exactly the same. Wide and full-width blocks keep working."
+msgstr "بخش نوشتن ویرایشگر نوشته را عریض‌تر می‌کند: عرض دلخواه یا تمام عرض صفحه، به‌جای ستون باریک پوسته. فقط ویرایشگر تغییر می‌کند؛ سایت شما دقیقاً همان می‌ماند. بلوک‌های عریض و تمام‌عرض همچنان کار می‌کنند."
+
+#: modules/wide-editor/module.php:65
+msgid "Block editor"
+msgstr "ویرایشگر بلوک"
+
+#: modules/wide-editor/module.php:66
+msgid "Classic editor"
+msgstr "ویرایشگر کلاسیک"
+
+#: modules/wide-editor/module.php:69
+msgid "Content width in the block editor"
+msgstr "عرض محتوا در ویرایشگر بلوک"
+
+#: modules/wide-editor/module.php:70
+#: modules/wide-editor/module.php:72
+msgid "Width"
+msgstr "عرض"
+
+#: modules/wide-editor/module.php:71
+msgid "Content width in the classic editor"
+msgstr "عرض محتوا در ویرایشگر کلاسیک"
+
+#: modules/wide-editor/module.php:83
+msgid "Applies to posts, pages and other content in the block editor; the Site Editor (templates) keeps the theme's widths so templates are shown as on the site."
+msgstr "برای نوشته‌ها، برگه‌ها و دیگر محتوا در ویرایشگر بلوک اعمال می‌شود؛ ویرایشگر سایت (قالب‌ها) عرض‌های پوسته را نگه می‌دارد تا قالب‌ها همان‌طور که در سایت هستند نمایش داده شوند."
+
+#: modules/wide-editor/module.php:84
+msgid "px (320–3840), % (30–100) or rem (20–240). Wide blocks get at least the theme's wide width."
+msgstr "px (۳۲۰ تا ۳۸۴۰)، % (۳۰ تا ۱۰۰) یا rem (۲۰ تا ۲۴۰). بلوک‌های عریض دست‌کم عرض عریض پوسته را می‌گیرند."
+
+#: modules/wide-editor/module.php:85
+msgid "px (320–3840), % (30–100) or rem (20–240)."
+msgstr "px (۳۲۰ تا ۳۸۴۰)، % (۳۰ تا ۱۰۰) یا rem (۲۰ تا ۲۴۰)."
+
+#: pro-modules.php:24
+msgid "Regional Month Names (Dari, Kurdish, Pashto)"
+msgstr "نام‌های منطقه‌ای ماه‌ها (دری، کردی، پشتو)"
+
+#: pro-modules.php:25
+msgid "Uses the month names of Afghanistan (Dari and Pashto) or Kurdish for Jalali dates."
+msgstr "برای تاریخ‌های شمسی از نام ماه‌های افغانستان (دری و پشتو) یا کردی استفاده می‌کند."
+
+#: pro-modules.php:35
+msgid "Iran Official Holidays"
+msgstr "تعطیلات رسمی ایران"
+
+#: pro-modules.php:36
+msgid "Marks the official holidays of Iran in the Jalali calendar widget and the date pickers, with a list for developers."
+msgstr "تعطیلات رسمی ایران را در ابزارک تقویم شمسی و انتخابگرهای تاریخ مشخص می‌کند، همراه با فهرستی برای توسعه‌دهندگان."
+
+#: pro-modules.php:46
+msgid "Normalize Existing Content"
+msgstr "یکسان‌سازی محتوای موجود"
+
+#: pro-modules.php:47
+msgid "A tool that turns Arabic ي/ك into Persian ی/ک and fixes digits in existing posts, with a preview of every change before anything is saved."
+msgstr "ابزاری که ي/ك عربی را در نوشته‌های موجود به ی/ک فارسی تبدیل و ارقام را اصلاح می‌کند، با پیش‌نمایش هر تغییر پیش از ذخیرهٔ هر چیز."
+
+#: pro-modules.php:57
+msgid "WooCommerce Persian Prices and E-mails"
+msgstr "قیمت‌ها و ایمیل‌های فارسی ووکامرس"
+
+#: pro-modules.php:58
+msgid "Persian digits and Toman/Rial labels in WooCommerce prices, the cart, invoices and customer e-mails."
+msgstr "ارقام فارسی و برچسب تومان/ریال در قیمت‌ها، سبد خرید، فاکتورها و ایمیل‌های مشتری ووکامرس."
+
+#: pro-modules.php:68
+msgid "WooCommerce Jalali Date Pickers"
+msgstr "انتخابگرهای تاریخ شمسی ووکامرس"
+
+#: pro-modules.php:69
+msgid "Jalali date pickers for sale dates, coupons and order dates in WooCommerce, saving the same Gregorian dates."
+msgstr "انتخابگرهای تاریخ شمسی برای تاریخ فروش ویژه، کدهای تخفیف و تاریخ سفارش در ووکامرس که همان تاریخ‌های میلادی را ذخیره می‌کنند."
+
+#: pro-modules.php:79
+msgid "Iran Mobile and Postcode Validation"
+msgstr "اعتبارسنجی موبایل و کد پستی ایران"
+
+#: pro-modules.php:80
+msgid "Checks Iranian mobile numbers and 10-digit postcodes at checkout, accepting Persian digits."
+msgstr "شماره‌های موبایل ایران و کدهای پستی ۱۰ رقمی را هنگام تسویه‌حساب بررسی می‌کند و ارقام فارسی را می‌پذیرد."
+
+#: pro-modules.php:90
+msgid "Iran Provinces and Cities"
+msgstr "استان‌ها و شهرهای ایران"
+
+#: pro-modules.php:91
+msgid "Lists the provinces of Iran and their cities as drop-downs at checkout and in addresses."
+msgstr "استان‌های ایران و شهرهایشان را به‌صورت فهرست کشویی در صفحهٔ پرداخت و نشانی‌ها نشان می‌دهد."
+
+#: pro-modules.php:101
+msgid "Easy Digital Downloads Toman"
+msgstr "تومان برای Easy Digital Downloads"
+
+#: pro-modules.php:102
+msgid "Adds the Toman and Rial currencies to Easy Digital Downloads."
+msgstr "واحدهای پول تومان و ریال را به Easy Digital Downloads اضافه می‌کند."
+
+#: pro-modules.php:111
+msgid "Rank Math Toman Schema Fix"
+msgstr "اصلاح اسکیمای تومان در Rank Math"
+
+#: pro-modules.php:112
+msgid "Turns the unofficial IRT (Toman) currency into IRR in Rank Math product schema, so search engines accept it."
+msgstr "واحد پول غیررسمی IRT (تومان) را در اسکیمای محصول Rank Math به IRR تبدیل می‌کند تا موتورهای جست‌وجو آن را بپذیرند."
+
+#: pro-modules.php:122
+msgid "Jalali Date Fields for Form and Field Plugins"
+msgstr "فیلدهای تاریخ شمسی برای افزونه‌های فرم و فیلد"
+
+#: pro-modules.php:123
+msgid "Jalali date fields for ACF, Elementor Forms, JetEngine and Dokan, saving the same Gregorian values these plugins expect."
+msgstr "فیلدهای تاریخ شمسی برای ACF، فرم‌های المنتور، JetEngine و Dokan که همان مقادیر میلادی مورد انتظار این افزونه‌ها را ذخیره می‌کنند."
+
+#: src/Admin/Dashboard.php:90
+#: src/Admin/Dashboard.php:91
+#: src/Admin/Dashboard.php:194
+#: src/Admin/Site_Health.php:214
+#: src/Admin/Site_Health.php:245
+#: src/Admin/Tabs/About_Tab.php:45
+msgid "OptiKit"
+msgstr "OptiKit"
+
+#: src/Admin/Dashboard.php:113
+#: src/Admin/Tabs/Modules_Tab.php:55
+#: src/Admin/Tabs/Settings_Tab.php:37
+#: modules/jalali-archives/assets/block.js:35
+#: modules/jalali-archives/assets/block.min.js:35
+msgid "Settings"
+msgstr "تنظیمات"
+
+#: src/Admin/Dashboard.php:159
+msgid "Loading…"
+msgstr "در حال بارگذاری…"
+
+#: src/Admin/Dashboard.php:160
+#: src/Admin/Tab_Registry.php:162
+msgid "This tab could not be loaded."
+msgstr "این زبانه بارگذاری نشد."
+
+#: src/Admin/Dashboard.php:161
+msgid "The request took too long."
+msgstr "درخواست بیش از حد طول کشید."
+
+#: src/Admin/Dashboard.php:162
+msgid "Try again"
+msgstr "تلاش دوباره"
+
+#: src/Admin/Dashboard.php:163
+msgid "Refresh"
+msgstr "تازه‌سازی"
+
+#: src/Admin/Dashboard.php:164
+msgid "Saving…"
+msgstr "در حال ذخیره…"
+
+#: src/Admin/Dashboard.php:165
+msgid "Saved."
+msgstr "ذخیره شد."
+
+#: src/Admin/Dashboard.php:166
+msgid "Could not save. Please try again."
+msgstr "ذخیره نشد. لطفاً دوباره تلاش کنید."
+
+#: src/Admin/Dashboard.php:186
+msgid "Sorry, you are not allowed to access this page."
+msgstr "متأسفیم، شما اجازهٔ دسترسی به این برگه را ندارید."
+
+#: src/Admin/Dashboard.php:199
+msgid "This screen needs JavaScript."
+msgstr "این صفحه به جاوااسکریپت نیاز دارد."
+
+#: src/Admin/Dashboard.php:201
+msgid "OptiKit sections"
+msgstr "بخش‌های OptiKit"
+
+#: src/Admin/Dashboard.php:222
+msgid "Installed versions"
+msgstr "نسخه‌های نصب‌شده"
+
+#: src/Admin/Dashboard.php:248
+msgid "OptiKit Pro adds more modules, such as the Persian (Jalali) date."
+msgstr "OptiKit Pro ماژول‌های بیشتری اضافه می‌کند، مانند تاریخ فارسی (شمسی)."
+
+#: src/Admin/Dashboard.php:249
+#: src/Admin/Tabs/Pro_Tab.php:77
+msgid "Learn about OptiKit Pro"
+msgstr "دربارهٔ OptiKit Pro بیشتر بدانید"
+
+#: src/Admin/Notices.php:97
+msgid "OptiKit safe mode is on."
+msgstr "حالت امن OptiKit روشن است."
+
+#: src/Admin/Notices.php:98
+msgid "No OptiKit module runs while OPTIKIT_SAFE_MODE is defined in wp-config.php. Remove it to turn the modules on again."
+msgstr "تا وقتی OPTIKIT_SAFE_MODE در wp-config.php تعریف شده، هیچ ماژول OptiKit اجرا نمی‌شود. برای روشن شدن دوبارهٔ ماژول‌ها آن را حذف کنید."
+
+#. translators: %s: module name.
+#: src/Admin/Notices.php:115
+#, php-format
+msgid "OptiKit turned off the \"%s\" module because it caused an error."
+msgstr "OptiKit ماژول «%s» را خاموش کرد، چون باعث خطا شد."
+
+#: src/Admin/Notices.php:119
+msgid "Your site keeps working; you can turn the module on again from the OptiKit screen."
+msgstr "سایت شما همچنان کار می‌کند؛ می‌توانید ماژول را دوباره از صفحهٔ OptiKit روشن کنید."
+
+#: src/Admin/Rest_Controller.php:228
+msgid "This module needs OptiKit Pro."
+msgstr "این ماژول به OptiKit Pro نیاز دارد."
+
+#: src/Admin/Rest_Controller.php:230
+#: src/Core/Settings_Transfer.php:213
+msgid "Unknown module."
+msgstr "ماژول ناشناخته."
+
+#: src/Admin/Rest_Controller.php:248
+msgid "Please correct the highlighted fields."
+msgstr "لطفاً فیلدهای مشخص‌شده را اصلاح کنید."
+
+#: src/Admin/Rest_Controller.php:310
+msgid "Unknown tab."
+msgstr "زبانهٔ ناشناخته."
+
+#: src/Admin/Rest_Controller.php:365
+#: src/Core/Settings_Transfer.php:266
+msgid "The settings are being saved by another request. Please try again."
+msgstr "تنظیمات در حال ذخیره شدن توسط درخواست دیگری است. لطفاً دوباره تلاش کنید."
+
+#: src/Admin/Rest_Controller.php:369
+msgid "No option was given."
+msgstr "هیچ گزینه‌ای داده نشد."
+
+#: src/Admin/Rest_Controller.php:406
+msgid "Unknown notice."
+msgstr "اعلان ناشناخته."
+
+#: src/Admin/Site_Health.php:76
+msgid "OptiKit modules"
+msgstr "ماژول‌های OptiKit"
+
+#: src/Admin/Site_Health.php:81
+#: src/Admin/Site_Health.php:135
+msgid "XML-RPC is blocked"
+msgstr "XML-RPC مسدود است"
+
+#: src/Admin/Site_Health.php:97
+msgid "OptiKit modules run without errors"
+msgstr "ماژول‌های OptiKit بدون خطا اجرا می‌شوند"
+
+#: src/Admin/Site_Health.php:100
+msgid "No OptiKit module was turned off after an error."
+msgstr "هیچ ماژول OptiKit پس از خطا خاموش نشده است."
+
+#: src/Admin/Site_Health.php:113
+msgid "OptiKit turned off modules after errors"
+msgstr "OptiKit ماژول‌هایی را پس از خطا خاموش کرد"
+
+#: src/Admin/Site_Health.php:115
+msgid "These modules caused errors and were turned off. Your site keeps working without them."
+msgstr "این ماژول‌ها باعث خطا شدند و خاموش شدند. سایت شما بدون آن‌ها همچنان کار می‌کند."
+
+#: src/Admin/Site_Health.php:116
+msgid "Open OptiKit"
+msgstr "باز کردن OptiKit"
+
+#: src/Admin/Site_Health.php:119
+msgid "OptiKit safe mode is on"
+msgstr "حالت امن OptiKit روشن است"
+
+#: src/Admin/Site_Health.php:121
+msgid "OPTIKIT_SAFE_MODE is defined, so no OptiKit module runs. Remove it from wp-config.php when you are done."
+msgstr "OPTIKIT_SAFE_MODE تعریف شده، بنابراین هیچ ماژول OptiKit اجرا نمی‌شود. پس از پایان کار آن را از wp-config.php حذف کنید."
+
+#: src/Admin/Site_Health.php:138
+msgid "Requests to xmlrpc.php are refused (HTTP 403)."
+msgstr "درخواست‌ها به xmlrpc.php رد می‌شوند (HTTP 403)."
+
+#: src/Admin/Site_Health.php:152
+msgid "OptiKit could not check whether XML-RPC is blocked"
+msgstr "OptiKit نتوانست بررسی کند که XML-RPC مسدود است یا نه"
+
+#. translators: %s: error message.
+#: src/Admin/Site_Health.php:154
+#, php-format
+msgid "The loopback request to xmlrpc.php failed: %s"
+msgstr "درخواست loopback به xmlrpc.php ناموفق بود: %s"
+
+#: src/Admin/Site_Health.php:159
+msgid "XML-RPC still answers requests"
+msgstr "XML-RPC هنوز به درخواست‌ها پاسخ می‌دهد"
+
+#. translators: %d: HTTP status code.
+#: src/Admin/Site_Health.php:161
+#, php-format
+msgid "Disable XML-RPC is on (\"whole API\"), but xmlrpc.php answered with HTTP %d instead of 403. A cache, a server rule or another plugin may answer before OptiKit."
+msgstr "غیرفعال‌سازی XML-RPC روشن است («کل رابط»)، اما xmlrpc.php به‌جای 403 با HTTP %d پاسخ داد. ممکن است یک حافظهٔ پنهان، قاعدهٔ سرور یا افزونهٔ دیگری پیش از OptiKit پاسخ دهد."
+
+#: src/Admin/Site_Health.php:182
+msgid "not registered"
+msgstr "ثبت نشده"
+
+#: src/Admin/Site_Health.php:186
+#: src/Admin/Tabs/About_Tab.php:88
+msgid "Version"
+msgstr "نسخه"
+
+#: src/Admin/Site_Health.php:190
+msgid "Data version"
+msgstr "نسخهٔ داده"
+
+#: src/Admin/Site_Health.php:194
+#: src/Admin/Tabs/About_Tab.php:51
+msgid "OptiKit Pro"
+msgstr "OptiKit Pro"
+
+#: src/Admin/Site_Health.php:195
+msgid "Not active"
+msgstr "فعال نیست"
+
+#: src/Admin/Site_Health.php:199
+msgid "Safe mode"
+msgstr "حالت امن"
+
+#: src/Admin/Site_Health.php:200
+#: src/Admin/Tabs/Modules_Tab.php:60
+#: src/Admin/Tabs/Pro_Tab.php:82
+#: src/Admin/Tabs/Settings_Tab.php:98
+msgid "On"
+msgstr "روشن"
+
+#: src/Admin/Site_Health.php:204
+msgid "Enabled modules"
+msgstr "ماژول‌های روشن"
+
+#: src/Admin/Site_Health.php:205
+msgid "None"
+msgstr "هیچ"
+
+#: src/Admin/Site_Health.php:209
+msgid "Modules turned off after errors"
+msgstr "ماژول‌های خاموش‌شده پس از خطا"
+
+#: src/Admin/Tabs/About_Tab.php:34
+msgid "About & Help"
+msgstr "درباره و راهنما"
+
+#: src/Admin/Tabs/About_Tab.php:56
+msgid "WordPress"
+msgstr "وردپرس"
+
+#: src/Admin/Tabs/About_Tab.php:60
+msgid "PHP"
+msgstr "PHP"
+
+#: src/Admin/Tabs/About_Tab.php:66
+msgid "Each tool is a module. Turn a module on in the Modules tab; a module that is off loads no code."
+msgstr "هر ابزار یک ماژول است. ماژول را در زبانهٔ ماژول‌ها روشن کنید؛ ماژولی که خاموش است هیچ کدی بارگذاری نمی‌کند."
+
+#: src/Admin/Tabs/About_Tab.php:67
+msgid "Modules with options show a Settings link; their forms are in the Settings tab and save with their own button."
+msgstr "ماژول‌های دارای گزینه پیوند «تنظیمات» دارند؛ فرم‌هایشان در زبانهٔ تنظیمات است و با دکمهٔ خودشان ذخیره می‌شوند."
+
+#: src/Admin/Tabs/About_Tab.php:68
+msgid "If a module causes an error, OptiKit turns it off and shows a notice. Your site keeps working."
+msgstr "اگر ماژولی باعث خطا شود، OptiKit آن را خاموش می‌کند و اعلانی نشان می‌دهد. سایت شما همچنان کار می‌کند."
+
+#: src/Admin/Tabs/About_Tab.php:69
+msgid "Every tab has its own address, so you can bookmark it or open it in a new browser tab."
+msgstr "هر زبانه نشانی خودش را دارد؛ بنابراین می‌توانید آن را نشانک بگذارید یا در زبانهٔ تازهٔ مرورگر باز کنید."
+
+#: src/Admin/Tabs/About_Tab.php:73
+msgid "Plugin page on WordPress.org"
+msgstr "صفحهٔ افزونه در WordPress.org"
+
+#: src/Admin/Tabs/About_Tab.php:77
+msgid "Support forum"
+msgstr "انجمن پشتیبانی"
+
+#: src/Admin/Tabs/About_Tab.php:81
+msgid "Source code on GitHub"
+msgstr "کد منبع در GitHub"
+
+#: src/Admin/Tabs/About_Tab.php:86
+msgid "Versions"
+msgstr "نسخه‌ها"
+
+#: src/Admin/Tabs/About_Tab.php:87
+msgid "Component"
+msgstr "بخش"
+
+#: src/Admin/Tabs/About_Tab.php:89
+msgid "How OptiKit works"
+msgstr "OptiKit چگونه کار می‌کند"
+
+#: src/Admin/Tabs/About_Tab.php:90
+msgid "Links"
+msgstr "پیوندها"
+
+#: src/Admin/Tabs/About_Tab.php:91
+#: src/Admin/Tabs/Modules_Tab.php:59
+#: src/Admin/Tabs/Pro_Tab.php:78
+msgid "(opens in a new tab)"
+msgstr "(در زبانهٔ تازه باز می‌شود)"
+
+#: src/Admin/Tabs/Fonts_Tab.php:59
+msgid "Latin, Greek and Cyrillic"
+msgstr "لاتین، یونانی و سیریلیک"
+
+#: src/Admin/Tabs/Fonts_Tab.php:60
+msgid "Arabic script (Persian, Arabic, Urdu …)"
+msgstr "خط عربی (فارسی، عربی، اردو …)"
+
+#: src/Admin/Tabs/Fonts_Tab.php:61
+msgid "Hebrew"
+msgstr "عبری"
+
+#: src/Admin/Tabs/Fonts_Tab.php:62
+msgid "No longer offered"
+msgstr "دیگر ارائه نمی‌شود"
+
+#: src/Admin/Tabs/Fonts_Tab.php:70
+msgid "Fonts used by the font modules. Only the default Arabic-script font comes with OptiKit; every other font is downloaded once, when you choose it (or install it here), checked against its published SHA-256 checksum and stored on your site, so visitors always load it from your own server. All fonts are open-source (SIL Open Font License); the license is saved next to each font."
+msgstr "فونت‌هایی که ماژول‌های فونت به کار می‌برند. فقط فونت پیش‌فرض خط عربی همراه OptiKit است؛ هر فونت دیگری یک بار، وقتی آن را انتخاب می‌کنید (یا اینجا نصبش می‌کنید)، دانلود، با چک‌سام SHA-256 منتشرشده‌اش بررسی و روی سایت شما ذخیره می‌شود؛ بنابراین بازدیدکنندگان همیشه آن را از سرور خود شما بارگذاری می‌کنند. همهٔ فونت‌ها متن‌باز هستند (SIL Open Font License)؛ مجوز کنار هر فونت ذخیره می‌شود."
+
+#. translators: %s: folder, e.g. wp-content/uploads/optikit-fonts.
+#: src/Admin/Tabs/Fonts_Tab.php:72
+#, php-format
+msgid "Folder: %s"
+msgstr "پوشه: %s"
+
+#. translators: %s: total size, e.g. 312 KB.
+#: src/Admin/Tabs/Fonts_Tab.php:74
+#, php-format
+msgid "Installed fonts use %s."
+msgstr "فونت‌های نصب‌شده %s فضا گرفته‌اند."
+
+#: src/Admin/Tabs/Fonts_Tab.php:75
+msgid "Downloaded from the OptiKit releases on GitHub (DediData/OptiKit)."
+msgstr "دانلودشده از انتشارهای OptiKit در GitHub (DediData/OptiKit)."
+
+#: src/Admin/Tabs/Fonts_Tab.php:77
+#: src/Admin/Tabs/Pro_Tab.php:81
+msgid "Status"
+msgstr "وضعیت"
+
+#: src/Admin/Tabs/Fonts_Tab.php:78
+msgid "Used by"
+msgstr "استفاده در"
+
+#: src/Admin/Tabs/Fonts_Tab.php:79
+msgid "Size"
+msgstr "حجم"
+
+#: src/Admin/Tabs/Fonts_Tab.php:80
+msgid "Actions"
+msgstr "کارها"
+
+#: src/Admin/Tabs/Fonts_Tab.php:81
+msgid "Included"
+msgstr "همراه افزونه"
+
+#: src/Admin/Tabs/Fonts_Tab.php:82
+msgid "Installed"
+msgstr "نصب‌شده"
+
+#: src/Admin/Tabs/Fonts_Tab.php:83
+msgid "Not installed"
+msgstr "نصب‌نشده"
+
+#: src/Admin/Tabs/Fonts_Tab.php:84
+msgid "Damaged"
+msgstr "آسیب‌دیده"
+
+#: src/Admin/Tabs/Fonts_Tab.php:85
+msgid "Not in the catalogue"
+msgstr "در فهرست نیست"
+
+#: src/Admin/Tabs/Fonts_Tab.php:86
+msgid "Not used"
+msgstr "استفاده نمی‌شود"
+
+#. translators: %s: module name.
+#: src/Admin/Tabs/Fonts_Tab.php:88
+#, php-format
+msgid "Selected in %s (module off)"
+msgstr "انتخاب‌شده در %s (ماژول خاموش)"
+
+#: src/Admin/Tabs/Fonts_Tab.php:89
+msgid "Install"
+msgstr "نصب"
+
+#: src/Admin/Tabs/Fonts_Tab.php:90
+msgid "Repair"
+msgstr "تعمیر"
+
+#: src/Admin/Tabs/Fonts_Tab.php:91
+msgid "Delete"
+msgstr "حذف"
+
+#: src/Admin/Tabs/Fonts_Tab.php:92
+msgid "Downloading and checking…"
+msgstr "در حال دانلود و بررسی…"
+
+#: src/Admin/Tabs/Fonts_Tab.php:93
+msgid "Deleting…"
+msgstr "در حال حذف…"
+
+#. translators: %s: font name.
+#: src/Admin/Tabs/Fonts_Tab.php:95
+#, php-format
+msgid "%s is installed."
+msgstr "%s نصب شد."
+
+#. translators: %s: font name.
+#: src/Admin/Tabs/Fonts_Tab.php:97
+#, php-format
+msgid "%s was deleted."
+msgstr "%s حذف شد."
+
+#. translators: %s: font name.
+#: src/Admin/Tabs/Fonts_Tab.php:99
+#, php-format
+msgid "Delete %s from this site? You can install it again later."
+msgstr "%s از این سایت حذف شود؟ بعداً می‌توانید دوباره نصبش کنید."
+
+#: src/Admin/Tabs/Fonts_Tab.php:100
+msgid "In use: choose another font in its module before deleting it."
+msgstr "در حال استفاده: پیش از حذف، در ماژولش فونت دیگری انتخاب کنید."
+
+#: src/Admin/Tabs/Fonts_Tab.php:101
+msgid "Comes with OptiKit and cannot be deleted."
+msgstr "همراه OptiKit است و نمی‌توان آن را حذف کرد."
+
+#. translators: %s: download size, e.g. 54 KB.
+#: src/Admin/Tabs/Fonts_Tab.php:103
+#, php-format
+msgid "Download: %s"
+msgstr "دانلود: %s"
+
+#: src/Admin/Tabs/Fonts_Tab.php:104
+msgid "License"
+msgstr "مجوز"
+
+#: src/Admin/Tabs/Fonts_Tab.php:105
+msgid "Font project"
+msgstr "پروژهٔ فونت"
+
+#: src/Admin/Tabs/Fonts_Tab.php:107
+msgid "Sans-serif"
+msgstr "بدون گیره (Sans-serif)"
+
+#: src/Admin/Tabs/Fonts_Tab.php:108
+msgid "Serif"
+msgstr "گیره‌دار (Serif)"
+
+#: src/Admin/Tabs/Fonts_Tab.php:109
+msgid "Rounded"
+msgstr "گرد"
+
+#: src/Admin/Tabs/Fonts_Tab.php:111
+msgid "Choose the font of each script on the Settings tab (Fonts & Appearance)."
+msgstr "فونت هر خط را در زبانهٔ تنظیمات (فونت‌ها و ظاهر) انتخاب کنید."
+
+#: src/Admin/Tabs/Fonts_Tab.php:112
+msgid "No font module is available for the languages of this site."
+msgstr "هیچ ماژول فونتی برای زبان‌های این سایت در دسترس نیست."
+
+#: src/Admin/Tabs/Modules_Tab.php:36
+msgid "Modules"
+msgstr "ماژول‌ها"
+
+#: src/Admin/Tabs/Modules_Tab.php:50
+msgid "Turn the tools you need on and leave the rest off. Modules that are off load no code."
+msgstr "ابزارهایی را که لازم دارید روشن کنید و بقیه را خاموش بگذارید. ماژول‌های خاموش هیچ کدی بارگذاری نمی‌کنند."
+
+#: src/Admin/Tabs/Modules_Tab.php:51
+msgid "Search modules"
+msgstr "جست‌وجوی ماژول‌ها"
+
+#: src/Admin/Tabs/Modules_Tab.php:52
+#: src/Admin/Tabs/Settings_Tab.php:108
+msgid "No module matches your search."
+msgstr "هیچ ماژولی با جست‌وجوی شما جور نیست."
+
+#. translators: %s: module name.
+#: src/Admin/Tabs/Modules_Tab.php:54
+#, php-format
+msgid "Enable %s"
+msgstr "روشن کردن %s"
+
+#: src/Admin/Tabs/Modules_Tab.php:56
+#: src/Admin/Tabs/Pro_Tab.php:34
+#: src/Admin/Tabs/Settings_Tab.php:100
+msgid "Pro"
+msgstr "Pro"
+
+#: src/Admin/Tabs/Modules_Tab.php:57
+msgid "Available in OptiKit Pro."
+msgstr "در OptiKit Pro در دسترس است."
+
+#: src/Admin/Tabs/Modules_Tab.php:58
+msgid "Upgrade"
+msgstr "ارتقا"
+
+#: src/Admin/Tabs/Modules_Tab.php:62
+msgid "On, but not running:"
+msgstr "روشن، اما اجرا نمی‌شود:"
+
+#: src/Admin/Tabs/Modules_Tab.php:63
+msgid "Cannot be turned on:"
+msgstr "نمی‌توان روشن کرد:"
+
+#. translators: %s: add-on name.
+#: src/Admin/Tabs/Modules_Tab.php:65
+#, php-format
+msgid "From %s"
+msgstr "از %s"
+
+#: src/Admin/Tabs/Modules_Tab.php:66
+msgid "Language"
+msgstr "زبان"
+
+#: src/Admin/Tabs/Modules_Tab.php:67
+#: src/Admin/Tabs/Settings_Tab.php:109
+msgid "Categories"
+msgstr "دسته‌ها"
+
+#: src/Admin/Tabs/Modules_Tab.php:68
+msgid "Documentation"
+msgstr "مستندات"
+
+#. translators: %s: OptiKit Pro version.
+#: src/Admin/Tabs/Pro_Tab.php:73
+#, php-format
+msgid "OptiKit Pro %s is active"
+msgstr "OptiKit Pro %s فعال است"
+
+#: src/Admin/Tabs/Pro_Tab.php:74
+msgid "Pro modules are listed below and appear on the Modules tab, where you turn them on."
+msgstr "ماژول‌های Pro در زیر فهرست شده‌اند و در زبانهٔ ماژول‌ها، جایی که روشنشان می‌کنید، نمایش داده می‌شوند."
+
+#: src/Admin/Tabs/Pro_Tab.php:75
+msgid "Get more with OptiKit Pro"
+msgstr "با OptiKit Pro بیشتر داشته باشید"
+
+#: src/Admin/Tabs/Pro_Tab.php:76
+msgid "OptiKit Pro is a separate add-on that adds the modules below to this screen."
+msgstr "OptiKit Pro افزونهٔ جداگانه‌ای است که ماژول‌های زیر را به این صفحه اضافه می‌کند."
+
+#: src/Admin/Tabs/Pro_Tab.php:79
+msgid "Module"
+msgstr "ماژول"
+
+#: src/Admin/Tabs/Pro_Tab.php:80
+msgid "Category"
+msgstr "دسته"
+
+#: src/Admin/Tabs/Pro_Tab.php:84
+msgid "Locked"
+msgstr "قفل"
+
+#: src/Admin/Tabs/Pro_Tab.php:85
+msgid "No Pro modules yet."
+msgstr "هنوز ماژول Pro وجود ندارد."
+
+#: src/Admin/Tabs/Settings_Tab.php:95
+msgid "Settings of each module. A module keeps its settings while it is off."
+msgstr "تنظیمات هر ماژول. ماژول تنظیماتش را وقتی خاموش است هم نگه می‌دارد."
+
+#: src/Admin/Tabs/Settings_Tab.php:96
+msgid "No module has settings yet."
+msgstr "هنوز هیچ ماژولی تنظیمات ندارد."
+
+#: src/Admin/Tabs/Settings_Tab.php:97
+msgid "Save settings"
+msgstr "ذخیرهٔ تنظیمات"
+
+#: src/Admin/Tabs/Settings_Tab.php:101
+msgid "Please check the highlighted field."
+msgstr "لطفاً فیلد مشخص‌شده را بررسی کنید."
+
+#: src/Admin/Tabs/Settings_Tab.php:102
+msgid "Add item"
+msgstr "افزودن مورد"
+
+#. translators: %s: item number in a list of settings.
+#: src/Admin/Tabs/Settings_Tab.php:104
+#, php-format
+msgid "Item %s"
+msgstr "مورد %s"
+
+#: src/Admin/Tabs/Settings_Tab.php:105
+msgid "Remove"
+msgstr "حذف"
+
+#: src/Admin/Tabs/Settings_Tab.php:106
+msgid "The list is full."
+msgstr "فهرست پر است."
+
+#: src/Admin/Tabs/Settings_Tab.php:107
+msgid "Search settings"
+msgstr "جست‌وجوی تنظیمات"
+
+#: src/Admin/Tabs/Tab.php:94
+msgid "Add-on"
+msgstr "افزودنی"
+
+#: src/Admin/Tabs/Tab.php:240
+msgid "The site language is different; this module is shown because \"Show modules for all languages\" is on."
+msgstr "زبان سایت متفاوت است؛ این ماژول نمایش داده می‌شود چون «نمایش ماژول‌های همهٔ زبان‌ها» روشن است."
+
+#: src/Admin/Tabs/Tab.php:242
+msgid "The site language is different; this module runs only on admin screens of users whose admin language matches."
+msgstr "زبان سایت متفاوت است؛ این ماژول فقط در صفحه‌های مدیریت کاربرانی اجرا می‌شود که زبان مدیریتشان جور است."
+
+#: src/Admin/Tabs/Tab.php:253
+msgid "Performance"
+msgstr "کارایی"
+
+#: src/Admin/Tabs/Tab.php:254
+msgid "Security"
+msgstr "امنیت"
+
+#: src/Admin/Tabs/Tab.php:255
+msgid "Cleanup"
+msgstr "پاک‌سازی"
+
+#: src/Admin/Tabs/Tab.php:256
+#: src/Admin/Tabs/Tab.php:282
+msgid "Editor"
+msgstr "ویرایشگر"
+
+#: src/Admin/Tabs/Tab.php:257
+msgid "Fonts & Appearance"
+msgstr "فونت‌ها و ظاهر"
+
+#: src/Admin/Tabs/Tab.php:258
+msgid "WooCommerce"
+msgstr "ووکامرس"
+
+#: src/Admin/Tabs/Tab.php:259
+msgid "Developer"
+msgstr "توسعه‌دهنده"
+
+#: src/Admin/Tabs/Tab.php:260
+msgid "Utilities"
+msgstr "ابزارهای کاربردی"
+
+#: src/Admin/Tabs/Tab.php:261
+msgid "Language & Localization"
+msgstr "زبان و بومی‌سازی"
+
+#: src/Admin/Tabs/Tab.php:279
+msgid "Dates"
+msgstr "تاریخ‌ها"
+
+#: src/Admin/Tabs/Tab.php:281
+msgid "Letters"
+msgstr "حروف"
+
+#: src/Admin/Tabs/Tab.php:285
+msgid "Store"
+msgstr "فروشگاه"
+
+#: src/Admin/Tabs/Tools_Tab.php:34
+msgid "Tools"
+msgstr "ابزارها"
+
+#: src/Admin/Tabs/Tools_Tab.php:52
+msgid "Export settings"
+msgstr "برون‌بری تنظیمات"
+
+#: src/Admin/Tabs/Tools_Tab.php:53
+msgid "Download every OptiKit setting (enabled modules and their options) as a JSON file, for a backup or another site."
+msgstr "همهٔ تنظیمات OptiKit (ماژول‌های روشن و گزینه‌هایشان) را به‌صورت پروندهٔ JSON برای پشتیبان یا سایت دیگر دانلود کنید."
+
+#: src/Admin/Tabs/Tools_Tab.php:54
+msgid "Download settings file"
+msgstr "دانلود پروندهٔ تنظیمات"
+
+#: src/Admin/Tabs/Tools_Tab.php:55
+msgid "Import settings"
+msgstr "درون‌ریزی تنظیمات"
+
+#: src/Admin/Tabs/Tools_Tab.php:56
+msgid "Choose a settings file exported by OptiKit. Every value is checked; modules that are not installed here are skipped."
+msgstr "پروندهٔ تنظیماتی را که OptiKit برون‌بری کرده انتخاب کنید. همهٔ مقادیر بررسی می‌شوند؛ ماژول‌هایی که اینجا نصب نیستند رد می‌شوند."
+
+#: src/Admin/Tabs/Tools_Tab.php:57
+msgid "Settings file (.json)"
+msgstr "پروندهٔ تنظیمات (.json)"
+
+#: src/Admin/Tabs/Tools_Tab.php:58
+msgid "Check file"
+msgstr "بررسی پرونده"
+
+#: src/Admin/Tabs/Tools_Tab.php:59
+msgid "Import"
+msgstr "درون‌ریزی"
+
+#: src/Admin/Tabs/Tools_Tab.php:60
+msgid "Choose a file first."
+msgstr "ابتدا پرونده‌ای انتخاب کنید."
+
+#: src/Admin/Tabs/Tools_Tab.php:61
+msgid "This file is not valid JSON."
+msgstr "این پرونده JSON معتبر نیست."
+
+#: src/Admin/Tabs/Tools_Tab.php:62
+msgid "The file is valid. Importing it would make these changes:"
+msgstr "پرونده معتبر است. درون‌ریزی آن این تغییرات را ایجاد می‌کند:"
+
+#: src/Admin/Tabs/Tools_Tab.php:63
+msgid "Imported."
+msgstr "درون‌ریزی شد."
+
+#: src/Admin/Tabs/Tools_Tab.php:64
+msgid "No changes."
+msgstr "بدون تغییر."
+
+#: src/Admin/Tabs/Tools_Tab.php:65
+msgid "Turned on"
+msgstr "روشن شد"
+
+#: src/Admin/Tabs/Tools_Tab.php:66
+msgid "Turned off"
+msgstr "خاموش شد"
+
+#: src/Admin/Tabs/Tools_Tab.php:67
+msgid "Settings updated"
+msgstr "تنظیمات به‌روز شد"
+
+#: src/Admin/Tabs/Tools_Tab.php:68
+msgid "Skipped (not installed here)"
+msgstr "رد شد (اینجا نصب نیست)"
+
+#: src/Admin/Tabs/Tools_Tab.php:69
+msgid "Failed"
+msgstr "ناموفق"
+
+#: src/Admin/Tabs/Tools_Tab.php:70
+msgid "Not imported (invalid settings)"
+msgstr "درون‌ریزی نشد (تنظیمات نامعتبر)"
+
+#: src/Admin/Tabs/Tools_Tab.php:71
+msgid "Data on uninstall"
+msgstr "داده‌ها هنگام حذف افزونه"
+
+#: src/Admin/Tabs/Tools_Tab.php:72
+msgid "By default, deleting OptiKit from the Plugins screen removes all of its settings. Turn this on to keep them, for example before reinstalling."
+msgstr "به‌طور پیش‌فرض، حذف OptiKit از صفحهٔ افزونه‌ها همهٔ تنظیماتش را پاک می‌کند. برای نگه داشتن آن‌ها، برای نمونه پیش از نصب دوباره، این را روشن کنید."
+
+#: src/Admin/Tabs/Tools_Tab.php:73
+msgid "Keep OptiKit data when the plugin is deleted"
+msgstr "داده‌های OptiKit هنگام حذف افزونه نگه داشته شود"
+
+#: src/Admin/Tabs/Tools_Tab.php:74
+msgid "Skipped (language not active on this site)"
+msgstr "رد شد (زبان در این سایت فعال نیست)"
+
+#: src/Admin/Tabs/Tools_Tab.php:75
+msgid "Skipped (a plugin it needs is not active)"
+msgstr "رد شد (افزونه‌ای که لازم دارد فعال نیست)"
+
+#: src/Admin/Tabs/Tools_Tab.php:76
+msgid "Language modules"
+msgstr "ماژول‌های زبان"
+
+#: src/Admin/Tabs/Tools_Tab.php:77
+msgid "Some modules are only for sites in a certain language (for example Persian). They are hidden unless the site language, or your admin language, is one of theirs. Turn this on to show and run them anyway."
+msgstr "برخی ماژول‌ها فقط برای سایت‌هایی به زبانی خاص هستند (برای نمونه فارسی). آن‌ها پنهان‌اند مگر زبان سایت یا زبان مدیریت شما یکی از زبان‌هایشان باشد. با روشن کردن این گزینه در هر حال نمایش داده و اجرا می‌شوند."
+
+#: src/Admin/Tabs/Tools_Tab.php:78
+msgid "Show modules for all languages"
+msgstr "نمایش ماژول‌های همهٔ زبان‌ها"
+
+#: src/Admin/Tabs/Tools_Tab.php:79
+msgid "Saved. Use Refresh on the Modules and Settings tabs, or reload the page, to see the changed list."
+msgstr "ذخیره شد. برای دیدن فهرست تغییریافته، دکمهٔ تازه‌سازی را در زبانه‌های ماژول‌ها و تنظیمات بزنید یا صفحه را دوباره بارگذاری کنید."
+
+#. translators: %s: PHP extension name, e.g. intl.
+#: src/Core/Dependencies.php:281
+#, php-format
+msgid "Needs the PHP extension \"%s\". Ask your host to enable it."
+msgstr "به افزونهٔ PHP «%s» نیاز دارد. از میزبان خود بخواهید آن را فعال کند."
+
+#. translators: 1: required PHP version, 2: current PHP version.
+#: src/Core/Dependencies.php:285
+#, php-format
+msgid "Needs PHP %1$s or newer (this site runs %2$s)."
+msgstr "به PHP %1$s یا جدیدتر نیاز دارد (این سایت %2$s را اجرا می‌کند)."
+
+#. translators: 1: required WordPress version, 2: current WordPress version.
+#: src/Core/Dependencies.php:289
+#, php-format
+msgid "Needs WordPress %1$s or newer (this site runs %2$s)."
+msgstr "به وردپرس %1$s یا جدیدتر نیاز دارد (این سایت %2$s را اجرا می‌کند)."
+
+#. translators: 1: plugin name, e.g. WooCommerce, 2: required version, 3: installed version.
+#: src/Core/Dependencies.php:294
+#, php-format
+msgid "Needs %1$s %2$s or newer (this site runs %3$s)."
+msgstr "به %1$s %2$s یا جدیدتر نیاز دارد (این سایت %3$s را اجرا می‌کند)."
+
+#. translators: %s: module id.
+#: src/Core/Dependencies.php:298
+#, php-format
+msgid "Needs the module \"%s\", which is not installed."
+msgstr "به ماژول «%s» نیاز دارد که نصب نیست."
+
+#. translators: %s: module name.
+#: src/Core/Dependencies.php:302
+#, php-format
+msgid "Turn on \"%s\" first."
+msgstr "ابتدا «%s» را روشن کنید."
+
+#. translators: %s: module name.
+#: src/Core/Dependencies.php:306
+#, php-format
+msgid "Cannot run together with \"%s\". Turn that module off first."
+msgstr "نمی‌تواند همراه «%s» اجرا شود. ابتدا آن ماژول را خاموش کنید."
+
+#. translators: %s: plugin file, e.g. some-plugin/some-plugin.php.
+#: src/Core/Dependencies.php:310
+#, php-format
+msgid "Cannot run together with the active plugin \"%s\". Deactivate it first."
+msgstr "نمی‌تواند همراه افزونهٔ فعال «%s» اجرا شود. ابتدا آن را غیرفعال کنید."
+
+#. translators: %s: module name.
+#: src/Core/Dependencies.php:314
+#, php-format
+msgid "\"%s\" needs this module. Turn it off first."
+msgstr "«%s» به این ماژول نیاز دارد. ابتدا آن را خاموش کنید."
+
+#: src/Core/Fields.php:217
+msgid "This value is not valid."
+msgstr "این مقدار معتبر نیست."
+
+#: src/Core/Languages.php:217
+msgctxt "language name"
+msgid "Arabic"
+msgstr "عربی"
+
+#: src/Core/Languages.php:219
+msgctxt "language name"
+msgid "Azerbaijani"
+msgstr "آذربایجانی"
+
+#: src/Core/Languages.php:221
+msgctxt "language name"
+msgid "Central Kurdish"
+msgstr "کردی مرکزی"
+
+#: src/Core/Languages.php:223
+msgctxt "language name"
+msgid "German"
+msgstr "آلمانی"
+
+#: src/Core/Languages.php:225
+msgctxt "language name"
+msgid "English"
+msgstr "انگلیسی"
+
+#: src/Core/Languages.php:227
+msgctxt "language name"
+msgid "Spanish"
+msgstr "اسپانیایی"
+
+#: src/Core/Languages.php:229
+msgctxt "language name"
+msgid "Persian"
+msgstr "فارسی"
+
+#: src/Core/Languages.php:231
+msgctxt "language name"
+msgid "French"
+msgstr "فرانسوی"
+
+#: src/Core/Languages.php:233
+msgctxt "language name"
+msgid "Hebrew"
+msgstr "عبری"
+
+#: src/Core/Languages.php:235
+msgctxt "language name"
+msgid "Italian"
+msgstr "ایتالیایی"
+
+#: src/Core/Languages.php:237
+msgctxt "language name"
+msgid "Japanese"
+msgstr "ژاپنی"
+
+#: src/Core/Languages.php:239
+msgctxt "language name"
+msgid "Dutch"
+msgstr "هلندی"
+
+#: src/Core/Languages.php:241
+msgctxt "language name"
+msgid "Pashto"
+msgstr "پشتو"
+
+#: src/Core/Languages.php:243
+msgctxt "language name"
+msgid "Portuguese"
+msgstr "پرتغالی"
+
+#: src/Core/Languages.php:245
+msgid "Right-to-left languages"
+msgstr "زبان‌های راست‌به‌چپ"
+
+#: src/Core/Languages.php:247
+msgid "Arabic-script languages"
+msgstr "زبان‌های خط عربی"
+
+#: src/Core/Languages.php:249
+msgid "Hebrew-script languages"
+msgstr "زبان‌های خط عبری"
+
+#: src/Core/Languages.php:251
+msgctxt "language name"
+msgid "Dari"
+msgstr "دری"
+
+#: src/Core/Languages.php:253
+msgctxt "language name"
+msgid "Russian"
+msgstr "روسی"
+
+#: src/Core/Languages.php:255
+msgctxt "language name"
+msgid "Turkish"
+msgstr "ترکی"
+
+#: src/Core/Languages.php:257
+msgctxt "language name"
+msgid "Urdu"
+msgstr "اردو"
+
+#: src/Core/Languages.php:259
+msgctxt "language name"
+msgid "Chinese"
+msgstr "چینی"
+
+#: src/Core/Settings_Transfer.php:106
+msgid "This is not an OptiKit settings file."
+msgstr "این یک پروندهٔ تنظیمات OptiKit نیست."
+
+#: src/Core/Settings_Transfer.php:109
+msgid "This settings file was made by a newer OptiKit. Update OptiKit first."
+msgstr "این پروندهٔ تنظیمات با نسخهٔ جدیدتری از OptiKit ساخته شده است. ابتدا OptiKit را به‌روز کنید."
+
+#: src/Core/Settings_Transfer.php:247
+#: src/Core/Settings_Transfer.php:263
+msgid "The module reported an error and was turned off."
+msgstr "ماژول خطا گزارش کرد و خاموش شد."
+
+#. translators: %s: language names, e.g. "فارسی / Persian".
+#: src/Core/Settings_Transfer.php:285
+#, php-format
+msgid "This module is only for sites in %s, and that language is not active here. Turn on \"Show modules for all languages\" on the Tools tab to use it anyway."
+msgstr "این ماژول فقط برای سایت‌هایی به %s است و آن زبان اینجا فعال نیست. برای استفاده در هر حال، «نمایش ماژول‌های همهٔ زبان‌ها» را در زبانهٔ ابزارها روشن کنید."
+
+#. translators: %s: plugin name, e.g. WooCommerce.
+#: src/Core/Settings_Transfer.php:318
+#, php-format
+msgid "This module needs %s. Install and activate it first."
+msgstr "این ماژول به %s نیاز دارد. ابتدا آن را نصب و فعال کنید."
+
+#: src/Fonts/Installer.php:59
+#: src/Fonts/Installer.php:144
+#: src/Fonts/Library.php:454
+msgid "Unknown font."
+msgstr "فونت ناشناخته."
+
+#: src/Fonts/Installer.php:65
+#: src/Fonts/Installer.php:179
+msgid "File changes are disabled on this site (DISALLOW_FILE_MODS), so fonts cannot be downloaded."
+msgstr "تغییر پرونده‌ها در این سایت غیرفعال است (DISALLOW_FILE_MODS)، بنابراین فونت‌ها دانلود نمی‌شوند."
+
+#: src/Fonts/Installer.php:72
+#: src/Fonts/Installer.php:159
+msgid "Another font is being installed or deleted. Please try again in a moment."
+msgstr "فونت دیگری در حال نصب یا حذف است. لطفاً کمی بعد دوباره تلاش کنید."
+
+#: src/Fonts/Installer.php:81
+#: src/Fonts/Installer.php:97
+#: src/Fonts/Installer.php:114
+msgid "The fonts folder is not writable."
+msgstr "پوشهٔ فونت‌ها قابل نوشتن نیست."
+
+#: src/Fonts/Installer.php:107
+msgid "The installed copy of the font could not be replaced."
+msgstr "نسخهٔ نصب‌شدهٔ فونت جایگزین نشد."
+
+#: src/Fonts/Installer.php:149
+msgid "This font is not installed."
+msgstr "این فونت نصب نیست."
+
+#: src/Fonts/Installer.php:152
+msgid "The font folder is not where OptiKit expects it, so it was not deleted."
+msgstr "پوشهٔ فونت جایی که OptiKit انتظار دارد نیست، بنابراین حذف نشد."
+
+#: src/Fonts/Installer.php:163
+msgid "The font folder could not be deleted."
+msgstr "پوشهٔ فونت حذف نشد."
+
+#: src/Fonts/Installer.php:183
+#: src/Fonts/Installer.php:335
+msgid "The uploads folder is not available."
+msgstr "پوشهٔ بارگذاری‌ها در دسترس نیست."
+
+#: src/Fonts/Installer.php:191
+#: src/Fonts/Installer.php:343
+#: src/Fonts/Installer.php:347
+msgid "WordPress cannot write to the uploads folder directly, so fonts cannot be installed."
+msgstr "وردپرس نمی‌تواند مستقیم در پوشهٔ بارگذاری‌ها بنویسد، بنابراین فونت‌ها نصب نمی‌شوند."
+
+#: src/Fonts/Installer.php:279
+msgid "The font catalogue entry is invalid."
+msgstr "مدخل فهرست فونت نامعتبر است."
+
+#: src/Fonts/Installer.php:283
+msgid "Fonts are only downloaded over HTTPS."
+msgstr "فونت‌ها فقط از طریق HTTPS دانلود می‌شوند."
+
+#: src/Fonts/Installer.php:287
+msgid "No temporary file could be created."
+msgstr "هیچ پروندهٔ موقتی ساخته نشد."
+
+#. translators: 1: file name, 2: error message.
+#: src/Fonts/Installer.php:304
+#, php-format
+msgid "Downloading %1$s failed: %2$s"
+msgstr "دانلود %1$s ناموفق بود: %2$s"
+
+#. translators: 1: file name, 2: HTTP status code.
+#: src/Fonts/Installer.php:310
+#, php-format
+msgid "Downloading %1$s failed (HTTP %2$d)."
+msgstr "دانلود %1$s ناموفق بود (HTTP %2$d)."
+
+#. translators: %s: file name.
+#: src/Fonts/Installer.php:321
+#, php-format
+msgid "The downloaded file %s did not match its checksum, so it was not installed."
+msgstr "پروندهٔ دانلودشدهٔ %s با چک‌سامش جور نبود، بنابراین نصب نشد."
+
+#: src/Fonts/Installer.php:338
+msgid "The fonts folder could not be created in the uploads folder."
+msgstr "پوشهٔ فونت‌ها در پوشهٔ بارگذاری‌ها ساخته نشد."
+
+#. translators: %s: module names.
+#: src/Fonts/Library.php:159
+#, php-format
+msgid "This font is in use by %s. Choose another font there (or turn the module off) first."
+msgstr "این فونت را %s به کار می‌برد. ابتدا آنجا فونت دیگری انتخاب کنید (یا ماژول را خاموش کنید)."
+
+#. translators: 1: font name, 2: error message.
+#: src/Fonts/Library.php:226
+#, php-format
+msgid "%1$s could not be downloaded: %2$s"
+msgstr "%1$s دانلود نشد: %2$s"
+
+#: src/Fonts/Library.php:229
+msgid "The bundled default font is used until it is installed; try again on the Fonts tab."
+msgstr "تا نصب شدن آن، فونت پیش‌فرض همراه افزونه به کار می‌رود؛ در زبانهٔ فونت‌ها دوباره تلاش کنید."
+
+#: src/Fonts/Library.php:229
+msgid "Try again on the Fonts tab."
+msgstr "در زبانهٔ فونت‌ها دوباره تلاش کنید."
+
+#. translators: 1: font name, 2: size, e.g. 54 KB.
+#: src/Fonts/Library.php:236
+#, php-format
+msgid "%1$s was downloaded and installed (%2$s)."
+msgstr "%1$s دانلود و نصب شد (%2$s)."
+
+#. translators: %s: font names.
+#: src/Fonts/Library.php:269
+#, php-format
+msgid "OptiKit: the selected font %s is not installed yet; the default font is used until it is."
+msgstr "OptiKit: فونت انتخاب‌شدهٔ %s هنوز نصب نیست؛ تا نصب شدن آن فونت پیش‌فرض به کار می‌رود."
+
+#: src/Fonts/Library.php:274
+msgid "Install it on the Fonts tab"
+msgstr "آن را در زبانهٔ فونت‌ها نصب کنید"
+
+#: src/Fonts/Library.php:389
+msgid "sans-serif"
+msgstr "بدون گیره"
+
+#: src/Fonts/Library.php:390
+msgid "serif"
+msgstr "گیره‌دار"
+
+#: src/Fonts/Library.php:391
+msgid "rounded"
+msgstr "گرد"
+
+#. translators: 1: font name, 2: download size, e.g. 54 KB.
+#: src/Fonts/Library.php:399
+#, php-format
+msgid "%1$s – downloads %2$s"
+msgstr "%1$s – دانلود %2$s"
+
+#: modules/jalali-archives/assets/block.js:44
+#: modules/jalali-archives/assets/block.min.js:44
+msgid "Number of months (0 = all)"
+msgstr "تعداد ماه‌ها (۰ = همه)"
+
+#: modules/jalali-archives/block.json
+msgctxt "block title"
+msgid "Jalali Archives"
+msgstr "بایگانی شمسی"
+
+#: modules/jalali-archives/block.json
+msgctxt "block description"
+msgid "Jalali months that have posts, with links."
+msgstr "ماه‌های شمسی دارای نوشته، با پیوند."
+
+#: modules/jalali-calendar-widget/block.json
+msgctxt "block title"
+msgid "Jalali Calendar"
+msgstr "تقویم شمسی"
+
+#: modules/jalali-calendar-widget/block.json
+msgctxt "block description"
+msgid "A Jalali month calendar that links the days with posts."
+msgstr "تقویم ماه شمسی که روزهای دارای نوشته را پیوند می‌دهد."

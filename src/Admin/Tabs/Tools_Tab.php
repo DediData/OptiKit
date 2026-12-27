@@ -72,6 +72,7 @@ final class Tools_Tab extends Tab {
 				'dataText'     => __( 'By default, deleting OptiKit from the Plugins screen removes all of its settings. Turn this on to keep them, for example before reinstalling.', 'optikit' ),
 				'keepData'     => __( 'Keep OptiKit data when the plugin is deleted', 'optikit' ),
 				'language'     => __( 'Skipped (language not active on this site)', 'optikit' ),
+				'plugin'       => __( 'Skipped (a plugin it needs is not active)', 'optikit' ),
 				'langTitle'    => __( 'Language modules', 'optikit' ),
 				'langText'     => __( 'Some modules are only for sites in a certain language (for example Persian). They are hidden unless the site language, or your admin language, is one of theirs. Turn this on to show and run them anyway.', 'optikit' ),
 				'allLanguages' => __( 'Show modules for all languages', 'optikit' ),

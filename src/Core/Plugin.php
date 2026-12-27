@@ -163,6 +163,15 @@ final class Plugin {
 		// Font library: on-demand installs, its REST routes and notices (ADR-0034).
 		\Optikit\Fonts\Library::register();
 
+		// OptiKit touches orders only through the WooCommerce CRUD (ADR-0036).
+		add_action( 'before_woocommerce_init', array( self::class, 'declare_woocommerce_compatibility' ) );
+
+		// Bundled translations as a fallback for WordPress.org language packs (ADR-0038).
+		add_filter( 'lang_dir_for_domain', array( self::class, 'bundled_language_dir' ), 10, 3 );
+		if ( version_compare( (string) get_bloginfo( 'version' ), '6.6', '<' ) ) {
+			add_action( 'init', array( self::class, 'load_bundled_translation' ), 0 );
+		}
+
 		add_action(
 			'rest_api_init',
 			function (): void {
@@ -192,6 +201,55 @@ final class Plugin {
 		 * @param Plugin $plugin The OptiKit plugin.
 		 */
 		do_action( 'optikit_loaded', $this );
+	}
+
+	/**
+	 * Declares compatibility with WooCommerce's High-Performance Order Storage
+	 * and the Cart/Checkout blocks (ADR-0036).
+	 *
+	 * @return void
+	 */
+	public static function declare_woocommerce_compatibility(): void {
+		$util = 'Automattic\\WooCommerce\\Utilities\\FeaturesUtil';
+		if ( class_exists( $util ) ) {
+			call_user_func( array( $util, 'declare_compatibility' ), 'custom_order_tables', OPTIKIT_FILE, true );
+			call_user_func( array( $util, 'declare_compatibility' ), 'cart_checkout_blocks', OPTIKIT_FILE, true );
+		}
+	}
+
+	/**
+	 * Filter `lang_dir_for_domain` (WordPress ≥ 6.6): when WordPress found no
+	 * translation of OptiKit in wp-content/languages/plugins/ for the locale,
+	 * use the one bundled in languages/ (ADR-0038). Language packs win.
+	 *
+	 * @param string|false $path   Directory WordPress found, or false.
+	 * @param mixed        $domain Text domain.
+	 * @param mixed        $locale Locale.
+	 * @return string|false
+	 */
+	public static function bundled_language_dir( $path, $domain, $locale ) {
+		if ( false !== $path || 'optikit' !== $domain || ! is_string( $locale ) ) {
+			return $path;
+		}
+		$dir = OPTIKIT_PATH . 'languages/';
+		return is_readable( $dir . 'optikit-' . $locale . '.mo' ) ? $dir : $path;
+	}
+
+	/**
+	 * WordPress 6.0–6.5: load the bundled translation when there is no
+	 * language pack (ADR-0038).
+	 *
+	 * @return void
+	 */
+	public static function load_bundled_translation(): void {
+		$locale = determine_locale();
+		if ( defined( 'WP_LANG_DIR' ) && is_readable( WP_LANG_DIR . '/plugins/optikit-' . $locale . '.mo' ) ) {
+			return;
+		}
+		$file = OPTIKIT_PATH . 'languages/optikit-' . $locale . '.mo';
+		if ( is_readable( $file ) ) {
+			load_textdomain( 'optikit', $file, $locale );
+		}
 	}
 
 	/**
