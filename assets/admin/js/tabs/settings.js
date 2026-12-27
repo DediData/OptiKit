@@ -402,7 +402,17 @@
 						}
 					} );
 					refresh();
-					status.textContent = ctx.l10n.saved;
+					// Notices of listeners, e.g. "Sahel was downloaded and installed" (optikit_module_saved_notices).
+					const notices = response.notices || [];
+					status.textContent = [ ctx.l10n.saved ].concat( notices.map( function ( notice ) {
+						return notice.message;
+					} ) ).join( ' ' );
+					status.classList.toggle( 'is-error', notices.some( function ( notice ) {
+						return 'error' === notice.type;
+					} ) );
+					if ( notices.length ) {
+						ctx.emit( 'optikit:fonts-changed', { id: module.id } );
+					}
 				} )
 				.catch( function ( error ) {
 					const errors = ( error && error.data && error.data.errors ) || {};

@@ -172,12 +172,15 @@ Per-user: user meta `optikit_dismissed_upsell` (Pro notice dismissed). Uninstall
 
 | Method and route | Body | Result |
 |---|---|---|
-| `POST /modules/{id}` | `enabled` (bool, optional), `settings` (object, optional) | `{ id, enabled, settings }`; 404 unknown id; 403 `optikit_pro_required` for a locked Pro module; 400 `optikit_invalid_settings` (`data.errors`: key → message) when a `validate` callback refused a value (nothing saved); 409 `optikit_language_inactive` when enabling/configuring a language module whose language is not active (ADR-0021); 409 `optikit_requirements` / `optikit_required_by` (`data.problems`); 500 when `on_enable`/`on_disable` failed (module turned off) |
+| `POST /modules/{id}` | `enabled` (bool, optional), `settings` (object, optional) | `{ id, enabled, settings, notices }` (`notices`: `[{ type, message }]` from `optikit_module_saved_notices`, e.g. a font that was just installed); 404 unknown id; 403 `optikit_pro_required` for a locked Pro module; 400 `optikit_invalid_settings` (`data.errors`: key → message) when a `validate` callback refused a value (nothing saved); 409 `optikit_language_inactive` when enabling/configuring a language module whose language is not active (ADR-0021); 409 `optikit_requirements` / `optikit_required_by` (`data.problems`); 500 when `on_enable`/`on_disable` failed (module turned off) |
 | `POST /notices/{notice}/dismiss` | — | `notice` = `upsell` or `fault-{id}` |
 | `GET /settings/export` | — | settings document (ADR-0014) |
 | `POST /settings/import` | `document` (object), `dry_run` (bool) | `{ report: { enabled, disabled, updated, skipped, failed, invalid, language } }`; 400 `optikit_import_format` / `optikit_import_version` |
 | `POST /settings/general` | `keep_data` and/or `all_languages` (bool) | `{ keep_data, all_languages }`; 400 `optikit_nothing_to_save` when neither is given |
 | `GET /site-health/xmlrpc` | — | async Site Health test result (capability `view_site_health_checks`) |
+| `GET /fonts` | — | `{ fonts: [...] }`: font library state (slug, name, script, style, state `bundled`/`installed`/`available`/`damaged`/`orphan`, sizes, `usedBy`, `selectedBy`, licence, upstream, last error, face URLs of installed fonts) (ADR-0034) |
+| `POST /fonts/{slug}/install` | — | `{ installed, fonts }`; 404 unknown font; 403 `optikit_font_file_mods`; 409 `optikit_font_busy`; 500 download/checksum/write errors (nothing changed) |
+| `DELETE /fonts/{slug}` | — | `{ deleted, fonts }`; 409 `optikit_font_in_use` while an enabled module selects it; 404 when not installed or bundled |
 | `GET /admin/tabs/{tab}` | — | `{ tab, data }`: structured data of one screen tab (plain values, no markup; `Cache-Control: no-store`); 404 `optikit_unknown_tab`; 500 `optikit_tab_failed` when the tab's data callback threw |
 
 Every route: `permission_callback` = `current_user_can( Plugin::capability() )` (`manage_options` unless filtered). `POST /modules/{id}` answers 503 `optikit_busy` when the settings lock could not be taken. Cookie-authenticated calls need the `wp_rest` nonce (sent by `wp.apiFetch`).
@@ -196,6 +199,10 @@ Every route: `permission_callback` = `current_user_can( Plugin::capability() )` 
 | `optikit_jalali_month_names` | filter ( `array` ) | Jalali month names (ADR-0023) |
 | `optikit_jalali_machine_formats` | filter ( `array` ) | date formats Jalali Dates keeps Gregorian (ADR-0024) |
 | `wp_theme_json_data_theme` (core) | filter | font modules add their front-end fonts to block themes' font families (ADR-0027) |
+| `optikit_module_saved_notices` | filter ( `array $notices, string $id, bool $enabled, array $settings` ) | after a module was saved or turned on/off on the screen; listeners may act and return `[ type, message ]` notices (the font library installs a newly selected font, ADR-0034) |
+| `optikit_fonts_location` | filter ( `array{path, url}` ) | folder and URL of downloaded fonts (default `uploads/optikit-fonts`) |
+| `optikit_font_download_url` | filter ( `string $url, string $slug, string $file, string $release` ) | where a font file is downloaded from (mirrors); files are still checked by SHA-256 |
+| `optikit_fonts_install_missing` | WP-Cron action | installs fonts selected by enabled modules that are missing (after imports, WP-CLI changes, the 1.9.0 update) |
 | `optikit_display_conversions` | filter ( `bool` ) | run the Persian digit/letter display conversions on this request (ADR-0024) |
 | `optikit_module_dirs` | filter ( `array` ) | directories add-on module files may live in |
 | `optikit_admin_tabs` | filter ( `array` ) | tabs of the OptiKit screen: id → `label`, `script` (URL), `data` (callable returning plain data), optional `version` (added as `?ver=`); see FRONTEND.md |
@@ -207,11 +214,11 @@ Constants: `OPTIKIT_SAFE_MODE` (boot no module), `OPTIKIT_DEBUG` (log module fai
 
 ## WP-CLI (ADR-0016)
 
-`wp optikit module list [--all]|enable|disable|get|set`, `wp optikit faults [--clear]`, `wp optikit settings export [<file>]|import <file|-> [--dry-run]|general [<key>] [on|off]`. Classes in `src/Cli/`, registered only under WP-CLI.
+`wp optikit module list [--all]|enable|disable|get|set`, `wp optikit faults [--clear]`, `wp optikit settings export [<file>]|import <file|-> [--dry-run]|general [<key>] [on|off]`, `wp optikit font list|install <slug>|delete <slug>` (ADR-0034). Classes in `src/Cli/`, registered only under WP-CLI.
 
 ## Uninstall (ADR-0014)
 
-`uninstall.php` loads `optikit.php` (nothing boots), and per site: if `general.keep_data` is true, keeps everything; otherwise runs each free module's `on_uninstall()` and deletes `optikit_settings`, `optikit`, `optikit_db_version`, `optikit_module_versions`, `optikit_lock`. The user meta `optikit_dismissed_upsell` is deleted unless a site kept its data.
+`uninstall.php` loads `optikit.php` (nothing boots), and per site: if `general.keep_data` is true, keeps everything; otherwise runs each free module's `on_uninstall()` and deletes `optikit_settings`, `optikit`, `optikit_db_version`, `optikit_module_versions`, `optikit_lock`, `optikit_fonts_errors`, `optikit_fonts_lock`, the folder `uploads/optikit-fonts` and the font cron event (ADR-0034). The user meta `optikit_dismissed_upsell` is deleted unless a site kept its data.
 
 ## Admin screen
 

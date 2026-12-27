@@ -23,7 +23,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 	define( 'ABSPATH', __DIR__ . '/' );
 }
 
-$optikit_root    = dirname( __DIR__ );
+$optikit_root = dirname( __DIR__ );
+// Metadata may read plugin classes (e.g. the font catalogue for choice lists).
+spl_autoload_register(
+	static function ( $optikit_class ) use ( $optikit_root ) {
+		if ( 0 === strpos( $optikit_class, 'Optikit\\' ) ) {
+			$optikit_path = $optikit_root . '/src/' . str_replace( '\\', '/', substr( $optikit_class, 8 ) ) . '.php';
+			if ( is_file( $optikit_path ) ) {
+				require $optikit_path;
+			}
+		}
+	}
+);
 $optikit_modules = array();
 foreach ( glob( $optikit_root . '/modules/*/module.php' ) as $optikit_file ) {
 	$optikit_id   = basename( dirname( $optikit_file ) );

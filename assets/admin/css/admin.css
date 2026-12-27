@@ -838,3 +838,114 @@ fieldset.optikit-field > legend {
 .optikit .optikit-card__docs {
 	margin-inline-start: auto;
 }
+
+/* Fonts tab (ADR-0034) */
+
+.optikit-fonts__summary {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 18px;
+	align-items: center;
+	margin-block-end: 12px;
+	color: var(--optikit-muted);
+}
+
+.optikit-fonts__summary code {
+	margin-inline-start: 4px;
+	font-size: 12px;
+}
+
+.optikit-fonts__group {
+	margin-block-end: 24px;
+}
+
+.optikit .optikit-fonts__title {
+	margin: 0 0 8px;
+	font-size: 15px;
+}
+
+.optikit-table-wrap {
+	overflow-x: auto;
+	border: 1px solid var(--optikit-border);
+	border-radius: var(--optikit-radius);
+	background: var(--optikit-surface);
+	box-shadow: var(--optikit-shadow);
+}
+
+.optikit-table-wrap .optikit-table {
+	border: 0;
+	border-radius: 0;
+	min-width: 720px;
+}
+
+.optikit-fonts__table td {
+	vertical-align: middle;
+	padding-block: 12px;
+}
+
+.optikit-fonts__table th:first-child,
+.optikit-fonts__table td:first-child {
+	width: 42%;
+}
+
+.optikit-font__sample {
+	margin: 4px 0 2px;
+	font-size: 18px;
+	line-height: 1.6;
+	color: #1d2327;
+	overflow-wrap: anywhere;
+}
+
+.optikit-font__sample.is-placeholder {
+	color: var(--optikit-muted);
+	opacity: 0.7;
+}
+
+.optikit-font__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 12px;
+	margin: 0;
+	color: var(--optikit-muted);
+	font-size: 12px;
+}
+
+.optikit-font__usage {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.optikit-font__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 10px;
+	align-items: center;
+	justify-content: center;
+}
+
+.optikit-font.is-damaged td,
+.optikit-font.is-orphan td {
+	background: #fcf9e8;
+}
+
+.optikit-muted {
+	color: var(--optikit-muted);
+}
+
+.optikit-form__status.is-error,
+.optikit-card__status.is-error {
+	color: #b32d2e;
+}
+
+.optikit-fonts__status:not(:empty) {
+	margin-block-end: 12px;
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.optikit.is-busy .optikit-font__actions .button,
+.is-busy .optikit-font__actions .button {
+	pointer-events: none;
+	opacity: 0.6;
+}

@@ -1,37 +1,70 @@
-# Fonts (OptiKit ≥ 1.6.0)
+# Fonts (OptiKit ≥ 1.9.0)
 
-For site owners, developers and AI agents. Decisions: ADR-0026 (where fonts come from, storage, licensing), ADR-0027 (how they are applied). Code: `src/Fonts/` (`Catalogue`, `Files`, `Manager`, `Font_Module`), font files in `assets/fonts/`, modules `fonts`, `fonts-arabic`, `fonts-hebrew`.
+For site owners, developers and AI agents. Decisions: ADR-0034 (on-demand font library: source, pinning, storage, installer; supersedes ADR-0026), ADR-0027 (how fonts are applied), ADR-0035 (letter-spacing reset). Code: `src/Fonts/` (`Catalogue`, `Files`, `Installer`, `Library`, `Manager`, `Font_Module`), the Fonts tab (`src/Admin/Tabs/Fonts_Tab.php`, `assets/admin/js/tabs/fonts.js`), modules `fonts`, `fonts-arabic`, `fonts-hebrew`, WP-CLI `wp optikit font`.
 
 ## Modules
 
 | Module | Script | Shown when | Fonts | Default |
 |---|---|---|---|---|
 | `fonts` (Fonts) | Latin, Latin Extended, Greek, Cyrillic, Vietnamese | always | Inter, Noto Sans, Open Sans, Source Sans 3 | Inter |
-| `fonts-arabic` (Arabic-Script Fonts) | Arabic script (Persian, Arabic, Urdu …) | a language written in the Arabic script is active (pseudo-language `arab`: ar, arq, ary, azb, ckb, fa, haz, ps, prs, sd, skr, ug, ur) | Vazirmatn, Noto Sans Arabic, Noto Naskh Arabic, Noto Kufi Arabic | Vazirmatn |
+| `fonts-arabic` (Arabic-Script Fonts) | Arabic script (Persian, Arabic, Urdu …) | a language written in the Arabic script is active (pseudo-language `arab`: ar, arq, ary, azb, ckb, fa, haz, ps, prs, sd, skr, ug, ur) | Vazirmatn (bundled), Estedad, Sahel, Samim, Shabnam, Mikhak, IBM Plex Sans Arabic, Noto Sans Arabic, Noto Kufi Arabic, Noto Naskh Arabic, Markazi Text, Parastoo | Vazirmatn |
 | `fonts-hebrew` (Hebrew Fonts) | Hebrew | he or yi is active (pseudo-language `hebr`) | Heebo, Rubik, Assistant, Noto Sans Hebrew | Heebo |
 
-"Active" follows the language rule of ADR-0021 (site language; the admin user's language on that user's admin screens; or the "Show modules for all languages" option). Category Fonts & Appearance, sub-group Fonts.
+"Active" follows the language rule of ADR-0021. Category Fonts & Appearance, sub-group Fonts. The choice lists come from the catalogue (`Files::slugs( $script )`); a font that is not installed is labelled with its download size.
 
-Settings of each module: `font` (select), `admin` (admin screens, default on), `editor` (block editor canvas and classic editor content, default on), `frontend` (the site, default off).
+Settings of each module: `font` (select), `admin` (admin screens, default on), `editor` (block editor canvas and classic editor content, default on), `frontend` (the site, default off). Arabic-Script Fonts also has `letter_spacing` (default on, ADR-0035).
 
 Several modules work together: each area gets one font stack, e.g. `'OptiKit Inter', 'OptiKit Vazirmatn', <system fonts>`. Every font is declared only for its script with `unicode-range`, so Persian text uses Vazirmatn and Latin text in the same line uses Inter.
 
-## Where fonts come from
+## The catalogue (fonts and licences)
 
-- Only SIL Open Font License fonts, **bundled** in `assets/fonts/<slug>/` with their license as `OFL.txt` (ADR-0026). Nothing is downloaded and no other server is contacted.
-- The files and `src/Fonts/Catalogue.php` come from pinned Fontsource packages (`@fontsource-variable/<font>@6.0.0`, normal style, variable weight, only the subsets each module needs) through the development tool `php tools/build-font-catalogue.php`, which refuses a non-OFL package and records each file's SHA-256.
-- Pages load the files from the plugin URL; a browser downloads a face only when text of its `unicode-range` is on the page.
+All fonts are under the SIL Open Font License 1.1 (checked by the build tool); the licence file is saved next to each installed font as `OFL.txt`. Files are byte-identical copies of the upstream WOFF2 files (renamed only).
 
-## How they are applied
+| Font | Script, style | Upstream project | Taken from (pinned) | Notes |
+|---|---|---|---|---|
+| Inter | Latin, sans | github.com/rsms/inter | `@fontsource-variable/inter` 6.0.0 | variable 100–900, 7 subsets |
+| Noto Sans | Latin, sans | github.com/notofonts/latin-greek-cyrillic | `@fontsource-variable/noto-sans` 6.0.0 | variable |
+| Open Sans | Latin, sans | github.com/googlefonts/opensans | `@fontsource-variable/open-sans` 6.0.0 | variable |
+| Source Sans 3 | Latin, sans | github.com/adobe-fonts/source-sans | `@fontsource-variable/source-sans-3` 6.0.0 | variable |
+| Vazirmatn | Arabic, sans | github.com/rastikerdar/vazirmatn (v33.003) | `@fontsource-variable/vazirmatn` 6.0.0 | **bundled** (44 KB), variable 100–900 |
+| Estedad | Arabic, sans | github.com/aminabedi68/Estedad (v8.5) | `@fontsource-variable/estedad` 6.0.0 | variable 100–900 |
+| Sahel | Arabic, sans | github.com/rastikerdar/sahel-font | official release zip v3.4.0 (`Sahel-VF.woff2`) | variable 400–900, Arabic glyphs only |
+| Samim | Arabic, sans | github.com/rastikerdar/samim-font (archived, final) | official release zip v4.0.5 (Without-Latin files) | 400, 500, 700; OFL (Latin glyphs from Open Sans, Apache 2.0, not included) |
+| Shabnam | Arabic, sans | github.com/rastikerdar/shabnam-font (archived, final) | official release zip v5.0.1 (Without-Latin files) | 300, 400, 500, 700; OFL (Latin glyphs from Roboto, Apache 2.0, not included) |
+| Mikhak | Arabic, rounded | github.com/aminabedi68/Mikhak | `@fontsource-variable/mikhak` 6.0.0 | variable 100–900, semi-handwriting |
+| IBM Plex Sans Arabic | Arabic, sans | github.com/IBM/plex | `@fontsource/ibm-plex-sans-arabic` 6.0.0 | 300, 400, 500, 600, 700 |
+| Noto Sans Arabic | Arabic, sans | github.com/notofonts/arabic | `@fontsource-variable/noto-sans-arabic` 6.0.0 | variable |
+| Noto Kufi Arabic | Arabic, sans (Kufi) | github.com/notofonts/arabic | `@fontsource-variable/noto-kufi-arabic` 6.0.0 | variable |
+| Noto Naskh Arabic | Arabic, serif (Naskh) | github.com/notofonts/arabic | `@fontsource-variable/noto-naskh-arabic` 6.0.0 | variable 400–700 |
+| Markazi Text | Arabic, serif | github.com/googlefonts/markazitext | `@fontsource-variable/markazi-text` 6.0.1 | variable 400–700 |
+| Parastoo | Arabic, serif | github.com/rastikerdar/parastoo-font (archived, final) | official release zip v2.0.1 (Without-Latin web files) | 400, 700 |
+| Heebo, Rubik, Assistant, Noto Sans Hebrew | Hebrew, sans | (Google Fonts projects) | `@fontsource-variable/*` 6.0.0 | variable, Hebrew subset |
+
+Every Arabic-script font was checked for the Persian letters پ چ ژ گ ک ی and the Persian digits ۰–۹ before it was added.
+
+Not added (2026-12-28): **Yekan** (owner's decision); **Dana**, **IRANSans**, **Yekan Bakh**, **Kalameh** and other FontIran/fontiran.com fonts (commercial licences); **Tanha** (v0.10) and **Nahid** (v0.3.0) (pre-1.0, archived, Bitstream Vera/Apache/public-domain mix rather than OFL); **Gandom** (v0.8, pre-1.0, archived); **Lalezar** (OFL, but a display face with one weight; the font manager applies body fonts — revisit with heading fonts); **Noto Nastaliq Urdu** (OFL, but a calligraphic Nastaliq of 234 KB whose tall line height breaks admin layouts); **Readex Pro** (no Persian letters).
+
+## Where fonts come from and where they live (ADR-0034)
+
+- **Bundled:** Vazirmatn only, in `assets/fonts/vazirmatn/` (works offline; used meanwhile when a selected Arabic-script font is missing).
+- **Downloaded on demand:** every other font, from the release assets of DediData/OptiKit (tag `fonts-1`): `https://github.com/DediData/OptiKit/releases/download/fonts-1/<file>`. Every file's size and SHA-256 (and the licence file's) are pinned in `src/Fonts/Catalogue.php`; a mismatch aborts the install.
+- **Stored in** `wp-content/uploads/optikit-fonts/<slug>/` (`<slug>-<subset>-<weight>-normal.woff2` files and `OFL.txt`) and served from the site's own uploads URL. Nothing is ever loaded from another server by visitors or the admin.
+- **When:** saving a font module (while it is on) or turning it on installs its font immediately; the Fonts tab has Install/Repair/Delete; imports, WP-CLI changes and plugin updates schedule a WP-Cron install. A font selected by an enabled module cannot be deleted.
+- **Requirements:** outbound HTTPS to github.com; WordPress must write the uploads folder directly (`get_filesystem_method() === 'direct'`); `DISALLOW_FILE_MODS` disables installs.
+- **Uninstall:** the folder is deleted with OptiKit's data unless "Keep OptiKit data when the plugin is deleted" is on.
+
+## How they are applied (ADR-0027, ADR-0035)
 
 | Area | How |
 |---|---|
-| Admin screens (incl. the block editor's interface) | inline style on `admin_enqueue_scripts`: every element under `body.wp-admin` except icon-font and code elements (`Manager::ADMIN_EXCLUDE`: Dashicons, admin-bar and menu icons, TinyMCE icons, `i`, `[class*="icon"]`, Font Awesome, `code`, `pre`, `kbd`, `samp`, CodeMirror …), with `!important` at zero specificity (`:where()`); code areas keep `Consolas, Monaco, monospace`. Icons draw from `::before` with their own font, so they keep working. |
-| Block editor canvas | `block_editor_settings_all` → an editor style (core scopes it to the canvas iframe): body and text elements, code stays monospace. |
-| Classic editor | `tiny_mce_before_init` → `content_style` (single quotes only, it is printed inside a JavaScript string). |
-| Front end (`frontend` on) | inline style: `html body` and form controls inherit it; themes that set a font on headings keep it. On block themes (WordPress 6.1+), the font is also added to the theme's font families (`wp_theme_json_data_theme`), so it can be chosen in Appearance › Editor › Styles › Typography. |
+| Admin screens (incl. the block editor's interface) | inline style on `admin_enqueue_scripts`: every element under `body.wp-admin` except icon-font and code elements (`Manager::ADMIN_EXCLUDE`), with `!important` at zero specificity (`:where()`); code areas keep `Consolas, Monaco, monospace`. |
+| Block editor canvas | `block_editor_settings_all` → an editor style (scoped to the canvas iframe by core). |
+| Classic editor | `tiny_mce_before_init` → `content_style` (single quotes only). |
+| Front end (`frontend` on) | inline style: `html body` and form controls inherit it; block themes (6.1+) also get the font in their font families (`wp_theme_json_data_theme`). |
+| Letter-spacing (Arabic-Script Fonts, `letter_spacing` on) | in the module's areas: `:where(:lang(fa), :lang(ar), …)` (+ `::before/::after`) get `letter-spacing: normal !important`; in editor canvases the whole content when the site language is Arabic-script. |
 
 ## For developers
 
-- `Optikit\Fonts\Manager::stack( 'admin' | 'editor' | 'frontend' )` returns the current font stack ('' when none) for your own CSS.
-- An add-on can offer another script with a module class that extends `Optikit\Fonts\Font_Module` (settings `font`, `admin`, `editor`, `frontend`, and a `font` choice list of catalogue slugs); new fonts are added to the catalogue through the build tool (OFL only).
+- `Optikit\Fonts\Manager::stack( 'admin' | 'editor' | 'frontend' )` returns the current font stack ('' when none).
+- Filters: `optikit_fonts_location` (array `path`, `url` of the fonts folder), `optikit_font_download_url` ($url, $slug, $file, $release; e.g. a mirror — files are still checked by SHA-256), `optikit_module_saved_notices` (notices after a module save; the font library uses it to install fonts).
+- An add-on can offer another script with a module class that extends `Optikit\Fonts\Font_Module` (sub-group `fonts`, a `font` select of catalogue slugs, areas `admin`, `editor`, `frontend`). New fonts are added through the build tool: add the definition, pin a release zip's SHA-256 in `tools/font-sources.sha256`, run `php tools/build-font-catalogue.php`, bump the `RELEASE` tag when files change, upload `build/fonts/<tag>/*` to that GitHub release, then release the plugin.

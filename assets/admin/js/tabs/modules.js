@@ -36,8 +36,17 @@
 					const on = !! response.enabled;
 					input.checked = on;
 					card.classList.toggle( 'is-enabled', on );
-					status.textContent = on ? i18n.enabledNow : i18n.disabledNow;
+					// Notices of listeners, e.g. "Sahel was downloaded and installed" (optikit_module_saved_notices).
+					status.textContent = [ on ? i18n.enabledNow : i18n.disabledNow ].concat( ( response.notices || [] ).map( function ( notice ) {
+						return notice.message;
+					} ) ).join( ' ' );
+					status.classList.toggle( 'is-error', ( response.notices || [] ).some( function ( notice ) {
+						return 'error' === notice.type;
+					} ) );
 					ctx.emit( 'optikit:module-changed', { id: module.id, enabled: on } );
+					if ( ( response.notices || [] ).length ) {
+						ctx.emit( 'optikit:fonts-changed', { id: module.id } );
+					}
 					// Requirements of other modules may have changed: they are re-checked on the next load or Refresh.
 				} )
 				.catch( function ( error ) {

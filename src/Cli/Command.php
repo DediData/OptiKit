@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Registers `wp optikit module|faults|settings` (ADR-0016). Loaded only when WP_CLI is defined.
+ * Registers `wp optikit module|faults|settings|font` (ADR-0016). Loaded only when WP_CLI is defined.
  */
 final class Command {
 
@@ -28,5 +28,6 @@ final class Command {
 		\WP_CLI::add_command( 'optikit module', Module_Command::class );
 		\WP_CLI::add_command( 'optikit faults', array( Faults_Command::class, 'faults' ) );
 		\WP_CLI::add_command( 'optikit settings', Settings_Command::class );
+		\WP_CLI::add_command( 'optikit font', Font_Command::class );
 	}
 }

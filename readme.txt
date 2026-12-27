@@ -4,7 +4,7 @@ Tags: performance, optimization, persian, jalali, fonts
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.9.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -54,10 +54,10 @@ Language & Localization (Persian; shown only on Persian sites or for Persian adm
 Fonts & Appearance:
 
 * **Fonts**: a modern font (Inter, Noto Sans, Open Sans or Source Sans 3) for Latin, Greek and Cyrillic text in the admin screens, the block and classic editors and, if you want, on your site.
-* **Arabic-Script Fonts** (shown for Persian, Arabic, Urdu and other Arabic-script languages): Vazirmatn, Noto Sans Arabic, Noto Naskh Arabic or Noto Kufi Arabic.
+* **Arabic-Script Fonts** (shown for Persian, Arabic, Urdu and other Arabic-script languages): Vazirmatn, Estedad, Sahel, Samim, Shabnam, Mikhak, IBM Plex Sans Arabic, Noto Sans Arabic, Noto Kufi Arabic, Noto Naskh Arabic, Markazi Text or Parastoo. Also resets letter-spacing for Persian/Arabic text, which otherwise breaks the joined letters.
 * **Hebrew Fonts** (shown for Hebrew and Yiddish): Heebo, Rubik, Assistant or Noto Sans Hebrew.
 
-The fonts come with OptiKit (all under the SIL Open Font License, license files included in `assets/fonts/`) and load from your own site; OptiKit never loads fonts from another server. Dashicons and code areas keep their fonts.
+All fonts are open-source (SIL Open Font License). Vazirmatn comes with OptiKit; any other font is downloaded once, when you choose it or install it on the Fonts tab, checked against its published checksum and stored in `wp-content/uploads/optikit-fonts/` with its license. Your pages always load fonts from your own site, never from another server. The Fonts tab lists the installed fonts with their size and use and deletes the ones you no longer need. Dashicons and code areas keep their fonts.
 
 Editor:
 
@@ -77,7 +77,7 @@ More modules are planned. The OptiKit screen also lists the modules of the separ
 * If a module causes errors (also PHP fatal errors), OptiKit turns that module off, keeps your site running and tells you in a notice you can dismiss, with the file and line. A single error is noted; two within ten minutes turn the module off.
 * Safe mode: add `define( 'OPTIKIT_SAFE_MODE', true );` to wp-config.php and no module runs.
 * Site Health shows whether OptiKit had to turn modules off and whether XML-RPC is really blocked.
-* No tracking, no external requests, no ads outside the OptiKit screen.
+* No tracking, no ads outside the OptiKit screen. The only external request is the font download described below (External services), made only when you choose or install a font.
 
 = Open development =
 
@@ -85,7 +85,11 @@ OptiKit is developed in the open on GitHub: https://github.com/DediData/OptiKit 
 
 = Fonts and licenses =
 
-Bundled fonts, all under the SIL Open Font License 1.1 (license text in each `assets/fonts/<font>/OFL.txt`), taken from the Fontsource packages: Inter, Noto Sans, Open Sans, Source Sans 3, Vazirmatn, Noto Sans Arabic, Noto Naskh Arabic, Noto Kufi Arabic, Heebo, Rubik, Assistant, Noto Sans Hebrew.
+All fonts are under the SIL Open Font License 1.1; the license text is saved next to each font as `OFL.txt` (bundled: `assets/fonts/vazirmatn/OFL.txt`). Vazirmatn (rastikerdar/vazirmatn) is bundled. Downloadable: Inter, Noto Sans, Open Sans, Source Sans 3, Estedad (aminabedi68/Estedad), Sahel, Samim, Shabnam and Parastoo (rastikerdar), Mikhak (aminabedi68/Mikhak), IBM Plex Sans Arabic (IBM/plex), Noto Sans Arabic, Noto Kufi Arabic, Noto Naskh Arabic, Markazi Text, Heebo, Rubik, Assistant, Noto Sans Hebrew. The files are unchanged copies of the fonts' official releases or of their Google Fonts builds (Fontsource packages); details and versions: https://github.com/DediData/OptiKit/blob/main/docs/FONTS.md
+
+= External services =
+
+OptiKit's font library downloads font files from GitHub, from the releases of the plugin's own repository: `https://github.com/DediData/OptiKit/releases/download/fonts-1/` (GitHub may redirect to its file host `release-assets.githubusercontent.com`). This happens only when an administrator chooses a font that is not installed yet (and saves), installs or repairs a font on the Fonts tab or with WP-CLI, or after an update or settings import when a selected font is missing (then through WP-Cron). The request contains only the file name and a generic user agent (`OptiKit/<version> (WordPress)`); no data about your site or its visitors is sent. Each file is checked against a SHA-256 checksum built into the plugin before it is used. Visitors never contact GitHub: fonts are served from your own site. GitHub terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service — privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
 = Source code of minified files =
 
@@ -93,7 +97,7 @@ The admin CSS and JavaScript ship minified (`*.min.css`, `*.min.js`) with source
 
 = Tools and WP-CLI =
 
-The Tools tab exports all OptiKit settings to a JSON file and imports such a file (every value is checked first). The same works on the command line: `wp optikit module list|enable|disable|get|set`, `wp optikit faults`, `wp optikit settings export|import`.
+The Tools tab exports all OptiKit settings to a JSON file and imports such a file (every value is checked first). The same works on the command line: `wp optikit module list|enable|disable|get|set`, `wp optikit faults`, `wp optikit settings export|import`, `wp optikit font list|install|delete`.
 
 = Settings storage =
 
@@ -141,6 +145,12 @@ OptiKit turns a module off when it causes errors. If you cannot reach the admin 
 Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
+
+= 1.9.0 =
+* Font library: only Vazirmatn comes with OptiKit now (the download is about 1.3 MB smaller). Any other font is downloaded once when you choose it (or click Install on the new Fonts tab), checked against its published checksum and stored in your uploads folder with its license; your site keeps serving fonts itself. Fonts you selected before the update are downloaded automatically; until then Vazirmatn or the system font is used.
+* New Fonts tab: installed fonts with preview, size and which module uses them; install, repair and delete (fonts in use cannot be deleted). WP-CLI: `wp optikit font list|install|delete`.
+* Eight more free Persian/Arabic fonts: Estedad, Sahel, Samim, Shabnam, Mikhak, IBM Plex Sans Arabic, Markazi Text and Parastoo.
+* Arabic-Script Fonts: new option "Reset letter-spacing for Persian/Arabic text" (on by default), so theme letter-spacing no longer breaks joined letters.
 
 = 1.8.0 =
 * New editor module: Wide Editor, a wider writing area in the block editor (custom or full width) and optionally the classic editor. Your site does not change.
@@ -212,6 +222,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.9.0 =
+Fonts are now downloaded on demand (smaller plugin). Fonts you selected are downloaded again automatically after the update; your server needs to reach github.com once for that.
 
 = 1.8.0 =
 New Wide Editor module for a wider post editor. Nothing changes until you turn it on.

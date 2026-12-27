@@ -21,7 +21,7 @@ return array(
 	'settings' => array(
 		'font'     => array(
 			'type'    => 'select',
-			'choices' => array( 'inter', 'noto-sans', 'open-sans', 'source-sans-3' ),
+			'choices' => \Optikit\Fonts\Files::slugs( 'latin' ),
 			'default' => 'inter',
 		),
 		'admin'    => array(
@@ -40,7 +40,7 @@ return array(
 	'labels'   => static function (): array {
 		return array(
 			'name'        => __( 'Fonts', 'optikit' ),
-			'description' => __( 'Choose a modern font for Latin, Greek and Cyrillic text and use it in the admin screens, while writing in the block and classic editors and, if you like, on your site. The fonts come with OptiKit and load from your own site, never from another server.', 'optikit' ),
+			'description' => __( 'Choose a modern font for Latin, Greek and Cyrillic text and use it in the admin screens, while writing in the block and classic editors and, if you like, on your site. The fonts are served from your own site, never from another server.', 'optikit' ),
 			'settings'    => array(
 				'font'     => __( 'Font', 'optikit' ),
 				'admin'    => __( 'Use it in the admin screens', 'optikit' ),
@@ -48,15 +48,10 @@ return array(
 				'frontend' => __( 'Use it for the text of your site (front end)', 'optikit' ),
 			),
 			'choices'     => array(
-				'font' => array(
-					'inter'         => 'Inter',
-					'noto-sans'     => 'Noto Sans',
-					'open-sans'     => 'Open Sans',
-					'source-sans-3' => 'Source Sans 3',
-				),
+				'font' => \Optikit\Fonts\Library::choice_labels( 'latin' ),
 			),
 			'help'        => array(
-				'font'     => __( 'The fonts come with OptiKit (SIL Open Font License) and load from your own site; no other server is contacted.', 'optikit' ),
+				'font'     => __( 'Open-source fonts (SIL Open Font License). A font that is not on your site yet is downloaded once when you save with the module on (or from the Fonts tab), checked, and then served from your own site; visitors never load fonts from another server.', 'optikit' ),
 				'frontend' => __( 'Changes the text of your pages and form fields. Themes that set their own font for headings keep it. On block themes the font can also be chosen in Appearance › Editor › Styles › Typography.', 'optikit' ),
 			),
 		);

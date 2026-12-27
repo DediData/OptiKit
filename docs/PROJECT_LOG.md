@@ -2,6 +2,11 @@
 
 Chronological project-level events (newest first).
 
+## 2026-12-28
+
+- Owner direction: the owner's old plugins are obsolete; only their ideas are taken and rebuilt our own way; the owner picks items one by one (R83). First two items: font manager improvements (1.9.0) and the Refund Bank Details module (1.10.0).
+- Version 1.9.0: on-demand font library (ADR-0034 supersedes ADR-0026: fonts downloaded from our own `fonts-1` GitHub release, SHA-256-pinned, into uploads; only Vazirmatn bundled), eight more Arabic-script fonts, letter-spacing reset (ADR-0035).
+
 ## 2026-12-27
 
 - Version 1.8.0: Wide Editor module (ADR-0032). Owner architecture rule: components bigger than a module become Features with their own screens, capabilities, REST routes and data (ADR-0033, design). The WooCommerce modules (R80) are on hold while the owner reviews a study of his own store plugins.

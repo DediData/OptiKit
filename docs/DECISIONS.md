@@ -29,7 +29,7 @@ Index of Architecture Decision Records. Full records live in `docs/adr/` (format
 | [0023](adr/0023-jalali-engine-and-developer-api.md) | Jalali engine and developer API in the core | Accepted | 2026-12-27 |
 | [0024](adr/0024-display-layer-only-conversions.md) | Persian conversions only in the display layer | Accepted | 2026-12-27 |
 | [0025](adr/0025-jalali-date-pickers.md) | Jalali date pickers write core's Gregorian fields | Accepted | 2026-12-27 |
-| [0026](adr/0026-font-sourcing-storage-licensing.md) | Fonts are bundled in the plugin (OFL only, with license files) | Accepted | 2026-12-27 |
+| [0026](adr/0026-font-sourcing-storage-licensing.md) | Fonts are bundled in the plugin (OFL only, with license files) | Superseded by 0034 | 2026-12-27 |
 | [0027](adr/0027-applying-fonts-safely.md) | Applying fonts per script and area without breaking icons or code | Accepted | 2026-12-27 |
 | [0028](adr/0028-category-order-by-importance.md) | Category order by importance and usage (Language & Localization last) | Accepted | 2026-12-27 |
 | [0029](adr/0029-former-pro-modules-in-the-free-core.md) | Former Pro Persian modules move to the free core (same ids keep settings) | Accepted | 2026-12-27 |
@@ -37,3 +37,5 @@ Index of Architecture Decision Records. Full records live in `docs/adr/` (format
 | [0031](adr/0031-display-only-number-format-and-zwnj.md) | Persian digits in formatted numbers and half-space fixes are display-only | Accepted | 2026-12-27 |
 | [0032](adr/0032-wide-editor-editor-only-widths.md) | Wide Editor changes editor widths only, through editor styles | Accepted | 2026-12-27 |
 | [0033](adr/0033-feature-layer-for-components-bigger-than-a-module.md) | Feature layer for components bigger than a module (own screens, capabilities, REST, data) | Accepted (design) | 2026-12-27 |
+| [0034](adr/0034-on-demand-font-library.md) | On-demand font library in the uploads folder, SHA-256-pinned downloads from our GitHub release (supersedes 0026) | Accepted | 2026-12-28 |
+| [0035](adr/0035-reset-letter-spacing-for-arabic-script.md) | Reset letter-spacing of Arabic-script text by language | Accepted | 2026-12-28 |

@@ -4,6 +4,20 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-27
+
+### Added
+- Font library (R86, ADR-0034, supersedes ADR-0026): fonts are installed on demand into `wp-content/uploads/optikit-fonts/<slug>/` from the release `fonts-1` of DediData/OptiKit, every file checked against its pinned size and SHA-256 (WOFF2 signature too) with the WordPress HTTP API, through WP_Filesystem, staged and swapped atomically; licence saved as `OFL.txt`. Installing happens when a font module is saved or turned on with a missing font (filter `optikit_module_saved_notices`, result shown on the screen), from the new Fonts tab (Install/Repair/Delete, fonts in use cannot be deleted, preview, size, used by), via WP-CLI `wp optikit font list|install|delete`, or via WP-Cron after imports/updates (`optikit_fonts_install_missing`). REST `optikit/v1/fonts`. Filters `optikit_fonts_location`, `optikit_font_download_url`. Admin notice on the Dashboard/Plugins screens while a selected font is missing.
+- Eight Arabic-script fonts (R84): Estedad, Sahel, Samim, Shabnam, Mikhak, IBM Plex Sans Arabic, Markazi Text, Parastoo (all OFL; licences and sources in docs/FONTS.md; Yekan and non-free fonts not added).
+- Arabic-Script Fonts setting "Reset letter-spacing for Persian/Arabic text" (default on): `letter-spacing: normal` for elements in Arabic-script languages (`:lang()`), and the whole editor canvas on Arabic-script sites, in the module's areas (R85, ADR-0035).
+- `tools/build-font-catalogue.php` builds the catalogue, the bundled font and the release assets from pinned Fontsource packages and official release zips (`tools/font-sources.sha256`); `tests/FontInstallerTest.php`.
+
+### Changed
+- Only Vazirmatn is bundled; the zip is about 1.3 MB smaller. A selected font that is missing uses Vazirmatn (Arabic script) or the system fonts until it is installed; the 1.9.0 update schedules the download of fonts selected before (settings unchanged).
+- Font choice lists come from the catalogue and show the download size of fonts that are not installed.
+- `POST optikit/v1/modules/{id}` answers with `notices`; the Modules and Settings tabs show them.
+- Uninstall also removes the fonts folder, its cron event and options (unless data is kept).
+
 ## [1.8.0] - 2026-12-27
 
 ### Added

@@ -40,7 +40,10 @@ function optikit_uninstall_site(): bool {
 		} catch ( \Throwable $optikit_error ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedCatch -- A failing module must not stop the uninstall.
 		}
 	}
-	foreach ( array( 'optikit_settings', 'optikit', 'optikit_db_version', 'optikit_module_versions', 'optikit_lock' ) as $optikit_option ) {
+	// Downloaded fonts (wp-content/uploads/optikit-fonts, ADR-0034).
+	\Optikit\Fonts\Installer::remove_all();
+	wp_clear_scheduled_hook( \Optikit\Fonts\Library::CRON_HOOK );
+	foreach ( array( 'optikit_settings', 'optikit', 'optikit_db_version', 'optikit_module_versions', 'optikit_lock', 'optikit_fonts_errors', 'optikit_fonts_lock' ) as $optikit_option ) {
 		delete_option( $optikit_option );
 	}
 	return false;

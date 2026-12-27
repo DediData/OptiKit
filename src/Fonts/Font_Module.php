@@ -15,7 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * A font module chooses one catalogue font for a script (settings `font`)
- * and the areas it applies to (`admin`, `editor`, `frontend`).
+ * and the areas it applies to (`admin`, `editor`, `frontend`). A module with
+ * the bool setting `letter_spacing` (Arabic-Script Fonts) also resets
+ * letter-spacing of Arabic-script text in those areas (ADR-0035).
  */
 abstract class Font_Module extends Module {
 
@@ -41,5 +43,8 @@ abstract class Font_Module extends Module {
 			}
 		}
 		Manager::add( $this->id(), (string) $this->setting( 'font' ), $areas, $this->order() );
+		if ( true === $this->setting( 'letter_spacing' ) ) {
+			Manager::reset_letter_spacing( $areas );
+		}
 	}
 }

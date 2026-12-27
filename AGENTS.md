@@ -36,7 +36,7 @@ In the owner's words: "Not everything in OptiKit must be a module. Some things a
 8. `docs/FRONTEND.md`: admin UI conventions, RTL, assets.
 9. `docs/MODULE_API.md`: the module contract (metadata, settings fields, contexts, requirements, assets). Read it before writing or changing a module.
 10. `docs/DEVELOPER_API.md`: the public PHP API for theme/plugin developers (Jalali calendar, Persian digits and letters, filters).
-11. `docs/FONTS.md`: the font manager (sources, storage, how fonts are applied).
+11. `docs/FONTS.md`: the font manager (catalogue and licences, on-demand downloads, storage, how fonts are applied).
 
 Also maintained: `docs/REQUIREMENTS.md` (owner requests and their status), `docs/WORKLOG.md` (one entry per change/PR) and `CHANGELOG.md` (released versions, Keep a Changelog style).
 
@@ -51,12 +51,12 @@ Also maintained: `docs/REQUIREMENTS.md` (owner requests and their status), `docs
 | `src/Core/Fields.php`, `src/Core/Dependencies.php` | Settings field types, sanitizing, `show_if`, `validate` (ADR-0018); `requires`/`conflicts` (ADR-0019). |
 | `src/Core/Settings.php` | The single option `optikit_settings` and schema-based sanitizing. |
 | `src/I18n/` | Jalali engine (`Jalali`), digits/letters and the HTML text-node walker (`Digits`), the shared display-hook whitelist (`Display`), Jalali month lists/queries (`Jalali_Months`), links to Jalali archives (`Jalali_Urls`) and the `?optikit_jmonth=` listing (`Jalali_Listing`) (ADR-0023, ADR-0024, ADR-0030). |
-| `src/Fonts/` | Font manager: generated `Catalogue` (bundled OFL files + SHA-256), `Files` (paths/URLs of `assets/fonts/`), `Manager` (CSS per area), `Font_Module` base (ADR-0026, ADR-0027; docs/FONTS.md). `tools/build-font-catalogue.php` regenerates `assets/fonts/` and the catalogue. |
+| `src/Fonts/` | Font manager: generated `Catalogue` (every OFL font with its release tag, files, sizes and SHA-256), `Files` (bundled `assets/fonts/vazirmatn/` or downloaded `uploads/optikit-fonts/<slug>/`), `Installer` (download, verify, atomic install/delete), `Library` (state, in-use detection, auto-install hooks, REST `optikit/v1/fonts`), `Manager` (CSS per area, letter-spacing reset), `Font_Module` base (ADR-0034, ADR-0027, ADR-0035; docs/FONTS.md). The Fonts tab is `src/Admin/Tabs/Fonts_Tab.php` + `assets/admin/js/tabs/fonts.js`. `tools/build-font-catalogue.php` regenerates `assets/fonts/` and the catalogue. |
 | `src/Core/Css.php` | Strict parsers for CSS values typed by site owners (`Css::length()`), used on save and again on output (ADR-0032). |
 | `src/functions.php` | Global developer functions `optikit_*` (docs/DEVELOPER_API.md). |
 | `src/Admin/Dashboard.php` | Top-level "OptiKit" admin screen shell (header, version badge, real tab links, empty panels), Plugins-screen "Settings" link. |
 | `src/Admin/Tab_Registry.php` | Tabs of the screen (filter `optikit_admin_tabs`), current tab, tab URLs (ADR-0007). |
-| `src/Admin/Tabs/*_Tab.php` | One class per tab returning its structured data (Modules, Settings, Pro, About). |
+| `src/Admin/Tabs/*_Tab.php` | One class per tab returning its structured data (Modules, Settings, Fonts, Tools, Pro, About). |
 | `src/Admin/Assets.php` | `.min` asset URLs, sources with `SCRIPT_DEBUG`. |
 | `src/Admin/Rest_Controller.php` | REST routes `optikit/v1/...` used by the screen (module toggle/settings, notice dismiss, tab data). |
 | `src/Admin/Notices.php` | Dismissible notices for modules turned off after an error. |
@@ -105,7 +105,7 @@ These rules are recorded in ADR-0005. Follow them for every change, however smal
 - Compatibility: PHP ≥ 7.4 (no union types, `match`, nullsafe operator, enums, readonly, `str_contains`), WordPress ≥ 6.0.
 - Every PHP file starts with an `ABSPATH` guard (`uninstall.php`: `WP_UNINSTALL_PLUGIN`).
 - Escape all output, sanitize all input, check capability and nonce on every write (see `docs/SECURITY.md`).
-- No external HTTP requests, no tracking, no remote assets. No front-end libraries (Bootstrap, Font Awesome, jQuery on the front end).
+- No external HTTP requests (the only exception: the font library's admin-triggered, SHA-256-verified font downloads, ADR-0034), no tracking, no remote assets. No front-end libraries (Bootstrap, Font Awesome, jQuery on the front end).
 - Do not translate strings on `plugins_loaded` (WordPress 6.7+ warns about early translation loading). Module metadata uses a `labels` callable for this reason.
 - Prefix everything global with `optikit` / `Optikit`. Text domain `optikit`.
 - Minimize dependencies; prefer WordPress core APIs.

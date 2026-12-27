@@ -144,9 +144,9 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 
 | Item | Requirement | Status |
 |---|---|---|
-| More free Persian/Arabic-script fonts (licences verified; Yekan not added) | R84 | Planned |
-| Reset letter-spacing for Arabic-script text | R85 | Planned |
-| On-demand font installation into uploads, Fonts tab (installed fonts, size, used/unused, install, delete), SHA-256-pinned downloads, migration of bundled fonts | R86 | Planned |
+| More free Persian/Arabic-script fonts (licences verified; Yekan not added) | R84 | Done |
+| Reset letter-spacing for Arabic-script text | R85 | Done (ADR-0035) |
+| On-demand font installation into uploads, Fonts tab (installed fonts, size, used/unused, install, delete), SHA-256-pinned downloads, migration of bundled fonts | R86 | Done (ADR-0034) |
 
 ## Free WooCommerce modules (on hold since 2026-12-27; version to be decided)
 
