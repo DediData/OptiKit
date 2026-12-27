@@ -132,14 +132,24 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Persian Half-Space (ZWNJ) Fixer | R79 | Done (ADR-0031) |
 | OptiKit Pro 1.2.0 without persian-date (minimum core 1.7.0) | R74 | Done |
 
-## 1.8.0: free WooCommerce modules (planned)
+## 1.8.0: Wide Editor module and the Feature layer decision (feat/wide-editor-feature-layer-1-8-0)
 
 | Item | Requirement | Status |
 |---|---|---|
-| WooCommerce Persian Prices and E-mails | R80 | Planned |
-| WooCommerce Jalali Date Pickers | R80 | Planned |
-| Iran Mobile and Postcode Validation | R80 | Planned |
-| Iran Provinces and Cities | R80 | Planned |
+| Wide Editor: block editor (and optional classic editor) content width, editor only | R81 | Done (ADR-0032) |
+| Feature layer for components bigger than a module: ADR, AGENTS.md and ARCHITECTURE.md rules (docs only) | R82 | Done (ADR-0033) |
+| Implement the Feature layer (core classes, Features tab, submenu shell, capabilities, migrations) with the first Feature | R82 | Planned (with the first Feature) |
+
+## Free WooCommerce modules (on hold since 2026-12-27; version to be decided)
+
+The owner first reviews a study of his own WooCommerce plugins, which overlap these modules; this list may change.
+
+| Item | Requirement | Status |
+|---|---|---|
+| WooCommerce Persian Prices and E-mails | R80 | On hold |
+| WooCommerce Jalali Date Pickers | R80 | On hold |
+| Iran Mobile and Postcode Validation | R80 | On hold |
+| Iran Provinces and Cities | R80 | On hold |
 
 ## Pro (OptiKit Pro add-on, planned; locked cards in the core catalogue)
 
@@ -150,10 +160,10 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Jalali URL archives (`/1405/10/`) | R69 | Moved to the free core (R76, 1.7.0) |
 | Jalali calendar widget | R69 | Moved to the free core (R77, 1.7.0) |
 | Persian digits in `number_format_i18n` | R69 | Moved to the free core (R78, 1.7.0) |
-| WooCommerce Persian prices and e-mails | R69 | Moving to the free core (R80, 1.8.0) |
-| WooCommerce Jalali date pickers (display/input layer only, round-trip tested) | R69 | Moving to the free core (R80, 1.8.0) |
-| Iran mobile and postcode validation | R69 | Moving to the free core (R80, 1.8.0) |
-| Iran provinces and cities | R69 | Moving to the free core (R80, 1.8.0) |
+| WooCommerce Persian prices and e-mails | R69 | Moving to the free core (R80, on hold) |
+| WooCommerce Jalali date pickers (display/input layer only, round-trip tested) | R69 | Moving to the free core (R80, on hold) |
+| Iran mobile and postcode validation | R69 | Moving to the free core (R80, on hold) |
+| Iran provinces and cities | R69 | Moving to the free core (R80, on hold) |
 | Easy Digital Downloads Toman | R69 | Planned |
 | Rank Math schema IRT → IRR | R69 | Planned |
 | Jalali date fields for ACF, Elementor Forms, JetEngine, Dokan | R69 | Planned |

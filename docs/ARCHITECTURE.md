@@ -142,6 +142,10 @@ Asset helpers (ADR-0019): `$this->enqueue_style( $handle, $path, $args )` and `$
 - Administrators see a dismissible notice per module that was turned off (with file:line) until they dismiss it or turn the module on again.
 - `OPTIKIT_SAFE_MODE` (constant): no module boots; admin notice and Site Health warning. `OPTIKIT_DEBUG`: failures with stack traces go to the PHP error log.
 
+## Feature layer (designed, not built yet; ADR-0033)
+
+Components bigger than a module (own screens, capabilities, REST routes and data) are **Features**, not modules: `features/<id>/feature.php` (metadata) + `class-<id>.php` (extends `Core\Feature`) + one data class and one lazily loaded JS builder per screen/tab + ordered migrations. A Features tab on the OptiKit screen enables them; each enabled Feature adds a submenu page `admin.php?page=optikit-<id>` with the same shell and lazy tab rules (ADR-0007), REST routes under `optikit/v1/<id>/…` with per-route capability checks, capabilities `optikit_<id>_<action>` granted dynamically (no role writes), tables `{$prefix}optikit_<id>_<table>` via `dbDelta()` with a per-Feature schema version, data kept on disable and removed on uninstall unless "keep data" (ADR-0014). Features share the registry rules (contexts, fail-safe, language scope, requirements incl. `requires.plugins`), settings fields, i18n/Jalali engine, assets and WP-CLI. The first Feature implements this and documents it in `docs/FEATURE_API.md`.
+
 ## Settings storage
 
 One autoloaded option, `optikit_settings` (ADR-0003):

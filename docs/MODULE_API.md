@@ -106,6 +106,14 @@ Optional `https://` URL of the module's documentation (for developers or users).
 
 Use the core classes instead of your own copies: `Optikit\I18n\Jalali`, `Optikit\I18n\Digits`, `Optikit\I18n\Display` (one whitelist of display hooks for text conversions; `Display::add( $id, $areas, $convert )`), `Optikit\I18n\Jalali_Months`, `Optikit\I18n\Jalali_Urls` (links to Jalali archives), `Optikit\I18n\Jalali_Listing` (`?optikit_jmonth=` listing, `register()` once). Follow ADR-0024: convert only in the display layer, never stored data, REST, feeds or attributes. Public API for theme/plugin developers: `docs/DEVELOPER_API.md`.
 
+### 2.5 Module or Feature
+
+A module is a small on/off tool. Anything that needs its own screens, records, capabilities or REST resources is a **Feature** (ADR-0033, AGENTS.md), not a module with a huge settings form.
+
+### 2.6 CSS values
+
+Validate CSS lengths typed by site owners with `Optikit\Core\Css::length( $value, $units )` (returns a normalized length or `''`), both in `validate` and again before printing (ADR-0032).
+
 ## 3. Settings schema
 
 `settings` maps a key (`sanitize_key()` form) to a field. Values are stored in the `optikit_settings` option and sanitized on every read and write, so module code never sees another shape.

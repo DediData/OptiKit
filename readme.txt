@@ -4,7 +4,7 @@ Tags: performance, optimization, persian, jalali, fonts
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.8.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -61,6 +61,7 @@ The fonts come with OptiKit (all under the SIL Open Font License, license files 
 
 Editor:
 
+* **Wide Editor**: a wider writing area in the post editor: a custom width (px, % or rem) or the full width, for the block editor and optionally the classic editor. Only the editor changes; your site looks the same.
 * **Left-to-Right Text Tab**: in right-to-left admin languages, the classic editor's Text (HTML) tab is written left to right.
 
 Developers can use the Jalali calendar and Persian digit functions in their own code (`optikit_jalali_date()` and more): see https://github.com/DediData/OptiKit/blob/main/docs/DEVELOPER_API.md
@@ -141,6 +142,9 @@ Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
 
+= 1.8.0 =
+* New editor module: Wide Editor, a wider writing area in the block editor (custom or full width) and optionally the classic editor. Your site does not change.
+
 = 1.7.0 =
 * Persian Date (Jalali) is now free: the [optikit_jalali_date] shortcode is part of OptiKit. OptiKit Pro users keep their settings.
 * New free Persian modules: Dual Dates, Jalali Archive Addresses (/1405/10/), Jalali Calendar Widget, Persian Digits in Formatted Numbers, Persian Half-Space Fixer.
@@ -208,6 +212,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.8.0 =
+New Wide Editor module for a wider post editor. Nothing changes until you turn it on.
 
 = 1.7.0 =
 Persian Date (Jalali) is free now and five new Persian modules arrived. If you use OptiKit Pro, update it to 1.2.0; your Persian Date settings are kept.

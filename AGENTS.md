@@ -10,6 +10,14 @@ OptiKit is a multi-purpose WordPress toolkit. Many small tools (performance twea
 - **This repository (`DediData/OptiKit`)** is the **free core**, published on WordPress.org (slug `optikit`). It contains the module system, the admin screen and the free modules. It is a **public** repository: the public development home of the free plugin (linked from `readme.txt`).
 - **`DediData/OptiKit-Pro`** is the **Pro add-on**, a separate plugin that requires this one (`Requires Plugins: optikit`) and registers its modules through the `optikit_register_modules` action. The free core contains only *metadata* of Pro modules (`pro-modules.php`), never Pro code (ADR-0002).
 
+## Module or Feature? (owner rule 2026-12-27, ADR-0033)
+
+In the owner's words: "Not everything in OptiKit must be a module. Some things are bigger than a module and need their own menu/screen and dedicated capabilities (add, edit, list, delete...). Do not put everything in the Modules area."
+
+- **Module**: a small on/off behaviour with a few settings (card on the Modules tab, form on the Settings tab). Most tools.
+- **Feature**: a sub-application: its own screen(s) under the OptiKit menu (lazy tabs, real links), its own capabilities, its own REST routes under `optikit/v1/<feature>/`, its own data (tables/CPT) with versioned migrations and clean uninstall, sharing the core services. Use it when a component needs list/add/edit/delete screens, stores records, needs its own permissions or REST resources, or is a WooCommerce extension with its own admin (gateway, shipping tables, invoices).
+- The Feature layer is designed (ADR-0033) but not built yet: the first Feature builds `Core\Feature`, the registry, the Features tab and the submenu shell, and writes `docs/FEATURE_API.md`. Never put a Feature-sized component into the Modules area to avoid that work.
+
 ## Public repository rules
 
 - Everything committed here is public. **Never** commit secrets (API keys, tokens, license keys, passwords, server URLs that are not public, customer data), and never put Pro code here: no Pro module classes, no license or update logic of the add-on. Pro modules appear here only as metadata in `pro-modules.php` (ADR-0002).
@@ -44,6 +52,7 @@ Also maintained: `docs/REQUIREMENTS.md` (owner requests and their status), `docs
 | `src/Core/Settings.php` | The single option `optikit_settings` and schema-based sanitizing. |
 | `src/I18n/` | Jalali engine (`Jalali`), digits/letters and the HTML text-node walker (`Digits`), the shared display-hook whitelist (`Display`), Jalali month lists/queries (`Jalali_Months`), links to Jalali archives (`Jalali_Urls`) and the `?optikit_jmonth=` listing (`Jalali_Listing`) (ADR-0023, ADR-0024, ADR-0030). |
 | `src/Fonts/` | Font manager: generated `Catalogue` (bundled OFL files + SHA-256), `Files` (paths/URLs of `assets/fonts/`), `Manager` (CSS per area), `Font_Module` base (ADR-0026, ADR-0027; docs/FONTS.md). `tools/build-font-catalogue.php` regenerates `assets/fonts/` and the catalogue. |
+| `src/Core/Css.php` | Strict parsers for CSS values typed by site owners (`Css::length()`), used on save and again on output (ADR-0032). |
 | `src/functions.php` | Global developer functions `optikit_*` (docs/DEVELOPER_API.md). |
 | `src/Admin/Dashboard.php` | Top-level "OptiKit" admin screen shell (header, version badge, real tab links, empty panels), Plugins-screen "Settings" link. |
 | `src/Admin/Tab_Registry.php` | Tabs of the screen (filter `optikit_admin_tabs`), current tab, tab URLs (ADR-0007). |

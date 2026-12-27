@@ -186,5 +186,12 @@ return array(
 			'subgroup'  => '',
 			'languages' => array( 'rtl' ),
 		),
+		'wide-editor'            => array(
+			'meta'      => 'wide-editor/module.php',
+			'version'   => '',
+			'category'  => 'editor',
+			'subgroup'  => '',
+			'languages' => array(),
+		),
 	),
 );

@@ -22,6 +22,7 @@ Module catalogue and features that must keep working. Keep this file in sync wit
 | `persian-digit-input` | Latin Digits in Forms | localization › fa › forms | free | all | `forms` (login, search, woocommerce) | Done | 1.5.0 |
 | `persian-letters` | Persian Letters | localization › fa › letters | free | frontend, admin | `display` (bool, on), `search` (bool, on) | Done | 1.5.0 |
 | `rtl-editor-text` | Left-to-Right Text Tab | editor (languages `rtl`) | free | admin | — | Done | 1.5.0 |
+| `wide-editor` | Wide Editor | editor | free | admin | `block_mode` (custom\|full\|theme, default custom), `block_width` (1200px), `classic_mode` (theme\|custom\|full, default theme), `classic_width` (1200px); widths px 320–3840, % 30–100, rem 20–240 | Done | 1.8.0 |
 | `persian-date` | Persian Date (Jalali) Shortcode | localization › fa › dates | free (Pro until 1.6.x; same id and settings, ADR-0029) | all | `digits` (persian\|latin), `pattern` (ICU, default `d MMMM y`) | Done | 1.7.0 |
 | `jalali-dual-date` | Dual Dates (Jalali + Gregorian) | localization › fa › dates (requires jalali-dates) | free | frontend, admin | `order`, `style`, `gregorian_format` (`j F Y`), `month_names` (persian\|english), `kinds` (date, modified, comment), `admin` (off) | Done | 1.7.0 |
 | `jalali-url-archives` | Jalali Archive Addresses | localization › fa › dates | free | all | `prefix` (''), `digits`, `redirect_listing` (on) | Done | 1.7.0 |
@@ -55,6 +56,7 @@ All Persian modules are language modules (`fa`; the LTR text tab: `rtl`) and are
 - **persian-digit-input**: Persian/Arabic digits typed in login user names, searches and WooCommerce checkout phone/postcode become Latin before validation.
 - **persian-letters**: Arabic ي/ك shown as ی/ک (display) and searches match both forms.
 - **rtl-editor-text**: the classic editor's Text tab is left-to-right on RTL admin screens.
+- **wide-editor** (1.8.0, ADR-0032): content width of the block editor canvas of posts/pages/CPTs (not the Site Editor) and optionally of the classic editor; editor styles only, the front end is byte-identical; wide blocks are at least the theme's wide width and never narrower than the content.
 
 ### disable-emojis
 

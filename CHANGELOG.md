@@ -4,6 +4,16 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-27
+
+### Added
+- Free module Wide Editor (category Editor): content width of the block editor canvas (custom px/%/rem, full width or theme default) for posts, pages and custom post types, and optionally of the classic editor; editor styles only, the front end and the Site Editor are not changed; wide blocks stay at least the theme's wide width (R81, ADR-0032).
+- `Optikit\Core\Css::length()`: strict validation of CSS lengths typed by site owners.
+
+### Documentation
+- Feature layer for components bigger than a module (own screens, capabilities, REST routes, data, migrations; owner rule of 2026-12-27): ADR-0033, AGENTS.md, ARCHITECTURE.md, MODULE_API.md. Design only; nothing implemented yet (R82).
+- WooCommerce modules (R80) are on hold until the owner has reviewed a study of his own store plugins.
+
 ## [1.7.0] - 2026-12-26
 
 ### Added

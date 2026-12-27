@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T22:52:05+00:00\n"
-"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.7.0\n"
+"POT-Creation-Date: 2026-12-27T20:17:50+00:00\n"
+"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/optikit\n"
 "X-Domain: optikit\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -772,6 +772,64 @@ msgstr ""
 
 #: modules/rtl-editor-text/module.php:23
 msgid "In right-to-left admin languages, writes the Text (HTML) tab of the classic editor from left to right, so HTML code is easy to read and edit. The Visual tab and the block editor are not changed."
+msgstr ""
+
+#: modules/wide-editor/module.php:34
+#: modules/wide-editor/module.php:51
+msgid "Enter a number with px (320–3840), % (30–100) or rem (20–240), for example 1200px, 90% or 75rem."
+msgstr ""
+
+#: modules/wide-editor/module.php:57
+msgid "Theme default (no change)"
+msgstr ""
+
+#: modules/wide-editor/module.php:58
+msgid "Custom width"
+msgstr ""
+
+#: modules/wide-editor/module.php:59
+msgid "Full width"
+msgstr ""
+
+#: modules/wide-editor/module.php:62
+msgid "Wide Editor"
+msgstr ""
+
+#: modules/wide-editor/module.php:63
+msgid "Makes the writing area of the post editor wider: a custom width or the full width of the screen, instead of the narrow column of the theme. Only the editor changes; your site looks exactly the same. Wide and full-width blocks keep working."
+msgstr ""
+
+#: modules/wide-editor/module.php:65
+msgid "Block editor"
+msgstr ""
+
+#: modules/wide-editor/module.php:66
+msgid "Classic editor"
+msgstr ""
+
+#: modules/wide-editor/module.php:69
+msgid "Content width in the block editor"
+msgstr ""
+
+#: modules/wide-editor/module.php:70
+#: modules/wide-editor/module.php:72
+msgid "Width"
+msgstr ""
+
+#: modules/wide-editor/module.php:71
+msgid "Content width in the classic editor"
+msgstr ""
+
+#: modules/wide-editor/module.php:83
+msgid "Applies to posts, pages and other content in the block editor; the Site Editor (templates) keeps the theme's widths so templates are shown as on the site."
+msgstr ""
+
+#: modules/wide-editor/module.php:84
+msgid "px (320–3840), % (30–100) or rem (20–240). Wide blocks get at least the theme's wide width."
+msgstr ""
+
+#: modules/wide-editor/module.php:85
+msgid "px (320–3840), % (30–100) or rem (20–240)."
 msgstr ""
 
 #: pro-modules.php:24

@@ -35,3 +35,5 @@ Index of Architecture Decision Records. Full records live in `docs/adr/` (format
 | [0029](adr/0029-former-pro-modules-in-the-free-core.md) | Former Pro Persian modules move to the free core (same ids keep settings) | Accepted | 2026-12-27 |
 | [0030](adr/0030-jalali-archive-addresses-and-calendar.md) | Jalali archive addresses (rewrite rules + date_query) and the Jalali calendar | Accepted | 2026-12-27 |
 | [0031](adr/0031-display-only-number-format-and-zwnj.md) | Persian digits in formatted numbers and half-space fixes are display-only | Accepted | 2026-12-27 |
+| [0032](adr/0032-wide-editor-editor-only-widths.md) | Wide Editor changes editor widths only, through editor styles | Accepted | 2026-12-27 |
+| [0033](adr/0033-feature-layer-for-components-bigger-than-a-module.md) | Feature layer for components bigger than a module (own screens, capabilities, REST, data) | Accepted (design) | 2026-12-27 |
