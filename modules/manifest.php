@@ -174,7 +174,7 @@ return array(
 		),
 		'refund-bank-details'    => array(
 			'meta'      => 'refund-bank-details/module.php',
-			'version'   => '1.0.0',
+			'version'   => '2.0.0',
 			'category'  => 'woocommerce',
 			'subgroup'  => 'store',
 			'languages' => array( 'fa' ),

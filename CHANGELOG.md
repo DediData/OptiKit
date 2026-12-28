@@ -4,6 +4,24 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-28
+
+### Changed
+- Refund Bank Details 2.0.0 (R89, ADR-0039, supersedes ADR-0037 for storage, editing and retention): registered customers' bank details live on their account only (user meta `_optikit_refund_holder|sheba|card`, My Account section "Refund bank details" with masked summary, change and remove; full values and editing on the user profile only for `manage_woocommerce`); guests' details stay on their order; a guest who creates an account at checkout gets them on the new account. Logged-in checkout shows a masked summary with a "change" option. New setting `checkout` (Required, Optional, Hidden).
+- Order screen box: the customer's current account details or the guest order's details (masked and read-only for users without `manage_woocommerce`), copy buttons, guest details editable.
+- 1.10.0 order copies of registered customers move to the account (batched migration, newest order wins when the account has none); guest orders keep theirs.
+
+### Added
+- Refund transfer records on the order (`_optikit_refund_transfers`, HPOS and legacy storage): amount, transfer date (Jalali day/month/year entry and Jalali display with Persian digits when the locale is Persian, stored Gregorian), destination snapshot, bank reference number and note. Recorded from WooCommerce's refund panel (checkbox ticked by default when bank details exist) or with "Record bank refund" for a transfer without a WooCommerce refund; deletable; each change adds a private order note. A destination typed under "Another account…" must be a valid Sheba or card number. Customers see one masked line per transfer on the order page, thank-you page and in e-mails (setting `records`).
+- Privacy exporter/eraser cover account details, guest order details and transfer records (records are kept as accounting records with masked numbers and no holder).
+
+### Removed
+- Automatic erasure (settings `erase`, `erase_days`, `account_edit` and the daily cron `optikit_refund_bank_details_erase`): bank details stay until the customer or an admin removes them, a privacy erasure request is processed or the user is deleted.
+
+### Fixed
+- Amounts of transfer records read correctly in right-to-left languages (number first, then the currency).
+- The My Account page of the module no longer returns 404 when the module becomes visible through a language change or "Show modules for all languages" (rewrite rules rebuilt when they lack the endpoint).
+
 ## [1.10.0] - 2026-12-27
 
 ### Added

@@ -4,7 +4,7 @@ Tags: performance, optimization, persian, jalali, fonts
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.10.0
+Stable tag: 1.11.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -53,7 +53,7 @@ Language & Localization (Persian; shown only on Persian sites or for Persian adm
 
 WooCommerce (shown only when WooCommerce is active):
 
-* **Refund Bank Details** (Persian stores): asks customers at checkout for the bank account a refund should go to: Sheba number and account holder (card number optional, off by default). Works on the classic and the block checkout, accepts Persian digits, checks the Sheba (mod-97) and card (Luhn) numbers, shows customers and e-mails only the last 4 digits (full numbers only to store managers in the admin), optional editing on My Account, privacy export/erase and automatic erasure (default 90 days after the order is finished).
+* **Refund Bank Details** (Persian stores): asks customers at checkout for the bank account a refund should go to: Sheba number and account holder (card number optional, off by default). Works on the classic and the block checkout, accepts Persian digits, checks the Sheba (mod-97) and card (Luhn) numbers, shows customers and e-mails only the last 4 digits (full numbers only to store managers in the admin), registered customers keep the details on their account (My Account section) and guests on their order, refund transfers are recorded on the order (amount, date in the Jalali calendar for Persian admins, destination, bank reference, note), privacy export/erase included; nothing is erased automatically.
 
 Fonts & Appearance:
 
@@ -154,6 +154,12 @@ Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
 
+= 1.11.0 =
+* Refund Bank Details: registered customers now keep their bank details on their account (My Account › Refund bank details: change or remove them any time) instead of on each order; guests still give them with their order. Store managers see and edit them on the order screen and the user's profile.
+* Record refunds: when you refund an order in WooCommerce, OptiKit records the bank transfer with it (amount, date, destination, bank reference number and a note), or record a transfer made without a WooCommerce refund. Persian admins enter and see the dates in the Jalali calendar. Customers see a masked line for each transfer on the order page and in e-mails.
+* No automatic erasure any more: bank details stay until the customer or an admin removes them or a privacy erasure request is processed.
+* Checkout setting: Required, Optional or Hidden (details only in My Account).
+
 = 1.10.0 =
 * New WooCommerce module: Refund Bank Details. Customers enter the Sheba number and account holder (optionally a bank card number) for refunds on the classic or block checkout; numbers are checked, Persian digits accepted, only the last 4 digits are shown to customers and in e-mails, and the details are erased automatically (privacy export and erase included).
 * WooCommerce modules are shown only when WooCommerce is active. OptiKit declares compatibility with WooCommerce's High-Performance Order Storage and the Cart/Checkout blocks.
@@ -235,6 +241,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.11.0 =
+Refund Bank Details now stores registered customers' bank details on their account and records refund transfers on the order. Details from 1.10.0 orders of registered customers move to their accounts automatically; automatic erasure is removed.
 
 = 1.10.0 =
 New Refund Bank Details module for Persian WooCommerce stores, and a Persian translation of OptiKit. Nothing changes until you turn the module on.

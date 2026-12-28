@@ -40,5 +40,6 @@ Index of Architecture Decision Records. Full records live in `docs/adr/` (format
 | [0034](adr/0034-on-demand-font-library.md) | On-demand font library in the uploads folder, SHA-256-pinned downloads from our GitHub release (supersedes 0026) | Accepted | 2026-12-28 |
 | [0035](adr/0035-reset-letter-spacing-for-arabic-script.md) | Reset letter-spacing of Arabic-script text by language | Accepted | 2026-12-28 |
 | [0036](adr/0036-module-requirement-on-plugins.md) | Module requirement on other plugins (`requires.plugins`): hidden while not active; HPOS/blocks compatibility declared | Accepted | 2026-12-28 |
-| [0037](adr/0037-refund-bank-details-data-handling.md) | Refund Bank Details: fields, validation, storage, masking, privacy and automatic erasure | Accepted | 2026-12-28 |
+| [0037](adr/0037-refund-bank-details-data-handling.md) | Refund Bank Details: fields, validation, storage, masking, privacy and automatic erasure | Superseded by 0039 (storage, editing, retention) | 2026-12-28 |
 | [0038](adr/0038-bundled-translations.md) | Bundled Persian translation; WordPress.org language packs take precedence | Accepted | 2026-12-28 |
+| [0039](adr/0039-refund-bank-details-on-the-account-and-refund-records.md) | Refund Bank Details on the customer's account (guests: on the order), refund transfer records, no automatic erasure (supersedes 0037 in part) | Accepted | 2026-12-28 |

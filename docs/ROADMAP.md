@@ -156,6 +156,14 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Refund Bank Details module: Sheba, holder, card; classic and block checkout; masking; privacy exporter/eraser; automatic erasure | R87 | Done (ADR-0037) |
 | Persian (fa_IR) translation in `languages/` | R88 | Done (ADR-0038) |
 
+## 1.11.0: Refund Bank Details on the account (feat/refund-bank-details-account-1-11-0)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Bank details on the customer's account (My Account section, user profile for managers); guests on the order; checkout summary + change | R89 | Done (ADR-0039) |
+| Refund transfer records (WooCommerce refund panel and manual), admin box, masked customer line | R89 | Done (ADR-0039) |
+| Remove automatic erasure; privacy exporter/eraser for account, guest orders and records; migration from 1.10.0 | R89 | Done (ADR-0039) |
+
 ## Free WooCommerce modules (on hold since 2026-12-27; version to be decided)
 
 The owner first reviews a study of his own WooCommerce plugins, which overlap these modules; this list may change.

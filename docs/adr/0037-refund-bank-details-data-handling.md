@@ -1,6 +1,6 @@
 # ADR-0037: Refund Bank Details: what is collected, where it is stored, who sees it, when it is erased
 
-- Status: Accepted
+- Status: Superseded by [ADR-0039](0039-refund-bank-details-on-the-account-and-refund-records.md) (storage, editing, retention); fields and validation still apply
 - Date: 2026-12-28
 
 ## Context

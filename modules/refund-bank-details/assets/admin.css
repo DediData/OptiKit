@@ -1,0 +1,30 @@
+/* Refund Bank Details: order screen box (ADR-0039). Logical properties: RTL and LTR. */
+.optikit-refund-box__source { margin-block: 0 .75em; color: #50575e; }
+.optikit-refund-box__details { margin-block-end: 1em; }
+.optikit-refund-box__details th { inline-size: 9em; font-weight: 600; text-align: start; }
+.optikit-refund-box__value { font-family: Consolas, Monaco, monospace; white-space: nowrap; margin-inline-end: .5em; }
+.optikit-refund-box__title { margin-block: 1.25em .5em; }
+.optikit-refund-box__empty { color: #646970; font-style: italic; }
+.optikit-refund-box__scroll { overflow-x: auto; }
+.optikit-refund-box__transfers th { text-align: center; white-space: nowrap; }
+.optikit-refund-box__transfers td { vertical-align: top; }
+.optikit-refund-box__transfers bdi { white-space: nowrap; }
+.optikit-refund-box__note { white-space: pre-line; min-inline-size: 10em; }
+.optikit-refund-box details { margin-block: 1em; border: 1px solid #dcdcde; border-radius: 4px; padding: .5em .75em; background: #fbfbfc; }
+.optikit-refund-box summary { cursor: pointer; font-weight: 600; }
+.optikit-refund-box__row,
+.optikit-refund-panel .optikit-refund-box__row { display: flex; flex-wrap: wrap; align-items: center; gap: .5em; margin-block: .5em; }
+.optikit-refund-box__label { flex: 0 0 11em; font-weight: 500; }
+.optikit-refund-box__row input[type="text"],
+.optikit-refund-box__row input[type="date"],
+.optikit-refund-box__row select,
+.optikit-refund-box__row textarea { max-inline-size: 100%; }
+.optikit-refund-box__row textarea { flex: 1 1 18em; }
+.optikit-refund-box__date { display: inline-flex; gap: .25em; }
+.optikit-refund-box__date input { text-align: center; }
+.optikit-refund-box__error { color: #b32d2e; font-weight: 600; }
+.optikit-refund-panel { clear: both; margin-block: 1em; padding: .75em 1em; border: 1px solid #dcdcde; border-radius: 4px; background: #fff; text-align: start; }
+.optikit-refund-panel__toggle { margin: 0; font-weight: 600; }
+.optikit-refund-box__amount,
+.optikit-refund-box__date-cell { white-space: nowrap; text-align: center; }
+.optikit-refund-box__amount bdi { unicode-bidi: isolate; }

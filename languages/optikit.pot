@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-27T22:11:14+00:00\n"
-"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.10.0\n"
+"POT-Creation-Date: 2026-12-28T21:28:05+00:00\n"
+"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.11.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/optikit\n"
 "X-Domain: optikit\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -371,14 +371,17 @@ msgid "Jalali date"
 msgstr ""
 
 #: modules/jalali-date-picker/class-jalali-date-picker.php:132
+#: modules/refund-bank-details/views/admin-box.php:39
 msgid "Day"
 msgstr ""
 
 #: modules/jalali-date-picker/class-jalali-date-picker.php:133
+#: modules/refund-bank-details/views/admin-box.php:40
 msgid "Month"
 msgstr ""
 
 #: modules/jalali-date-picker/class-jalali-date-picker.php:134
+#: modules/refund-bank-details/views/admin-box.php:45
 msgid "Year"
 msgstr ""
 
@@ -760,141 +763,254 @@ msgstr ""
 msgid "The fixes are conservative: only these common patterns between Persian letters, inside one piece of text. Words split by formatting (bold, links) are left as they are."
 msgstr ""
 
-#: modules/refund-bank-details/class-refund-bank-details.php:159
-#: modules/refund-bank-details/module.php:115
-#: modules/refund-bank-details/module.php:141
+#: modules/refund-bank-details/class-refund-bank-details.php:138
+msgid "Copied"
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:139
+msgid "Delete this transfer record?"
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:140
+msgid "The request failed. Reload the page and try again."
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:141
+#: modules/refund-bank-details/class-refund-bank-details.php:1182
+msgid "Enter a valid Sheba (IR + 24 digits) or a valid 16-digit card number as the destination."
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:276
+#: modules/refund-bank-details/module.php:106
+#: modules/refund-bank-details/module.php:131
 msgid "Account holder name"
 msgstr ""
 
-#: modules/refund-bank-details/class-refund-bank-details.php:161
-#: modules/refund-bank-details/module.php:142
+#: modules/refund-bank-details/class-refund-bank-details.php:278
+#: modules/refund-bank-details/module.php:132
 msgid "Sheba number for refunds"
 msgstr ""
 
-#: modules/refund-bank-details/class-refund-bank-details.php:163
-#: modules/refund-bank-details/module.php:143
+#: modules/refund-bank-details/class-refund-bank-details.php:280
+#: modules/refund-bank-details/module.php:133
 msgid "Bank card number for refunds"
 msgstr ""
 
-#: modules/refund-bank-details/class-refund-bank-details.php:176
+#: modules/refund-bank-details/class-refund-bank-details.php:293
 msgid "Account holder"
 msgstr ""
 
-#: modules/refund-bank-details/class-refund-bank-details.php:178
+#: modules/refund-bank-details/class-refund-bank-details.php:295
 msgid "Sheba"
 msgstr ""
 
-#: modules/refund-bank-details/class-refund-bank-details.php:180
+#: modules/refund-bank-details/class-refund-bank-details.php:297
 msgid "Card number"
 msgstr ""
 
 #. translators: %s: field label.
-#: modules/refund-bank-details/class-refund-bank-details.php:248
+#: modules/refund-bank-details/class-refund-bank-details.php:335
 #, php-format
 msgid "%s: enter the name as it is registered at the bank (letters only)."
 msgstr ""
 
 #. translators: %s: field label.
-#: modules/refund-bank-details/class-refund-bank-details.php:251
+#: modules/refund-bank-details/class-refund-bank-details.php:338
 #, php-format
 msgid "%s is not a valid Sheba number. It is IR followed by 24 digits, for example IR12 3456 7890 1234 5678 9012 34."
 msgstr ""
 
 #. translators: %s: field label.
-#: modules/refund-bank-details/class-refund-bank-details.php:254
+#: modules/refund-bank-details/class-refund-bank-details.php:341
 #, php-format
 msgid "%s is not a valid bank card number (16 digits)."
 msgstr ""
 
 #. translators: %s: field label.
-#: modules/refund-bank-details/class-refund-bank-details.php:273
-#: modules/refund-bank-details/class-refund-bank-details.php:338
-#: modules/refund-bank-details/class-refund-bank-details.php:481
+#: modules/refund-bank-details/class-refund-bank-details.php:372
 #, php-format
 msgid "%s is a required field."
 msgstr ""
 
+#: modules/refund-bank-details/class-refund-bank-details.php:653
+#: modules/refund-bank-details/class-refund-bank-details.php:658
+#: modules/refund-bank-details/class-refund-bank-details.php:669
+#: modules/refund-bank-details/class-refund-bank-details.php:1532
+#: modules/refund-bank-details/views/profile.php:17
+msgid "Refund bank details"
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:712
+msgid "The form has expired. Please try again."
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:718
+msgid "Your bank details were removed."
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:734
+msgid "Your bank details were saved."
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:756
+msgctxt "list separator"
+msgid ", "
+msgstr ""
+
+#. translators: %s: saved bank details, masked.
+#: modules/refund-bank-details/class-refund-bank-details.php:820
+#, php-format
+msgid "Refunds go to your saved bank details (%s). Tick to change them."
+msgstr ""
+
 #. translators: %s: field label.
-#: modules/refund-bank-details/class-refund-bank-details.php:325
+#: modules/refund-bank-details/class-refund-bank-details.php:831
+#, php-format
+msgid "%s (leave empty to keep the saved one)"
+msgstr ""
+
+#. translators: %s: field label.
+#: modules/refund-bank-details/class-refund-bank-details.php:838
 #, php-format
 msgid "%s (optional)"
 msgstr ""
 
-#: modules/refund-bank-details/class-refund-bank-details.php:583
-#: modules/refund-bank-details/class-refund-bank-details.php:615
-#: modules/refund-bank-details/class-refund-bank-details.php:621
-#: modules/refund-bank-details/class-refund-bank-details.php:643
-#: modules/refund-bank-details/class-refund-bank-details.php:934
+#: modules/refund-bank-details/class-refund-bank-details.php:998
+#: modules/refund-bank-details/class-refund-bank-details.php:1436
+#: modules/refund-bank-details/class-refund-bank-details.php:1476
+#: modules/refund-bank-details/class-refund-bank-details.php:1485
+#: modules/refund-bank-details/class-refund-bank-details.php:1778
+#: modules/refund-bank-details/class-refund-bank-details.php:1813
 msgid "Bank details for refunds"
 msgstr ""
 
-#: modules/refund-bank-details/class-refund-bank-details.php:645
-msgid "None given."
+#: modules/refund-bank-details/class-refund-bank-details.php:1000
+msgid "If a refund is needed, we transfer it to your saved bank details:"
 msgstr ""
 
-#: modules/refund-bank-details/class-refund-bank-details.php:654
-msgid "Edit bank details"
-msgstr ""
-
-#: modules/refund-bank-details/class-refund-bank-details.php:661
-msgid "Empty a field to remove it. Saved with the order."
-msgstr ""
-
-#: modules/refund-bank-details/class-refund-bank-details.php:739
-msgid "Add bank details for refunds"
-msgstr ""
-
-#: modules/refund-bank-details/class-refund-bank-details.php:739
+#: modules/refund-bank-details/class-refund-bank-details.php:1001
+#: modules/refund-bank-details/class-refund-bank-details.php:1446
+#: modules/refund-bank-details/views/account.php:39
 msgid "Change bank details"
 msgstr ""
 
-#: modules/refund-bank-details/class-refund-bank-details.php:766
-msgid "Save bank details"
+#: modules/refund-bank-details/class-refund-bank-details.php:1002
+msgid "Fill in only what changes; empty fields keep the saved details."
 msgstr ""
 
-#: modules/refund-bank-details/class-refund-bank-details.php:805
-msgid "The customer changed the bank details for refunds."
+#: modules/refund-bank-details/class-refund-bank-details.php:1004
+msgid "If a refund is needed, we transfer it to this bank account."
 msgstr ""
 
-#: modules/refund-bank-details/class-refund-bank-details.php:807
-msgid "Your bank details were saved."
+#: modules/refund-bank-details/class-refund-bank-details.php:1145
+msgid "Enter the amount that was transferred."
 msgstr ""
 
-#: modules/refund-bank-details/class-refund-bank-details.php:855
-#: modules/refund-bank-details/class-refund-bank-details.php:871
+#: modules/refund-bank-details/class-refund-bank-details.php:1153
+#: modules/refund-bank-details/class-refund-bank-details.php:1159
+msgid "Enter a valid transfer date."
+msgstr ""
+
+#. translators: 1: amount, 2: destination (masked), 3: date.
+#: modules/refund-bank-details/class-refund-bank-details.php:1216
+#, php-format
+msgid "Bank refund transfer recorded: %1$s to %2$s on %3$s."
+msgstr ""
+
+#. translators: %s: bank reference number.
+#: modules/refund-bank-details/class-refund-bank-details.php:1219
+#, php-format
+msgid "Reference: %s"
+msgstr ""
+
+#. translators: 1: amount, 2: destination (masked), 3: date, 4: bank reference number.
+#: modules/refund-bank-details/class-refund-bank-details.php:1292
+#, php-format
+msgid "Refunded %1$s to %2$s on %3$s, reference %4$s."
+msgstr ""
+
+#. translators: 1: amount, 2: destination (masked), 3: date.
+#: modules/refund-bank-details/class-refund-bank-details.php:1295
+#, php-format
+msgid "Refunded %1$s to %2$s on %3$s."
+msgstr ""
+
+#. translators: %s: reason.
+#: modules/refund-bank-details/class-refund-bank-details.php:1335
+#, php-format
+msgid "The bank transfer of this refund was not recorded: %s"
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:1346
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:1350
+msgid "Order not found."
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:1397
+msgid "Record not found."
+msgstr ""
+
+#. translators: 1: amount, 2: date.
+#: modules/refund-bank-details/class-refund-bank-details.php:1401
+#, php-format
+msgid "Bank refund transfer record deleted: %1$s on %2$s."
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:1446
+#: modules/refund-bank-details/views/account.php:39
+msgid "Add bank details for refunds"
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:1694
+#: modules/refund-bank-details/class-refund-bank-details.php:1710
 msgid "Bank details for refunds (OptiKit)"
 msgstr ""
 
-#: modules/refund-bank-details/class-refund-bank-details.php:922
+#: modules/refund-bank-details/class-refund-bank-details.php:1783
+msgid "Saved on"
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:1784
+msgid "Your account"
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:1797
+msgid "Refund transfer"
+msgstr ""
+
+#: modules/refund-bank-details/class-refund-bank-details.php:1807
 msgid "Order number"
 msgstr ""
 
-#: modules/refund-bank-details/class-refund-bank-details.php:962
-msgid "Bank details for refunds were removed from the orders."
+#: modules/refund-bank-details/class-refund-bank-details.php:1877
+msgid "Refund transfer records were kept as accounting records; their bank numbers were masked and the account holder removed."
 msgstr ""
 
-#: modules/refund-bank-details/class-refund-bank-details.php:975
-#: modules/refund-bank-details/module.php:106
+#: modules/refund-bank-details/class-refund-bank-details.php:1938
+#: modules/refund-bank-details/module.php:98
 msgid "Refund Bank Details"
 msgstr ""
 
-#: modules/refund-bank-details/class-refund-bank-details.php:976
-msgid "When you place an order we ask for the bank account a refund would be paid to (account holder name and Sheba number, possibly a bank card number). We use these details only to pay refunds for that order. They are stored with the order, shown in full only to our store managers, and erased automatically after the order is finished or when you ask us to erase your data."
+#: modules/refund-bank-details/class-refund-bank-details.php:1939
+msgid "We ask for the bank account a refund would be paid to (account holder name and Sheba number, possibly a bank card number). If you have an account, these details are saved on your account, where you can change or remove them at any time; if you order as a guest, they are saved with that order. We use them only to pay refunds. They are shown in full only to our store managers. When we refund money by bank transfer we keep a record of the amount, date, destination account and bank reference with the order. The details are not erased automatically; you can ask us to erase your personal data at any time, in which case the bank details are removed and the account numbers in refund records are masked."
 msgstr ""
 
 #: modules/refund-bank-details/module.php:43
 msgid "Collect at least the Sheba number or the card number."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:101
+#: modules/refund-bank-details/module.php:93
 msgid "Required"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:102
+#: modules/refund-bank-details/module.php:94
 msgid "Optional"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:103
+#: modules/refund-bank-details/module.php:95
 #: src/Admin/Site_Health.php:200
 #: src/Admin/Tabs/Modules_Tab.php:61
 #: src/Admin/Tabs/Pro_Tab.php:83
@@ -902,104 +1018,233 @@ msgstr ""
 msgid "Off"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:107
-msgid "Asks customers at checkout for the bank account a refund should be paid to: Sheba number and account holder, optionally a bank card number. Works on the classic and the block checkout, checks the numbers, accepts Persian digits, shows customers and e-mails only the last 4 digits, and erases the details automatically."
+#: modules/refund-bank-details/module.php:99
+msgid "Customers save the bank account a refund is paid to (Sheba number and account holder, optionally a bank card number) in My Account or at checkout; guests give it with their order. Shop managers see the details on the order and record each refund transfer (amount, date, destination, bank reference, note). Checks the numbers, accepts Persian digits, shows customers and e-mails only the last 4 digits."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:109
-msgid "Fields at checkout"
+#: modules/refund-bank-details/module.php:101
+msgid "Fields"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:110
+#: modules/refund-bank-details/module.php:102
 msgid "Field labels"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:111
+#: modules/refund-bank-details/module.php:103
 msgid "Display"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:112
-msgid "Privacy"
-msgstr ""
-
-#: modules/refund-bank-details/module.php:116
+#: modules/refund-bank-details/module.php:107
 msgid "Sheba number (IBAN)"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:117
+#: modules/refund-bank-details/module.php:108
 msgid "Bank card number"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:118
+#: modules/refund-bank-details/module.php:109
+msgid "At checkout"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:110
 msgid "Label of the account holder field"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:119
+#: modules/refund-bank-details/module.php:111
 msgid "Label of the Sheba field"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:120
+#: modules/refund-bank-details/module.php:112
 msgid "Label of the card number field"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:121
+#: modules/refund-bank-details/module.php:113
 msgid "In order e-mails"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:122
-msgid "Customers can add or correct the details on My Account › Orders"
+#: modules/refund-bank-details/module.php:114
+msgid "Show refund transfers to the customer"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:123
-msgid "Erase the details automatically"
-msgstr ""
-
-#: modules/refund-bank-details/module.php:124
-msgid "Days after the order is finished"
-msgstr ""
-
-#: modules/refund-bank-details/module.php:131
+#: modules/refund-bank-details/module.php:121
 msgid "Show them with only the last 4 digits"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:132
+#: modules/refund-bank-details/module.php:122
 msgid "Do not show them"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:135
-msgid "Some days after the order is finished"
+#: modules/refund-bank-details/module.php:125
+msgid "Ask for the details; required fields are required"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:126
+msgid "Ask for the details; nothing is required"
+msgstr ""
+
+#: modules/refund-bank-details/module.php:127
+msgid "Do not ask; customers use My Account"
 msgstr ""
 
 #: modules/refund-bank-details/module.php:136
-msgid "As soon as the order is refunded"
-msgstr ""
-
-#: modules/refund-bank-details/module.php:137
-msgid "Never"
-msgstr ""
-
-#: modules/refund-bank-details/module.php:146
 msgid "IR followed by 24 digits; the check digits are verified."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:147
+#: modules/refund-bank-details/module.php:137
 msgid "16 digits, checked with the Luhn algorithm. A card number is more sensitive than a Sheba number; collect it only if you really refund to cards."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:148
+#: modules/refund-bank-details/module.php:138
 msgid "Leave empty to use the default label."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:149
-msgid "Customers on the order page see only the last 4 digits too. The full numbers are shown only on the order screen in the admin, to users who manage WooCommerce."
+#: modules/refund-bank-details/module.php:139
+msgid "Customers on the order page see only the last 4 digits too. The full numbers are shown only in the admin (order screen and user profile), to users who manage WooCommerce."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:150
-msgid "Not for refunded orders. An order note records that the customer changed the details (without the numbers)."
+#: modules/refund-bank-details/module.php:140
+msgid "Registered customers keep the details on their account (My Account › Refund bank details) and enter them once; a customer with saved details sees them masked at checkout and can change them there. Guests enter them with each order. The details are never erased automatically: only by the customer, a shop manager or a personal data erasure request."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:151
-msgid "Finished means Completed, Refunded or Cancelled. Checked once a day."
+#: modules/refund-bank-details/module.php:141
+msgid "On the order page and in order e-mails, one line per transfer you recorded, with only the last 4 digits of the destination."
+msgstr ""
+
+#: modules/refund-bank-details/views/account.php:22
+msgid "If we need to refund a payment, we transfer the money to this bank account. You enter it once; it is used for all your orders until you change it."
+msgstr ""
+
+#: modules/refund-bank-details/views/account.php:35
+msgid "You have not saved bank details for refunds yet."
+msgstr ""
+
+#: modules/refund-bank-details/views/account.php:41
+msgid "For security, saved numbers are not shown in full. Type a new number to replace one; leave a number field empty to keep it."
+msgstr ""
+
+#: modules/refund-bank-details/views/account.php:61
+msgid "Save bank details"
+msgstr ""
+
+#: modules/refund-bank-details/views/account.php:63
+msgid "Remove my bank details"
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:35
+#: modules/refund-bank-details/views/admin-box.php:48
+#: modules/refund-bank-details/views/admin-box.php:122
+msgid "Transfer date"
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:51
+#: modules/refund-bank-details/views/admin-box.php:124
+msgid "Transferred to"
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:56
+msgid "Another account…"
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:58
+msgid "Sheba or card number"
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:60
+#: modules/refund-bank-details/views/admin-box.php:125
+msgid "Bank reference number"
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:62
+#: modules/refund-bank-details/views/admin-box.php:126
+msgid "Note"
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:70
+msgid "Saved on the customer's account; changes there apply to all orders."
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:72
+msgid "Edit in the customer's profile"
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:75
+msgid "Guest order: given with this order."
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:80
+msgid "The customer has not saved bank details yet."
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:80
+msgid "None given."
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:90
+msgid "Copy"
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:101
+msgid "Edit bank details"
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:110
+msgid "Empty a field to remove it. Saved with the order (Update)."
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:114
+msgid "Refund transfers"
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:116
+msgid "No transfer recorded yet."
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:123
+#: modules/refund-bank-details/views/admin-box.php:180
+msgid "Amount"
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:127
+msgid "Recorded"
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:129
+#: src/Admin/Tabs/Fonts_Tab.php:80
+msgid "Actions"
+msgstr ""
+
+#. translators: %d: WooCommerce refund id.
+#: modules/refund-bank-details/views/admin-box.php:155
+#, php-format
+msgid "WooCommerce refund #%d"
+msgstr ""
+
+#. translators: %s: user name.
+#: modules/refund-bank-details/views/admin-box.php:159
+#, php-format
+msgid "by %s"
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:165
+#: src/Admin/Tabs/Fonts_Tab.php:91
+msgid "Delete"
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:176
+#: modules/refund-bank-details/views/admin-box.php:186
+msgid "Record bank refund"
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:177
+msgid "For a transfer made without a WooCommerce refund. When you refund in WooCommerce (Refund button above), the transfer can be recorded in the refund panel."
+msgstr ""
+
+#: modules/refund-bank-details/views/admin-box.php:191
+msgid "Record the bank transfer of this refund (OptiKit)"
+msgstr ""
+
+#: modules/refund-bank-details/views/profile.php:18
+msgid "The bank account refunds of this customer are paid to. Visible only to users who manage WooCommerce. Empty a field to remove it."
 msgstr ""
 
 #: modules/remove-jquery-migrate/module.php:26
@@ -1504,10 +1749,6 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
-#: src/Admin/Tabs/Fonts_Tab.php:80
-msgid "Actions"
-msgstr ""
-
 #: src/Admin/Tabs/Fonts_Tab.php:81
 msgid "Included"
 msgstr ""
@@ -1544,10 +1785,6 @@ msgstr ""
 
 #: src/Admin/Tabs/Fonts_Tab.php:90
 msgid "Repair"
-msgstr ""
-
-#: src/Admin/Tabs/Fonts_Tab.php:91
-msgid "Delete"
 msgstr ""
 
 #: src/Admin/Tabs/Fonts_Tab.php:92

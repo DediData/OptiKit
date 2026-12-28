@@ -2,6 +2,10 @@
 
 Chronological project-level events (newest first).
 
+## 2026-12-29
+
+- Version 1.11.0: Refund Bank Details redesigned after the owner's answers (R89, ADR-0039): registered customers' bank details on their account, guests' on the order, refund transfer records on the order, no automatic erasure; the refund panel's "record as bank transfer" checkbox is ticked by default when details exist (owner, 2026-12-29).
+
 ## 2026-12-28
 
 - Version 1.10.0: Refund Bank Details (first WooCommerce module; owner's old woo-iran-shetab-card-field rebuilt, R87), `requires.plugins` (ADR-0036) and a bundled Persian translation of the whole plugin (R88, ADR-0038).

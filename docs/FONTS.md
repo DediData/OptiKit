@@ -50,7 +50,7 @@ Not added (2026-12-28): **Yekan** (owner's decision); **Dana**, **IRANSans**, **
 - **Downloaded on demand:** every other font, from the release assets of DediData/OptiKit (tag `fonts-1`): `https://github.com/DediData/OptiKit/releases/download/fonts-1/<file>`. Every file's size and SHA-256 (and the licence file's) are pinned in `src/Fonts/Catalogue.php`; a mismatch aborts the install.
 - **Stored in** `wp-content/uploads/optikit-fonts/<slug>/` (`<slug>-<subset>-<weight>-normal.woff2` files and `OFL.txt`) and served from the site's own uploads URL. Nothing is ever loaded from another server by visitors or the admin.
 - **When:** saving a font module (while it is on) or turning it on installs its font immediately; the Fonts tab has Install/Repair/Delete; imports, WP-CLI changes and plugin updates schedule a WP-Cron install. A font selected by an enabled module cannot be deleted.
-- **Requirements:** outbound HTTPS to github.com; WordPress must write the uploads folder directly (`get_filesystem_method() === 'direct'`); `DISALLOW_FILE_MODS` disables installs.
+- **Requirements:** outbound HTTPS to github.com (confirmed reachable from Iranian hosting by the owner, 2026-12-28, ADR-0039 context: no mirror needed); WordPress must write the uploads folder directly (`get_filesystem_method() === 'direct'`); `DISALLOW_FILE_MODS` disables installs.
 - **Uninstall:** the folder is deleted with OptiKit's data unless "Keep OptiKit data when the plugin is deleted" is on.
 
 ## How they are applied (ADR-0027, ADR-0035)
