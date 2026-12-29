@@ -43,6 +43,13 @@ final class Persian_Zwnj_Fixer extends Module {
 	const START = '(?<![\p{L}\p{M}\x{200C}])';
 
 	/**
+	 * Adjectives after "می" that show it is the noun "wine" (جام می ناب), not
+	 * the verb prefix. Compounds such as می‌خانه are written with a half-space
+	 * anyway, so they are not listed.
+	 */
+	const NOT_VERBS = '(?:ناب|گلگون|کهنه|لعل|ارغوانی|سرخ|صاف)';
+
+	/**
 	 * Adds the converter to the chosen display areas.
 	 *
 	 * @return void
@@ -80,15 +87,16 @@ final class Persian_Zwnj_Fixer extends Module {
 			$patterns[ '/(' . self::LETTER . ')[ \x{00A0}]*\x{200C}[\x{200C} \x{00A0}]*(?=' . self::LETTER . ')/u' ] = '$1' . $z;
 		}
 		if ( in_array( 'prefixes', $rules, true ) ) {
-			// می / نمی + space + a verb of at least two letters: می شود, نمی توان.
-			$patterns[ '/' . self::START . '(ن?می) +(?=' . self::LETTER . '{2})/u' ] = '$1' . $z;
+			// می / نمی (also with the Arabic ي) + space + a verb of at least two letters: می شود, نمی توان.
+			// Not before words that follow می meaning "wine" (جام می ناب).
+			$patterns[ '/' . self::START . '(ن?م[یي]) +(?!' . self::NOT_VERBS . self::END . ')(?=' . self::LETTER . '{2})/u' ] = '$1' . $z;
 		}
 		if ( in_array( 'plurals', $rules, true ) ) {
 			// Word of at least two letters + ها / های / هایی / هایم … at the end of a word.
 			$patterns[ '/(' . self::LETTER . '{2}) +(ها(?:ی(?:ی|م|ت|ش|مان|تان|شان)?)?)' . self::END . '/u' ] = '$1' . $z . '$2';
 		}
 		if ( in_array( 'comparatives', $rules, true ) ) {
-			// Adjective of at least two letters + تر / ترین.
+			// Adjective of at least two letters + تر / ترین. Off by default (ADR-0051): تر alone also means "wet" (دستمال تر).
 			$patterns[ '/(' . self::LETTER . '{2}) +(تر(?:ین)?)' . self::END . '/u' ] = '$1' . $z . '$2';
 		}
 		if ( in_array( 'endings', $rules, true ) ) {

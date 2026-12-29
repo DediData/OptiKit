@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Persian (Iran)\n"
 "Last-Translator: DediData\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-29T20:40:04+00:00\n"
+"PO-Revision-Date: 2026-12-29T23:03:26+00:00\n"
 "POT-Creation-Date: 2026-12-27T21:53:26+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.9.0\n"
@@ -678,27 +678,27 @@ msgid "Use the Persian decimal (٫) and thousands (٬) separators"
 msgstr "جداکنندهٔ اعشار (٫) و هزارگان (٬) فارسی به کار رود"
 
 #: modules/persian-digits/module.php:45
-#: modules/persian-zwnj-fixer/module.php:47
+#: modules/persian-zwnj-fixer/module.php:49
 msgid "Post and page content"
 msgstr "محتوای نوشته و برگه"
 
 #: modules/persian-digits/module.php:46
-#: modules/persian-zwnj-fixer/module.php:48
+#: modules/persian-zwnj-fixer/module.php:50
 msgid "Titles (posts, menus, archive headings)"
 msgstr "عنوان‌ها (نوشته‌ها، فهرست‌ها، عنوان بایگانی‌ها)"
 
 #: modules/persian-digits/module.php:47
-#: modules/persian-zwnj-fixer/module.php:49
+#: modules/persian-zwnj-fixer/module.php:51
 msgid "Excerpts"
 msgstr "چکیده‌ها"
 
 #: modules/persian-digits/module.php:48
-#: modules/persian-zwnj-fixer/module.php:50
+#: modules/persian-zwnj-fixer/module.php:52
 msgid "Comments and comment authors"
 msgstr "دیدگاه‌ها و نویسندگان دیدگاه"
 
 #: modules/persian-digits/module.php:49
-#: modules/persian-zwnj-fixer/module.php:51
+#: modules/persian-zwnj-fixer/module.php:53
 msgid "Categories and tags"
 msgstr "دسته‌ها و برچسب‌ها"
 
@@ -754,279 +754,279 @@ msgstr "در صفحه‌های مدیریت هم (توصیه نمی‌شود)"
 msgid "Some plugins put formatted numbers into form fields, links or attributes, or read them back as numbers; Persian digits there can break them. Turn this on only if every screen still works."
 msgstr "برخی افزونه‌ها اعداد قالب‌بندی‌شده را در فیلدهای فرم، پیوندها یا ویژگی‌ها می‌گذارند یا آن‌ها را دوباره به‌عنوان عدد می‌خوانند؛ ارقام فارسی در آنجا ممکن است کارشان را خراب کند. فقط اگر همهٔ صفحه‌ها همچنان کار می‌کنند آن را روشن کنید."
 
-#: modules/persian-zwnj-fixer/module.php:39
+#: modules/persian-zwnj-fixer/module.php:41
 msgid "Persian Half-Space (ZWNJ) Fixer"
 msgstr "اصلاح نیم‌فاصلهٔ فارسی"
 
-#: modules/persian-zwnj-fixer/module.php:40
+#: modules/persian-zwnj-fixer/module.php:42
 msgid "Shows common Persian words with a half-space (ZWNJ) instead of a space, for example \"می شود\" as \"می‌شود\" and \"کتاب ها\" as \"کتاب‌ها\", in the text visitors see. Your saved content, links, attributes and code are not changed."
 msgstr "واژه‌های رایج فارسی را در متنی که بازدیدکنندگان می‌بینند با نیم‌فاصله به‌جای فاصله نشان می‌دهد، برای نمونه «می شود» به شکل «می‌شود» و «کتاب ها» به شکل «کتاب‌ها». محتوای ذخیره‌شده، پیوندها، ویژگی‌ها و کد شما تغییر نمی‌کنند."
 
-#: modules/persian-zwnj-fixer/module.php:42
+#: modules/persian-zwnj-fixer/module.php:44
 msgid "Where to fix half-spaces"
 msgstr "کجا نیم‌فاصله اصلاح شود"
 
-#: modules/persian-zwnj-fixer/module.php:43
+#: modules/persian-zwnj-fixer/module.php:45
 msgid "Fixes"
 msgstr "اصلاح‌ها"
 
-#: modules/persian-zwnj-fixer/module.php:54
+#: modules/persian-zwnj-fixer/module.php:56
 msgid "می / نمی before verbs: می شود → می‌شود"
 msgstr "می / نمی پیش از فعل: می شود → می‌شود"
 
-#: modules/persian-zwnj-fixer/module.php:55
+#: modules/persian-zwnj-fixer/module.php:57
 msgid "ها / های after words: کتاب ها → کتاب‌ها, کتاب های → کتاب‌های"
 msgstr "ها / های پس از واژه: کتاب ها → کتاب‌ها، کتاب های → کتاب‌های"
 
-#: modules/persian-zwnj-fixer/module.php:56
+#: modules/persian-zwnj-fixer/module.php:58
 msgid "تر / ترین: بزرگ تر → بزرگ‌تر, بزرگ ترین → بزرگ‌ترین"
 msgstr "تر / ترین: بزرگ تر → بزرگ‌تر، بزرگ ترین → بزرگ‌ترین"
 
-#: modules/persian-zwnj-fixer/module.php:57
+#: modules/persian-zwnj-fixer/module.php:59
 msgid "ام / ای / ایم / اید / اند after ه: رفته ام → رفته‌ام, خانه ای → خانه‌ای"
 msgstr "ام / ای / ایم / اید / اند پس از ه: رفته ام → رفته‌ام، خانه ای → خانه‌ای"
 
-#: modules/persian-zwnj-fixer/module.php:58
+#: modules/persian-zwnj-fixer/module.php:60
 msgid "Remove spaces around half-spaces and repeated half-spaces"
 msgstr "حذف فاصله‌های دو طرف نیم‌فاصله و نیم‌فاصله‌های تکراری"
 
-#: modules/persian-zwnj-fixer/module.php:62
-msgid "The fixes are conservative: only these common patterns between Persian letters, inside one piece of text. Words split by formatting (bold, links) are left as they are."
-msgstr "اصلاح‌ها محتاطانه‌اند: فقط همین الگوهای رایج بین حروف فارسی، درون یک تکه متن. واژه‌هایی که با قالب‌بندی (درشت، پیوند) جدا شده‌اند دست‌نخورده می‌مانند."
+#: modules/persian-zwnj-fixer/module.php:64
+msgid "The fixes are conservative: only these common patterns between Persian letters, inside one piece of text. Words split by formatting (bold, links) are left as they are. \"تر / ترین\" is off by default because تر alone also means \"wet\" (دستمال تر)."
+msgstr "اصلاح‌ها محتاطانه‌اند: فقط همین الگوهای رایج بین حروف فارسی، درون یک تکه متن. واژه‌هایی که با قالب‌بندی (درشت، پیوند) جدا شده‌اند دست‌نخورده می‌مانند. «تر / ترین» به‌طور پیش‌فرض خاموش است، چون «تر» به‌تنهایی به معنی «خیس» هم هست (دستمال تر)."
 
-#: modules/refund-bank-details/class-refund-bank-details.php:138
+#: modules/refund-bank-details/class-refund-bank-details.php:143
 #: src/Payment_Forms/Admin.php:176
 msgid "Copied"
 msgstr "کپی شد"
 
-#: modules/refund-bank-details/class-refund-bank-details.php:139
+#: modules/refund-bank-details/class-refund-bank-details.php:144
 msgid "Delete this transfer record?"
 msgstr "این سابقهٔ واریز حذف شود؟"
 
-#: modules/refund-bank-details/class-refund-bank-details.php:140
+#: modules/refund-bank-details/class-refund-bank-details.php:145
 msgid "The request failed. Reload the page and try again."
 msgstr "درخواست انجام نشد. صفحه را دوباره بارگذاری کنید و دوباره تلاش کنید."
 
-#: modules/refund-bank-details/class-refund-bank-details.php:141
-#: modules/refund-bank-details/class-refund-bank-details.php:1182
+#: modules/refund-bank-details/class-refund-bank-details.php:146
+#: modules/refund-bank-details/class-refund-bank-details.php:1199
 msgid "Enter a valid Sheba (IR + 24 digits) or a valid 16-digit card number as the destination."
 msgstr "برای مقصد واریز یک شماره شبای معتبر (IR و ۲۴ رقم) یا یک شماره کارت ۱۶ رقمی معتبر وارد کنید."
 
-#: modules/refund-bank-details/class-refund-bank-details.php:276
+#: modules/refund-bank-details/class-refund-bank-details.php:282
 #: modules/refund-bank-details/module.php:106
 #: modules/refund-bank-details/module.php:131
 msgid "Account holder name"
 msgstr "نام صاحب حساب"
 
-#: modules/refund-bank-details/class-refund-bank-details.php:278
+#: modules/refund-bank-details/class-refund-bank-details.php:284
 #: modules/refund-bank-details/module.php:132
 msgid "Sheba number for refunds"
 msgstr "شماره شبا برای بازگشت وجه"
 
-#: modules/refund-bank-details/class-refund-bank-details.php:280
+#: modules/refund-bank-details/class-refund-bank-details.php:286
 #: modules/refund-bank-details/module.php:133
 msgid "Bank card number for refunds"
 msgstr "شماره کارت بانکی برای بازگشت وجه"
 
-#: modules/refund-bank-details/class-refund-bank-details.php:293
+#: modules/refund-bank-details/class-refund-bank-details.php:299
 msgid "Account holder"
 msgstr "صاحب حساب"
 
-#: modules/refund-bank-details/class-refund-bank-details.php:295
+#: modules/refund-bank-details/class-refund-bank-details.php:301
 msgid "Sheba"
 msgstr "شبا"
 
-#: modules/refund-bank-details/class-refund-bank-details.php:297
+#: modules/refund-bank-details/class-refund-bank-details.php:303
 msgid "Card number"
 msgstr "شماره کارت"
 
 #. translators: %s: field label.
-#: modules/refund-bank-details/class-refund-bank-details.php:335
+#: modules/refund-bank-details/class-refund-bank-details.php:341
 #, php-format
 msgid "%s: enter the name as it is registered at the bank (letters only)."
 msgstr "%s: نام را همان‌طور که در بانک ثبت شده وارد کنید (فقط حروف)."
 
 #. translators: %s: field label.
-#: modules/refund-bank-details/class-refund-bank-details.php:338
+#: modules/refund-bank-details/class-refund-bank-details.php:344
 #, php-format
 msgid "%s is not a valid Sheba number. It is IR followed by 24 digits, for example IR12 3456 7890 1234 5678 9012 34."
 msgstr "%s یک شماره شبای معتبر نیست. شماره شبا IR و پس از آن ۲۴ رقم است، برای نمونه IR12 3456 7890 1234 5678 9012 34."
 
 #. translators: %s: field label.
-#: modules/refund-bank-details/class-refund-bank-details.php:341
+#: modules/refund-bank-details/class-refund-bank-details.php:347
 #, php-format
 msgid "%s is not a valid bank card number (16 digits)."
 msgstr "%s یک شماره کارت بانکی معتبر نیست (۱۶ رقم)."
 
 #. translators: %s: field label.
-#: modules/refund-bank-details/class-refund-bank-details.php:372
+#: modules/refund-bank-details/class-refund-bank-details.php:378
 #, php-format
 msgid "%s is a required field."
 msgstr "%s یک فیلد الزامی است."
 
-#: modules/refund-bank-details/class-refund-bank-details.php:653
-#: modules/refund-bank-details/class-refund-bank-details.php:658
-#: modules/refund-bank-details/class-refund-bank-details.php:669
-#: modules/refund-bank-details/class-refund-bank-details.php:1532
+#: modules/refund-bank-details/class-refund-bank-details.php:670
+#: modules/refund-bank-details/class-refund-bank-details.php:675
+#: modules/refund-bank-details/class-refund-bank-details.php:686
+#: modules/refund-bank-details/class-refund-bank-details.php:1549
 #: modules/refund-bank-details/views/profile.php:17
 msgid "Refund bank details"
 msgstr "اطلاعات بانکی بازگشت وجه"
 
-#: modules/refund-bank-details/class-refund-bank-details.php:712
+#: modules/refund-bank-details/class-refund-bank-details.php:729
 msgid "The form has expired. Please try again."
 msgstr "اعتبار فرم تمام شده است. لطفاً دوباره تلاش کنید."
 
-#: modules/refund-bank-details/class-refund-bank-details.php:718
+#: modules/refund-bank-details/class-refund-bank-details.php:735
 msgid "Your bank details were removed."
 msgstr "اطلاعات بانکی شما حذف شد."
 
-#: modules/refund-bank-details/class-refund-bank-details.php:734
+#: modules/refund-bank-details/class-refund-bank-details.php:751
 msgid "Your bank details were saved."
 msgstr "اطلاعات بانکی شما ذخیره شد."
 
-#: modules/refund-bank-details/class-refund-bank-details.php:756
+#: modules/refund-bank-details/class-refund-bank-details.php:773
 msgctxt "list separator"
 msgid ", "
 msgstr "، "
 
 #. translators: %s: saved bank details, masked.
-#: modules/refund-bank-details/class-refund-bank-details.php:820
+#: modules/refund-bank-details/class-refund-bank-details.php:837
 #, php-format
 msgid "Refunds go to your saved bank details (%s). Tick to change them."
 msgstr "بازگشت وجه به اطلاعات بانکی ذخیره‌شدهٔ شما (%s) واریز می‌شود. برای تغییر آن، این گزینه را علامت بزنید."
 
 #. translators: %s: field label.
-#: modules/refund-bank-details/class-refund-bank-details.php:831
+#: modules/refund-bank-details/class-refund-bank-details.php:848
 #, php-format
 msgid "%s (leave empty to keep the saved one)"
 msgstr "%s (برای نگه داشتن مقدار ذخیره‌شده خالی بگذارید)"
 
 #. translators: %s: field label.
-#: modules/refund-bank-details/class-refund-bank-details.php:838
+#: modules/refund-bank-details/class-refund-bank-details.php:855
 #, php-format
 msgid "%s (optional)"
 msgstr "%s (اختیاری)"
 
-#: modules/refund-bank-details/class-refund-bank-details.php:998
-#: modules/refund-bank-details/class-refund-bank-details.php:1436
-#: modules/refund-bank-details/class-refund-bank-details.php:1476
-#: modules/refund-bank-details/class-refund-bank-details.php:1485
-#: modules/refund-bank-details/class-refund-bank-details.php:1778
-#: modules/refund-bank-details/class-refund-bank-details.php:1813
+#: modules/refund-bank-details/class-refund-bank-details.php:1015
+#: modules/refund-bank-details/class-refund-bank-details.php:1453
+#: modules/refund-bank-details/class-refund-bank-details.php:1493
+#: modules/refund-bank-details/class-refund-bank-details.php:1502
+#: modules/refund-bank-details/class-refund-bank-details.php:1795
+#: modules/refund-bank-details/class-refund-bank-details.php:1830
 msgid "Bank details for refunds"
 msgstr "اطلاعات بانکی برای بازگشت وجه"
 
-#: modules/refund-bank-details/class-refund-bank-details.php:1000
+#: modules/refund-bank-details/class-refund-bank-details.php:1017
 msgid "If a refund is needed, we transfer it to your saved bank details:"
 msgstr "اگر بازگشت وجه لازم شود، مبلغ را به این حساب ذخیره‌شدهٔ شما واریز می‌کنیم:"
 
-#: modules/refund-bank-details/class-refund-bank-details.php:1001
-#: modules/refund-bank-details/class-refund-bank-details.php:1446
+#: modules/refund-bank-details/class-refund-bank-details.php:1018
+#: modules/refund-bank-details/class-refund-bank-details.php:1463
 #: modules/refund-bank-details/views/account.php:39
 msgid "Change bank details"
 msgstr "تغییر اطلاعات بانکی"
 
-#: modules/refund-bank-details/class-refund-bank-details.php:1002
+#: modules/refund-bank-details/class-refund-bank-details.php:1019
 msgid "Fill in only what changes; empty fields keep the saved details."
 msgstr "فقط موارد تغییرکرده را وارد کنید؛ فیلدهای خالی مقدار ذخیره‌شده را نگه می‌دارند."
 
-#: modules/refund-bank-details/class-refund-bank-details.php:1004
+#: modules/refund-bank-details/class-refund-bank-details.php:1021
 msgid "If a refund is needed, we transfer it to this bank account."
 msgstr "اگر بازگشت وجه لازم شود، مبلغ را به این حساب بانکی واریز می‌کنیم."
 
-#: modules/refund-bank-details/class-refund-bank-details.php:1145
+#: modules/refund-bank-details/class-refund-bank-details.php:1162
 msgid "Enter the amount that was transferred."
 msgstr "مبلغ واریزشده را وارد کنید."
 
-#: modules/refund-bank-details/class-refund-bank-details.php:1153
-#: modules/refund-bank-details/class-refund-bank-details.php:1159
+#: modules/refund-bank-details/class-refund-bank-details.php:1170
+#: modules/refund-bank-details/class-refund-bank-details.php:1176
 msgid "Enter a valid transfer date."
 msgstr "تاریخ واریز معتبری وارد کنید."
 
 #. translators: 1: amount, 2: destination (masked), 3: date.
-#: modules/refund-bank-details/class-refund-bank-details.php:1216
+#: modules/refund-bank-details/class-refund-bank-details.php:1233
 #, php-format
 msgid "Bank refund transfer recorded: %1$s to %2$s on %3$s."
 msgstr "واریز بازگشت وجه ثبت شد: %1$s به %2$s در تاریخ %3$s."
 
 #. translators: %s: bank reference number.
-#: modules/refund-bank-details/class-refund-bank-details.php:1219
+#: modules/refund-bank-details/class-refund-bank-details.php:1236
 #, php-format
 msgid "Reference: %s"
 msgstr "شمارهٔ پیگیری: %s"
 
 #. translators: 1: amount, 2: destination (masked), 3: date, 4: bank reference number.
-#: modules/refund-bank-details/class-refund-bank-details.php:1292
+#: modules/refund-bank-details/class-refund-bank-details.php:1309
 #, php-format
 msgid "Refunded %1$s to %2$s on %3$s, reference %4$s."
 msgstr "مبلغ %1$s در تاریخ %3$s به %2$s بازگردانده شد؛ شمارهٔ پیگیری %4$s."
 
 #. translators: 1: amount, 2: destination (masked), 3: date.
-#: modules/refund-bank-details/class-refund-bank-details.php:1295
+#: modules/refund-bank-details/class-refund-bank-details.php:1312
 #, php-format
 msgid "Refunded %1$s to %2$s on %3$s."
 msgstr "مبلغ %1$s در تاریخ %3$s به %2$s بازگردانده شد."
 
 #. translators: %s: reason.
-#: modules/refund-bank-details/class-refund-bank-details.php:1335
+#: modules/refund-bank-details/class-refund-bank-details.php:1352
 #, php-format
 msgid "The bank transfer of this refund was not recorded: %s"
 msgstr "واریز بانکی این بازپرداخت ثبت نشد: %s"
 
-#: modules/refund-bank-details/class-refund-bank-details.php:1346
+#: modules/refund-bank-details/class-refund-bank-details.php:1363
 msgid "You are not allowed to do this."
 msgstr "اجازهٔ انجام این کار را ندارید."
 
-#: modules/refund-bank-details/class-refund-bank-details.php:1350
+#: modules/refund-bank-details/class-refund-bank-details.php:1367
 msgid "Order not found."
 msgstr "سفارش پیدا نشد."
 
-#: modules/refund-bank-details/class-refund-bank-details.php:1397
+#: modules/refund-bank-details/class-refund-bank-details.php:1414
 msgid "Record not found."
 msgstr "سابقه پیدا نشد."
 
 #. translators: 1: amount, 2: date.
-#: modules/refund-bank-details/class-refund-bank-details.php:1401
+#: modules/refund-bank-details/class-refund-bank-details.php:1418
 #, php-format
 msgid "Bank refund transfer record deleted: %1$s on %2$s."
 msgstr "سابقهٔ واریز بازگشت وجه حذف شد: %1$s در تاریخ %2$s."
 
-#: modules/refund-bank-details/class-refund-bank-details.php:1446
+#: modules/refund-bank-details/class-refund-bank-details.php:1463
 #: modules/refund-bank-details/views/account.php:39
 msgid "Add bank details for refunds"
 msgstr "افزودن اطلاعات بانکی برای بازگشت وجه"
 
-#: modules/refund-bank-details/class-refund-bank-details.php:1694
-#: modules/refund-bank-details/class-refund-bank-details.php:1710
+#: modules/refund-bank-details/class-refund-bank-details.php:1711
+#: modules/refund-bank-details/class-refund-bank-details.php:1727
 msgid "Bank details for refunds (OptiKit)"
 msgstr "اطلاعات بانکی برای بازگشت وجه (OptiKit)"
 
-#: modules/refund-bank-details/class-refund-bank-details.php:1783
+#: modules/refund-bank-details/class-refund-bank-details.php:1800
 msgid "Saved on"
 msgstr "ذخیره‌شده در"
 
-#: modules/refund-bank-details/class-refund-bank-details.php:1784
+#: modules/refund-bank-details/class-refund-bank-details.php:1801
 msgid "Your account"
 msgstr "حساب کاربری شما"
 
-#: modules/refund-bank-details/class-refund-bank-details.php:1797
+#: modules/refund-bank-details/class-refund-bank-details.php:1814
 msgid "Refund transfer"
 msgstr "واریز بازگشت وجه"
 
-#: modules/refund-bank-details/class-refund-bank-details.php:1807
+#: modules/refund-bank-details/class-refund-bank-details.php:1824
 msgid "Order number"
 msgstr "شماره سفارش"
 
-#: modules/refund-bank-details/class-refund-bank-details.php:1877
+#: modules/refund-bank-details/class-refund-bank-details.php:1894
 msgid "Refund transfer records were kept as accounting records; their bank numbers were masked and the account holder removed."
 msgstr "سوابق واریز بازگشت وجه به‌عنوان سوابق حسابداری نگه داشته شدند؛ شماره‌های بانکی آن‌ها پوشانده و نام صاحب حساب حذف شد."
 
-#: modules/refund-bank-details/class-refund-bank-details.php:1938
+#: modules/refund-bank-details/class-refund-bank-details.php:1955
 #: modules/refund-bank-details/module.php:98
 msgid "Refund Bank Details"
 msgstr "اطلاعات بانکی بازگشت وجه"
 
-#: modules/refund-bank-details/class-refund-bank-details.php:1939
+#: modules/refund-bank-details/class-refund-bank-details.php:1956
 msgid "We ask for the bank account a refund would be paid to (account holder name and Sheba number, possibly a bank card number). If you have an account, these details are saved on your account, where you can change or remove them at any time; if you order as a guest, they are saved with that order. We use them only to pay refunds. They are shown in full only to our store managers. When we refund money by bank transfer we keep a record of the amount, date, destination account and bank reference with the order. The details are not erased automatically; you can ask us to erase your personal data at any time, in which case the bank details are removed and the account numbers in refund records are masked."
 msgstr "ما حساب بانکی‌ای را که بازگشت وجه به آن واریز می‌شود می‌پرسیم (نام صاحب حساب و شماره شبا، و شاید شماره کارت بانکی). اگر حساب کاربری دارید، این اطلاعات در حساب کاربری شما ذخیره می‌شود و هر زمان بخواهید می‌توانید آن را تغییر دهید یا حذف کنید؛ اگر به‌عنوان مهمان سفارش دهید، همراه همان سفارش ذخیره می‌شود. از این اطلاعات فقط برای بازگرداندن وجه استفاده می‌کنیم و کامل آن فقط به مدیران فروشگاه نشان داده می‌شود. وقتی وجهی را با انتقال بانکی بازمی‌گردانیم، سابقهٔ مبلغ، تاریخ، حساب مقصد و شمارهٔ پیگیری بانک را همراه سفارش نگه می‌داریم. این اطلاعات خودکار پاک نمی‌شود؛ هر زمان می‌توانید درخواست پاک کردن اطلاعات شخصی خود را بدهید؛ در آن صورت اطلاعات بانکی حذف و شماره حساب‌ها در سوابق بازگشت وجه پوشانده می‌شود."
 
@@ -2572,47 +2572,47 @@ msgid "The font folder could not be deleted."
 msgstr "پوشهٔ فونت حذف نشد."
 
 #: src/Fonts/Installer.php:183
-#: src/Fonts/Installer.php:335
+#: src/Fonts/Installer.php:367
 msgid "The uploads folder is not available."
 msgstr "پوشهٔ بارگذاری‌ها در دسترس نیست."
 
 #: src/Fonts/Installer.php:191
-#: src/Fonts/Installer.php:343
-#: src/Fonts/Installer.php:347
+#: src/Fonts/Installer.php:375
+#: src/Fonts/Installer.php:379
 msgid "WordPress cannot write to the uploads folder directly, so fonts cannot be installed."
 msgstr "وردپرس نمی‌تواند مستقیم در پوشهٔ بارگذاری‌ها بنویسد، بنابراین فونت‌ها نصب نمی‌شوند."
 
-#: src/Fonts/Installer.php:279
+#: src/Fonts/Installer.php:311
 msgid "The font catalogue entry is invalid."
 msgstr "مدخل فهرست فونت نامعتبر است."
 
-#: src/Fonts/Installer.php:283
+#: src/Fonts/Installer.php:315
 msgid "Fonts are only downloaded over HTTPS."
 msgstr "فونت‌ها فقط از طریق HTTPS دانلود می‌شوند."
 
-#: src/Fonts/Installer.php:287
+#: src/Fonts/Installer.php:319
 msgid "No temporary file could be created."
 msgstr "هیچ پروندهٔ موقتی ساخته نشد."
 
 #. translators: 1: file name, 2: error message.
-#: src/Fonts/Installer.php:304
+#: src/Fonts/Installer.php:336
 #, php-format
 msgid "Downloading %1$s failed: %2$s"
 msgstr "دانلود %1$s ناموفق بود: %2$s"
 
 #. translators: 1: file name, 2: HTTP status code.
-#: src/Fonts/Installer.php:310
+#: src/Fonts/Installer.php:342
 #, php-format
 msgid "Downloading %1$s failed (HTTP %2$d)."
 msgstr "دانلود %1$s ناموفق بود (HTTP %2$d)."
 
 #. translators: %s: file name.
-#: src/Fonts/Installer.php:321
+#: src/Fonts/Installer.php:353
 #, php-format
 msgid "The downloaded file %s did not match its checksum, so it was not installed."
 msgstr "پروندهٔ دانلودشدهٔ %s با چک‌سامش جور نبود، بنابراین نصب نشد."
 
-#: src/Fonts/Installer.php:338
+#: src/Fonts/Installer.php:370
 msgid "The fonts folder could not be created in the uploads folder."
 msgstr "پوشهٔ فونت‌ها در پوشهٔ بارگذاری‌ها ساخته نشد."
 

@@ -141,7 +141,7 @@ add_filter(
 
 | Module | Changes | Never changes |
 |---|---|---|
-| Jalali Dates | `get_the_date`, `get_the_time`, `get_the_modified_date/time`, `get_comment_date/time` (display formats only), the Post Date block (WordPress 6.9+ renders it with `wp_date()`), date-archive titles and document titles, the admin bar date | `wp_date()`, `date_i18n()`, `mysql2date()`, machine formats, `datetime` attributes, feeds, REST, sitemaps, WP-CLI, cron, saved dates |
+| Jalali Dates | `get_the_date`, `get_the_time`, `get_the_modified_date/time`, `get_comment_date/time` (display formats only), the Post Date block (WordPress 6.9+ renders it with `wp_date()`), date-archive titles and document titles, the admin bar date | `wp_date()`, `date_i18n()`, `mysql2date()`, machine formats (also the site's own format when a theme names it explicitly, ADR-0051), `datetime` attributes, feeds, REST, sitemaps, WP-CLI, cron, saved dates |
 | Jalali Month Filters | the month dropdown of post and media lists and the media grid (query var `optikit_jmonth=YYYYMM`) | other list filters |
 | Jalali Archives | adds a block (`optikit/jalali-archives`) and a classic widget linking to `/?optikit_jmonth=YYYYMM` (marked `noindex`) or to `/1405/10/` | core archives and their URLs |
 | Persian Date | adds the `[optikit_jalali_date]` shortcode | anything else |

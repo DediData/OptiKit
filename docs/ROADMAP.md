@@ -220,6 +220,16 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Consumer API `details`/`sources`/`meta`, Transactions *Source* filter and payer details; Payment Gateways without WooCommerce; Feature `setup`; region currencies | R101 | Done (ADR-0047) |
 | OptiKit Pro order forms (design in OptiKit-Pro; owner answers needed) | R102 | Planned (Pro) |
 
+## 1.14.1: display conversion fixes after the code review (fix/display-conversions-and-small-fixes)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Quote-aware HTML tokenizer in `Digits::html()` (attributes and URLs never converted) | R107 | Done (ADR-0051) |
+| ZWNJ fixer: `comparatives` off by default, «می» (wine) exceptions, Arabic yeh | R108 | Done (ADR-0051) |
+| Jalali Dates: machine formats named by a theme stay Gregorian | R109 | Done (ADR-0051) |
+| Refund Bank Details rewrite check throttled; font uninstall deletes only OptiKit folders | R110 | Done (ADR-0051) |
+| Docs refresh (README, ARCHITECTURE, SECURITY) and `composer test:unit` | R111 | Done (ADR-0051) |
+
 ## Planned free modules ("Coming soon" cards, `planned-modules.php`, ADR-0050)
 
 | Item | Requirement | Status |

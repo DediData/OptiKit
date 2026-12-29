@@ -119,6 +119,15 @@ final class Digits {
 	}
 
 	/**
+	 * Tokens of an HTML fragment that are never converted: comments, CDATA,
+	 * tags and entities. A tag starts with "<" and a letter, "/", "!" or "?"
+	 * and its quoted attribute values may contain ">" (alt="a > b"); a lone
+	 * "<" in text ("a < b") is text. A tag with an unbalanced quote falls
+	 * back to ending at the first ">".
+	 */
+	const TOKENS = '/(<!--.*?-->|<!\[CDATA\[.*?\]\]>|<[a-zA-Z\/!?](?:[^>"\']++|"[^"]*+"|\'[^\']*+\')*+>|<[a-zA-Z\/!?][^>]*>|&(?:#\d+|#x[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);)/s';
+
+	/**
 	 * Applies a text converter to the text of an HTML fragment only: tags,
 	 * attributes, comments, entities' names and the content of RAW_ELEMENTS
 	 * are kept byte for byte.
@@ -134,7 +143,7 @@ final class Digits {
 		if ( false === strpos( $html, '<' ) && false === strpos( $html, '&' ) ) {
 			return self::outside_urls( $html, $convert );
 		}
-		$parts = preg_split( '/(<!--.*?-->|<!\[CDATA\[.*?\]\]>|<[^>]*>|&(?:#\d+|#x[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);)/s', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+		$parts = preg_split( self::TOKENS, $html, -1, PREG_SPLIT_DELIM_CAPTURE );
 		if ( false === $parts ) {
 			return $html;
 		}

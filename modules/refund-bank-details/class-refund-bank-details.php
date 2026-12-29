@@ -66,6 +66,11 @@ final class Refund_Bank_Details extends Module {
 	const CHANGE_FIELD = 'optikit/refund-change';
 
 	/**
+	 * Option: Unix time of the last rewrite-rules rebuild asked by ensure_rewrite().
+	 */
+	const REWRITE_FLUSHED = 'optikit_refund_rewrite_flushed';
+
+	/**
 	 * Validated classic checkout values waiting for the order (null: nothing to save).
 	 *
 	 * @var array<string, string>|null
@@ -209,6 +214,7 @@ final class Refund_Bank_Details extends Module {
 		global $wpdb;
 		wp_clear_scheduled_hook( self::OLD_CRON );
 		delete_option( self::MIGRATION );
+		delete_option( self::REWRITE_FLUSHED );
 		foreach ( self::META as $key ) {
 			delete_metadata( 'user', 0, $key, '', true );
 		}
@@ -618,11 +624,17 @@ final class Refund_Bank_Details extends Module {
 	 * Rebuilds the rewrite rules once when they lack the endpoint, e.g. after
 	 * the module became visible through a language change or "show all
 	 * languages" (no on_enable() then), so the My Account page is never a 404.
-	 * WordPress regenerates the deleted option on the next request.
+	 * WordPress regenerates the deleted option on the next request. Runs on
+	 * front-end and admin page requests only, and rebuilds at most once an
+	 * hour, so a slug that never shows up in the rules (another plugin
+	 * removes the query var) cannot cause a rebuild on every request.
 	 *
 	 * @return void
 	 */
 	public function ensure_rewrite(): void {
+		if ( ! in_array( \Optikit\Core\Plugin::request_context(), array( 'frontend', 'admin' ), true ) ) {
+			return;
+		}
 		$rules = get_option( 'rewrite_rules' );
 		if ( ! is_array( $rules ) || array() === $rules || '' === (string) get_option( 'permalink_structure' ) ) {
 			return;
@@ -634,6 +646,11 @@ final class Refund_Bank_Details extends Module {
 				return;
 			}
 		}
+		$last = (int) get_option( self::REWRITE_FLUSHED, 0 );
+		if ( $last > time() - HOUR_IN_SECONDS ) {
+			return;
+		}
+		update_option( self::REWRITE_FLUSHED, time(), true );
 		delete_option( 'rewrite_rules' );
 	}
 

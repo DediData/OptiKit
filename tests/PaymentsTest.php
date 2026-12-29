@@ -467,8 +467,11 @@ final class PaymentsTest extends Test_Case {
 			$this->assertFalse( user_can( $subscriber, 'optikit_payments_view' ) );
 			$this->assertFalse( user_can( $manager, 'optikit_payments_delete' ) );
 			remove_filter( 'optikit_feature_consumers', $consumers, 10 );
+			// WooCommerce may be active on the test site: take away every consumer.
+			add_filter( 'optikit_feature_consumers', '__return_empty_array', 99 );
 			$this->assertFalse( user_can( $manager, 'optikit_payments_view' ), 'no consumer: no capabilities' );
 		} finally {
+			remove_filter( 'optikit_feature_consumers', '__return_empty_array', 99 );
 			remove_filter( 'optikit_scope_context', $context );
 			remove_filter( 'optikit_feature_consumers', $consumers, 10 );
 			$features->set_enabled( 'payments', false );

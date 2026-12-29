@@ -11,6 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $optikit_areas = array( 'content', 'titles', 'excerpts', 'comments', 'terms' );
 $optikit_rules = array( 'prefixes', 'plurals', 'comparatives', 'endings', 'cleanup' );
+// "comparatives" is off by default (ADR-0051): تر alone also means "wet", so it cannot be joined safely everywhere.
+$optikit_default_rules = array( 'prefixes', 'plurals', 'endings', 'cleanup' );
 
 return array(
 	'id'        => 'persian-zwnj-fixer',
@@ -31,7 +33,7 @@ return array(
 		'rules' => array(
 			'type'    => 'multiselect',
 			'choices' => $optikit_rules,
-			'default' => $optikit_rules,
+			'default' => $optikit_default_rules,
 		),
 	),
 	'labels'    => static function (): array {
@@ -59,7 +61,7 @@ return array(
 				),
 			),
 			'help'        => array(
-				'rules' => __( 'The fixes are conservative: only these common patterns between Persian letters, inside one piece of text. Words split by formatting (bold, links) are left as they are.', 'optikit' ),
+				'rules' => __( 'The fixes are conservative: only these common patterns between Persian letters, inside one piece of text. Words split by formatting (bold, links) are left as they are. "تر / ترین" is off by default because تر alone also means "wet" (دستمال تر).', 'optikit' ),
 			),
 		);
 	},

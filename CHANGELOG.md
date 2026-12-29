@@ -4,6 +4,21 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.14.1] - 2026-12-29
+
+### Fixed
+- Persian digits and the half-space (ZWNJ) fixer no longer change HTML attributes when an attribute value contains ">" (for example `alt="a > b"`); before, the rest of such a tag was converted, so image addresses got Persian digits (broken images) and `alt` texts got half-spaces (R107, ADR-0051). Text after a lone "<" (as in "a < b") is now converted.
+- Half-space (ZWNJ) fixer: "تر / ترین" is off by default because تر alone also means "wet" ("دستمال تر"); "می" before ناب, کهنه, گلگون… (wine) is no longer joined; «مي» with the Arabic yeh is fixed too (R108). Sites that saved their rules keep them.
+- Jalali Dates: a machine format that a theme names explicitly (for example `get_the_date( 'Y-m-d' )` for a `datetime` attribute or schema) stays Gregorian even when the site's date format is the same (R109).
+- Refund Bank Details checks the rewrite rules only on page requests and rebuilds them at most once an hour (R110).
+- Uninstall deletes only the font folders OptiKit created, and the fonts folder only when it is empty, so a custom `optikit_fonts_location` pointing at a shared folder is safe (R110).
+
+### Added
+- `composer test:unit`: unit tests of pure classes (HTML text conversion, ZWNJ rules, Jalali engine, machine date formats) that run without WordPress (R111).
+
+### Changed
+- README.md, docs/ARCHITECTURE.md and docs/SECURITY.md brought up to date (R111).
+
 ## [1.14.0] - 2026-12-29
 
 ### Added

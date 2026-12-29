@@ -200,19 +200,24 @@ final class Jalali_Dates extends Module {
 
 	/**
 	 * Whether a format is for machines: it has an unescaped c, r or U, or is
-	 * one of machine_formats() and not the site's own date or time format.
+	 * one of machine_formats(). The site's own date or time format is a
+	 * display format when the caller left the format empty (the site
+	 * default); a theme that asks for "Y-m-d" by name gets Gregorian even when
+	 * the site format is also "Y-m-d", because that is how `datetime` and
+	 * schema values are written.
 	 *
-	 * @param string $format Format.
+	 * @param string $format   Format.
+	 * @param bool   $explicit Whether the caller named the format (false: the site default was used).
 	 * @return bool
 	 */
-	public static function is_machine_format( string $format ): bool {
+	public static function is_machine_format( string $format, bool $explicit = false ): bool {
 		if ( '' === $format ) {
 			return false;
 		}
 		if ( 1 === preg_match( '/(?<!\\\\)[crU]/', $format ) ) {
 			return true;
 		}
-		if ( in_array( $format, array( (string) get_option( 'date_format' ), (string) get_option( 'time_format' ) ), true ) ) {
+		if ( ! $explicit && in_array( $format, array( (string) get_option( 'date_format' ), (string) get_option( 'time_format' ) ), true ) ) {
 			return false;
 		}
 		return in_array( $format, self::machine_formats(), true );
@@ -274,8 +279,9 @@ final class Jalali_Dates extends Module {
 		if ( ! is_string( $value ) || '' === $value || ! $this->is_display() ) {
 			return $value;
 		}
-		$format = is_string( $format ) && '' !== $format ? $format : (string) get_option( $option );
-		if ( self::is_machine_format( $format ) ) {
+		$explicit = is_string( $format ) && '' !== $format;
+		$format   = $explicit ? (string) $format : (string) get_option( $option );
+		if ( self::is_machine_format( $format, $explicit ) ) {
 			return $value;
 		}
 		$moment = get_post_datetime( $post, 'modified' === $field ? 'modified' : 'date' );
@@ -296,8 +302,9 @@ final class Jalali_Dates extends Module {
 		if ( ! is_string( $value ) || '' === $value || ! $this->is_display() || ! $comment instanceof \WP_Comment ) {
 			return $value;
 		}
-		$format = is_string( $format ) && '' !== $format ? $format : (string) get_option( $option );
-		if ( self::is_machine_format( $format ) ) {
+		$explicit = is_string( $format ) && '' !== $format;
+		$format   = $explicit ? (string) $format : (string) get_option( $option );
+		if ( self::is_machine_format( $format, $explicit ) ) {
 			return $value;
 		}
 		$zone   = $gmt ? new \DateTimeZone( 'UTC' ) : wp_timezone();

@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!-- Unit tests of pure classes: no WordPress, no database (composer test:unit). -->
+<phpunit bootstrap="tests/unit/bootstrap.php" colors="true" beStrictAboutOutputDuringTests="true" cacheResult="false">
+	<testsuites>
+		<testsuite name="optikit-unit">
+			<directory suffix="Test.php">tests/unit</directory>
+		</testsuite>
+	</testsuites>
+</phpunit>

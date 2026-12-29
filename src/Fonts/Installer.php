@@ -194,13 +194,18 @@ final class Installer {
 	}
 
 	/**
-	 * Removes the whole fonts folder (uninstall).
+	 * Removes what OptiKit put in the fonts folder (uninstall): the folders of
+	 * catalogue fonts and staging/backup leftovers, then the folder itself
+	 * only when it is empty. The location is filterable
+	 * (`optikit_fonts_location`) and may point at a shared folder, so nothing
+	 * else in it is ever deleted.
 	 *
 	 * @return void
 	 */
 	public static function remove_all(): void {
 		Files::reset();
 		$base = Files::location()['path'];
+		delete_option( self::LOCK );
 		if ( '' === $base || ! is_dir( $base ) || is_link( $base ) ) {
 			return;
 		}
@@ -208,8 +213,35 @@ final class Installer {
 		if ( $fs instanceof WP_Error ) {
 			return;
 		}
-		$fs->delete( $base, true );
-		delete_option( self::LOCK );
+		foreach ( self::removable( $base ) as $path ) {
+			$fs->delete( $path, true );
+		}
+		$left = scandir( $base );
+		if ( is_array( $left ) && array() === array_diff( $left, array( '.', '..' ) ) ) {
+			$fs->rmdir( $base );
+		}
+	}
+
+	/**
+	 * Folders below the fonts folder that OptiKit created: catalogue font
+	 * slugs and `.tmp-*` / `.old-*` staging folders (never symlinks).
+	 *
+	 * @param string $base Fonts folder.
+	 * @return array<int, string> Absolute paths.
+	 */
+	public static function removable( string $base ): array {
+		$out = array();
+		foreach ( (array) scandir( $base ) as $name ) {
+			$name = (string) $name;
+			$path = $base . '/' . $name;
+			if ( ! is_dir( $path ) || is_link( $path ) ) {
+				continue;
+			}
+			if ( isset( Catalogue::FONTS[ $name ] ) || 1 === preg_match( '/^\.(tmp|old)-[a-z0-9-]+$/', $name ) ) {
+				$out[] = $path;
+			}
+		}
+		return $out;
 	}
 
 	/**

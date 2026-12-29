@@ -37,6 +37,7 @@
 			"@phpstan"
 		],
 		"test": "phpunit",
+		"test:unit": "phpunit -c phpunit-unit.xml.dist",
 		"smoke": "tools/smoke.sh",
 		"release": "tools/release.sh"
 	}

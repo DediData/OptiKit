@@ -19,3 +19,4 @@ phpstan.neon.dist
 /README.md
 /tests
 /phpunit.xml.dist
+/phpunit-unit.xml.dist

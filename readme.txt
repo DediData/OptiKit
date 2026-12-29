@@ -4,7 +4,7 @@ Tags: performance, optimization, persian, jalali, fonts
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.14.0
+Stable tag: 1.14.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -190,6 +190,12 @@ Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
 
+= 1.14.1 =
+* Fixed: Persian digits and half-spaces no longer change image addresses or other HTML attributes that contain ">".
+* Half-space fixer: "تر / ترین" is now off by default (تر also means "wet"); "می ناب" and similar are left alone; «مي» with the Arabic yeh is fixed too.
+* Jalali Dates: machine dates requested by themes (for example for a datetime attribute) stay Gregorian.
+* Refund Bank Details rebuilds rewrite rules at most once an hour; uninstalling deletes only OptiKit's own font folders.
+
 = 1.14.0 =
 * New feature Payment Forms: online payment forms without WooCommerce (fixed, free or preset amount in toman or rial; payer details; block and shortcode; receipt with tracking code; e-mails; spam protection that works with page caches).
 * Payment Gateways works without WooCommerce when Payment Forms is on. Transactions: new Source filter and the payer's details.
@@ -304,6 +310,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.14.1 =
+Fixes image addresses changed by the Persian digits and half-space modules when an attribute contained ">". The half-space fixer no longer joins "تر" by default.
 
 = 1.14.0 =
 New Payment Forms feature: take online payments through the Iranian gateways without WooCommerce. Nothing changes until you turn it on under OptiKit › Features.

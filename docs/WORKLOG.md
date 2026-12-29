@@ -2,6 +2,13 @@
 
 One entry per PR (newest first): what, why, files, validation run locally, follow-ups.
 
+## fix: display conversion fixes after the code review, version 1.14.1 (fix/display-conversions-and-small-fixes)
+
+- **What:** docs first (R107–R111, ADR-0051), then `src/I18n/Digits.php` (`TOKENS`, quote-aware tags, lone `<` is text), `modules/persian-zwnj-fixer/` (`comparatives` off by default, `NOT_VERBS`, Arabic yeh), `modules/jalali-dates/class-jalali-dates.php` (`is_machine_format( $format, $explicit )`), `modules/refund-bank-details/class-refund-bank-details.php` (`ensure_rewrite()` only on front-end/admin, at most hourly), `src/Fonts/Installer.php` (`remove_all()`/`removable()`), `composer test:unit` + `phpunit-unit.xml.dist` + `tests/unit/` (Digits::html, ZWNJ rules, Jalali round trip 1800–2200, machine formats), README/ARCHITECTURE/SECURITY refresh, fa_IR; version 1.14.1.
+- **Why:** independent code review of 1.14.0 (2026-12-30), findings M6, L1–L4 and the documentation gaps.
+- **Validation (local; there is no CI):** `composer check` (php -l, PHPCS, PHPStan level 8), `composer test:unit`, PHPUnit integration suite against WordPress 7.2 + WooCommerce + MariaDB (tools/release.sh), Plugin Check.
+- **Follow-ups:** payment-layer findings of the same review (separate PR).
+
 ## feat: Payment Forms, version 1.14.0 (feat/payment-forms-1-14-0)
 
 - **What:** docs (R100–R102, ADR-0047, docs/PAYMENT_FORMS.md; PAYMENTS, FEATURE_API, ARCHITECTURE, FEATURES updates) and the Feature `payment-forms`: `features/payment-forms/` (metadata with `setup`, class, block.json, form/editor/list JS and CSS), `src/Payment_Forms/{Forms,Consumer,Front,Admin,Rest}.php`; `Core\Feature_Registry` (`setup` key, run before boot), `Core\Scope` (`REGION_CURRENCIES`), `Payments\{Payments,Repository,Rest,Admin\Screens}` (consumer `details`/`sources`/`meta`, `consumers()`, `ref` filter), transactions/gateways JS, admin CSS, fa_IR, `tests/PaymentFormsTest.php`.

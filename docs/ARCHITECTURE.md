@@ -1,6 +1,6 @@
 # Architecture
 
-OptiKit free core, version 1.3.0. Decisions behind this design: ADR-0001 to ADR-0020. Module authors: read [MODULE_API.md](MODULE_API.md) (the full module contract).
+OptiKit free core (current version: see `OPTIKIT_VERSION` in `optikit.php` and CHANGELOG.md). Decisions behind this design: every ADR listed in [DECISIONS.md](DECISIONS.md). Module authors: read [MODULE_API.md](MODULE_API.md) (the full module contract); Feature authors: [FEATURE_API.md](FEATURE_API.md); the payment layer: [PAYMENTS.md](PAYMENTS.md) and [PAYMENT_FORMS.md](PAYMENT_FORMS.md).
 
 ## Request flow
 
