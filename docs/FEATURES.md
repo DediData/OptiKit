@@ -95,9 +95,15 @@ Drops links to this site (any scheme, exact host: `home_url()` followed by end, 
 
 `all`: requests to `xmlrpc.php` get HTTP 403 right after `plugins_loaded` (plain text, ADR-0011); also `xmlrpc_enabled` false, every XML-RPC method removed, RSD link removed. `pingbacks`: only `pingback.ping` and `pingback.extensions.getPingbacks` removed; the rest of the API keeps working. Both modes: `X-Pingback` header removed and `pings_open` false, which closes pingbacks **and trackbacks** on every post.
 
+## Features (own pages; ADR-0033, ADR-0040)
+
+| Feature | Since | Tier | Notes |
+|---|---|---|---|
+| Payment Gateways (`payments`) | 1.12.0 | Free | Zarinpal, Zibal (live-tested), Bank Mellat, Saman, Pasargad (not live-tested); WooCommerce classic + block checkout; transactions log; consumer API for forms (docs/PAYMENTS.md) |
+
 ## Core features that must keep working
 
-- OptiKit menu (top level, `manage_options` or the `optikit_capability` filter) with tabs Modules, Settings, Fonts, Tools, Pro, About & Help; every tab is a real link (`admin.php?page=optikit&tab=<id>`), deep links open that tab, Back/Forward work.
+- OptiKit menu (top level, `manage_options` or the `optikit_capability` filter) with tabs Modules, Features, Settings, Fonts, Tools, Pro, About & Help; every tab is a real link (`admin.php?page=optikit&tab=<id>`), deep links open that tab, Back/Forward work.
 - Each tab's script and data load once, on first open (script URL with `?ver=`); switching tabs keeps data and half-filled forms; Refresh button per tab; a tab whose script or data fails shows an error with Retry.
 - Modules tab: cards grouped by category and sub-group (headings with counts), sticky category bar of real anchor links, search that updates counts and hides empty sections (ADR-0022), switch saves instantly, status text announced (`aria-live`), Settings link to the module's form.
 - Settings tab: same category grouping, bar and search; one form per module with settings, Save per form, Latin inputs `dir="ltr"`.
@@ -116,3 +122,5 @@ Drops links to this site (any scheme, exact host: `home_url()` followed by end, 
 - RTL layout of the screen (one stylesheet, logical properties).
 - Minified CSS/JS with source maps enqueued; sources with `SCRIPT_DEBUG`.
 - Uninstall (unless "keep data" is on) runs each free module's `on_uninstall()` and removes `optikit_settings`, `optikit`, `optikit_db_version`, `optikit_module_versions`, `optikit_lock` and the per-user dismissal meta (all sites on multisite).
+- Features tab: one card per Feature (switch, unmet requirements, real "Open" link); an enabled Feature adds its page `admin.php?page=optikit-<id>` (same shell and tab rules) and its capabilities; disabling keeps its data; uninstall removes it unless "keep data" is on.
+- Payment Gateways: a gateway is offered at checkout only when on, configured and the store currency is IRR/IRT/IRHR/IRHT; a payment is verified once with stored values; a wrong state key answers 404; secrets never appear in REST answers or the page.

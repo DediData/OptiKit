@@ -1,0 +1,33 @@
+<?php
+/**
+ * Payment Gateways: Feature metadata (read without loading the Feature class).
+ *
+ * @package Optikit
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+return array(
+	'id'                => 'payments',
+	'class'             => 'Optikit\\Features\\Payments',
+	'file'              => __DIR__ . '/class-payments.php',
+	// Data schema version: tables optikit_payments and optikit_payment_logs (ADR-0041).
+	'version'           => 1,
+	'requires'          => array(
+		'php_extensions' => array( 'json' ),
+	),
+	// optikit_payments_view (transactions), optikit_payments_manage (gateways).
+	'capabilities'      => array( 'view', 'manage' ),
+	// Store managers and site administrators (ADR-0033 §5: granted dynamically).
+	'base_capabilities' => array( 'manage_woocommerce', 'manage_options' ),
+	'docs_url'          => 'https://github.com/DediData/OptiKit/blob/main/docs/PAYMENTS.md',
+	'labels'            => static function (): array {
+		return array(
+			'name'        => __( 'Payment Gateways', 'optikit' ),
+			'menu'        => __( 'Payment Gateways', 'optikit' ),
+			'description' => __( 'Iranian online payment gateways (Zarinpal, Zibal, Bank Mellat, Saman, Pasargad) for WooCommerce, with a transaction log. One payment layer that other forms can use later.', 'optikit' ),
+		);
+	},
+);

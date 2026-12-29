@@ -16,7 +16,7 @@ In the owner's words: "Not everything in OptiKit must be a module. Some things a
 
 - **Module**: a small on/off behaviour with a few settings (card on the Modules tab, form on the Settings tab). Most tools.
 - **Feature**: a sub-application: its own screen(s) under the OptiKit menu (lazy tabs, real links), its own capabilities, its own REST routes under `optikit/v1/<feature>/`, its own data (tables/CPT) with versioned migrations and clean uninstall, sharing the core services. Use it when a component needs list/add/edit/delete screens, stores records, needs its own permissions or REST resources, or is a WooCommerce extension with its own admin (gateway, shipping tables, invoices).
-- The Feature layer is designed (ADR-0033) but not built yet: the first Feature builds `Core\Feature`, the registry, the Features tab and the submenu shell, and writes `docs/FEATURE_API.md`. Never put a Feature-sized component into the Modules area to avoid that work.
+- The Feature layer is built (ADR-0040, 1.12.0): `Core\Feature`, `Core\Feature_Registry`, the Features tab and the Feature page shell; the contract is `docs/FEATURE_API.md`, the reference Feature is Payment Gateways (`features/payments/`, `src/Payments/`, docs/PAYMENTS.md). Never put a Feature-sized component into the Modules area.
 
 ## Public repository rules
 
@@ -37,6 +37,8 @@ In the owner's words: "Not everything in OptiKit must be a module. Some things a
 9. `docs/MODULE_API.md`: the module contract (metadata, settings fields, contexts, requirements, assets). Read it before writing or changing a module.
 10. `docs/DEVELOPER_API.md`: the public PHP API for theme/plugin developers (Jalali calendar, Persian digits and letters, filters).
 11. `docs/FONTS.md`: the font manager (catalogue and licences, on-demand downloads, storage, how fonts are applied).
+12. `docs/FEATURE_API.md`: the Feature contract (own pages, capabilities, REST, data). Read it before writing a Feature.
+13. `docs/PAYMENTS.md`: the payment layer, gateways, consumer API (forms) and how to add a gateway.
 
 Also maintained: `docs/REQUIREMENTS.md` (owner requests and their status), `docs/WORKLOG.md` (one entry per change/PR) and `CHANGELOG.md` (released versions, Keep a Changelog style).
 
@@ -53,6 +55,10 @@ Also maintained: `docs/REQUIREMENTS.md` (owner requests and their status), `docs
 | `src/I18n/` | Jalali engine (`Jalali`), digits/letters and the HTML text-node walker (`Digits`), the shared display-hook whitelist (`Display`), Jalali month lists/queries (`Jalali_Months`), links to Jalali archives (`Jalali_Urls`) and the `?optikit_jmonth=` listing (`Jalali_Listing`) (ADR-0023, ADR-0024, ADR-0030). |
 | `src/Fonts/` | Font manager: generated `Catalogue` (every OFL font with its release tag, files, sizes and SHA-256), `Files` (bundled `assets/fonts/vazirmatn/` or downloaded `uploads/optikit-fonts/<slug>/`), `Installer` (download, verify, atomic install/delete), `Library` (state, in-use detection, auto-install hooks, REST `optikit/v1/fonts`), `Manager` (CSS per area, letter-spacing reset), `Font_Module` base (ADR-0034, ADR-0027, ADR-0035; docs/FONTS.md). The Fonts tab is `src/Admin/Tabs/Fonts_Tab.php` + `assets/admin/js/tabs/fonts.js`. `tools/build-font-catalogue.php` regenerates `assets/fonts/` and the catalogue. |
 | `src/I18n/Iran_Bank.php` | Sheba (IR + 24 digits, mod-97) and Shetab card (Luhn) normalizing, validation, formatting and masking (ADR-0037). |
+| `src/Core/Feature.php`, `src/Core/Feature_Registry.php` | Feature base class and registry: metadata from `features/<id>/feature.php` (list in `features/manifest.php`), on/off state, dynamic capabilities, schema versions, boot, REST `optikit/v1/features/{id}` and `optikit/v1/<id>/screens/<screen>` (ADR-0040). |
+| `src/Admin/Feature_Screen.php`, `src/Admin/Tabs/Features_Tab.php` | Feature pages `admin.php?page=optikit-<id>` (same shell and admin.js) and the Features tab. |
+| `features/<id>/` | Free Features: `feature.php` (metadata), `class-<id>.php`, `assets/js/screens/<screen>.js`. |
+| `src/Payments/` | Payment layer of the Payment Gateways Feature: `Payments` (flow, consumers), `Payment`, `Repository` (tables), `Http` (JSON/SOAP), `Gateway` + `Gateways/*` drivers, `Gateway_Settings` (secrets), `Rest`, `Admin/Screens`, `WooCommerce/*` (ADR-0041, ADR-0042). |
 | `src/Core/Css.php` | Strict parsers for CSS values typed by site owners (`Css::length()`), used on save and again on output (ADR-0032). |
 | `src/functions.php` | Global developer functions `optikit_*` (docs/DEVELOPER_API.md). |
 | `src/Admin/Dashboard.php` | Top-level "OptiKit" admin screen shell (header, version badge, real tab links, empty panels), Plugins-screen "Settings" link. |
@@ -107,7 +113,7 @@ These rules are recorded in ADR-0005. Follow them for every change, however smal
 - Compatibility: PHP ≥ 7.4 (no union types, `match`, nullsafe operator, enums, readonly, `str_contains`), WordPress ≥ 6.0.
 - Every PHP file starts with an `ABSPATH` guard (`uninstall.php`: `WP_UNINSTALL_PLUGIN`).
 - Escape all output, sanitize all input, check capability and nonce on every write (see `docs/SECURITY.md`).
-- No external HTTP requests (the only exception: the font library's admin-triggered, SHA-256-verified font downloads, ADR-0034), no tracking, no remote assets. No front-end libraries (Bootstrap, Font Awesome, jQuery on the front end).
+- No external HTTP requests (exceptions: the font library's admin-triggered, SHA-256-verified font downloads, ADR-0034; calls to a payment gateway the owner turned on, ADR-0041), no tracking, no remote assets. No front-end libraries (Bootstrap, Font Awesome, jQuery on the front end).
 - Do not translate strings on `plugins_loaded` (WordPress 6.7+ warns about early translation loading). Module metadata uses a `labels` callable for this reason.
 - Prefix everything global with `optikit` / `Optikit`. Text domain `optikit`.
 - Minimize dependencies; prefer WordPress core APIs.

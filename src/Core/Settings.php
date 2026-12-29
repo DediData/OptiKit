@@ -57,7 +57,7 @@ final class Settings {
 	/**
 	 * Current settings.
 	 *
-	 * @var array{version: int, enabled: array<int, string>, modules: array<string, array<string, mixed>>, faults: array<string, array{message: string, time: int, file: string, line: int, first: int, count: int, disabled: bool}>, general: array{keep_data: bool, all_languages: bool}}
+	 * @var array{version: int, enabled: array<int, string>, modules: array<string, array<string, mixed>>, faults: array<string, array{message: string, time: int, file: string, line: int, first: int, count: int, disabled: bool}>, general: array{keep_data: bool, all_languages: bool}, features: array<string, bool>}
 	 */
 	private $data;
 
@@ -111,6 +111,46 @@ final class Settings {
 	 */
 	public function is_enabled( string $id ): bool {
 		return in_array( $id, $this->data['enabled'], true );
+	}
+
+	/**
+	 * Whether a Feature is enabled (ADR-0033, ADR-0040).
+	 *
+	 * @param string $id Feature id.
+	 * @return bool
+	 */
+	public function feature_enabled( string $id ): bool {
+		return ! empty( $this->data['features'][ $id ] );
+	}
+
+	/**
+	 * Enabled Feature ids.
+	 *
+	 * @return array<int, string>
+	 */
+	public function enabled_features(): array {
+		return array_keys( $this->data['features'] );
+	}
+
+	/**
+	 * Turns one Feature on or off (only this id changes in the stored option).
+	 *
+	 * @param string $id      Feature id.
+	 * @param bool   $enabled New state.
+	 * @return bool Whether the stored state now matches.
+	 */
+	public function set_feature_enabled( string $id, bool $enabled ): bool {
+		$id = sanitize_key( $id );
+		return $this->mutate(
+			static function ( array $data ) use ( $id, $enabled ): array {
+				if ( $enabled ) {
+					$data['features'][ $id ] = true;
+				} else {
+					unset( $data['features'][ $id ] );
+				}
+				return $data;
+			}
+		);
 	}
 
 	/**
@@ -559,19 +599,20 @@ final class Settings {
 	 * Brings a stored value into the expected structure.
 	 *
 	 * @param mixed $raw Stored option value.
-	 * @return array{version: int, enabled: array<int, string>, modules: array<string, array<string, mixed>>, faults: array<string, array{message: string, time: int, file: string, line: int, first: int, count: int, disabled: bool}>, general: array{keep_data: bool, all_languages: bool}}
+	 * @return array{version: int, enabled: array<int, string>, modules: array<string, array<string, mixed>>, faults: array<string, array{message: string, time: int, file: string, line: int, first: int, count: int, disabled: bool}>, general: array{keep_data: bool, all_languages: bool}, features: array<string, bool>}
 	 */
 	private static function normalize( $raw ): array {
 		$raw  = is_array( $raw ) ? $raw : array();
 		$data = array(
-			'version' => self::VERSION,
-			'enabled' => array(),
-			'modules' => array(),
-			'faults'  => array(),
-			'general' => array(
+			'version'  => self::VERSION,
+			'enabled'  => array(),
+			'modules'  => array(),
+			'faults'   => array(),
+			'general'  => array(
 				'keep_data'     => false,
 				'all_languages' => false,
 			),
+			'features' => array(),
 		);
 		if ( isset( $raw['enabled'] ) && is_array( $raw['enabled'] ) ) {
 			foreach ( $raw['enabled'] as $id ) {
@@ -602,6 +643,13 @@ final class Settings {
 						// Faults stored before 1.2.0 always meant "turned off".
 						'disabled' => isset( $fault['disabled'] ) ? (bool) $fault['disabled'] : true,
 					);
+				}
+			}
+		}
+		if ( isset( $raw['features'] ) && is_array( $raw['features'] ) ) {
+			foreach ( $raw['features'] as $id => $on ) {
+				if ( is_string( $id ) && '' !== $id && true === (bool) $on ) {
+					$data['features'][ sanitize_key( $id ) ] = true;
 				}
 			}
 		}

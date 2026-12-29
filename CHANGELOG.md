@@ -4,6 +4,14 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-29
+
+### Added
+- **Features** (ADR-0033, ADR-0040): components bigger than a module with their own page in the OptiKit menu, their own capabilities (granted dynamically, no role changes), REST routes and data with schema versions. New **Features** tab on the OptiKit screen (on/off switch and "Open" link). Developer contract: docs/FEATURE_API.md.
+- First Feature **Payment Gateways** (R90–R92, ADR-0041, ADR-0042, ADR-0043; docs/PAYMENTS.md): page OptiKit → Payment Gateways with a **Gateways** tab (turn on and configure Zarinpal, Zibal, Bank Mellat (Behpardakht), Saman (SEP), Pasargad (PEP); test mode for Zarinpal and Zibal; secrets masked) and a **Transactions** tab (filters, pages, details and log, "Check again with the gateway").
+- Generic payment layer (`optikit_payments()`, consumer API, tables `optikit_payments` and `optikit_payment_logs`, public callback route `optikit/v1/payments/callback/…`, actions `optikit_payment_paid`/`optikit_payment_failed`, filter `optikit_payment_gateways`): state token per payment, verification once (double callbacks and replays are answered from the record), stored values verified server to server (callback values never trusted), amount and bank-receipt checks, 20 s timeouts with TLS verification.
+- WooCommerce payment methods `optikit_<gateway>` for the classic and block checkout (HPOS-safe, order notes, IRR/IRT/IRHR/IRHT stores).
+
 ## [1.11.0] - 2026-12-28
 
 ### Changed

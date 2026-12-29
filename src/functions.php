@@ -146,3 +146,31 @@ if ( ! function_exists( 'optikit_digits_to_latin' ) ) {
 		return Digits::to_latin( $text );
 	}
 }
+
+if ( ! function_exists( 'optikit_payments' ) ) {
+	/**
+	 * The payment layer, or null while the Payment Gateways feature is off
+	 * or cannot run (docs/PAYMENTS.md). Register consumers on the
+	 * `optikit_payments_ready` action.
+	 *
+	 * @return \Optikit\Payments\Payments|null
+	 */
+	function optikit_payments(): ?\Optikit\Payments\Payments {
+		$features = optikit()->get( 'features' );
+		if ( ! $features instanceof \Optikit\Core\Feature_Registry || ! in_array( 'payments', $features->booted(), true ) ) {
+			return null;
+		}
+		return optikit_payments_layer();
+	}
+}
+
+/**
+ * The payment layer object (internal; use optikit_payments()).
+ *
+ * @return \Optikit\Payments\Payments
+ */
+function optikit_payments_layer(): \Optikit\Payments\Payments {
+	$layer = optikit()->get( 'payments' );
+	assert( $layer instanceof \Optikit\Payments\Payments );
+	return $layer;
+}

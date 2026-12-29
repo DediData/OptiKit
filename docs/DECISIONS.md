@@ -43,3 +43,7 @@ Index of Architecture Decision Records. Full records live in `docs/adr/` (format
 | [0037](adr/0037-refund-bank-details-data-handling.md) | Refund Bank Details: fields, validation, storage, masking, privacy and automatic erasure | Superseded by 0039 (storage, editing, retention) | 2026-12-28 |
 | [0038](adr/0038-bundled-translations.md) | Bundled Persian translation; WordPress.org language packs take precedence | Accepted | 2026-12-28 |
 | [0039](adr/0039-refund-bank-details-on-the-account-and-refund-records.md) | Refund Bank Details on the customer's account (guests: on the order), refund transfer records, no automatic erasure (supersedes 0037 in part) | Accepted | 2026-12-28 |
+| [0040](adr/0040-feature-layer-implementation.md) | Feature layer implementation: files, registry, Features tab, Feature pages, capabilities, schema versions (amends 0033) | Accepted | 2026-12-29 |
+| [0041](adr/0041-payments-architecture.md) | Payment layer architecture: records, request → callback → verify once, security rules, WooCommerce consumer | Accepted | 2026-12-29 |
+| [0042](adr/0042-gateway-api-choices.md) | API chosen for each payment gateway (Zarinpal v4, Zibal v1, Mellat SOAP, SEP REST, PEP Dorsa) | Accepted | 2026-12-29 |
+| [0043](adr/0043-free-and-pro-gateways.md) | Free gateways (free plugins exist) vs Pro-only gateways | Accepted | 2026-12-29 |

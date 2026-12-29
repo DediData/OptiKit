@@ -1,6 +1,7 @@
 <?php
 /**
- * Writes modules/manifest.php: the list of free modules shipped in modules/ (ADR-0020).
+ * Writes modules/manifest.php: the list of free modules shipped in modules/ (ADR-0020),
+ * and features/manifest.php: the free Features in features/ (ADR-0040).
  *
  * The registry reads the manifest instead of scanning the directory on every
  * request; without a manifest it falls back to a scan of modules/<id>/module.php.
@@ -102,6 +103,24 @@ function optikit_export_scalar( $value ): string {
 
 $optikit_target = $optikit_root . '/modules/manifest.php';
 $optikit_check  = in_array( '--check', $argv, true );
+
+// Features (ADR-0040): features/<id>/feature.php, listed in features/manifest.php.
+$optikit_features = array();
+foreach ( glob( $optikit_root . '/features/*/feature.php' ) as $optikit_file ) {
+	$optikit_features[] = basename( dirname( $optikit_file ) );
+}
+sort( $optikit_features );
+$optikit_features_out    = "<?php\n/**\n * Free Features shipped in features/<id>/ (ADR-0033, ADR-0040).\n * Kept in sync by tools/build-manifest.php.\n *\n * @package Optikit\n */\n\nif ( ! defined( 'ABSPATH' ) ) {\n\texit;\n}\n\nreturn " . optikit_export( $optikit_features, 0 ) . ";\n";
+$optikit_features_target = $optikit_root . '/features/manifest.php';
+if ( $optikit_check && ( ! is_readable( $optikit_features_target ) || file_get_contents( $optikit_features_target ) !== $optikit_features_out ) ) {
+	fwrite( STDERR, "features/manifest.php is out of date: run php tools/build-manifest.php\n" );
+	exit( 1 );
+}
+if ( ! $optikit_check ) {
+	file_put_contents( $optikit_features_target, $optikit_features_out );
+	echo 'wrote features/manifest.php (' . count( $optikit_features ) . " features)\n";
+}
+
 if ( $optikit_check ) {
 	$optikit_ok       = is_readable( $optikit_target ) && file_get_contents( $optikit_target ) === $optikit_out;
 	$optikit_registry = file_get_contents( $optikit_root . '/src/Core/Registry.php' );

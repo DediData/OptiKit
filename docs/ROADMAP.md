@@ -164,6 +164,19 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Refund transfer records (WooCommerce refund panel and manual), admin box, masked customer line | R89 | Done (ADR-0039) |
 | Remove automatic erasure; privacy exporter/eraser for account, guest orders and records; migration from 1.10.0 | R89 | Done (ADR-0039) |
 
+## 1.12.0: Payment Gateways, the first Feature (feat/payment-gateways-1-12-0)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Feature layer: `Core\Feature`, `Feature_Registry`, Features tab, Feature pages (`admin.php?page=optikit-<id>`), dynamic capabilities, schema versions, uninstall, docs/FEATURE_API.md | R91 | Done (ADR-0040) |
+| Payment layer (records, flow, consumer API, REST, logs), Gateways and Transactions screens | R90 | Done (ADR-0041) |
+| WooCommerce payment methods (classic + block checkout, HPOS) | R90 | Done (ADR-0041) |
+| Zarinpal (v4), Zibal (v1): live-tested with sandbox / test merchant | R90, R92 | Done (ADR-0042) |
+| Bank Mellat (SOAP), Saman (SEP REST), Pasargad (PEP Dorsa REST): mocked tests, not live-tested | R90, R92 | Done (ADR-0042); live test needs a terminal |
+| Feature follow-ups: Pro Features as locked cards, `wp optikit feature …`, Features in settings export/import, Permissions screen | R91 | Planned |
+| Order forms and "connect any form to a gateway" (Pro, on the consumer API) | R90 | Planned (Pro) |
+| Gateways without a free plugin elsewhere | R92 | Planned (Pro, ADR-0043) |
+
 ## Free WooCommerce modules (on hold since 2026-12-27; version to be decided)
 
 The owner first reviews a study of his own WooCommerce plugins, which overlap these modules; this list may change.

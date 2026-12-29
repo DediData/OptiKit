@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-28T21:28:05+00:00\n"
-"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.11.0\n"
+"POT-Creation-Date: 2026-12-29T09:07:01+00:00\n"
+"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.12.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/optikit\n"
 "X-Domain: optikit\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -37,6 +37,23 @@ msgstr ""
 #. Author URI of the plugin
 #: optikit.php:10
 msgid "https://profiles.wordpress.org/dedidata/"
+msgstr ""
+
+#: features/payments/class-payments.php:55
+msgid "Gateways"
+msgstr ""
+
+#: features/payments/class-payments.php:60
+msgid "Transactions"
+msgstr ""
+
+#: features/payments/feature.php:28
+#: features/payments/feature.php:29
+msgid "Payment Gateways"
+msgstr ""
+
+#: features/payments/feature.php:30
+msgid "Iranian online payment gateways (Zarinpal, Zibal, Bank Mellat, Saman, Pasargad) for WooCommerce, with a transaction log. One payment layer that other forms can use later."
 msgstr ""
 
 #: modules/clean-head/module.php:26
@@ -1003,6 +1020,7 @@ msgid "Collect at least the Sheba number or the card number."
 msgstr ""
 
 #: modules/refund-bank-details/module.php:93
+#: src/Payments/Admin/Screens.php:72
 msgid "Required"
 msgstr ""
 
@@ -1015,6 +1033,7 @@ msgstr ""
 #: src/Admin/Tabs/Modules_Tab.php:61
 #: src/Admin/Tabs/Pro_Tab.php:83
 #: src/Admin/Tabs/Settings_Tab.php:99
+#: src/Payments/Admin/Screens.php:61
 msgid "Off"
 msgstr ""
 
@@ -1411,7 +1430,7 @@ msgstr ""
 
 #: src/Admin/Dashboard.php:90
 #: src/Admin/Dashboard.php:91
-#: src/Admin/Dashboard.php:194
+#: src/Admin/Dashboard.php:203
 #: src/Admin/Site_Health.php:214
 #: src/Admin/Site_Health.php:245
 #: src/Admin/Tabs/About_Tab.php:45
@@ -1426,60 +1445,65 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Dashboard.php:159
+#: src/Admin/Dashboard.php:177
 msgid "Loading…"
 msgstr ""
 
-#: src/Admin/Dashboard.php:160
-#: src/Admin/Tab_Registry.php:162
+#: src/Admin/Dashboard.php:178
+#: src/Admin/Tab_Registry.php:163
+#: src/Core/Feature_Registry.php:592
 msgid "This tab could not be loaded."
 msgstr ""
 
-#: src/Admin/Dashboard.php:161
+#: src/Admin/Dashboard.php:179
 msgid "The request took too long."
 msgstr ""
 
-#: src/Admin/Dashboard.php:162
+#: src/Admin/Dashboard.php:180
 msgid "Try again"
 msgstr ""
 
-#: src/Admin/Dashboard.php:163
+#: src/Admin/Dashboard.php:181
 msgid "Refresh"
 msgstr ""
 
-#: src/Admin/Dashboard.php:164
+#: src/Admin/Dashboard.php:182
 msgid "Saving…"
 msgstr ""
 
-#: src/Admin/Dashboard.php:165
+#: src/Admin/Dashboard.php:183
+#: src/Payments/Admin/Screens.php:69
 msgid "Saved."
 msgstr ""
 
-#: src/Admin/Dashboard.php:166
+#: src/Admin/Dashboard.php:184
+#: src/Core/Feature_Registry.php:407
 msgid "Could not save. Please try again."
 msgstr ""
 
-#: src/Admin/Dashboard.php:186
+#: src/Admin/Dashboard.php:195
+#: src/Admin/Feature_Screen.php:200
 msgid "Sorry, you are not allowed to access this page."
 msgstr ""
 
-#: src/Admin/Dashboard.php:199
+#: src/Admin/Dashboard.php:208
+#: src/Admin/Feature_Screen.php:213
 msgid "This screen needs JavaScript."
 msgstr ""
 
-#: src/Admin/Dashboard.php:201
+#: src/Admin/Dashboard.php:210
 msgid "OptiKit sections"
 msgstr ""
 
-#: src/Admin/Dashboard.php:222
+#: src/Admin/Dashboard.php:231
 msgid "Installed versions"
 msgstr ""
 
-#: src/Admin/Dashboard.php:248
+#: src/Admin/Dashboard.php:257
 msgid "OptiKit Pro adds more modules, such as the Persian (Jalali) date."
 msgstr ""
 
-#: src/Admin/Dashboard.php:249
+#: src/Admin/Dashboard.php:258
 #: src/Admin/Tabs/Pro_Tab.php:77
 msgid "Learn about OptiKit Pro"
 msgstr ""
@@ -1623,6 +1647,7 @@ msgstr ""
 #: src/Admin/Tabs/Modules_Tab.php:60
 #: src/Admin/Tabs/Pro_Tab.php:82
 #: src/Admin/Tabs/Settings_Tab.php:98
+#: src/Payments/Admin/Screens.php:60
 msgid "On"
 msgstr ""
 
@@ -1695,9 +1720,53 @@ msgid "Links"
 msgstr ""
 
 #: src/Admin/Tabs/About_Tab.php:91
+#: src/Admin/Tabs/Features_Tab.php:68
 #: src/Admin/Tabs/Modules_Tab.php:59
 #: src/Admin/Tabs/Pro_Tab.php:78
 msgid "(opens in a new tab)"
+msgstr ""
+
+#: src/Admin/Tabs/Features_Tab.php:36
+msgid "Features"
+msgstr ""
+
+#: src/Admin/Tabs/Features_Tab.php:63
+msgid "Features are bigger tools with their own page in the OptiKit menu. Turn one on, then open it."
+msgstr ""
+
+#. translators: %s: feature name.
+#. translators: %s: gateway name.
+#: src/Admin/Tabs/Features_Tab.php:65
+#: src/Payments/Admin/Screens.php:59
+#, php-format
+msgid "Turn %s on or off"
+msgstr ""
+
+#: src/Admin/Tabs/Features_Tab.php:66
+#: src/Payments/Admin/Screens.php:146
+msgid "Open"
+msgstr ""
+
+#: src/Admin/Tabs/Features_Tab.php:67
+#: src/Admin/Tabs/Modules_Tab.php:68
+msgid "Documentation"
+msgstr ""
+
+#: src/Admin/Tabs/Features_Tab.php:69
+msgid "On. Its page is in the OptiKit menu."
+msgstr ""
+
+#: src/Admin/Tabs/Features_Tab.php:70
+msgid "Off. Its data is kept."
+msgstr ""
+
+#: src/Admin/Tabs/Features_Tab.php:71
+#: src/Admin/Tabs/Modules_Tab.php:63
+msgid "Cannot be turned on:"
+msgstr ""
+
+#: src/Admin/Tabs/Features_Tab.php:72
+msgid "No features yet."
 msgstr ""
 
 #: src/Admin/Tabs/Fonts_Tab.php:59
@@ -1738,6 +1807,7 @@ msgstr ""
 
 #: src/Admin/Tabs/Fonts_Tab.php:77
 #: src/Admin/Tabs/Pro_Tab.php:81
+#: src/Payments/Admin/Screens.php:124
 msgid "Status"
 msgstr ""
 
@@ -1896,10 +1966,6 @@ msgstr ""
 msgid "On, but not running:"
 msgstr ""
 
-#: src/Admin/Tabs/Modules_Tab.php:63
-msgid "Cannot be turned on:"
-msgstr ""
-
 #. translators: %s: add-on name.
 #: src/Admin/Tabs/Modules_Tab.php:65
 #, php-format
@@ -1913,10 +1979,6 @@ msgstr ""
 #: src/Admin/Tabs/Modules_Tab.php:67
 #: src/Admin/Tabs/Settings_Tab.php:109
 msgid "Categories"
-msgstr ""
-
-#: src/Admin/Tabs/Modules_Tab.php:68
-msgid "Documentation"
 msgstr ""
 
 #. translators: %s: OptiKit Pro version.
@@ -2125,6 +2187,7 @@ msgid "Skipped (not installed here)"
 msgstr ""
 
 #: src/Admin/Tabs/Tools_Tab.php:69
+#: src/Payments/Admin/Screens.php:111
 msgid "Failed"
 msgstr ""
 
@@ -2220,6 +2283,42 @@ msgstr ""
 #: src/Core/Dependencies.php:314
 #, php-format
 msgid "\"%s\" needs this module. Turn it off first."
+msgstr ""
+
+#. translators: %s: PHP version.
+#: src/Core/Feature_Registry.php:200
+#, php-format
+msgid "Needs PHP %s or newer."
+msgstr ""
+
+#. translators: %s: WordPress version.
+#: src/Core/Feature_Registry.php:204
+#, php-format
+msgid "Needs WordPress %s or newer."
+msgstr ""
+
+#. translators: %s: PHP extension name.
+#: src/Core/Feature_Registry.php:209
+#, php-format
+msgid "Needs the PHP extension %s."
+msgstr ""
+
+#. translators: %s: plugin name.
+#: src/Core/Feature_Registry.php:214
+#, php-format
+msgid "Needs the plugin %s."
+msgstr ""
+
+#: src/Core/Feature_Registry.php:378
+msgid "Unknown feature."
+msgstr ""
+
+#: src/Core/Feature_Registry.php:385
+msgid "This feature could not be loaded."
+msgstr ""
+
+#: src/Core/Feature_Registry.php:397
+msgid "This feature could not be turned on."
 msgstr ""
 
 #: src/Core/Fields.php:217
@@ -2493,6 +2592,385 @@ msgstr ""
 #: src/Fonts/Library.php:399
 #, php-format
 msgid "%1$s – downloads %2$s"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:54
+msgid "Turn on a gateway, fill in the details your bank or payment facilitator gave you, and save. Enabled gateways appear as payment methods at checkout."
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:55
+msgid "WooCommerce is not active: the gateways are saved but no checkout uses them yet."
+msgstr ""
+
+#. translators: %s: currency code.
+#: src/Payments/Admin/Screens.php:57
+#, php-format
+msgid "The store currency (%s) is not Iranian rial or toman: the gateways are hidden at checkout."
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:62
+msgid "Ready"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:63
+msgid "Not configured"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:64
+msgid "Not live-tested"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:65
+msgid "Built from the official documentation and covered by automated tests, but not yet tried with a real terminal. Make a small test payment first."
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:66
+msgid "Title at checkout"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:67
+msgid "Description at checkout"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:68
+msgid "Save"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:70
+msgid "Saved. Leave empty to keep it."
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:71
+msgid "Remove saved value"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:73
+msgid "Connects to"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:99
+msgid "Paid"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:103
+msgid "Waiting for payment"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:107
+msgid "Verifying"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:115
+msgid "Cancelled"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:119
+msgid "Not started"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:123
+msgid "All"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:125
+msgid "Gateway"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:126
+msgid "Order, reference or payment ID"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:127
+msgid "Filter"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:128
+msgid "ID"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:129
+msgid "Date"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:130
+msgid "For"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:131
+msgid "Amount (rials)"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:132
+msgid "Reference"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:133
+msgid "Details"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:134
+msgid "Hide"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:135
+msgid "No payments yet."
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:136
+msgid "Previous"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:137
+msgid "Next"
+msgstr ""
+
+#. translators: 1: page number, 2: number of pages, 3: number of payments.
+#: src/Payments/Admin/Screens.php:139
+#, php-format
+msgid "Page %1$s of %2$s (%3$s payments)"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:140
+msgid "Card"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:141
+msgid "Error code"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:142
+msgid "Gateway token"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:143
+msgid "Log"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:144
+msgid "Check again with the gateway"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:145
+msgid "Checking…"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:50
+msgid "Bank Mellat (Behpardakht)"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:59
+msgid "Bank gateway. Needs a terminal, user name and password from Behpardakht, and your server IP registered with the bank."
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:71
+#: src/Payments/Gateways/Saman.php:72
+msgid "Terminal ID"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:77
+#: src/Payments/Gateways/Pasargad.php:86
+msgid "User name"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:83
+#: src/Payments/Gateways/Pasargad.php:92
+msgid "Password"
+msgstr ""
+
+#: src/Payments/Gateways/Pasargad.php:51
+msgid "Bank Pasargad (PEP)"
+msgstr ""
+
+#: src/Payments/Gateways/Pasargad.php:60
+msgid "Bank gateway of Pasargad Electronic Payment (new REST service). Needs the terminal number, user name, password and base address PEP gave you."
+msgstr ""
+
+#: src/Payments/Gateways/Pasargad.php:72
+msgid "Service address"
+msgstr ""
+
+#: src/Payments/Gateways/Pasargad.php:73
+msgid "Given by PEP with your terminal data."
+msgstr ""
+
+#: src/Payments/Gateways/Pasargad.php:80
+msgid "Terminal number"
+msgstr ""
+
+#: src/Payments/Gateways/Saman.php:51
+msgid "Saman (SEP)"
+msgstr ""
+
+#: src/Payments/Gateways/Saman.php:60
+msgid "Bank gateway of Saman Electronic Payment. Needs a terminal ID and your server IP registered with SEP."
+msgstr ""
+
+#: src/Payments/Gateways/Zarinpal.php:47
+msgid "Zarinpal"
+msgstr ""
+
+#: src/Payments/Gateways/Zarinpal.php:56
+msgid "Payment facilitator (Shaparak). Needs the 36-character merchant code from your Zarinpal panel."
+msgstr ""
+
+#: src/Payments/Gateways/Zarinpal.php:68
+#: src/Payments/Gateways/Zibal.php:67
+msgid "Merchant code"
+msgstr ""
+
+#: src/Payments/Gateways/Zarinpal.php:69
+msgid "36 characters, e.g. xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx."
+msgstr ""
+
+#: src/Payments/Gateways/Zarinpal.php:75
+msgid "Test mode (Zarinpal sandbox, no real money)"
+msgstr ""
+
+#: src/Payments/Gateways/Zibal.php:46
+msgid "Zibal"
+msgstr ""
+
+#: src/Payments/Gateways/Zibal.php:55
+msgid "Payment facilitator (Shaparak). Needs the merchant code from your Zibal panel."
+msgstr ""
+
+#: src/Payments/Gateways/Zibal.php:73
+msgid "Test mode (Zibal test merchant, no real money)"
+msgstr ""
+
+#: src/Payments/Gateway_Settings.php:105
+#: src/Payments/Gateway_Settings.php:115
+msgid "Invalid value."
+msgstr ""
+
+#: src/Payments/Gateway_Settings.php:124
+msgid "This value does not have the expected format."
+msgstr ""
+
+#: src/Payments/Gateway_Settings.php:130
+msgid "Fill in the required fields before turning this gateway on."
+msgstr ""
+
+#: src/Payments/Payments.php:205
+msgid "This payment method is not available."
+msgstr ""
+
+#: src/Payments/Payments.php:209
+msgid "Unknown payment consumer."
+msgstr ""
+
+#: src/Payments/Payments.php:214
+msgid "The amount cannot be paid with this payment method."
+msgstr ""
+
+#: src/Payments/Payments.php:232
+#: src/Payments/Payments.php:273
+msgid "The payment could not be started. Please try again."
+msgstr ""
+
+#: src/Payments/Payments.php:258
+msgid "The payment gateway did not accept the payment. Please try again or choose another payment method."
+msgstr ""
+
+#: src/Payments/Payments.php:490
+msgid "This payment link is no longer valid."
+msgstr ""
+
+#: src/Payments/Payments.php:504
+#: src/Payments/Payments.php:511
+msgid "Redirecting to the payment page…"
+msgstr ""
+
+#: src/Payments/Payments.php:512
+msgid "Continue to the payment page"
+msgstr ""
+
+#: src/Payments/Rest.php:199
+#: src/Payments/Rest.php:370
+#: src/Payments/Rest.php:388
+#: src/Payments/Rest.php:404
+msgid "Payment not found."
+msgstr ""
+
+#: src/Payments/Rest.php:269
+msgid "Unknown gateway."
+msgstr ""
+
+#: src/Payments/Rest.php:281
+msgid "Some values are not valid."
+msgstr ""
+
+#: src/Payments/Rest.php:396
+msgid "This payment is not waiting for verification."
+msgstr ""
+
+#: src/Payments/WooCommerce/Integration.php:63
+msgid "WooCommerce order"
+msgstr ""
+
+#. translators: 1: payment method, 2: amount in rials, 3: bank reference, 4: masked card, 5: OptiKit payment id.
+#: src/Payments/WooCommerce/Integration.php:132
+#, php-format
+msgid "%1$s: payment of %2$s rials verified. Reference: %3$s. Card: %4$s. (OptiKit payment #%5$d)"
+msgstr ""
+
+#: src/Payments/WooCommerce/Integration.php:135
+msgid "The order was already paid: refund this payment to the customer."
+msgstr ""
+
+#: src/Payments/WooCommerce/Integration.php:140
+msgid "The amount does not match the order total: check the order before shipping."
+msgstr ""
+
+#. translators: 1: payment method, 2: OptiKit payment id.
+#: src/Payments/WooCommerce/Integration.php:161
+#, php-format
+msgid "%1$s: the customer cancelled the payment (OptiKit payment #%2$d)."
+msgstr ""
+
+#. translators: 1: payment method, 2: error code, 3: OptiKit payment id.
+#: src/Payments/WooCommerce/Integration.php:165
+#, php-format
+msgid "%1$s: payment not verified (code %2$s, OptiKit payment #%3$d)."
+msgstr ""
+
+#: src/Payments/WooCommerce/Integration.php:218
+msgid "The payment was cancelled. You can try again or choose another payment method."
+msgstr ""
+
+#: src/Payments/WooCommerce/Integration.php:220
+msgid "The payment was not completed. If money was taken from your account, the bank returns it automatically. You can try again."
+msgstr ""
+
+#: src/Payments/WooCommerce/WC_Gateway.php:52
+#: src/Payments/WooCommerce/WC_Gateway.php:80
+msgid "Settings of this payment method are on OptiKit → Payment Gateways."
+msgstr ""
+
+#: src/Payments/WooCommerce/WC_Gateway.php:82
+msgid "Open settings"
+msgstr ""
+
+#: src/Payments/WooCommerce/WC_Gateway.php:95
+msgid "The order could not be found."
+msgstr ""
+
+#. translators: %s: order number.
+#: src/Payments/WooCommerce/WC_Gateway.php:106
+#, php-format
+msgid "Order #%s"
+msgstr ""
+
+#. translators: 1: payment method, 2: error code.
+#: src/Payments/WooCommerce/WC_Gateway.php:115
+#, php-format
+msgid "%1$s: the payment could not be started (code %2$s)."
+msgstr ""
+
+#. translators: 1: payment method, 2: OptiKit payment id.
+#: src/Payments/WooCommerce/WC_Gateway.php:121
+#, php-format
+msgid "Customer sent to %1$s (OptiKit payment #%2$d)."
 msgstr ""
 
 #: modules/jalali-archives/assets/block.js:44

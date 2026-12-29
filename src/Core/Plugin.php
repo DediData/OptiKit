@@ -8,6 +8,7 @@
 namespace Optikit\Core;
 
 use Optikit\Admin\Dashboard;
+use Optikit\Admin\Feature_Screen;
 use Optikit\Admin\Notices;
 use Optikit\Admin\Rest_Controller;
 use Optikit\Admin\Site_Health;
@@ -129,6 +130,17 @@ final class Plugin {
 	}
 
 	/**
+	 * Feature registry service.
+	 *
+	 * @return Feature_Registry
+	 */
+	public function features(): Feature_Registry {
+		$features = $this->get( 'features' );
+		assert( $features instanceof Feature_Registry );
+		return $features;
+	}
+
+	/**
 	 * Boots the plugin on plugins_loaded.
 	 *
 	 * @return void
@@ -147,6 +159,9 @@ final class Plugin {
 
 		$registry->load_enabled();
 		$registry->boot_enabled( self::request_context() );
+
+		// Features: components with their own screens, capabilities and data (ADR-0033, ADR-0040).
+		$this->features()->boot();
 
 		// Data upgrades (ADR-0012): admin requests and WP-CLI only, never on page views.
 		$upgrade = function (): void {
@@ -193,6 +208,8 @@ final class Plugin {
 			$health = $this->get( 'site_health' );
 			assert( $health instanceof Site_Health );
 			$health->register();
+
+			( new Feature_Screen( $this->features() ) )->register();
 		}
 
 		/**
@@ -374,6 +391,18 @@ final class Plugin {
 			'registry',
 			static function ( Plugin $plugin ): Registry {
 				return new Registry( $plugin->settings(), OPTIKIT_PATH . 'modules', OPTIKIT_PATH . 'pro-modules.php' );
+			}
+		);
+		$this->set(
+			'features',
+			static function ( Plugin $plugin ): Feature_Registry {
+				return new Feature_Registry( $plugin->settings(), OPTIKIT_PATH . 'features' );
+			}
+		);
+		$this->set(
+			'payments',
+			static function (): \Optikit\Payments\Payments {
+				return new \Optikit\Payments\Payments( new \Optikit\Payments\Repository() );
 			}
 		);
 		$this->set(

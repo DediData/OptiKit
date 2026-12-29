@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Persian (Iran)\n"
 "Last-Translator: DediData\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-28T21:28:07+00:00\n"
+"PO-Revision-Date: 2026-12-29T09:07:03+00:00\n"
 "POT-Creation-Date: 2026-12-27T21:53:26+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.9.0\n"
@@ -38,6 +38,23 @@ msgstr "DediData"
 #: optikit.php:10
 msgid "https://profiles.wordpress.org/dedidata/"
 msgstr "https://profiles.wordpress.org/dedidata/"
+
+#: features/payments/class-payments.php:55
+msgid "Gateways"
+msgstr "درگاه‌ها"
+
+#: features/payments/class-payments.php:60
+msgid "Transactions"
+msgstr "تراکنش‌ها"
+
+#: features/payments/feature.php:28
+#: features/payments/feature.php:29
+msgid "Payment Gateways"
+msgstr "درگاه‌های پرداخت"
+
+#: features/payments/feature.php:30
+msgid "Iranian online payment gateways (Zarinpal, Zibal, Bank Mellat, Saman, Pasargad) for WooCommerce, with a transaction log. One payment layer that other forms can use later."
+msgstr "درگاه‌های پرداخت اینترنتی ایرانی (زرین‌پال، زیبال، بانک ملت، سامان، پاسارگاد) برای ووکامرس، همراه با گزارش تراکنش‌ها. یک لایهٔ پرداخت که فرم‌های دیگر هم بعداً می‌توانند از آن استفاده کنند."
 
 #: modules/clean-head/module.php:26
 msgid "Clean Head"
@@ -1003,6 +1020,7 @@ msgid "Collect at least the Sheba number or the card number."
 msgstr "دست‌کم شماره شبا یا شماره کارت را دریافت کنید."
 
 #: modules/refund-bank-details/module.php:93
+#: src/Payments/Admin/Screens.php:72
 msgid "Required"
 msgstr "الزامی"
 
@@ -1015,6 +1033,7 @@ msgstr "اختیاری"
 #: src/Admin/Tabs/Modules_Tab.php:61
 #: src/Admin/Tabs/Pro_Tab.php:83
 #: src/Admin/Tabs/Settings_Tab.php:99
+#: src/Payments/Admin/Screens.php:61
 msgid "Off"
 msgstr "خاموش"
 
@@ -1411,7 +1430,7 @@ msgstr "فیلدهای تاریخ شمسی برای ACF، فرم‌های الم
 
 #: src/Admin/Dashboard.php:90
 #: src/Admin/Dashboard.php:91
-#: src/Admin/Dashboard.php:194
+#: src/Admin/Dashboard.php:203
 #: src/Admin/Site_Health.php:214
 #: src/Admin/Site_Health.php:245
 #: src/Admin/Tabs/About_Tab.php:45
@@ -1426,60 +1445,65 @@ msgstr "OptiKit"
 msgid "Settings"
 msgstr "تنظیمات"
 
-#: src/Admin/Dashboard.php:159
+#: src/Admin/Dashboard.php:177
 msgid "Loading…"
 msgstr "در حال بارگذاری…"
 
-#: src/Admin/Dashboard.php:160
-#: src/Admin/Tab_Registry.php:162
+#: src/Admin/Dashboard.php:178
+#: src/Admin/Tab_Registry.php:163
+#: src/Core/Feature_Registry.php:592
 msgid "This tab could not be loaded."
 msgstr "این زبانه بارگذاری نشد."
 
-#: src/Admin/Dashboard.php:161
+#: src/Admin/Dashboard.php:179
 msgid "The request took too long."
 msgstr "درخواست بیش از حد طول کشید."
 
-#: src/Admin/Dashboard.php:162
+#: src/Admin/Dashboard.php:180
 msgid "Try again"
 msgstr "تلاش دوباره"
 
-#: src/Admin/Dashboard.php:163
+#: src/Admin/Dashboard.php:181
 msgid "Refresh"
 msgstr "تازه‌سازی"
 
-#: src/Admin/Dashboard.php:164
+#: src/Admin/Dashboard.php:182
 msgid "Saving…"
 msgstr "در حال ذخیره…"
 
-#: src/Admin/Dashboard.php:165
+#: src/Admin/Dashboard.php:183
+#: src/Payments/Admin/Screens.php:69
 msgid "Saved."
 msgstr "ذخیره شد."
 
-#: src/Admin/Dashboard.php:166
+#: src/Admin/Dashboard.php:184
+#: src/Core/Feature_Registry.php:407
 msgid "Could not save. Please try again."
 msgstr "ذخیره نشد. لطفاً دوباره تلاش کنید."
 
-#: src/Admin/Dashboard.php:186
+#: src/Admin/Dashboard.php:195
+#: src/Admin/Feature_Screen.php:200
 msgid "Sorry, you are not allowed to access this page."
 msgstr "متأسفیم، شما اجازهٔ دسترسی به این برگه را ندارید."
 
-#: src/Admin/Dashboard.php:199
+#: src/Admin/Dashboard.php:208
+#: src/Admin/Feature_Screen.php:213
 msgid "This screen needs JavaScript."
 msgstr "این صفحه به جاوااسکریپت نیاز دارد."
 
-#: src/Admin/Dashboard.php:201
+#: src/Admin/Dashboard.php:210
 msgid "OptiKit sections"
 msgstr "بخش‌های OptiKit"
 
-#: src/Admin/Dashboard.php:222
+#: src/Admin/Dashboard.php:231
 msgid "Installed versions"
 msgstr "نسخه‌های نصب‌شده"
 
-#: src/Admin/Dashboard.php:248
+#: src/Admin/Dashboard.php:257
 msgid "OptiKit Pro adds more modules, such as the Persian (Jalali) date."
 msgstr "OptiKit Pro ماژول‌های بیشتری اضافه می‌کند، مانند تاریخ فارسی (شمسی)."
 
-#: src/Admin/Dashboard.php:249
+#: src/Admin/Dashboard.php:258
 #: src/Admin/Tabs/Pro_Tab.php:77
 msgid "Learn about OptiKit Pro"
 msgstr "دربارهٔ OptiKit Pro بیشتر بدانید"
@@ -1623,6 +1647,7 @@ msgstr "حالت امن"
 #: src/Admin/Tabs/Modules_Tab.php:60
 #: src/Admin/Tabs/Pro_Tab.php:82
 #: src/Admin/Tabs/Settings_Tab.php:98
+#: src/Payments/Admin/Screens.php:60
 msgid "On"
 msgstr "روشن"
 
@@ -1695,10 +1720,54 @@ msgid "Links"
 msgstr "پیوندها"
 
 #: src/Admin/Tabs/About_Tab.php:91
+#: src/Admin/Tabs/Features_Tab.php:68
 #: src/Admin/Tabs/Modules_Tab.php:59
 #: src/Admin/Tabs/Pro_Tab.php:78
 msgid "(opens in a new tab)"
 msgstr "(در زبانهٔ تازه باز می‌شود)"
+
+#: src/Admin/Tabs/Features_Tab.php:36
+msgid "Features"
+msgstr "قابلیت‌ها"
+
+#: src/Admin/Tabs/Features_Tab.php:63
+msgid "Features are bigger tools with their own page in the OptiKit menu. Turn one on, then open it."
+msgstr "قابلیت‌ها ابزارهای بزرگ‌تری هستند که صفحهٔ خودشان را در منوی OptiKit دارند. یکی را روشن کنید و سپس آن را باز کنید."
+
+#. translators: %s: feature name.
+#. translators: %s: gateway name.
+#: src/Admin/Tabs/Features_Tab.php:65
+#: src/Payments/Admin/Screens.php:59
+#, php-format
+msgid "Turn %s on or off"
+msgstr "روشن یا خاموش کردن %s"
+
+#: src/Admin/Tabs/Features_Tab.php:66
+#: src/Payments/Admin/Screens.php:146
+msgid "Open"
+msgstr "باز کردن"
+
+#: src/Admin/Tabs/Features_Tab.php:67
+#: src/Admin/Tabs/Modules_Tab.php:68
+msgid "Documentation"
+msgstr "مستندات"
+
+#: src/Admin/Tabs/Features_Tab.php:69
+msgid "On. Its page is in the OptiKit menu."
+msgstr "روشن شد. صفحهٔ آن در منوی OptiKit است."
+
+#: src/Admin/Tabs/Features_Tab.php:70
+msgid "Off. Its data is kept."
+msgstr "خاموش شد. داده‌های آن نگه داشته می‌شود."
+
+#: src/Admin/Tabs/Features_Tab.php:71
+#: src/Admin/Tabs/Modules_Tab.php:63
+msgid "Cannot be turned on:"
+msgstr "نمی‌توان روشن کرد:"
+
+#: src/Admin/Tabs/Features_Tab.php:72
+msgid "No features yet."
+msgstr "هنوز قابلیتی وجود ندارد."
 
 #: src/Admin/Tabs/Fonts_Tab.php:59
 msgid "Latin, Greek and Cyrillic"
@@ -1738,6 +1807,7 @@ msgstr "دانلودشده از انتشارهای OptiKit در GitHub (DediData
 
 #: src/Admin/Tabs/Fonts_Tab.php:77
 #: src/Admin/Tabs/Pro_Tab.php:81
+#: src/Payments/Admin/Screens.php:124
 msgid "Status"
 msgstr "وضعیت"
 
@@ -1896,10 +1966,6 @@ msgstr "ارتقا"
 msgid "On, but not running:"
 msgstr "روشن، اما اجرا نمی‌شود:"
 
-#: src/Admin/Tabs/Modules_Tab.php:63
-msgid "Cannot be turned on:"
-msgstr "نمی‌توان روشن کرد:"
-
 #. translators: %s: add-on name.
 #: src/Admin/Tabs/Modules_Tab.php:65
 #, php-format
@@ -1914,10 +1980,6 @@ msgstr "زبان"
 #: src/Admin/Tabs/Settings_Tab.php:109
 msgid "Categories"
 msgstr "دسته‌ها"
-
-#: src/Admin/Tabs/Modules_Tab.php:68
-msgid "Documentation"
-msgstr "مستندات"
 
 #. translators: %s: OptiKit Pro version.
 #: src/Admin/Tabs/Pro_Tab.php:73
@@ -2125,6 +2187,7 @@ msgid "Skipped (not installed here)"
 msgstr "رد شد (اینجا نصب نیست)"
 
 #: src/Admin/Tabs/Tools_Tab.php:69
+#: src/Payments/Admin/Screens.php:111
 msgid "Failed"
 msgstr "ناموفق"
 
@@ -2221,6 +2284,42 @@ msgstr "نمی‌تواند همراه افزونهٔ فعال «%s» اجرا �
 #, php-format
 msgid "\"%s\" needs this module. Turn it off first."
 msgstr "«%s» به این ماژول نیاز دارد. ابتدا آن را خاموش کنید."
+
+#. translators: %s: PHP version.
+#: src/Core/Feature_Registry.php:200
+#, php-format
+msgid "Needs PHP %s or newer."
+msgstr "به PHP نسخهٔ %s یا جدیدتر نیاز دارد."
+
+#. translators: %s: WordPress version.
+#: src/Core/Feature_Registry.php:204
+#, php-format
+msgid "Needs WordPress %s or newer."
+msgstr "به وردپرس نسخهٔ %s یا جدیدتر نیاز دارد."
+
+#. translators: %s: PHP extension name.
+#: src/Core/Feature_Registry.php:209
+#, php-format
+msgid "Needs the PHP extension %s."
+msgstr "به افزونهٔ PHP به نام %s نیاز دارد."
+
+#. translators: %s: plugin name.
+#: src/Core/Feature_Registry.php:214
+#, php-format
+msgid "Needs the plugin %s."
+msgstr "به افزونهٔ %s نیاز دارد."
+
+#: src/Core/Feature_Registry.php:378
+msgid "Unknown feature."
+msgstr "قابلیت ناشناخته است."
+
+#: src/Core/Feature_Registry.php:385
+msgid "This feature could not be loaded."
+msgstr "این قابلیت بارگذاری نشد."
+
+#: src/Core/Feature_Registry.php:397
+msgid "This feature could not be turned on."
+msgstr "این قابلیت روشن نشد."
 
 #: src/Core/Fields.php:217
 msgid "This value is not valid."
@@ -2494,6 +2593,385 @@ msgstr "گرد"
 #, php-format
 msgid "%1$s – downloads %2$s"
 msgstr "%1$s – دانلود %2$s"
+
+#: src/Payments/Admin/Screens.php:54
+msgid "Turn on a gateway, fill in the details your bank or payment facilitator gave you, and save. Enabled gateways appear as payment methods at checkout."
+msgstr "یک درگاه را روشن کنید، اطلاعاتی را که بانک یا پرداخت‌یار به شما داده وارد کنید و ذخیره کنید. درگاه‌های روشن در صفحهٔ پرداخت به‌عنوان روش پرداخت نمایش داده می‌شوند."
+
+#: src/Payments/Admin/Screens.php:55
+msgid "WooCommerce is not active: the gateways are saved but no checkout uses them yet."
+msgstr "ووکامرس فعال نیست: درگاه‌ها ذخیره می‌شوند، اما هنوز هیچ صفحهٔ پرداختی از آن‌ها استفاده نمی‌کند."
+
+#. translators: %s: currency code.
+#: src/Payments/Admin/Screens.php:57
+#, php-format
+msgid "The store currency (%s) is not Iranian rial or toman: the gateways are hidden at checkout."
+msgstr "واحد پول فروشگاه (%s) ریال یا تومان ایران نیست: درگاه‌ها در صفحهٔ پرداخت پنهان هستند."
+
+#: src/Payments/Admin/Screens.php:62
+msgid "Ready"
+msgstr "آماده"
+
+#: src/Payments/Admin/Screens.php:63
+msgid "Not configured"
+msgstr "تنظیم نشده"
+
+#: src/Payments/Admin/Screens.php:64
+msgid "Not live-tested"
+msgstr "آزمایش‌نشده با درگاه واقعی"
+
+#: src/Payments/Admin/Screens.php:65
+msgid "Built from the official documentation and covered by automated tests, but not yet tried with a real terminal. Make a small test payment first."
+msgstr "بر اساس مستندات رسمی ساخته شده و آزمون‌های خودکار دارد، اما هنوز با یک پایانهٔ واقعی آزمایش نشده است. ابتدا یک پرداخت آزمایشی کوچک انجام دهید."
+
+#: src/Payments/Admin/Screens.php:66
+msgid "Title at checkout"
+msgstr "عنوان در صفحهٔ پرداخت"
+
+#: src/Payments/Admin/Screens.php:67
+msgid "Description at checkout"
+msgstr "توضیح در صفحهٔ پرداخت"
+
+#: src/Payments/Admin/Screens.php:68
+msgid "Save"
+msgstr "ذخیره"
+
+#: src/Payments/Admin/Screens.php:70
+msgid "Saved. Leave empty to keep it."
+msgstr "ذخیره شده است. برای نگه داشتن آن، خالی بگذارید."
+
+#: src/Payments/Admin/Screens.php:71
+msgid "Remove saved value"
+msgstr "حذف مقدار ذخیره‌شده"
+
+#: src/Payments/Admin/Screens.php:73
+msgid "Connects to"
+msgstr "اتصال به"
+
+#: src/Payments/Admin/Screens.php:99
+msgid "Paid"
+msgstr "پرداخت‌شده"
+
+#: src/Payments/Admin/Screens.php:103
+msgid "Waiting for payment"
+msgstr "در انتظار پرداخت"
+
+#: src/Payments/Admin/Screens.php:107
+msgid "Verifying"
+msgstr "در حال تأیید"
+
+#: src/Payments/Admin/Screens.php:115
+msgid "Cancelled"
+msgstr "لغوشده"
+
+#: src/Payments/Admin/Screens.php:119
+msgid "Not started"
+msgstr "شروع‌نشده"
+
+#: src/Payments/Admin/Screens.php:123
+msgid "All"
+msgstr "همه"
+
+#: src/Payments/Admin/Screens.php:125
+msgid "Gateway"
+msgstr "درگاه"
+
+#: src/Payments/Admin/Screens.php:126
+msgid "Order, reference or payment ID"
+msgstr "سفارش، شمارهٔ مرجع یا شناسهٔ پرداخت"
+
+#: src/Payments/Admin/Screens.php:127
+msgid "Filter"
+msgstr "صافی"
+
+#: src/Payments/Admin/Screens.php:128
+msgid "ID"
+msgstr "شناسه"
+
+#: src/Payments/Admin/Screens.php:129
+msgid "Date"
+msgstr "تاریخ"
+
+#: src/Payments/Admin/Screens.php:130
+msgid "For"
+msgstr "برای"
+
+#: src/Payments/Admin/Screens.php:131
+msgid "Amount (rials)"
+msgstr "مبلغ (ریال)"
+
+#: src/Payments/Admin/Screens.php:132
+msgid "Reference"
+msgstr "شمارهٔ مرجع"
+
+#: src/Payments/Admin/Screens.php:133
+msgid "Details"
+msgstr "جزئیات"
+
+#: src/Payments/Admin/Screens.php:134
+msgid "Hide"
+msgstr "پنهان کردن"
+
+#: src/Payments/Admin/Screens.php:135
+msgid "No payments yet."
+msgstr "هنوز پرداختی وجود ندارد."
+
+#: src/Payments/Admin/Screens.php:136
+msgid "Previous"
+msgstr "قبلی"
+
+#: src/Payments/Admin/Screens.php:137
+msgid "Next"
+msgstr "بعدی"
+
+#. translators: 1: page number, 2: number of pages, 3: number of payments.
+#: src/Payments/Admin/Screens.php:139
+#, php-format
+msgid "Page %1$s of %2$s (%3$s payments)"
+msgstr "صفحهٔ %1$s از %2$s (%3$s پرداخت)"
+
+#: src/Payments/Admin/Screens.php:140
+msgid "Card"
+msgstr "کارت"
+
+#: src/Payments/Admin/Screens.php:141
+msgid "Error code"
+msgstr "کد خطا"
+
+#: src/Payments/Admin/Screens.php:142
+msgid "Gateway token"
+msgstr "توکن درگاه"
+
+#: src/Payments/Admin/Screens.php:143
+msgid "Log"
+msgstr "گزارش"
+
+#: src/Payments/Admin/Screens.php:144
+msgid "Check again with the gateway"
+msgstr "بررسی دوباره با درگاه"
+
+#: src/Payments/Admin/Screens.php:145
+msgid "Checking…"
+msgstr "در حال بررسی…"
+
+#: src/Payments/Gateways/Mellat.php:50
+msgid "Bank Mellat (Behpardakht)"
+msgstr "بانک ملت (به‌پرداخت)"
+
+#: src/Payments/Gateways/Mellat.php:59
+msgid "Bank gateway. Needs a terminal, user name and password from Behpardakht, and your server IP registered with the bank."
+msgstr "درگاه بانکی. به شمارهٔ پایانه، نام کاربری و رمز عبور از به‌پرداخت ملت و ثبت IP سرور شما نزد بانک نیاز دارد."
+
+#: src/Payments/Gateways/Mellat.php:71
+#: src/Payments/Gateways/Saman.php:72
+msgid "Terminal ID"
+msgstr "شمارهٔ پایانه (ترمینال)"
+
+#: src/Payments/Gateways/Mellat.php:77
+#: src/Payments/Gateways/Pasargad.php:86
+msgid "User name"
+msgstr "نام کاربری"
+
+#: src/Payments/Gateways/Mellat.php:83
+#: src/Payments/Gateways/Pasargad.php:92
+msgid "Password"
+msgstr "رمز عبور"
+
+#: src/Payments/Gateways/Pasargad.php:51
+msgid "Bank Pasargad (PEP)"
+msgstr "بانک پاسارگاد (پپ)"
+
+#: src/Payments/Gateways/Pasargad.php:60
+msgid "Bank gateway of Pasargad Electronic Payment (new REST service). Needs the terminal number, user name, password and base address PEP gave you."
+msgstr "درگاه بانکی پرداخت الکترونیک پاسارگاد (سرویس REST جدید). به شمارهٔ پایانه، نام کاربری، رمز عبور و نشانی سرویسی که پپ به شما داده نیاز دارد."
+
+#: src/Payments/Gateways/Pasargad.php:72
+msgid "Service address"
+msgstr "نشانی سرویس"
+
+#: src/Payments/Gateways/Pasargad.php:73
+msgid "Given by PEP with your terminal data."
+msgstr "پپ آن را همراه اطلاعات پایانه به شما می‌دهد."
+
+#: src/Payments/Gateways/Pasargad.php:80
+msgid "Terminal number"
+msgstr "شمارهٔ پایانه (ترمینال)"
+
+#: src/Payments/Gateways/Saman.php:51
+msgid "Saman (SEP)"
+msgstr "سامان (سپ)"
+
+#: src/Payments/Gateways/Saman.php:60
+msgid "Bank gateway of Saman Electronic Payment. Needs a terminal ID and your server IP registered with SEP."
+msgstr "درگاه بانکی پرداخت الکترونیک سامان. به شمارهٔ پایانه و ثبت IP سرور شما نزد سپ نیاز دارد."
+
+#: src/Payments/Gateways/Zarinpal.php:47
+msgid "Zarinpal"
+msgstr "زرین‌پال"
+
+#: src/Payments/Gateways/Zarinpal.php:56
+msgid "Payment facilitator (Shaparak). Needs the 36-character merchant code from your Zarinpal panel."
+msgstr "پرداخت‌یار (شاپرک). به مرچنت کد ۳۶ نویسه‌ای از پنل زرین‌پال نیاز دارد."
+
+#: src/Payments/Gateways/Zarinpal.php:68
+#: src/Payments/Gateways/Zibal.php:67
+msgid "Merchant code"
+msgstr "مرچنت کد"
+
+#: src/Payments/Gateways/Zarinpal.php:69
+msgid "36 characters, e.g. xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx."
+msgstr "۳۶ نویسه، مانند xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx."
+
+#: src/Payments/Gateways/Zarinpal.php:75
+msgid "Test mode (Zarinpal sandbox, no real money)"
+msgstr "حالت آزمایشی (سندباکس زرین‌پال، بدون پول واقعی)"
+
+#: src/Payments/Gateways/Zibal.php:46
+msgid "Zibal"
+msgstr "زیبال"
+
+#: src/Payments/Gateways/Zibal.php:55
+msgid "Payment facilitator (Shaparak). Needs the merchant code from your Zibal panel."
+msgstr "پرداخت‌یار (شاپرک). به مرچنت کد از پنل زیبال نیاز دارد."
+
+#: src/Payments/Gateways/Zibal.php:73
+msgid "Test mode (Zibal test merchant, no real money)"
+msgstr "حالت آزمایشی (مرچنت آزمایشی زیبال، بدون پول واقعی)"
+
+#: src/Payments/Gateway_Settings.php:105
+#: src/Payments/Gateway_Settings.php:115
+msgid "Invalid value."
+msgstr "مقدار نامعتبر است."
+
+#: src/Payments/Gateway_Settings.php:124
+msgid "This value does not have the expected format."
+msgstr "این مقدار قالب مورد انتظار را ندارد."
+
+#: src/Payments/Gateway_Settings.php:130
+msgid "Fill in the required fields before turning this gateway on."
+msgstr "پیش از روشن کردن این درگاه، فیلدهای ضروری را پر کنید."
+
+#: src/Payments/Payments.php:205
+msgid "This payment method is not available."
+msgstr "این روش پرداخت در دسترس نیست."
+
+#: src/Payments/Payments.php:209
+msgid "Unknown payment consumer."
+msgstr "استفاده‌کنندهٔ پرداخت ناشناخته است."
+
+#: src/Payments/Payments.php:214
+msgid "The amount cannot be paid with this payment method."
+msgstr "این مبلغ با این روش پرداخت قابل پرداخت نیست."
+
+#: src/Payments/Payments.php:232
+#: src/Payments/Payments.php:273
+msgid "The payment could not be started. Please try again."
+msgstr "پرداخت آغاز نشد. لطفاً دوباره تلاش کنید."
+
+#: src/Payments/Payments.php:258
+msgid "The payment gateway did not accept the payment. Please try again or choose another payment method."
+msgstr "درگاه پرداخت این پرداخت را نپذیرفت. لطفاً دوباره تلاش کنید یا روش پرداخت دیگری را انتخاب کنید."
+
+#: src/Payments/Payments.php:490
+msgid "This payment link is no longer valid."
+msgstr "این پیوند پرداخت دیگر معتبر نیست."
+
+#: src/Payments/Payments.php:504
+#: src/Payments/Payments.php:511
+msgid "Redirecting to the payment page…"
+msgstr "در حال انتقال به صفحهٔ پرداخت…"
+
+#: src/Payments/Payments.php:512
+msgid "Continue to the payment page"
+msgstr "ادامه به صفحهٔ پرداخت"
+
+#: src/Payments/Rest.php:199
+#: src/Payments/Rest.php:370
+#: src/Payments/Rest.php:388
+#: src/Payments/Rest.php:404
+msgid "Payment not found."
+msgstr "پرداخت پیدا نشد."
+
+#: src/Payments/Rest.php:269
+msgid "Unknown gateway."
+msgstr "درگاه ناشناخته است."
+
+#: src/Payments/Rest.php:281
+msgid "Some values are not valid."
+msgstr "برخی مقادیر معتبر نیستند."
+
+#: src/Payments/Rest.php:396
+msgid "This payment is not waiting for verification."
+msgstr "این پرداخت در انتظار تأیید نیست."
+
+#: src/Payments/WooCommerce/Integration.php:63
+msgid "WooCommerce order"
+msgstr "سفارش ووکامرس"
+
+#. translators: 1: payment method, 2: amount in rials, 3: bank reference, 4: masked card, 5: OptiKit payment id.
+#: src/Payments/WooCommerce/Integration.php:132
+#, php-format
+msgid "%1$s: payment of %2$s rials verified. Reference: %3$s. Card: %4$s. (OptiKit payment #%5$d)"
+msgstr "%1$s: پرداخت %2$s ریال تأیید شد. شمارهٔ مرجع: %3$s. کارت: %4$s. (پرداخت OptiKit #%5$d)"
+
+#: src/Payments/WooCommerce/Integration.php:135
+msgid "The order was already paid: refund this payment to the customer."
+msgstr "این سفارش پیش‌تر پرداخت شده بود: این مبلغ را به مشتری برگردانید."
+
+#: src/Payments/WooCommerce/Integration.php:140
+msgid "The amount does not match the order total: check the order before shipping."
+msgstr "مبلغ با جمع سفارش یکسان نیست: پیش از ارسال، سفارش را بررسی کنید."
+
+#. translators: 1: payment method, 2: OptiKit payment id.
+#: src/Payments/WooCommerce/Integration.php:161
+#, php-format
+msgid "%1$s: the customer cancelled the payment (OptiKit payment #%2$d)."
+msgstr "%1$s: مشتری پرداخت را لغو کرد (پرداخت OptiKit #%2$d)."
+
+#. translators: 1: payment method, 2: error code, 3: OptiKit payment id.
+#: src/Payments/WooCommerce/Integration.php:165
+#, php-format
+msgid "%1$s: payment not verified (code %2$s, OptiKit payment #%3$d)."
+msgstr "%1$s: پرداخت تأیید نشد (کد %2$s، پرداخت OptiKit #%3$d)."
+
+#: src/Payments/WooCommerce/Integration.php:218
+msgid "The payment was cancelled. You can try again or choose another payment method."
+msgstr "پرداخت لغو شد. می‌توانید دوباره تلاش کنید یا روش پرداخت دیگری را انتخاب کنید."
+
+#: src/Payments/WooCommerce/Integration.php:220
+msgid "The payment was not completed. If money was taken from your account, the bank returns it automatically. You can try again."
+msgstr "پرداخت کامل نشد. اگر مبلغی از حساب شما کم شده باشد، بانک آن را خودکار برمی‌گرداند. می‌توانید دوباره تلاش کنید."
+
+#: src/Payments/WooCommerce/WC_Gateway.php:52
+#: src/Payments/WooCommerce/WC_Gateway.php:80
+msgid "Settings of this payment method are on OptiKit → Payment Gateways."
+msgstr "تنظیمات این روش پرداخت در OptiKit ← درگاه‌های پرداخت است."
+
+#: src/Payments/WooCommerce/WC_Gateway.php:82
+msgid "Open settings"
+msgstr "باز کردن تنظیمات"
+
+#: src/Payments/WooCommerce/WC_Gateway.php:95
+msgid "The order could not be found."
+msgstr "سفارش پیدا نشد."
+
+#. translators: %s: order number.
+#: src/Payments/WooCommerce/WC_Gateway.php:106
+#, php-format
+msgid "Order #%s"
+msgstr "سفارش #%s"
+
+#. translators: 1: payment method, 2: error code.
+#: src/Payments/WooCommerce/WC_Gateway.php:115
+#, php-format
+msgid "%1$s: the payment could not be started (code %2$s)."
+msgstr "%1$s: پرداخت آغاز نشد (کد %2$s)."
+
+#. translators: 1: payment method, 2: OptiKit payment id.
+#: src/Payments/WooCommerce/WC_Gateway.php:121
+#, php-format
+msgid "Customer sent to %1$s (OptiKit payment #%2$d)."
+msgstr "مشتری به %1$s فرستاده شد (پرداخت OptiKit #%2$d)."
 
 #: modules/jalali-archives/assets/block.js:44
 #: modules/jalali-archives/assets/block.min.js:44

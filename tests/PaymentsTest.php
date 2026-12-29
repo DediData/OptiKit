@@ -1,0 +1,405 @@
+<?php
+/**
+ * Payment layer and gateway drivers with mocked HTTP (ADR-0041, ADR-0042).
+ *
+ * Kept because money depends on it: the bank gateways (Mellat, Saman,
+ * Pasargad) cannot be tried without a terminal and an Iranian server IP, so
+ * these tests (responses shaped like the examples in the official
+ * documentation) are their only automated coverage. They also pin the
+ * security rules: callback values are never trusted, a payment is verified
+ * once, amounts and bank receipts are checked.
+ *
+ * @package Optikit
+ */
+
+namespace Optikit\Tests;
+
+use Optikit\Payments\Gateway_Settings;
+use Optikit\Payments\Payment;
+use Optikit\Payments\Payments;
+use Optikit\Payments\Repository;
+
+final class PaymentsTest extends Test_Case {
+
+	/**
+	 * Queued fake responses: URL fragment => list of bodies (string) in order.
+	 *
+	 * @var array<string, array<int, string>>
+	 */
+	private $responses = array();
+
+	/**
+	 * Requests made: list of [url, body].
+	 *
+	 * @var array<int, array{0: string, 1: string}>
+	 */
+	private $requests = array();
+
+	/**
+	 * Consumer calls: list of [callback, status].
+	 *
+	 * @var array<int, array{0: string, 1: string}>
+	 */
+	private $calls = array();
+
+	/**
+	 * Stored gateway settings before the test.
+	 *
+	 * @var mixed
+	 */
+	private $gateway_option;
+
+	/**
+	 * The layer under test.
+	 *
+	 * @var Payments
+	 */
+	private $payments;
+
+	protected function setUp(): void {
+		parent::setUp();
+		$this->gateway_option = get_option( Gateway_Settings::OPTION, null );
+		Repository::install();
+		$this->payments = new Payments( new Repository() );
+		$this->payments->register_consumer(
+			'phpunit',
+			array(
+				'return_url' => static function ( Payment $payment, string $outcome ): string {
+					return home_url( '/?done=' . $outcome );
+				},
+				'on_paid'    => function ( Payment $payment ): void {
+					$this->calls[] = array( 'paid', $payment->status() );
+				},
+				'on_failed'  => function ( Payment $payment ): void {
+					$this->calls[] = array( 'failed', $payment->status() );
+				},
+			)
+		);
+		update_option(
+			Gateway_Settings::OPTION,
+			array(
+				'zarinpal' => array(
+					'enabled'     => true,
+					'merchant_id' => 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',
+				),
+				'zibal'    => array(
+					'enabled'  => true,
+					'merchant' => 'zibal-merchant',
+				),
+				'mellat'   => array(
+					'enabled'     => true,
+					'terminal_id' => '1234',
+					'username'    => 'user',
+					'password'    => 'pass',
+				),
+				'saman'    => array(
+					'enabled'     => true,
+					'terminal_id' => '2015',
+				),
+				'pasargad' => array(
+					'enabled'         => true,
+					'base_url'        => 'https://pep.shaparak.ir/dorsa1',
+					'terminal_number' => '12345678',
+					'username'        => 'user',
+					'password'        => 'pass',
+				),
+			),
+			false
+		);
+		add_filter( 'pre_http_request', array( $this, 'fake_http' ), 10, 3 );
+	}
+
+	protected function tearDown(): void {
+		global $wpdb;
+		remove_filter( 'pre_http_request', array( $this, 'fake_http' ), 10 );
+		$table = Repository::table();
+		$logs  = Repository::log_table();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Test cleanup of our own tables.
+		$wpdb->query( "DELETE FROM {$logs} WHERE payment_id IN (SELECT id FROM {$table} WHERE consumer = 'phpunit')" );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Test cleanup of our own tables.
+		$wpdb->query( "DELETE FROM {$table} WHERE consumer = 'phpunit'" );
+		if ( null === $this->gateway_option ) {
+			delete_option( Gateway_Settings::OPTION );
+		} else {
+			update_option( Gateway_Settings::OPTION, $this->gateway_option, false );
+		}
+		parent::tearDown();
+	}
+
+	/**
+	 * Filter pre_http_request: answers from the queue, records the request.
+	 *
+	 * @param mixed  $pre  Preempt value.
+	 * @param array  $args Request arguments.
+	 * @param string $url  URL.
+	 * @return array<string, mixed>
+	 */
+	public function fake_http( $pre, $args, $url ) {
+		$this->requests[] = array( $url, (string) $args['body'] );
+		foreach ( $this->responses as $fragment => $bodies ) {
+			if ( false !== strpos( $url . ' ' . $args['body'], $fragment ) && array() !== $bodies ) {
+				$body = array_shift( $this->responses[ $fragment ] );
+				return array(
+					'headers'  => array(),
+					'body'     => $body,
+					'response' => array(
+						'code'    => 200,
+						'message' => 'OK',
+					),
+					'cookies'  => array(),
+				);
+			}
+		}
+		return new \WP_Error( 'http_request_failed', 'no fake response for ' . $url );
+	}
+
+	/**
+	 * Queues a fake answer.
+	 *
+	 * @param string $fragment Part of the URL or body that selects it.
+	 * @param mixed  $body     Array (JSON) or string.
+	 */
+	private function answer( string $fragment, $body ): void {
+		$this->responses[ $fragment ][] = is_string( $body ) ? $body : (string) wp_json_encode( $body );
+	}
+
+	/**
+	 * A SOAP answer of Behpardakht.
+	 *
+	 * @param string $operation Operation.
+	 * @param string $value     Returned text.
+	 * @return string
+	 */
+	private static function soap( string $operation, string $value ): string {
+		return '<?xml version="1.0"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><ns2:' . $operation . 'Response xmlns:ns2="http://interfaces.core.sw.bps.com/"><return>' . $value . '</return></ns2:' . $operation . 'Response></soap:Body></soap:Envelope>';
+	}
+
+	/**
+	 * Starts a payment of 15,000 toman (150,000 rials).
+	 *
+	 * @param string $gateway Gateway id.
+	 * @return array{payment: Payment, redirect: string}
+	 */
+	private function start( string $gateway ): array {
+		$result = $this->payments->create(
+			array(
+				'gateway'      => $gateway,
+				'consumer'     => 'phpunit',
+				'consumer_ref' => '42',
+				'amount'       => 15000,
+				'currency'     => 'IRT',
+				'description'  => 'Test',
+				'mobile'       => '+98 912 123 4567',
+			)
+		);
+		$this->assertIsArray( $result );
+		$this->assertSame( 150000, $result['payment']->amount() );
+		$this->assertSame( Payment::REDIRECTED, $result['payment']->status() );
+		return $result;
+	}
+
+	/**
+	 * Fresh copy of a payment.
+	 *
+	 * @param Payment $payment Payment.
+	 * @return Payment
+	 */
+	private function fresh( Payment $payment ): Payment {
+		$fresh = $this->payments->repository()->find( $payment->id() );
+		$this->assertNotNull( $fresh );
+		return $fresh;
+	}
+
+	public function test_zarinpal_verifies_the_stored_authority_once(): void {
+		$this->answer( 'request.json', array( 'data' => array( 'code' => 100, 'authority' => 'A0000000000000000000000000000000abcd' ) ) );
+		$started = $this->start( 'zarinpal' );
+		$this->assertSame( 'https://payment.zarinpal.com/pg/StartPay/A0000000000000000000000000000000abcd', $started['redirect'] );
+		$this->assertStringContainsString( '"amount":150000', $this->requests[0][1] );
+		$this->assertStringContainsString( '"mobile":"09121234567"', $this->requests[0][1] );
+
+		$this->answer( 'verify.json', array( 'data' => array( 'code' => 100, 'ref_id' => 201, 'card_pan' => '502229******5995' ) ) );
+		// A forged Authority in the callback is ignored: the stored one is verified.
+		$outcome = $this->payments->process( $started['payment'], array( 'Authority' => 'FORGED', 'Status' => 'OK' ) );
+		$this->assertSame( 'paid', $outcome );
+		$this->assertStringContainsString( 'A0000000000000000000000000000000abcd', $this->requests[1][1] );
+		$paid = $this->fresh( $started['payment'] );
+		$this->assertSame( '201', $paid->reference() );
+		$this->assertSame( array( array( 'paid', 'paid' ) ), $this->calls );
+
+		// Double callback: no second call to the gateway, no second notification.
+		$this->assertSame( 'paid', $this->payments->process( $paid, array() ) );
+		$this->assertCount( 2, $this->requests );
+		$this->assertCount( 1, $this->calls );
+	}
+
+	public function test_zarinpal_cancel_and_network_error(): void {
+		$this->answer( 'request.json', array( 'data' => array( 'code' => 100, 'authority' => 'A0000000000000000000000000000000ffff' ) ) );
+		$started = $this->start( 'zarinpal' );
+		// No answer: the payment keeps waiting (can be checked again).
+		$this->assertSame( 'pending', $this->payments->process( $started['payment'], array( 'Status' => 'NOK' ) ) );
+		$this->assertSame( Payment::REDIRECTED, $this->fresh( $started['payment'] )->status() );
+		$this->answer( 'verify.json', array( 'errors' => array( 'code' => -51, 'message' => 'Session is not valid' ) ) );
+		$this->assertSame( 'cancelled', $this->payments->process( $this->fresh( $started['payment'] ), array( 'Status' => 'NOK' ) ) );
+		$this->assertSame( array( array( 'failed', 'cancelled' ) ), $this->calls );
+	}
+
+	public function test_zibal_amount_mismatch_fails(): void {
+		$this->answer( 'v1/request', array( 'result' => 100, 'trackId' => 3714061657 ) );
+		$started = $this->start( 'zibal' );
+		$this->assertSame( 'https://gateway.zibal.ir/start/3714061657', $started['redirect'] );
+		$this->answer( 'v1/verify', array( 'result' => 100, 'amount' => 1000, 'refNumber' => 'R1', 'cardNumber' => '62741****44' ) );
+		$this->assertSame( 'failed', $this->payments->process( $started['payment'], array( 'success' => '1' ) ) );
+		$this->assertSame( 'amount_mismatch', $this->fresh( $started['payment'] )->error_code() );
+	}
+
+	public function test_mellat_soap_flow_and_callback_checks(): void {
+		$this->answer( 'bpPayRequest', self::soap( 'bpPayRequest', '0,AF82041a2Bf6989c7fF9' ) );
+		$started = $this->start( 'mellat' );
+		$payment = $started['payment'];
+		$this->assertStringContainsString( 'optikit_pay=' . $payment->public_id(), $started['redirect'] );
+		$this->assertStringContainsString( '<amount>150000</amount>', $this->requests[0][1] );
+		$this->assertMatchesRegularExpression( '/^\d{15}$/', $payment->gateway_order() );
+		$meta = $payment->meta();
+		$this->assertSame( 'POST', $meta['redirect']['method'] );
+		$this->assertSame( 'AF82041a2Bf6989c7fF9', $meta['redirect']['fields']['RefId'] );
+
+		// A callback for another sale changes nothing and calls nobody.
+		$this->assertSame( 'pending', $this->payments->process( $payment, array( 'RefId' => 'OTHER', 'ResCode' => '0', 'SaleReferenceId' => '1' ) ) );
+		$this->assertCount( 1, $this->requests );
+
+		$this->answer( 'bpVerifyRequest', self::soap( 'bpVerifyRequest', '0' ) );
+		$this->answer( 'bpSettleRequest', self::soap( 'bpSettleRequest', '0' ) );
+		$outcome = $this->payments->process(
+			$this->fresh( $payment ),
+			array(
+				'RefId'           => 'AF82041a2Bf6989c7fF9',
+				'ResCode'         => '0',
+				'SaleOrderId'     => $payment->gateway_order(),
+				'SaleReferenceId' => '155589476789',
+				'CardHolderPan'   => '610433******7004',
+			)
+		);
+		$this->assertSame( 'paid', $outcome );
+		$this->assertStringContainsString( '<saleReferenceId>155589476789</saleReferenceId>', $this->requests[1][1] );
+		$this->assertSame( '155589476789', $this->fresh( $payment )->reference() );
+	}
+
+	public function test_mellat_failed_settle_is_reversed(): void {
+		$this->answer( 'bpPayRequest', self::soap( 'bpPayRequest', '0,AF82041a2Bf6989c7fF8' ) );
+		$payment = $this->start( 'mellat' )['payment'];
+		$this->answer( 'bpVerifyRequest', self::soap( 'bpVerifyRequest', '0' ) );
+		$this->answer( 'bpSettleRequest', self::soap( 'bpSettleRequest', '415' ) );
+		$this->answer( 'bpReversalRequest', self::soap( 'bpReversalRequest', '0' ) );
+		$outcome = $this->payments->process(
+			$payment,
+			array(
+				'RefId'           => 'AF82041a2Bf6989c7fF8',
+				'ResCode'         => '0',
+				'SaleReferenceId' => '155589476790',
+			)
+		);
+		$this->assertSame( 'failed', $outcome );
+		$this->assertStringContainsString( 'bpReversalRequest', end( $this->requests )[1] );
+	}
+
+	public function test_saman_receipt_is_used_once_and_amount_checked(): void {
+		$verified = array(
+			'TransactionDetail' => array(
+				'RRN'            => '14226761817',
+				'RefNum'         => 'jJnBmy/IojtTemplUH5ke9ULCGtDtb',
+				'MaskedPan'      => '621986****8080',
+				'TerminalNumber' => 2015,
+				'OrginalAmount'  => 150000,
+				'AffectiveAmount' => 150000,
+			),
+			'ResultCode'        => 0,
+			'ResultDescription' => 'OK',
+			'Success'           => true,
+		);
+		$this->answer( 'onlinepg/onlinepg', array( 'status' => 1, 'token' => '2c3c1fefac5a48eeb9f9be7e445dd9b2' ) );
+		$first = $this->start( 'saman' )['payment'];
+		$this->answer( 'VerifyTransaction', $verified );
+		$callback = array(
+			'State'  => 'OK',
+			'Status' => '2',
+			'RefNum' => 'jJnBmy/IojtTemplUH5ke9ULCGtDtb',
+			'ResNum' => $first->public_id(),
+		);
+		$this->assertSame( 'paid', $this->payments->process( $first, $callback ) );
+
+		// The same receipt presented for a second payment is refused (double spending).
+		$this->answer( 'onlinepg/onlinepg', array( 'status' => 1, 'token' => '2c3c1fefac5a48eeb9f9be7e445dd9b3' ) );
+		$second = $this->start( 'saman' )['payment'];
+		$this->answer( 'VerifyTransaction', array_merge( $verified, array( 'ResultCode' => 2 ) ) );
+		$callback['ResNum'] = $second->public_id();
+		$this->assertSame( 'failed', $this->payments->process( $second, $callback ) );
+		$this->assertSame( 'reference_reused', $this->fresh( $second )->error_code() );
+
+		// A different amount at the bank: reversed and failed.
+		$this->answer( 'onlinepg/onlinepg', array( 'status' => 1, 'token' => '2c3c1fefac5a48eeb9f9be7e445dd9b4' ) );
+		$third                                         = $this->start( 'saman' )['payment'];
+		$verified['TransactionDetail']['OrginalAmount'] = 1000;
+		$verified['TransactionDetail']['RefNum']        = 'other';
+		$this->answer( 'VerifyTransaction', $verified );
+		$this->answer( 'ReverseTransaction', array( 'ResultCode' => 0 ) );
+		$callback['ResNum'] = $third->public_id();
+		$callback['RefNum'] = 'other';
+		$this->assertSame( 'failed', $this->payments->process( $third, $callback ) );
+		$this->assertStringContainsString( 'ReverseTransaction', end( $this->requests )[0] );
+	}
+
+	public function test_pasargad_confirm_and_confirmed_before(): void {
+		$token = array( 'resultCode' => 0, 'token' => 'eyJhbGciOiJIUzI1NiJ9.abc.def' );
+		$this->answer( 'getToken', $token );
+		$this->answer( 'payment/purchase', array( 'resultCode' => 0, 'data' => array( 'urlId' => '8dcc5cd0ef7348548f8dc2ab29ebe11a', 'url' => 'https://pep.shaparak.ir/dorsa1/8dcc5cd0ef7348548f8dc2ab29ebe11a' ) ) );
+		$started = $this->start( 'pasargad' );
+		$this->assertSame( 'https://pep.shaparak.ir/dorsa1/8dcc5cd0ef7348548f8dc2ab29ebe11a', $started['redirect'] );
+		$this->answer( 'getToken', $token );
+		$this->answer( 'confirm-transactions', array( 'resultCode' => 13029, 'resultMsg' => 'confirmed before' ) );
+		$this->answer( 'getToken', $token );
+		$this->answer( 'payment-inquiry', array( 'resultCode' => 0, 'data' => array( 'status' => 13029, 'amount' => 150000, 'referenceNumber' => '141010000008', 'cardNumber' => '603770******0340' ) ) );
+		$outcome = $this->payments->process(
+			$started['payment'],
+			array(
+				'invoiceId' => $started['payment']->gateway_order(),
+				'status'    => 'success',
+			)
+		);
+		$this->assertSame( 'paid', $outcome );
+		$this->assertSame( '141010000008', $this->fresh( $started['payment'] )->reference() );
+	}
+
+	public function test_state_token_and_secret_masking(): void {
+		$this->answer( 'v1/request', array( 'result' => 100, 'trackId' => 3714061658 ) );
+		$payment = $this->start( 'zibal' )['payment'];
+		$this->assertNull( $this->payments->authorize( $payment->public_id(), str_repeat( 'a', 32 ) ) );
+
+		$gateway = $this->payments->gateway( 'mellat' );
+		$this->assertNotNull( $gateway );
+		$masked = Gateway_Settings::masked( $gateway );
+		$this->assertStringNotContainsString( 'pass', (string) $masked['password'] );
+		// An empty secret keeps the stored one.
+		$this->assertSame( array(), Gateway_Settings::save( $gateway, array( 'password' => '' ) ) );
+		$this->assertSame( 'pass', Gateway_Settings::get( $gateway )['password'] );
+	}
+
+	public function test_feature_capabilities_are_granted_without_role_writes(): void {
+		$features = optikit()->features();
+		$this->assertTrue( true === $features->set_enabled( 'payments', true ) );
+		require_once ABSPATH . 'wp-admin/includes/user.php';
+		$manager    = wp_insert_user( array( 'user_login' => 'optikit_pm_' . wp_generate_password( 6, false ), 'user_pass' => wp_generate_password(), 'role' => 'subscriber' ) );
+		$subscriber = wp_insert_user( array( 'user_login' => 'optikit_sub_' . wp_generate_password( 6, false ), 'user_pass' => wp_generate_password(), 'role' => 'subscriber' ) );
+		$this->assertIsInt( $manager );
+		$this->assertIsInt( $subscriber );
+		( new \WP_User( $manager ) )->add_cap( 'manage_woocommerce' );
+		try {
+			$this->assertTrue( user_can( $manager, 'optikit_payments_manage' ) );
+			$this->assertTrue( user_can( $manager, 'optikit_payments_view' ) );
+			$this->assertFalse( user_can( $subscriber, 'optikit_payments_view' ) );
+			$this->assertFalse( user_can( $manager, 'optikit_payments_delete' ) );
+		} finally {
+			wp_delete_user( $manager );
+			wp_delete_user( $subscriber );
+		}
+	}
+}

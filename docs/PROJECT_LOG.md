@@ -4,6 +4,7 @@ Chronological project-level events (newest first).
 
 ## 2026-12-29
 
+- Version 1.12.0: the first Feature, **Payment Gateways** (R90–R92; ADR-0040 to ADR-0043): Feature layer built (Features tab, own pages and capabilities), a generic payment layer with transaction records, WooCommerce payment methods for Zarinpal, Zibal, Bank Mellat, Saman and Pasargad (free; later gateways without a free plugin elsewhere are Pro). Zarinpal and Zibal tested live against their sandboxes; the bank gateways await a real terminal.
 - Version 1.11.0: Refund Bank Details redesigned after the owner's answers (R89, ADR-0039): registered customers' bank details on their account, guests' on the order, refund transfer records on the order, no automatic erasure; the refund panel's "record as bank transfer" checkbox is ticked by default when details exist (owner, 2026-12-29).
 
 ## 2026-12-28

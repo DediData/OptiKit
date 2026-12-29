@@ -8,6 +8,7 @@
 namespace Optikit\Admin;
 
 use Optikit\Admin\Tabs\About_Tab;
+use Optikit\Admin\Tabs\Features_Tab;
 use Optikit\Admin\Tabs\Fonts_Tab;
 use Optikit\Admin\Tabs\Modules_Tab;
 use Optikit\Admin\Tabs\Pro_Tab;
@@ -77,7 +78,7 @@ final class Tab_Registry {
 			return $this->tabs;
 		}
 		$tabs = array();
-		foreach ( array( Modules_Tab::class, Settings_Tab::class, Fonts_Tab::class, Tools_Tab::class, Pro_Tab::class, About_Tab::class ) as $class ) {
+		foreach ( array( Modules_Tab::class, Features_Tab::class, Settings_Tab::class, Fonts_Tab::class, Tools_Tab::class, Pro_Tab::class, About_Tab::class ) as $class ) {
 			$tab                = new $class( $this->settings, $this->registry );
 			$tabs[ $tab->id() ] = array(
 				'label'   => $tab->label(),

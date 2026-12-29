@@ -155,16 +155,7 @@ final class Dashboard {
 				'tabs'    => Rest_Controller::REST_NAMESPACE . '/admin/tabs/',
 				'modules' => Rest_Controller::REST_NAMESPACE . '/modules/',
 			),
-			'l10n'    => array(
-				'loading'   => __( 'Loading…', 'optikit' ),
-				'loadError' => __( 'This tab could not be loaded.', 'optikit' ),
-				'timeout'   => __( 'The request took too long.', 'optikit' ),
-				'retry'     => __( 'Try again', 'optikit' ),
-				'refresh'   => __( 'Refresh', 'optikit' ),
-				'saving'    => __( 'Saving…', 'optikit' ),
-				'saved'     => __( 'Saved.', 'optikit' ),
-				'failed'    => __( 'Could not save. Please try again.', 'optikit' ),
-			),
+			'l10n'    => self::l10n(),
 		);
 		wp_add_inline_script(
 			'optikit-admin',
@@ -174,6 +165,24 @@ final class Dashboard {
 		// The tab in the URL is preloaded; its script registers itself with admin.js.
 		// The URL already carries its own ?ver= (Tab_Registry), so no second version is appended.
 		wp_enqueue_script( 'optikit-tab-' . $current, $tabs[ $current ]['script'], array( 'optikit-admin' ), null, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Version is in the URL.
+	}
+
+	/**
+	 * Strings of the screen shell (admin.js), shared with Feature screens.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function l10n(): array {
+		return array(
+			'loading'   => __( 'Loading…', 'optikit' ),
+			'loadError' => __( 'This tab could not be loaded.', 'optikit' ),
+			'timeout'   => __( 'The request took too long.', 'optikit' ),
+			'retry'     => __( 'Try again', 'optikit' ),
+			'refresh'   => __( 'Refresh', 'optikit' ),
+			'saving'    => __( 'Saving…', 'optikit' ),
+			'saved'     => __( 'Saved.', 'optikit' ),
+			'failed'    => __( 'Could not save. Please try again.', 'optikit' ),
+		);
 	}
 
 	/**
@@ -193,7 +202,7 @@ final class Dashboard {
 					<img class="optikit-header__logo" src="<?php echo esc_url( OPTIKIT_URL . 'assets/images/logo.webp' ); ?>" alt="" width="32" height="32" />
 					<h1 class="optikit-header__title"><?php esc_html_e( 'OptiKit', 'optikit' ); ?></h1>
 				</div>
-				<?php $this->render_version(); ?>
+				<?php self::render_version(); ?>
 			</header>
 			<hr class="wp-header-end" />
 			<noscript><div class="notice notice-warning"><p><?php esc_html_e( 'This screen needs JavaScript.', 'optikit' ); ?></p></div></noscript>
@@ -217,7 +226,7 @@ final class Dashboard {
 	 *
 	 * @return void
 	 */
-	private function render_version(): void {
+	public static function render_version(): void {
 		?>
 		<p class="optikit-version" title="<?php esc_attr_e( 'Installed versions', 'optikit' ); ?>">
 			<span class="optikit-version__item"><?php echo esc_html( 'OptiKit v' . OPTIKIT_VERSION ); ?></span>

@@ -1,0 +1,150 @@
+<?php
+/**
+ * Data of the Payment Gateways screens (structured data, no markup; ADR-0007).
+ *
+ * @package Optikit
+ */
+
+namespace Optikit\Payments\Admin;
+
+use Optikit\Payments\Payment;
+use Optikit\Payments\Payments;
+use Optikit\Payments\Rest;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Gateways and Transactions tabs.
+ */
+final class Screens {
+
+	/**
+	 * Payment layer.
+	 *
+	 * @var Payments
+	 */
+	private $payments;
+
+	/**
+	 * Creates the screens.
+	 *
+	 * @param Payments $payments Payment layer.
+	 */
+	public function __construct( Payments $payments ) {
+		$this->payments = $payments;
+	}
+
+	/**
+	 * Gateways tab.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function gateways(): array {
+		$rest     = new Rest( $this->payments );
+		$woo      = class_exists( 'WooCommerce' );
+		$currency = $woo && function_exists( 'get_woocommerce_currency' ) ? (string) get_woocommerce_currency() : '';
+		return array(
+			'gateways'   => $rest->list_gateways(),
+			'woo'        => $woo,
+			'currency'   => $currency,
+			'currencyOk' => '' === $currency || isset( Payments::CURRENCIES[ strtoupper( $currency ) ] ),
+			'i18n'       => array(
+				'intro'         => __( 'Turn on a gateway, fill in the details your bank or payment facilitator gave you, and save. Enabled gateways appear as payment methods at checkout.', 'optikit' ),
+				'noWoo'         => __( 'WooCommerce is not active: the gateways are saved but no checkout uses them yet.', 'optikit' ),
+				/* translators: %s: currency code. */
+				'badCurrency'   => __( 'The store currency (%s) is not Iranian rial or toman: the gateways are hidden at checkout.', 'optikit' ),
+				/* translators: %s: gateway name. */
+				'enable'        => __( 'Turn %s on or off', 'optikit' ),
+				'on'            => __( 'On', 'optikit' ),
+				'off'           => __( 'Off', 'optikit' ),
+				'configured'    => __( 'Ready', 'optikit' ),
+				'notConfigured' => __( 'Not configured', 'optikit' ),
+				'notLive'       => __( 'Not live-tested', 'optikit' ),
+				'notLiveHelp'   => __( 'Built from the official documentation and covered by automated tests, but not yet tried with a real terminal. Make a small test payment first.', 'optikit' ),
+				'title'         => __( 'Title at checkout', 'optikit' ),
+				'checkout'      => __( 'Description at checkout', 'optikit' ),
+				'save'          => __( 'Save', 'optikit' ),
+				'saved'         => __( 'Saved.', 'optikit' ),
+				'secretSet'     => __( 'Saved. Leave empty to keep it.', 'optikit' ),
+				'clear'         => __( 'Remove saved value', 'optikit' ),
+				'required'      => __( 'Required', 'optikit' ),
+				'endpoints'     => __( 'Connects to', 'optikit' ),
+			),
+		);
+	}
+
+	/**
+	 * Transactions tab (first page).
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function transactions(): array {
+		$rest     = new Rest( $this->payments );
+		$gateways = array();
+		foreach ( $this->payments->gateways() as $id => $gateway ) {
+			$gateways[] = array(
+				'id'    => $id,
+				'label' => $gateway->label(),
+			);
+		}
+		return array(
+			'list'     => $rest->transactions( array(), 1, 20 ),
+			'perPage'  => 20,
+			'gateways' => $gateways,
+			'statuses' => array(
+				array(
+					'id'    => Payment::PAID,
+					'label' => __( 'Paid', 'optikit' ),
+				),
+				array(
+					'id'    => Payment::REDIRECTED,
+					'label' => __( 'Waiting for payment', 'optikit' ),
+				),
+				array(
+					'id'    => Payment::VERIFYING,
+					'label' => __( 'Verifying', 'optikit' ),
+				),
+				array(
+					'id'    => Payment::FAILED,
+					'label' => __( 'Failed', 'optikit' ),
+				),
+				array(
+					'id'    => Payment::CANCELLED,
+					'label' => __( 'Cancelled', 'optikit' ),
+				),
+				array(
+					'id'    => Payment::PENDING,
+					'label' => __( 'Not started', 'optikit' ),
+				),
+			),
+			'i18n'     => array(
+				'all'       => __( 'All', 'optikit' ),
+				'status'    => __( 'Status', 'optikit' ),
+				'gateway'   => __( 'Gateway', 'optikit' ),
+				'search'    => __( 'Order, reference or payment ID', 'optikit' ),
+				'filter'    => __( 'Filter', 'optikit' ),
+				'id'        => __( 'ID', 'optikit' ),
+				'date'      => __( 'Date', 'optikit' ),
+				'for'       => __( 'For', 'optikit' ),
+				'amount'    => __( 'Amount (rials)', 'optikit' ),
+				'reference' => __( 'Reference', 'optikit' ),
+				'details'   => __( 'Details', 'optikit' ),
+				'hide'      => __( 'Hide', 'optikit' ),
+				'empty'     => __( 'No payments yet.', 'optikit' ),
+				'previous'  => __( 'Previous', 'optikit' ),
+				'next'      => __( 'Next', 'optikit' ),
+				/* translators: 1: page number, 2: number of pages, 3: number of payments. */
+				'pageOf'    => __( 'Page %1$s of %2$s (%3$s payments)', 'optikit' ),
+				'card'      => __( 'Card', 'optikit' ),
+				'error'     => __( 'Error code', 'optikit' ),
+				'authority' => __( 'Gateway token', 'optikit' ),
+				'log'       => __( 'Log', 'optikit' ),
+				'check'     => __( 'Check again with the gateway', 'optikit' ),
+				'checking'  => __( 'Checking…', 'optikit' ),
+				'openOrder' => __( 'Open', 'optikit' ),
+			),
+		);
+	}
+}

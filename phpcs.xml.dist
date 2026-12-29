@@ -39,11 +39,13 @@
 			</property>
 		</properties>
 	</rule>
-	<!-- WooCommerce store-manager capability used by the store modules (ADR-0037). -->
+	<!-- WooCommerce store-manager capability used by the store modules (ADR-0037); Feature capabilities, granted dynamically (ADR-0040). -->
 	<rule ref="WordPress.WP.Capabilities">
 		<properties>
 			<property name="custom_capabilities" type="array">
 				<element value="manage_woocommerce"/>
+				<element value="optikit_payments_view"/>
+				<element value="optikit_payments_manage"/>
 			</property>
 		</properties>
 	</rule>

@@ -10,6 +10,7 @@ parameters:
 		- pro-modules.php
 		- src
 		- modules
+		- features
 	bootstrapFiles:
 		- .phpstan/bootstrap.php
 	scanFiles:

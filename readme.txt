@@ -4,7 +4,7 @@ Tags: performance, optimization, persian, jalali, fonts
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.11.0
+Stable tag: 1.12.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -74,6 +74,16 @@ Some modules are made for one language (for example Persian). They are only show
 
 More modules are planned. The OptiKit screen also lists the modules of the separate OptiKit Pro add-on, marked "Pro"; they need that add-on and are not part of this plugin.
 
+= Features: Payment Gateways =
+
+Bigger tools are **Features** with their own page in the OptiKit menu (OptiKit › Features turns them on). The first one is **Payment Gateways**: Iranian online payment for WooCommerce (classic and block checkout).
+
+* Gateways: Zarinpal, Zibal, Bank Mellat (Behpardakht), Saman (SEP) and Pasargad (PEP). Turn each one on and enter the details your bank or payment facilitator gave you. Zarinpal and Zibal have a test mode.
+* Zarinpal and Zibal were tested end to end with their test services. **Bank Mellat, Saman and Pasargad are not live-tested yet** (they need a real terminal and an Iranian server IP): they follow the official documentation and are covered by automated tests; make a small real payment first.
+* Every payment is recorded on the Transactions tab with its log. A payment is confirmed with the gateway once, from your server, with the stored amount: values sent back in the browser are never trusted.
+* The store currency must be Iranian rial or toman. Refunds are not sent to the gateways.
+* Developers can use the same payment layer for their own forms: https://github.com/DediData/OptiKit/blob/main/docs/PAYMENTS.md
+
 = Built to be safe =
 
 * Every setting is checked against the module's own list of allowed values before it is saved.
@@ -81,7 +91,7 @@ More modules are planned. The OptiKit screen also lists the modules of the separ
 * If a module causes errors (also PHP fatal errors), OptiKit turns that module off, keeps your site running and tells you in a notice you can dismiss, with the file and line. A single error is noted; two within ten minutes turn the module off.
 * Safe mode: add `define( 'OPTIKIT_SAFE_MODE', true );` to wp-config.php and no module runs.
 * Site Health shows whether OptiKit had to turn modules off and whether XML-RPC is really blocked.
-* No tracking, no ads outside the OptiKit screen. The only external request is the font download described below (External services), made only when you choose or install a font.
+* No tracking, no ads outside the OptiKit screen. External requests happen only for the font download and for payment gateways you turn on, as described below (External services).
 
 = Open development =
 
@@ -94,6 +104,14 @@ All fonts are under the SIL Open Font License 1.1; the license text is saved nex
 = External services =
 
 OptiKit's font library downloads font files from GitHub, from the releases of the plugin's own repository: `https://github.com/DediData/OptiKit/releases/download/fonts-1/` (GitHub redirects the download to its file host `release-assets.githubusercontent.com`). This happens only when an administrator chooses a font that is not installed yet (and saves), installs or repairs a font on the Fonts tab or with WP-CLI, or after an update or settings import when a selected font is missing (then through WP-Cron). The request contains only the file name and a generic user agent (`OptiKit/<version> (WordPress)`); no data about your site or its visitors is sent. Each file is checked against a SHA-256 checksum built into the plugin before it is used. Visitors never contact GitHub: fonts are served from your own site. GitHub terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service — privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+
+**Payment gateways (Payment Gateways feature).** Nothing is sent to a gateway until an administrator turns on the Payment Gateways feature, turns that gateway on and enters its details. Then, when a customer chooses that gateway at checkout (or an administrator presses "Check again" on the Transactions tab), OptiKit sends from your server: the amount in rials, the order number OptiKit generated for the payment (not the WooCommerce order number), a short description ("Order #…"), the return (callback) address on your site, your merchant/terminal credentials, and, where the gateway accepts it, the customer's mobile number and e-mail address from the order (used by the gateway to list the payer's saved cards). After payment the customer's browser is sent to the gateway's payment page and back to your site, and OptiKit asks the gateway to confirm the payment. Card details are entered only on the gateway's page and never reach your site.
+
+* Zarinpal (`https://payment.zarinpal.com`, test mode `https://sandbox.zarinpal.com`): amount, description, callback address, merchant code, order number, mobile and e-mail. Terms: https://www.zarinpal.com/terms — privacy: https://www.zarinpal.com/policy
+* Zibal (`https://gateway.zibal.ir`): amount, description, callback address, merchant code, order number, mobile. Terms and privacy: https://zibal.ir/privacy-policy
+* Bank Mellat / Behpardakht Mellat (`https://bpm.shaparak.ir`): amount, order number, date and time, callback address, terminal ID, user name and password, mobile. Provider: https://www.behpardakht.com/ — terms are part of your merchant contract; network rules: https://www.shaparak.ir/
+* Saman Electronic Payment, SEP (`https://sep.shaparak.ir`): amount, order number, callback address, terminal ID, mobile. Provider: https://www.sep.ir/ — terms are part of your merchant contract; network rules: https://www.shaparak.ir/
+* Pasargad Electronic Payment, PEP (`https://pep.shaparak.ir`, or the address PEP gave you): user name and password (to get an access token), amount, order number, date, callback address, terminal number, description, mobile and e-mail. Provider: https://www.pep.co.ir/ — terms are part of your merchant contract; network rules: https://www.shaparak.ir/
 
 = Source code of minified files =
 
@@ -153,6 +171,10 @@ OptiKit turns a module off when it causes errors. If you cannot reach the admin 
 Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
+
+= 1.12.0 =
+* New: Features, bigger tools with their own page in the OptiKit menu (OptiKit › Features).
+* New feature Payment Gateways: Zarinpal, Zibal, Bank Mellat (Behpardakht), Saman (SEP) and Pasargad (PEP) for the WooCommerce classic and block checkout, with a transactions log. Bank Mellat, Saman and Pasargad are not live-tested yet.
 
 = 1.11.0 =
 * Refund Bank Details: registered customers now keep their bank details on their account (My Account › Refund bank details: change or remove them any time) instead of on each order; guests still give them with their order. Store managers see and edit them on the order screen and the user's profile.
@@ -241,6 +263,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.12.0 =
+New Payment Gateways feature (Iranian gateways for WooCommerce). Nothing changes until you turn it on under OptiKit › Features.
 
 = 1.11.0 =
 Refund Bank Details now stores registered customers' bank details on their account and records refund transfers on the order. Details from 1.10.0 orders of registered customers move to their accounts automatically; automatic erasure is removed.

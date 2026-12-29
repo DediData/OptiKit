@@ -4,7 +4,8 @@
  *
  * Per site: when "Keep OptiKit data when the plugin is deleted" is on (Tools
  * tab, `general.keep_data`), nothing is removed. Otherwise each free module's
- * on_uninstall() runs (errors are ignored), then OptiKit's options are deleted.
+ * on_uninstall() runs, then each free Feature's on_uninstall() (its tables and
+ * options; errors are ignored), then OptiKit's options are deleted.
  * The per-user dismissal meta is deleted when no site kept its data.
  * Settings of add-on modules are part of `optikit_settings`; an add-on's own
  * data is removed by the add-on's uninstall routine.
@@ -40,6 +41,9 @@ function optikit_uninstall_site(): bool {
 		} catch ( \Throwable $optikit_error ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedCatch -- A failing module must not stop the uninstall.
 		}
 	}
+	// Features: tables, options and events of each free Feature (ADR-0040).
+	$optikit_features = new \Optikit\Core\Feature_Registry( $optikit_settings, OPTIKIT_PATH . 'features' );
+	$optikit_features->uninstall();
 	// Downloaded fonts (wp-content/uploads/optikit-fonts, ADR-0034).
 	\Optikit\Fonts\Installer::remove_all();
 	wp_clear_scheduled_hook( \Optikit\Fonts\Library::CRON_HOOK );
