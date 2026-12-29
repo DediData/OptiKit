@@ -150,4 +150,4 @@ Do not add throwaway tests. Temporary local checks are deleted afterwards; keep 
 
 1. Write the CHANGELOG entries under `[Unreleased]` and the `= X.Y.Z =` entry in readme.txt.
 2. `OPTIKIT_WP_PATH=… tools/release.sh X.Y.Z` (bump, checks, tests, assets, POT, zip, Plugin Check), commit on the branch, PR, squash-merge.
-3. `tools/release.sh X.Y.Z --publish --target=<merge sha>` creates the GitHub release with the zip. WordPress.org SVN is deployed separately (Rust tool in `DediData/tools`).
+3. `tools/release.sh X.Y.Z --publish --target=<merge sha>` creates the GitHub release with the zip. WordPress.org SVN is deployed manually by the owner, outside this repository (no tool; ADR-0053).

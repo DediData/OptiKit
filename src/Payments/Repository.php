@@ -39,7 +39,17 @@ final class Repository {
 	}
 
 	/**
-	 * Creates or updates the tables (schema version 1).
+	 * Receipts table name: one row per bank receipt that paid a payment (ADR-0052).
+	 *
+	 * @return string
+	 */
+	public static function receipts_table(): string {
+		global $wpdb;
+		return $wpdb->prefix . 'optikit_payment_receipts';
+	}
+
+	/**
+	 * Creates or updates the tables (schema version 2: receipts table).
 	 *
 	 * @return void
 	 */
@@ -49,6 +59,19 @@ final class Repository {
 		$charset  = $wpdb->get_charset_collate();
 		$payments = self::table();
 		$logs     = self::log_table();
+		$receipts = self::receipts_table();
+		// The key is a hash of gateway + reference: short (fits every MySQL index limit) and unique.
+		dbDelta(
+			"CREATE TABLE {$receipts} (
+receipt char(64) NOT NULL,
+gateway varchar(40) NOT NULL,
+reference varchar(191) NOT NULL DEFAULT '',
+payment_id bigint(20) unsigned NOT NULL DEFAULT 0,
+created_at datetime NOT NULL,
+PRIMARY KEY  (receipt),
+KEY payment_id (payment_id)
+) {$charset};"
+		);
 		dbDelta(
 			"CREATE TABLE {$payments} (
 id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
@@ -100,7 +123,166 @@ KEY payment_id (payment_id)
 	public static function drop(): void {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- Uninstall of our own tables; names are not user input.
-		$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'optikit_payments, ' . $wpdb->prefix . 'optikit_payment_logs' );
+		$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'optikit_payments, ' . $wpdb->prefix . 'optikit_payment_logs, ' . $wpdb->prefix . 'optikit_payment_receipts' );
+	}
+
+	/**
+	 * A bank reference as stored on a payment (sanitized, at most 191 characters).
+	 *
+	 * @param string $reference Reference from the gateway.
+	 * @return string
+	 */
+	public static function normalize_reference( string $reference ): string {
+		return substr( sanitize_text_field( $reference ), 0, 191 );
+	}
+
+	/**
+	 * Claims a bank receipt for a payment, atomically: the primary key of the
+	 * receipts table lets only one payment hold a (gateway, reference) pair,
+	 * whatever runs at the same time (double spending, review H1, ADR-0052).
+	 *
+	 * @param string $gateway    Gateway id.
+	 * @param string $reference  Normalized bank reference (not empty).
+	 * @param int    $payment_id Payment id.
+	 * @return bool|null True when this payment holds the receipt (now or before), false when
+	 *                   another payment holds it, null when the database could not answer.
+	 */
+	public function claim_reference( string $gateway, string $reference, int $payment_id ): ?bool {
+		global $wpdb;
+		$receipt = hash( 'sha256', $gateway . "\n" . $reference );
+		$table   = self::receipts_table();
+		for ( $attempt = 0; $attempt < 2; $attempt++ ) {
+			$errors = $wpdb->suppress_errors( true );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Own table; the INSERT is the lock.
+			$rows = $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$table} (receipt, gateway, reference, payment_id, created_at) VALUES (%s, %s, %s, %d, %s)", $receipt, $gateway, $reference, $payment_id, current_time( 'mysql', true ) ) );
+			$wpdb->suppress_errors( $errors );
+			if ( false === $rows ) {
+				// The table is missing (update not migrated yet): create it and try once more.
+				self::install();
+				continue;
+			}
+			if ( 1 === (int) $rows ) {
+				return true;
+			}
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Own table, never cached.
+			$holder = $wpdb->get_var( $wpdb->prepare( "SELECT payment_id FROM {$table} WHERE receipt = %s", $receipt ) );
+			return null === $holder ? null : (int) $holder === $payment_id;
+		}
+		return null;
+	}
+
+	/**
+	 * Fills the receipts table from payments paid before it existed
+	 * (migration to schema 2). Idempotent; the first payment wins a duplicate.
+	 *
+	 * @return int Rows read.
+	 */
+	public function backfill_receipts(): int {
+		global $wpdb;
+		$last  = 0;
+		$count = 0;
+		do {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Own table, one-time migration.
+			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT id, gateway, reference FROM {$wpdb->prefix}optikit_payments WHERE status = %s AND reference <> '' AND id > %d ORDER BY id ASC LIMIT 500", Payment::PAID, $last ), ARRAY_A );
+			$rows = is_array( $rows ) ? $rows : array();
+			$read = count( $rows );
+			foreach ( $rows as $row ) {
+				$row  = (array) $row;
+				$last = (int) $row['id'];
+				$this->claim_reference( (string) $row['gateway'], self::normalize_reference( (string) $row['reference'] ), $last );
+				++$count;
+			}
+		} while ( 500 === $read );
+		return $count;
+	}
+
+	/**
+	 * Payments waiting for a decision that a background check may verify
+	 * again: back from the gateway (a callback is stored) but undecided, made
+	 * within $window seconds, untouched for at least $idle seconds.
+	 *
+	 * @param int $window Oldest creation age in seconds.
+	 * @param int $idle   Least time since the last change, in seconds.
+	 * @param int $limit  Most rows.
+	 * @return array<int, Payment>
+	 */
+	public function undecided( int $window, int $idle, int $limit ): array {
+		global $wpdb;
+		$now = time();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Own table, money state is never cached.
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}optikit_payments WHERE status IN (%s, %s) AND created_at >= %s AND updated_at <= %s AND meta LIKE %s ORDER BY id ASC LIMIT %d", Payment::REDIRECTED, Payment::VERIFYING, gmdate( 'Y-m-d H:i:s', $now - $window ), gmdate( 'Y-m-d H:i:s', $now - $idle ), '%' . $wpdb->esc_like( '"callback":' ) . '%', max( 1, $limit ) ), ARRAY_A );
+		$out  = array();
+		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+			$out[] = new Payment( (array) $row );
+		}
+		return $out;
+	}
+
+	/**
+	 * Deletes old unfinished, failed and cancelled payments and their log
+	 * lines (paid payments are accounting records and stay).
+	 *
+	 * @param int $days  Age in days (created_at).
+	 * @param int $limit Most payments per call.
+	 * @return int Payments deleted.
+	 */
+	public function delete_unpaid_older_than( int $days, int $limit = 500 ): int {
+		global $wpdb;
+		if ( $days < 1 ) {
+			return 0;
+		}
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Own table, maintenance.
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$wpdb->prefix}optikit_payments WHERE status IN (%s, %s, %s, %s) AND created_at < %s ORDER BY id ASC LIMIT %d", Payment::PENDING, Payment::REDIRECTED, Payment::FAILED, Payment::CANCELLED, gmdate( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS ), max( 1, $limit ) ) );
+		$ids = array_map( 'intval', is_array( $ids ) ? $ids : array() );
+		if ( array() === $ids ) {
+			return 0;
+		}
+		$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- Own tables; placeholders built from integer ids.
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->prefix}optikit_payment_logs WHERE payment_id IN ({$placeholders})", $ids ) );
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->prefix}optikit_payments WHERE id IN ({$placeholders})", $ids ) );
+		// phpcs:enable
+		return count( $ids );
+	}
+
+	/**
+	 * Payments of a consumer whose meta contains a JSON fragment (privacy
+	 * tools: the payer's e-mail inside a form submission).
+	 *
+	 * @param string $consumer Consumer id.
+	 * @param string $fragment Exact JSON fragment, e.g. "email":"a@b.c".
+	 * @param int    $page     Page (1-based).
+	 * @param int    $per      Rows per page.
+	 * @return array<int, Payment>
+	 */
+	public function find_by_meta( string $consumer, string $fragment, int $page, int $per ): array {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Own table.
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}optikit_payments WHERE consumer = %s AND meta LIKE %s ORDER BY id ASC LIMIT %d OFFSET %d", $consumer, '%' . $wpdb->esc_like( $fragment ) . '%', max( 1, $per ), max( 0, $page - 1 ) * max( 1, $per ) ), ARRAY_A );
+		$out  = array();
+		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+			$out[] = new Payment( (array) $row );
+		}
+		return $out;
+	}
+
+	/**
+	 * Paid payments of a consumer older than a date, with meta (payer data retention).
+	 *
+	 * @param string $consumer Consumer id.
+	 * @param int    $days     Age in days (created_at).
+	 * @param int    $limit    Most rows.
+	 * @return array<int, Payment>
+	 */
+	public function older_with_meta( string $consumer, int $days, int $limit ): array {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Own table, maintenance.
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}optikit_payments WHERE consumer = %s AND created_at < %s AND meta LIKE %s ORDER BY id ASC LIMIT %d", $consumer, gmdate( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS ), '%' . $wpdb->esc_like( '"payment_form":{' ) . '%', max( 1, $limit ) ), ARRAY_A );
+		$out  = array();
+		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+			$out[] = new Payment( (array) $row );
+		}
+		return $out;
 	}
 
 	/**

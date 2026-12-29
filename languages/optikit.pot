@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-29T23:03:24+00:00\n"
-"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.14.1\n"
+"POT-Creation-Date: 2026-12-29T23:32:01+00:00\n"
+"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.15.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/optikit\n"
 "X-Domain: optikit\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -39,13 +39,13 @@ msgstr ""
 msgid "https://profiles.wordpress.org/dedidata/"
 msgstr ""
 
-#: features/payment-forms/class-payment-forms.php:51
+#: features/payment-forms/class-payment-forms.php:58
 #: modules/persian-digit-input/module.php:35
 #: src/Admin/Tabs/Tab.php:300
 msgid "Forms"
 msgstr ""
 
-#: features/payment-forms/class-payment-forms.php:56
+#: features/payment-forms/class-payment-forms.php:63
 msgid "Add or edit a form"
 msgstr ""
 
@@ -58,20 +58,34 @@ msgstr ""
 msgid "Simple online payment forms: the visitor enters their details and the amount (fixed, free or chosen from preset amounts) and pays through the Payment Gateways. Block and shortcode, receipt with tracking code, e-mails, anti-spam."
 msgstr ""
 
-#: features/payments/class-payments.php:55
+#: features/payments/class-payments.php:108
+msgid "OptiKit Payment Gateways:"
+msgstr ""
+
+#. translators: %s: gateway names, e.g. Zarinpal, Zibal.
+#: features/payments/class-payments.php:110
+#, php-format
+msgid "test mode is on for %s. Payments made now are not real money; WooCommerce orders paid this way are put on hold and marked as test payments."
+msgstr ""
+
+#: features/payments/class-payments.php:112
+msgid "Gateway settings"
+msgstr ""
+
+#: features/payments/class-payments.php:125
 msgid "Gateways"
 msgstr ""
 
-#: features/payments/class-payments.php:60
+#: features/payments/class-payments.php:130
 msgid "Transactions"
 msgstr ""
 
-#: features/payments/feature.php:34
-#: features/payments/feature.php:35
+#: features/payments/feature.php:38
+#: features/payments/feature.php:39
 msgid "Payment Gateways"
 msgstr ""
 
-#: features/payments/feature.php:36
+#: features/payments/feature.php:40
 msgid "Iranian online payment gateways (Zarinpal, Zibal, Bank Mellat, Saman, Pasargad) for WooCommerce, with a transaction log. One payment layer that other forms can use later."
 msgstr ""
 
@@ -1241,10 +1255,11 @@ msgstr ""
 #: src/Payment_Forms/Admin.php:161
 #: src/Payment_Forms/Admin.php:210
 #: src/Payment_Forms/Admin.php:218
-#: src/Payment_Forms/Consumer.php:139
-#: src/Payment_Forms/Front.php:190
-#: src/Payment_Forms/Front.php:335
-#: src/Payment_Forms/Front.php:367
+#: src/Payment_Forms/Consumer.php:143
+#: src/Payment_Forms/Front.php:198
+#: src/Payment_Forms/Front.php:347
+#: src/Payment_Forms/Front.php:379
+#: src/Payment_Forms/Privacy.php:127
 msgid "Amount"
 msgstr ""
 
@@ -1471,7 +1486,7 @@ msgstr ""
 
 #: src/Admin/Dashboard.php:179
 #: src/Admin/Tab_Registry.php:167
-#: src/Core/Feature_Registry.php:667
+#: src/Core/Feature_Registry.php:711
 msgid "This tab could not be loaded."
 msgstr ""
 
@@ -1498,8 +1513,8 @@ msgid "Saved."
 msgstr ""
 
 #: src/Admin/Dashboard.php:185
-#: src/Core/Feature_Registry.php:482
-#: src/Payment_Forms/Rest.php:200
+#: src/Core/Feature_Registry.php:514
+#: src/Payment_Forms/Rest.php:208
 msgid "Could not save. Please try again."
 msgstr ""
 
@@ -1571,8 +1586,8 @@ msgid "Unknown module."
 msgstr ""
 
 #: src/Admin/Rest_Controller.php:262
-#: src/Payment_Forms/Rest.php:190
-#: src/Payment_Forms/Rest.php:315
+#: src/Payment_Forms/Rest.php:198
+#: src/Payment_Forms/Rest.php:398
 msgid "Please correct the highlighted fields."
 msgstr ""
 
@@ -1865,6 +1880,7 @@ msgstr ""
 #: src/Admin/Tabs/Pro_Tab.php:87
 #: src/Payments/Admin/Screens.php:147
 #: src/Payment_Forms/Admin.php:162
+#: src/Payment_Forms/Privacy.php:128
 msgid "Status"
 msgstr ""
 
@@ -2348,42 +2364,42 @@ msgid "\"%s\" needs this module. Turn it off first."
 msgstr ""
 
 #. translators: %s: PHP version.
-#: src/Core/Feature_Registry.php:209
+#: src/Core/Feature_Registry.php:228
 #, php-format
 msgid "Needs PHP %s or newer."
 msgstr ""
 
 #. translators: %s: WordPress version.
-#: src/Core/Feature_Registry.php:213
+#: src/Core/Feature_Registry.php:232
 #, php-format
 msgid "Needs WordPress %s or newer."
 msgstr ""
 
 #. translators: %s: PHP extension name.
-#: src/Core/Feature_Registry.php:218
+#: src/Core/Feature_Registry.php:237
 #, php-format
 msgid "Needs the PHP extension %s."
 msgstr ""
 
 #. translators: %s: plugin name.
-#: src/Core/Feature_Registry.php:223
+#: src/Core/Feature_Registry.php:242
 #, php-format
 msgid "Needs the plugin %s."
 msgstr ""
 
-#: src/Core/Feature_Registry.php:450
+#: src/Core/Feature_Registry.php:482
 msgid "Unknown feature."
 msgstr ""
 
-#: src/Core/Feature_Registry.php:457
+#: src/Core/Feature_Registry.php:489
 msgid "This feature could not be loaded."
 msgstr ""
 
-#: src/Core/Feature_Registry.php:461
+#: src/Core/Feature_Registry.php:493
 msgid "This feature is not for this site's language, country or currency, or nothing on this site uses it. Turn on \"Show all items\" on the Tools tab to use it anyway."
 msgstr ""
 
-#: src/Core/Feature_Registry.php:472
+#: src/Core/Feature_Registry.php:504
 msgid "This feature could not be turned on."
 msgstr ""
 
@@ -2498,12 +2514,12 @@ msgctxt "language name"
 msgid "Chinese"
 msgstr ""
 
-#: src/Core/Scope.php:216
+#: src/Core/Scope.php:265
 msgctxt "country name"
 msgid "Iran"
 msgstr ""
 
-#: src/Core/Scope.php:219
+#: src/Core/Scope.php:268
 msgctxt "country name"
 msgid "Afghanistan"
 msgstr ""
@@ -2777,7 +2793,8 @@ msgid "ID"
 msgstr ""
 
 #: src/Payments/Admin/Screens.php:154
-#: src/Payment_Forms/Front.php:194
+#: src/Payment_Forms/Front.php:202
+#: src/Payment_Forms/Privacy.php:126
 msgid "Date"
 msgstr ""
 
@@ -2839,6 +2856,14 @@ msgstr ""
 msgid "Checking…"
 msgstr ""
 
+#: src/Payments/Admin/Screens.php:172
+msgid "Test"
+msgstr ""
+
+#: src/Payments/Admin/Screens.php:173
+msgid "Made in the gateway's test mode: no real money was received."
+msgstr ""
+
 #: src/Payments/Gateways/Mellat.php:53
 msgid "Bank Mellat (Behpardakht)"
 msgstr ""
@@ -2853,12 +2878,12 @@ msgid "Terminal ID"
 msgstr ""
 
 #: src/Payments/Gateways/Mellat.php:80
-#: src/Payments/Gateways/Pasargad.php:88
+#: src/Payments/Gateways/Pasargad.php:92
 msgid "User name"
 msgstr ""
 
 #: src/Payments/Gateways/Mellat.php:86
-#: src/Payments/Gateways/Pasargad.php:94
+#: src/Payments/Gateways/Pasargad.php:98
 msgid "Password"
 msgstr ""
 
@@ -3002,7 +3027,7 @@ msgstr ""
 msgid "Given by PEP with your terminal data."
 msgstr ""
 
-#: src/Payments/Gateways/Pasargad.php:82
+#: src/Payments/Gateways/Pasargad.php:86
 msgid "Terminal number"
 msgstr ""
 
@@ -3047,107 +3072,121 @@ msgstr ""
 msgid "Test mode (Zibal test merchant, no real money)"
 msgstr ""
 
-#: src/Payments/Gateway_Settings.php:105
-#: src/Payments/Gateway_Settings.php:115
+#: src/Payments/Gateway_Settings.php:106
+#: src/Payments/Gateway_Settings.php:116
 msgid "Invalid value."
 msgstr ""
 
-#: src/Payments/Gateway_Settings.php:124
+#: src/Payments/Gateway_Settings.php:125
 msgid "This value does not have the expected format."
 msgstr ""
 
+#. translators: %s: allowed host names, e.g. pep.shaparak.ir, *.shaparak.ir.
 #: src/Payments/Gateway_Settings.php:130
+#, php-format
+msgid "This address must be on one of these hosts: %s"
+msgstr ""
+
+#: src/Payments/Gateway_Settings.php:145
+msgid "Type this secret again when you change the service address."
+msgstr ""
+
+#: src/Payments/Gateway_Settings.php:150
 msgid "Fill in the required fields before turning this gateway on."
 msgstr ""
 
-#: src/Payments/Payments.php:216
+#: src/Payments/Payments.php:237
 msgid "This payment method is not available."
 msgstr ""
 
-#: src/Payments/Payments.php:220
+#: src/Payments/Payments.php:241
 msgid "Unknown payment consumer."
 msgstr ""
 
-#: src/Payments/Payments.php:225
+#: src/Payments/Payments.php:246
 msgid "The amount cannot be paid with this payment method."
 msgstr ""
 
-#: src/Payments/Payments.php:245
-#: src/Payments/Payments.php:286
+#: src/Payments/Payments.php:271
+#: src/Payments/Payments.php:318
 msgid "The payment could not be started. Please try again."
 msgstr ""
 
-#: src/Payments/Payments.php:271
+#: src/Payments/Payments.php:297
 msgid "The payment gateway did not accept the payment. Please try again or choose another payment method."
 msgstr ""
 
-#: src/Payments/Payments.php:503
+#: src/Payments/Payments.php:715
 msgid "This payment link is no longer valid."
 msgstr ""
 
-#: src/Payments/Payments.php:517
-#: src/Payments/Payments.php:524
+#: src/Payments/Payments.php:729
+#: src/Payments/Payments.php:736
 msgid "Redirecting to the payment page…"
 msgstr ""
 
-#: src/Payments/Payments.php:525
+#: src/Payments/Payments.php:737
 msgid "Continue to the payment page"
 msgstr ""
 
-#: src/Payments/Rest.php:207
-#: src/Payments/Rest.php:380
-#: src/Payments/Rest.php:427
-#: src/Payments/Rest.php:443
+#: src/Payments/Rest.php:218
+#: src/Payments/Rest.php:398
+#: src/Payments/Rest.php:445
+#: src/Payments/Rest.php:460
 msgid "Payment not found."
 msgstr ""
 
-#: src/Payments/Rest.php:277
+#: src/Payments/Rest.php:288
 msgid "Unknown gateway."
 msgstr ""
 
-#: src/Payments/Rest.php:289
+#: src/Payments/Rest.php:301
 msgid "Some values are not valid."
 msgstr ""
 
-#: src/Payments/Rest.php:435
+#: src/Payments/Rest.php:452
 msgid "This payment is not waiting for verification."
 msgstr ""
 
-#: src/Payments/WooCommerce/Integration.php:63
+#: src/Payments/WooCommerce/Integration.php:65
 msgid "WooCommerce order"
 msgstr ""
 
 #. translators: 1: payment method, 2: amount in rials, 3: bank reference, 4: masked card, 5: OptiKit payment id.
-#: src/Payments/WooCommerce/Integration.php:132
+#: src/Payments/WooCommerce/Integration.php:142
 #, php-format
 msgid "%1$s: payment of %2$s rials verified. Reference: %3$s. Card: %4$s. (OptiKit payment #%5$d)"
 msgstr ""
 
-#: src/Payments/WooCommerce/Integration.php:135
+#: src/Payments/WooCommerce/Integration.php:145
+msgid "TEST MODE: this payment was made on the gateway's test system and no money was received. Do not ship this order."
+msgstr ""
+
+#: src/Payments/WooCommerce/Integration.php:150
 msgid "The order was already paid: refund this payment to the customer."
 msgstr ""
 
-#: src/Payments/WooCommerce/Integration.php:140
+#: src/Payments/WooCommerce/Integration.php:155
 msgid "The amount does not match the order total: check the order before shipping."
 msgstr ""
 
 #. translators: 1: payment method, 2: OptiKit payment id.
-#: src/Payments/WooCommerce/Integration.php:161
+#: src/Payments/WooCommerce/Integration.php:176
 #, php-format
 msgid "%1$s: the customer cancelled the payment (OptiKit payment #%2$d)."
 msgstr ""
 
 #. translators: 1: payment method, 2: error code, 3: OptiKit payment id.
-#: src/Payments/WooCommerce/Integration.php:165
+#: src/Payments/WooCommerce/Integration.php:180
 #, php-format
 msgid "%1$s: payment not verified (code %2$s, OptiKit payment #%3$d)."
 msgstr ""
 
-#: src/Payments/WooCommerce/Integration.php:218
+#: src/Payments/WooCommerce/Integration.php:233
 msgid "The payment was cancelled. You can try again or choose another payment method."
 msgstr ""
 
-#: src/Payments/WooCommerce/Integration.php:220
+#: src/Payments/WooCommerce/Integration.php:235
 msgid "The payment was not completed. If money was taken from your account, the bank returns it automatically. You can try again."
 msgstr ""
 
@@ -3275,7 +3314,7 @@ msgid "All forms"
 msgstr ""
 
 #: src/Payment_Forms/Admin.php:206
-#: src/Payment_Forms/Consumer.php:115
+#: src/Payment_Forms/Consumer.php:119
 msgid "Form"
 msgstr ""
 
@@ -3336,30 +3375,30 @@ msgid "Payer details"
 msgstr ""
 
 #: src/Payment_Forms/Admin.php:226
-#: src/Payment_Forms/Consumer.php:119
-#: src/Payment_Forms/Consumer.php:184
-#: src/Payment_Forms/Front.php:273
+#: src/Payment_Forms/Consumer.php:123
+#: src/Payment_Forms/Consumer.php:194
+#: src/Payment_Forms/Front.php:285
 msgid "Full name"
 msgstr ""
 
 #: src/Payment_Forms/Admin.php:227
-#: src/Payment_Forms/Consumer.php:123
-#: src/Payment_Forms/Consumer.php:185
-#: src/Payment_Forms/Front.php:274
+#: src/Payment_Forms/Consumer.php:127
+#: src/Payment_Forms/Consumer.php:195
+#: src/Payment_Forms/Front.php:286
 msgid "Mobile"
 msgstr ""
 
 #: src/Payment_Forms/Admin.php:228
-#: src/Payment_Forms/Consumer.php:127
-#: src/Payment_Forms/Consumer.php:186
-#: src/Payment_Forms/Front.php:275
+#: src/Payment_Forms/Consumer.php:131
+#: src/Payment_Forms/Consumer.php:196
+#: src/Payment_Forms/Front.php:287
 msgid "E-mail"
 msgstr ""
 
 #: src/Payment_Forms/Admin.php:229
-#: src/Payment_Forms/Consumer.php:131
-#: src/Payment_Forms/Consumer.php:187
-#: src/Payment_Forms/Front.php:276
+#: src/Payment_Forms/Consumer.php:135
+#: src/Payment_Forms/Consumer.php:197
+#: src/Payment_Forms/Front.php:288
 msgid "Description"
 msgstr ""
 
@@ -3416,9 +3455,9 @@ msgid "Payments of this form"
 msgstr ""
 
 #: src/Payment_Forms/Admin.php:248
-#: src/Payment_Forms/Rest.php:169
-#: src/Payment_Forms/Rest.php:183
-#: src/Payment_Forms/Rest.php:213
+#: src/Payment_Forms/Rest.php:177
+#: src/Payment_Forms/Rest.php:191
+#: src/Payment_Forms/Rest.php:221
 msgid "Form not found."
 msgstr ""
 
@@ -3428,47 +3467,55 @@ msgstr ""
 msgid "Payment form"
 msgstr ""
 
-#: src/Payment_Forms/Consumer.php:135
+#: src/Payment_Forms/Consumer.php:139
 msgid "Page"
 msgstr ""
 
 #. translators: %s: form title.
-#: src/Payment_Forms/Consumer.php:172
+#: src/Payment_Forms/Consumer.php:176
 #, php-format
 msgid "Form: %s"
 msgstr ""
 
 #. translators: %s: amount with currency.
-#: src/Payment_Forms/Consumer.php:174
+#: src/Payment_Forms/Consumer.php:178
 #, php-format
 msgid "Amount: %s"
 msgstr ""
 
 #. translators: %s: bank reference (tracking code).
-#: src/Payment_Forms/Consumer.php:176
+#: src/Payment_Forms/Consumer.php:180
 #, php-format
 msgid "Tracking code: %s"
 msgstr ""
 
 #. translators: %d: payment number.
-#: src/Payment_Forms/Consumer.php:178
+#: src/Payment_Forms/Consumer.php:182
 #, php-format
 msgid "Payment number: %d"
 msgstr ""
 
+#: src/Payment_Forms/Consumer.php:187
+msgid "TEST PAYMENT: made in the gateway's test mode, no money was received."
+msgstr ""
+
+#: src/Payment_Forms/Consumer.php:189
+msgid "[TEST]"
+msgstr ""
+
 #. translators: 1: site name, 2: form title.
-#: src/Payment_Forms/Consumer.php:197
+#: src/Payment_Forms/Consumer.php:207
 #, php-format
 msgid "[%1$s] Payment received: %2$s"
 msgstr ""
 
-#: src/Payment_Forms/Consumer.php:202
-#: src/Payment_Forms/Front.php:178
+#: src/Payment_Forms/Consumer.php:212
+#: src/Payment_Forms/Front.php:186
 msgid "Thank you. Your payment was successful."
 msgstr ""
 
 #. translators: %s: site name.
-#: src/Payment_Forms/Consumer.php:207
+#: src/Payment_Forms/Consumer.php:217
 #, php-format
 msgid "Your payment receipt from %s"
 msgstr ""
@@ -3498,7 +3545,7 @@ msgid "The maximum must not be smaller than the minimum."
 msgstr ""
 
 #: src/Payment_Forms/Forms.php:230
-#: src/Payment_Forms/Forms.php:423
+#: src/Payment_Forms/Forms.php:424
 msgid "Enter a valid e-mail address."
 msgstr ""
 
@@ -3506,180 +3553,205 @@ msgstr ""
 msgid "Show the e-mail field to send the payer a receipt."
 msgstr ""
 
-#: src/Payment_Forms/Forms.php:392
+#: src/Payment_Forms/Forms.php:393
 msgid "Choose one of the amounts."
 msgstr ""
 
-#: src/Payment_Forms/Forms.php:394
+#: src/Payment_Forms/Forms.php:395
 msgid "Enter the amount."
 msgstr ""
 
 #. translators: %s: smallest amount with its currency.
-#: src/Payment_Forms/Forms.php:397
+#: src/Payment_Forms/Forms.php:398
 #, php-format
 msgid "The amount must be at least %s."
 msgstr ""
 
 #. translators: %s: largest amount with its currency.
-#: src/Payment_Forms/Forms.php:400
+#: src/Payment_Forms/Forms.php:401
 #, php-format
 msgid "The amount must not be more than %s."
 msgstr ""
 
-#: src/Payment_Forms/Forms.php:402
+#: src/Payment_Forms/Forms.php:403
 msgid "The amount is too large."
 msgstr ""
 
-#: src/Payment_Forms/Forms.php:418
+#: src/Payment_Forms/Forms.php:419
 msgid "Enter a valid Iranian mobile number, e.g. 09121234567."
 msgstr ""
 
-#: src/Payment_Forms/Forms.php:431
+#: src/Payment_Forms/Forms.php:432
 msgid "This field is required."
 msgstr ""
 
-#: src/Payment_Forms/Forms.php:440
+#: src/Payment_Forms/Forms.php:441
 msgid "Choose a payment method."
 msgstr ""
 
-#: src/Payment_Forms/Forms.php:454
+#: src/Payment_Forms/Forms.php:455
 msgid "Rials"
 msgstr ""
 
-#: src/Payment_Forms/Forms.php:454
+#: src/Payment_Forms/Forms.php:455
 msgid "Tomans"
 msgstr ""
 
 #. translators: 1: amount with thousands separators, 2: currency name (Rials, Tomans).
-#: src/Payment_Forms/Forms.php:466
+#: src/Payment_Forms/Forms.php:467
 #, php-format
 msgid "%1$s %2$s"
 msgstr ""
 
-#: src/Payment_Forms/Front.php:137
+#: src/Payment_Forms/Front.php:145
 msgid "Payment form: choose an existing form."
 msgstr ""
 
-#: src/Payment_Forms/Front.php:140
+#: src/Payment_Forms/Front.php:148
 msgid "This payment form is inactive: visitors do not see it."
 msgstr ""
 
-#: src/Payment_Forms/Front.php:177
+#: src/Payment_Forms/Front.php:185
 msgid "Payment successful"
 msgstr ""
 
-#: src/Payment_Forms/Front.php:181
+#: src/Payment_Forms/Front.php:189
 msgid "Payment not confirmed yet"
 msgstr ""
 
-#: src/Payment_Forms/Front.php:182
+#: src/Payment_Forms/Front.php:190
 msgid "The bank has not confirmed this payment yet. If money was taken from your account, it is confirmed or returned by the bank automatically; keep this page's address and contact us with the payment number."
 msgstr ""
 
-#: src/Payment_Forms/Front.php:185
+#: src/Payment_Forms/Front.php:193
 msgid "Payment cancelled"
 msgstr ""
 
-#: src/Payment_Forms/Front.php:185
+#: src/Payment_Forms/Front.php:193
 msgid "Payment failed"
 msgstr ""
 
-#: src/Payment_Forms/Front.php:186
+#: src/Payment_Forms/Front.php:194
 msgid "The payment was not completed. No money was taken; if it was, the bank returns it automatically. You can try again."
 msgstr ""
 
-#: src/Payment_Forms/Front.php:191
-#: src/Payment_Forms/Front.php:204
+#: src/Payment_Forms/Front.php:199
+#: src/Payment_Forms/Front.php:216
+#: src/Payment_Forms/Privacy.php:130
 msgid "Tracking code"
 msgstr ""
 
-#: src/Payment_Forms/Front.php:192
-#: src/Payment_Forms/Front.php:204
+#: src/Payment_Forms/Front.php:200
+#: src/Payment_Forms/Front.php:216
+#: src/Payment_Forms/Privacy.php:125
 msgid "Payment number"
 msgstr ""
 
-#: src/Payment_Forms/Front.php:193
-#: src/Payment_Forms/Front.php:301
+#: src/Payment_Forms/Front.php:201
+#: src/Payment_Forms/Front.php:313
+#: src/Payment_Forms/Privacy.php:129
 msgid "Payment method"
 msgstr ""
 
-#: src/Payment_Forms/Front.php:210
+#: src/Payment_Forms/Front.php:208
+msgid "Test payment: made in the gateway's test mode, no money was received."
+msgstr ""
+
+#: src/Payment_Forms/Front.php:222
 msgid "Back to the form"
 msgstr ""
 
 #. translators: %s: amount with currency, e.g. 150,000 Tomans.
-#: src/Payment_Forms/Front.php:253
-#: src/Payment_Forms/Front.php:316
+#: src/Payment_Forms/Front.php:265
+#: src/Payment_Forms/Front.php:328
 #, php-format
 msgid "Pay %s"
 msgstr ""
 
-#: src/Payment_Forms/Front.php:254
+#: src/Payment_Forms/Front.php:266
 msgid "Connecting to the payment gateway…"
 msgstr ""
 
-#: src/Payment_Forms/Front.php:255
+#: src/Payment_Forms/Front.php:267
 msgid "The form could not be sent. Please check your connection and try again."
 msgstr ""
 
-#: src/Payment_Forms/Front.php:256
+#: src/Payment_Forms/Front.php:268
 msgid "Redirecting to the payment gateway…"
 msgstr ""
 
-#: src/Payment_Forms/Front.php:265
-#: src/Payment_Forms/Rest.php:309
+#: src/Payment_Forms/Front.php:277
+#: src/Payment_Forms/Rest.php:392
 msgid "Online payment is not available at the moment."
 msgstr ""
 
-#: src/Payment_Forms/Front.php:266
+#: src/Payment_Forms/Front.php:278
 msgid "Enable a payment gateway (OptiKit → Payment Gateways) or tick an enabled one in this form."
 msgstr ""
 
-#: src/Payment_Forms/Front.php:295
+#: src/Payment_Forms/Front.php:307
 msgid "optional"
 msgstr ""
 
-#: src/Payment_Forms/Front.php:317
+#: src/Payment_Forms/Front.php:329
 msgid "Pay"
 msgstr ""
 
-#: src/Payment_Forms/Front.php:320
+#: src/Payment_Forms/Front.php:332
 msgid "Please turn on JavaScript to pay with this form."
 msgstr ""
 
 #. translators: %s: amount with currency.
-#: src/Payment_Forms/Front.php:340
+#: src/Payment_Forms/Front.php:352
 #, php-format
 msgid "at least %s"
 msgstr ""
 
 #. translators: %s: amount with currency.
-#: src/Payment_Forms/Front.php:344
+#: src/Payment_Forms/Front.php:356
 #, php-format
 msgid "at most %s"
 msgstr ""
 
 #. translators: %s: currency name (Rials, Tomans).
 #. translators: %s: currency name.
-#: src/Payment_Forms/Front.php:365
-#: src/Payment_Forms/Front.php:375
+#: src/Payment_Forms/Front.php:377
+#: src/Payment_Forms/Front.php:387
 #, php-format
 msgid "Amount (%s)"
 msgstr ""
 
-#: src/Payment_Forms/Front.php:374
+#: src/Payment_Forms/Front.php:386
 msgid "Another amount"
 msgstr ""
 
-#: src/Payment_Forms/Rest.php:300
+#: src/Payment_Forms/Privacy.php:46
+#: src/Payment_Forms/Privacy.php:59
+msgid "OptiKit payment form payments"
+msgstr ""
+
+#: src/Payment_Forms/Privacy.php:145
+msgid "Payment form payments"
+msgstr ""
+
+#: src/Payment_Forms/Privacy.php:173
+msgid "Payment form payments: the payer's details were removed; amounts, dates and bank references were kept as accounting records."
+msgstr ""
+
+#: src/Payment_Forms/Privacy.php:234
+msgid "When you pay through a payment form, we store the details you enter (name, mobile number, e-mail address and description, as the form asks), the amount and the result of the payment, with the bank's tracking code. The payment is processed by the payment gateway you choose, which receives the amount, an order number, the address to return to and, when you enter them, your mobile number and e-mail address. Payment records are kept as accounting records; you can ask us to export or erase your details."
+msgstr ""
+
+#: src/Payment_Forms/Rest.php:382
 msgid "This form is not available."
 msgstr ""
 
-#: src/Payment_Forms/Rest.php:304
+#: src/Payment_Forms/Rest.php:387
+#: src/Payment_Forms/Rest.php:419
 msgid "The form could not be sent. Please reload the page and try again."
 msgstr ""
 
-#: src/Payment_Forms/Rest.php:323
+#: src/Payment_Forms/Rest.php:422
 msgid "Too many payment attempts. Please wait a few minutes and try again."
 msgstr ""
 

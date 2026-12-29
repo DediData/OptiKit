@@ -13,7 +13,7 @@
 #   5. build the zip (tools/build-zip.sh) and run Plugin Check on its contents;
 #   6. with --publish: create the GitHub release vX.Y.Z on the current commit
 #      (git HEAD or --target=<sha>) with the notes of CHANGELOG.md and upload the zip.
-# WordPress.org SVN deployment is NOT done here (separate tool in DediData/tools).
+# WordPress.org SVN deployment is NOT done here: it is a manual step outside this repository (ADR-0053).
 #
 # Usage: tools/release.sh X.Y.Z [--publish] [--target=<sha>] [--skip-plugin-check]
 # Env:   OPTIKIT_WP_PATH  WordPress install (wp-cli, Plugin Check active) for tests and Plugin Check

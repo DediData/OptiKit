@@ -94,6 +94,30 @@ abstract class Gateway {
 	}
 
 	/**
+	 * Whether these settings send payments to the gateway's test system (no
+	 * real money). Stored on each payment when it is created (ADR-0052).
+	 *
+	 * @param array<string, mixed> $settings Gateway settings.
+	 * @return bool
+	 */
+	public function is_test( array $settings ): bool { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- Drivers with a test mode override it.
+		return false;
+	}
+
+	/**
+	 * The settings with the test/live mode a payment was created in, so a
+	 * payment is always verified where it was started, even when the owner
+	 * switched test mode since (ADR-0052).
+	 *
+	 * @param array<string, mixed> $settings Gateway settings.
+	 * @param bool                 $test     Mode stored on the payment.
+	 * @return array<string, mixed>
+	 */
+	public function settings_for_mode( array $settings, bool $test ): array { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Drivers with a test mode override it.
+		return $settings;
+	}
+
+	/**
 	 * Smallest amount the gateway accepts, in rials.
 	 *
 	 * @return int
@@ -183,7 +207,9 @@ abstract class Gateway {
 	 * @param string $message   Message for the log.
 	 * @param string $reference Bank reference (paid only).
 	 * @param string $card      Masked card (paid only).
-	 * @param int    $amount    Amount the gateway confirmed, in rials (0 = not returned).
+	 * @param int    $amount    Amount the gateway confirmed, in rials (0 = not returned: then the driver
+	 *                          must have bound the amount itself, e.g. Zarinpal sends the stored amount
+	 *                          in its verify request and Mellat's order id is tied to the amount).
 	 * @return array{status: string, reference: string, card: string, amount: int, code: string, message: string}
 	 */
 	protected function result( string $status, string $code, string $message = '', string $reference = '', string $card = '', int $amount = 0 ): array {

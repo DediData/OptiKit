@@ -4,7 +4,7 @@ Tags: performance, optimization, persian, jalali, fonts
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.14.1
+Stable tag: 1.15.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -78,9 +78,9 @@ More modules are planned. The OptiKit screen lists upcoming free modules with a 
 
 Bigger tools are **Features** with their own page in the OptiKit menu (OptiKit › Features turns them on). The first one is **Payment Gateways**: Iranian online payment for WooCommerce (classic and block checkout).
 
-* Gateways: Zarinpal, Zibal, Bank Mellat (Behpardakht), Saman (SEP) and Pasargad (PEP). Turn each one on and enter the details your bank or payment facilitator gave you. Zarinpal and Zibal have a test mode.
+* Gateways: Zarinpal, Zibal, Bank Mellat (Behpardakht), Saman (SEP) and Pasargad (PEP). Turn each one on and enter the details your bank or payment facilitator gave you (site administrators only; store managers see the transactions). Zarinpal and Zibal have a test mode: while it is on, the admin shows a warning, test payments are marked "Test", and WooCommerce orders paid in test mode are put on hold instead of becoming paid.
 * Zarinpal and Zibal were tested end to end with their test services. **Bank Mellat, Saman and Pasargad are not live-tested yet** (they need a real terminal and an Iranian server IP): they follow the official documentation and are covered by automated tests; make a small real payment first.
-* Every payment is recorded on the Transactions tab with its log. A payment is confirmed with the gateway once, from your server, with the stored amount: values sent back in the browser are never trusted.
+* Every payment is recorded on the Transactions tab with its log. A payment is confirmed with the gateway once, from your server, with the stored amount: values sent back in the browser are never trusted, and one bank receipt can pay only one payment. Payments left undecided (no answer from the bank) are checked again automatically for an hour.
 * Shown only for stores that sell in rial or toman: WooCommerce active with the store currency rial or toman, whatever the store country (or when a form plugin that uses it is installed). Refunds are not sent to the gateways.
 * Developers can use the same payment layer for their own forms: https://github.com/DediData/OptiKit/blob/main/docs/PAYMENTS.md
 
@@ -115,13 +115,13 @@ All fonts are under the SIL Open Font License 1.1; the license text is saved nex
 
 OptiKit's font library downloads font files from GitHub, from the releases of the plugin's own repository: `https://github.com/DediData/OptiKit/releases/download/fonts-1/` (GitHub redirects the download to its file host `release-assets.githubusercontent.com`). This happens only when an administrator chooses a font that is not installed yet (and saves), installs or repairs a font on the Fonts tab or with WP-CLI, or after an update or settings import when a selected font is missing (then through WP-Cron). The request contains only the file name and a generic user agent (`OptiKit/<version> (WordPress)`); no data about your site or its visitors is sent. Each file is checked against a SHA-256 checksum built into the plugin before it is used. Visitors never contact GitHub: fonts are served from your own site. GitHub terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service — privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
-**Payment gateways (Payment Gateways feature).** Nothing is sent to a gateway until an administrator turns on the Payment Gateways feature, turns that gateway on and enters its details. Then, when a customer chooses that gateway at checkout (or an administrator presses "Check again" on the Transactions tab), OptiKit sends from your server: the amount in rials, the order number OptiKit generated for the payment (not the WooCommerce order number), a short description ("Order #…"), the return (callback) address on your site, your merchant/terminal credentials, and, where the gateway accepts it, the customer's mobile number and e-mail address from the order (used by the gateway to list the payer's saved cards). For a payment form (Payment Forms feature) the same is sent, with the form title and the payer's name as the description and the mobile number and e-mail address the payer entered. After payment the customer's browser is sent to the gateway's payment page and back to your site, and OptiKit asks the gateway to confirm the payment. Card details are entered only on the gateway's page and never reach your site.
+**Payment gateways (Payment Gateways feature).** Nothing is sent to a gateway until an administrator turns on the Payment Gateways feature, turns that gateway on and enters its details. Then, when a customer chooses that gateway at checkout (or an administrator presses "Check again" on the Transactions tab), OptiKit sends from your server: the amount in rials, the order number OptiKit generated for the payment (not the WooCommerce order number), a short description ("Order #…"), the return (callback) address on your site, your merchant/terminal credentials, and, where the gateway accepts it, the customer's mobile number and e-mail address from the order (used by the gateway to list the payer's saved cards). For a payment form (Payment Forms feature) the same is sent, with the form title as the description (the payer's name only if a developer turns it on with the `optikit_payment_forms_description_with_name` filter) and the mobile number and e-mail address the payer entered. Every request carries the user agent `OptiKit/<version>; <your site address>`. When a payment stays undecided, the confirmation request is repeated in the background (WP-Cron) for up to an hour. After payment the customer's browser is sent to the gateway's payment page and back to your site, and OptiKit asks the gateway to confirm the payment. Card details are entered only on the gateway's page and never reach your site.
 
 * Zarinpal (`https://payment.zarinpal.com`, test mode `https://sandbox.zarinpal.com`): amount, description, callback address, merchant code, order number, mobile and e-mail. Terms: https://www.zarinpal.com/terms — privacy: https://www.zarinpal.com/policy
 * Zibal (`https://gateway.zibal.ir`): amount, description, callback address, merchant code, order number, mobile. Terms and privacy: https://zibal.ir/privacy-policy
 * Bank Mellat / Behpardakht Mellat (`https://bpm.shaparak.ir`): amount, order number, date and time, callback address, terminal ID, user name and password, mobile. Provider: https://www.behpardakht.com/ — terms are part of your merchant contract; network rules: https://www.shaparak.ir/
 * Saman Electronic Payment, SEP (`https://sep.shaparak.ir`): amount, order number, callback address, terminal ID, mobile. Provider: https://www.sep.ir/ — terms are part of your merchant contract; network rules: https://www.shaparak.ir/
-* Pasargad Electronic Payment, PEP (`https://pep.shaparak.ir`, or the address PEP gave you): user name and password (to get an access token), amount, order number, date, callback address, terminal number, description, mobile and e-mail. Provider: https://www.pep.co.ir/ — terms are part of your merchant contract; network rules: https://www.shaparak.ir/
+* Pasargad Electronic Payment, PEP (`https://pep.shaparak.ir`, or the address PEP gave you, which must be on `shaparak.ir` or `pep.co.ir`): user name and password (to get an access token), amount, order number, date, callback address, terminal number, description, mobile and e-mail. Provider: https://www.pep.co.ir/ — terms are part of your merchant contract; network rules: https://www.shaparak.ir/
 
 = Source code of minified files =
 
@@ -189,6 +189,13 @@ Turn on Payment Forms and then Payment Gateways under OptiKit › Features, enab
 Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
+
+= 1.15.0 =
+* Payments security review: one bank receipt can now pay only one payment, even with simultaneous requests (Saman); the redirect page to Bank Mellat and Saman has its own key; payments left undecided are checked again automatically for an hour; a verification that stopped midway is released after two minutes.
+* Test mode: each payment remembers it, is verified in that mode, shows a "Test" badge; WooCommerce orders paid in test mode are put on hold; an admin warning shows while test mode is on.
+* Gateway settings can be changed only by site administrators (store managers keep the transactions); changes are logged. Pasargad's service address must be a PEP address and needs the password again when changed.
+* Payment Forms: single-use tokens bound to the form, IPv6-aware and per-form rate limits, a hook for CAPTCHA plugins; the payer's name is no longer sent to the gateway; WordPress privacy export and erase for payers; old unpaid payments are deleted after 90 days.
+* Payments in progress still return correctly when the store currency changes or a multi-currency plugin is active.
 
 = 1.14.1 =
 * Fixed: Persian digits and half-spaces no longer change image addresses or other HTML attributes that contain ">".
@@ -310,6 +317,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.15.0 =
+Security update for Payment Gateways and Payment Forms (double-spending of a bank receipt, test mode, undecided payments). Store managers can no longer change gateway settings; administrators can.
 
 = 1.14.1 =
 Fixes image addresses changed by the Persian digits and half-space modules when an attribute contained ">". The half-space fixer no longer joins "تر" by default.

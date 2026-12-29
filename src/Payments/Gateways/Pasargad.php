@@ -76,6 +76,10 @@ final class Pasargad extends Gateway {
 				'required' => true,
 				'default'  => self::DEFAULT_BASE,
 				'pattern'  => '^https://[A-Za-z0-9.-]+(/[A-Za-z0-9._/-]*)?$',
+				// Only PEP's own hosts (ADR-0052): the user name and password are sent there.
+				'hosts'    => self::hosts(),
+				// Changing the address needs the password typed again (it would be sent to the new host).
+				'protects' => array( 'password' ),
 			),
 			'terminal_number' => array(
 				'type'     => 'digits',
@@ -107,14 +111,29 @@ final class Pasargad extends Gateway {
 	}
 
 	/**
-	 * Base URL without a trailing slash (https only).
+	 * Hosts the service address may use: PEP's own domains (filter
+	 * `optikit_pasargad_hosts`). "*.x" allows x and its subdomains.
+	 *
+	 * @return array<int, string>
+	 */
+	public static function hosts(): array {
+		/**
+		 * Filters the hosts the Pasargad service address may point at.
+		 *
+		 * @param array<int, string> $hosts Host names; "*.example.com" allows example.com and its subdomains.
+		 */
+		return array_values( array_map( 'strval', (array) apply_filters( 'optikit_pasargad_hosts', array( 'pep.shaparak.ir', '*.shaparak.ir', '*.pep.co.ir' ) ) ) );
+	}
+
+	/**
+	 * Base URL without a trailing slash: https on an allowed host, otherwise the default.
 	 *
 	 * @param array<string, mixed> $settings Settings.
 	 * @return string
 	 */
 	private static function base( array $settings ): string {
 		$base = self::setting( $settings, 'base_url' );
-		return 0 === strpos( $base, 'https://' ) ? untrailingslashit( $base ) : self::DEFAULT_BASE;
+		return 0 === strpos( $base, 'https://' ) && \Optikit\Payments\Gateway_Settings::host_allowed( $base, self::hosts() ) ? untrailingslashit( $base ) : self::DEFAULT_BASE;
 	}
 
 	/**
@@ -168,7 +187,7 @@ final class Pasargad extends Gateway {
 		$invoice = Mellat::order_id( $payment );
 		$body    = array(
 			'invoice'        => $invoice,
-			'invoiceDate'    => gmdate( 'Y/m/d' ),
+			'invoiceDate'    => (string) wp_date( 'Y/m/d', null, new \DateTimeZone( 'Asia/Tehran' ) ),
 			'amount'         => $payment->amount(),
 			'callbackApi'    => isset( $context['callback'] ) ? $context['callback'] : '',
 			'serviceCode'    => '8',

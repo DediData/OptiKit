@@ -20,8 +20,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Admin (capability optikit_payment_forms_manage):
  *   GET|POST payment-forms/forms, GET|POST|DELETE payment-forms/forms/{id}.
  * Public (visitors, page-cache friendly: nothing user-specific is baked into the page):
- *   GET  payment-forms/token          signed, time-stamped token (no-store)
- *   POST payment-forms/submit/{id}    token + honeypot + rate limit → payment → redirect URL
+ *   GET  payment-forms/token?form=ID  signed, time-stamped token for one form (no-store)
+ *   POST payment-forms/submit/{id}    token (single use) + honeypot + rate limits + optional
+ *                                     check (filter optikit_payment_forms_verify_submission) → payment → redirect URL
  */
 final class Rest {
 
@@ -87,6 +88,13 @@ final class Rest {
 				'callback'            => array( $this, 'token' ),
 				// Public by design: visitors (logged out) pay through the form.
 				'permission_callback' => '__return_true',
+				'args'                => array(
+					'form' => array(
+						'type'    => 'integer',
+						'minimum' => 0,
+						'default' => 0,
+					),
+				),
 			)
 		);
 		register_rest_route(
@@ -216,37 +224,68 @@ final class Rest {
 	}
 
 	/**
-	 * A signed token: "<time>.<hmac>".
+	 * A signed token for one form: "<time>.<form>.<nonce>.<hmac>" (M4, ADR-0052).
+	 * The random nonce makes each token single use (see used()).
 	 *
-	 * @param int $time Unix time.
+	 * @param int    $time  Unix time.
+	 * @param int    $form  Form id.
+	 * @param string $nonce 16 hex characters ('' for a new random one).
 	 * @return string
 	 */
-	public static function make_token( int $time ): string {
-		return $time . '.' . substr( hash_hmac( 'sha256', 'optikit-payment-form|' . $time, wp_salt( 'nonce' ) ), 0, 32 );
+	public static function make_token( int $time, int $form, string $nonce = '' ): string {
+		$nonce = '' === $nonce ? bin2hex( random_bytes( 8 ) ) : $nonce;
+		return $time . '.' . $form . '.' . $nonce . '.' . substr( hash_hmac( 'sha256', 'optikit-payment-form|' . $time . '|' . $form . '|' . $nonce, wp_salt( 'nonce' ) ), 0, 32 );
 	}
 
 	/**
-	 * Whether a token is genuine and of an acceptable age.
+	 * The parts of a genuine token of an acceptable age for this form.
 	 *
 	 * @param string $token Token.
 	 * @param int    $now   Unix time.
-	 * @return bool
+	 * @param int    $form  Form id the token must be for.
+	 * @return string|null The token's nonce, or null when the token is not valid.
 	 */
-	public static function token_ok( string $token, int $now ): bool {
-		if ( ! preg_match( '/^(\d{10})\.[a-f0-9]{32}$/', $token, $found ) ) {
-			return false;
+	public static function token_nonce( string $token, int $now, int $form ): ?string {
+		if ( ! preg_match( '/^(\d{10})\.(\d{1,10})\.([a-f0-9]{16})\.[a-f0-9]{32}$/', $token, $found ) || (int) $found[2] !== $form ) {
+			return null;
 		}
 		$age = $now - (int) $found[1];
-		return $age >= self::TOKEN_MIN_AGE && $age <= self::TOKEN_MAX_AGE && hash_equals( self::make_token( (int) $found[1] ), $token );
+		if ( $age < self::TOKEN_MIN_AGE || $age > self::TOKEN_MAX_AGE || ! hash_equals( self::make_token( (int) $found[1], $form, $found[3] ), $token ) ) {
+			return null;
+		}
+		return $found[3];
+	}
+
+	/**
+	 * Whether a token is genuine, of an acceptable age and for this form.
+	 *
+	 * @param string $token Token.
+	 * @param int    $now   Unix time.
+	 * @param int    $form  Form id.
+	 * @return bool
+	 */
+	public static function token_ok( string $token, int $now, int $form ): bool {
+		return null !== self::token_nonce( $token, $now, $form );
+	}
+
+	/**
+	 * Transient that marks a token as used.
+	 *
+	 * @param string $nonce Token nonce.
+	 * @return string
+	 */
+	private static function used_key( string $nonce ): string {
+		return 'optikit_pf_used_' . $nonce;
 	}
 
 	/**
 	 * GET payment-forms/token.
 	 *
+	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response
 	 */
-	public function token(): WP_REST_Response {
-		$response = new WP_REST_Response( array( 'token' => self::make_token( time() ) ) );
+	public function token( WP_REST_Request $request ): WP_REST_Response {
+		$response = new WP_REST_Response( array( 'token' => self::make_token( time(), max( 0, (int) $request['form'] ) ) ) );
 		$response->header( 'Cache-Control', 'no-store, max-age=0' );
 		return $response;
 	}
@@ -268,24 +307,67 @@ final class Rest {
 	}
 
 	/**
-	 * Counts a payment attempt of an IP address; false when over the limit.
+	 * The rate-limit key of an IP address: IPv4 as is, IPv6 by its /64
+	 * network (one subscriber usually holds a whole /64, ADR-0052).
 	 *
+	 * @param string $ip IP address.
+	 * @return string
+	 */
+	public static function rate_subject( string $ip ): string {
+		if ( false !== strpos( $ip, ':' ) ) {
+			$packed = @inet_pton( $ip ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Invalid input only returns false.
+			if ( is_string( $packed ) && 16 === strlen( $packed ) ) {
+				return bin2hex( substr( $packed, 0, 8 ) ) . '::/64';
+			}
+		}
+		return $ip;
+	}
+
+	/**
+	 * Counts one attempt in a window; false when the limit was already reached.
+	 *
+	 * @param string $key    Transient name.
+	 * @param int    $limit  Most attempts in the window.
+	 * @param int    $window Window in seconds.
 	 * @return bool
 	 */
-	private static function rate_ok(): bool {
-		/**
-		 * Filters how many payments one IP address may start in 10 minutes.
-		 *
-		 * @param int $limit Default 10.
-		 */
-		$limit = max( 1, (int) apply_filters( 'optikit_payment_forms_rate_limit', 10 ) );
-		$key   = 'optikit_pf_rate_' . md5( self::client_ip() );
+	private static function count_attempt( string $key, int $limit, int $window ): bool {
 		$count = (int) get_transient( $key );
 		if ( $count >= $limit ) {
 			return false;
 		}
-		set_transient( $key, $count + 1, 10 * MINUTE_IN_SECONDS );
+		set_transient( $key, $count + 1, $window );
 		return true;
+	}
+
+	/**
+	 * Counts a payment attempt of an IP address (or IPv6 /64) and of the
+	 * form; false when over either limit.
+	 *
+	 * @param int $form Form id.
+	 * @return bool
+	 */
+	private static function rate_ok( int $form ): bool {
+		/**
+		 * Filters how many payments one IP address (IPv6: one /64 network) may start in 10 minutes.
+		 *
+		 * @param int $limit Default 10.
+		 */
+		$limit = max( 1, (int) apply_filters( 'optikit_payment_forms_rate_limit', 10 ) );
+		/**
+		 * Filters how many payments one form may start per minute, from all visitors together.
+		 *
+		 * @param int $limit Default 30.
+		 * @param int $form  Form id.
+		 */
+		$form_limit = max( 1, (int) apply_filters( 'optikit_payment_forms_form_rate_limit', 30, $form ) );
+		if ( (int) get_transient( 'optikit_pf_form_rate_' . $form ) >= $form_limit ) {
+			return false;
+		}
+		if ( ! self::count_attempt( 'optikit_pf_rate_' . md5( self::rate_subject( self::client_ip() ) ), $limit, 10 * MINUTE_IN_SECONDS ) ) {
+			return false;
+		}
+		return self::count_attempt( 'optikit_pf_form_rate_' . $form, $form_limit, MINUTE_IN_SECONDS );
 	}
 
 	/**
@@ -299,8 +381,9 @@ final class Rest {
 		if ( null === $form || empty( $form['active'] ) ) {
 			return new WP_Error( 'optikit_form_not_found', __( 'This form is not available.', 'optikit' ), array( 'status' => 404 ) );
 		}
-		if ( '' !== (string) $request['website'] || ! self::token_ok( (string) $request['token'], time() ) ) {
-			// Honeypot filled in, or no genuine token: a bot or a page left open far too long.
+		$nonce = self::token_nonce( (string) $request['token'], time(), (int) $form['id'] );
+		if ( '' !== (string) $request['website'] || null === $nonce || false !== get_transient( self::used_key( $nonce ) ) ) {
+			// Honeypot filled in, no genuine token for this form, or a token already used: a bot, a replay or a page left open far too long.
 			return new WP_Error( 'optikit_form_token', __( 'The form could not be sent. Please reload the page and try again.', 'optikit' ), array( 'status' => 400 ) );
 		}
 		$payments = optikit_payments();
@@ -319,14 +402,38 @@ final class Rest {
 				)
 			);
 		}
-		if ( ! self::rate_ok() ) {
+		/**
+		 * Filters whether a payment form submission may start a payment: a CAPTCHA plugin
+		 * (Turnstile, hCaptcha…) checks its own field here and returns a WP_Error to refuse.
+		 *
+		 * @param bool|\WP_Error       $verdict True to accept.
+		 * @param array<string, mixed> $form    The form.
+		 * @param WP_REST_Request      $request The submission.
+		 */
+		$verdict = apply_filters( 'optikit_payment_forms_verify_submission', true, $form, $request );
+		if ( is_wp_error( $verdict ) ) {
+			$verdict->add_data( array( 'status' => 400 ) );
+			return $verdict;
+		}
+		if ( true !== $verdict ) {
+			return new WP_Error( 'optikit_form_token', __( 'The form could not be sent. Please reload the page and try again.', 'optikit' ), array( 'status' => 400 ) );
+		}
+		if ( ! self::rate_ok( (int) $form['id'] ) ) {
 			return new WP_Error( 'optikit_form_rate', __( 'Too many payment attempts. Please wait a few minutes and try again.', 'optikit' ), array( 'status' => 429 ) );
 		}
 		$values = $result[0];
 		$page   = wp_validate_redirect( esc_url_raw( (string) $request['page'] ), '' );
 		$page   = '' === $page ? '' : remove_query_arg( array( 'optikit_receipt', 'optikit_key' ), $page );
-		$label  = '' !== $values['name'] ? $form['title'] . ' - ' . $values['name'] : (string) $form['title'];
-		$start  = $payments->create(
+		/**
+		 * Filters whether the payer's name is added to the payment description sent to the gateway
+		 * (it shows in the gateway's panel). Off by default: the gateway gets the form title only (M5, ADR-0052).
+		 *
+		 * @param bool                 $with_name Default false.
+		 * @param array<string, mixed> $form      The form.
+		 */
+		$with_name = (bool) apply_filters( 'optikit_payment_forms_description_with_name', false, $form );
+		$label     = $with_name && '' !== $values['name'] ? $form['title'] . ' - ' . $values['name'] : (string) $form['title'];
+		$start     = $payments->create(
 			array(
 				'gateway'      => $values['gateway'],
 				'consumer'     => Consumer::ID,
@@ -349,9 +456,12 @@ final class Rest {
 			)
 		);
 		if ( is_wp_error( $start ) ) {
+			// The gateway's own code stays in the payment log, not in the public answer.
 			$start->add_data( array( 'status' => 400 ) );
 			return $start;
 		}
+		// Single use: the token cannot start a second payment (M4, ADR-0052).
+		set_transient( self::used_key( $nonce ), 1, self::TOKEN_MAX_AGE );
 		$response = new WP_REST_Response( array( 'redirect' => $start['redirect'] ) );
 		$response->header( 'Cache-Control', 'no-store, max-age=0' );
 		return $response;

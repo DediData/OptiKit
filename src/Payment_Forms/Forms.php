@@ -350,6 +350,7 @@ KEY status (status)
 		$currencies = array_values( array_unique( $currencies ) );
 		sort( $currencies );
 		update_option( self::CURRENCIES_OPTION, $currencies, true );
+		\Optikit\Core\Scope::flush();
 	}
 
 	/**

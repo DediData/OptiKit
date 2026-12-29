@@ -189,6 +189,17 @@ final class Payment {
 	}
 
 	/**
+	 * Whether the payment was made on the gateway's test system (no real
+	 * money); stored when it was created (ADR-0052).
+	 *
+	 * @return bool
+	 */
+	public function is_test(): bool {
+		$meta = $this->meta();
+		return ! empty( $meta['test'] );
+	}
+
+	/**
 	 * Stored hash of the state token.
 	 *
 	 * @return string

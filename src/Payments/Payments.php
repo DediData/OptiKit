@@ -36,8 +36,29 @@ if ( ! defined( 'ABSPATH' ) ) {
  *         'consumer_ref' => '42', 'amount' => 150000, 'currency' => 'IRT', 'description' => '…',
  *         'mobile' => '0912…', 'email' => '…', 'meta' => array( 'payer' => … ) ) ); // meta: optional, stored with the payment
  *     // WP_Error, or array( 'payment' => Payment, 'redirect' => URL to send the payer to ).
+ *     // Payment::is_test(): made on the gateway's test system, no real money (never ship for it).
  */
 final class Payments {
+
+	/**
+	 * WP-Cron hook of the background re-check of undecided payments (ADR-0052).
+	 */
+	const RECHECK_HOOK = 'optikit_payments_recheck';
+
+	/**
+	 * WP-Cron hook of the daily maintenance (old unpaid payments, payer data retention).
+	 */
+	const MAINTENANCE_HOOK = 'optikit_payments_maintenance';
+
+	/**
+	 * Meta keys the payment layer owns; a consumer's meta cannot set them.
+	 */
+	const RESERVED_META = array( 'redirect', 'redirect_hash', 'callback', 'callbacks', 'test', 'rechecks' );
+
+	/**
+	 * Seconds after which a verification that never finished (fatal error, timeout) is released.
+	 */
+	const STALE_VERIFYING = 120;
 
 	/**
 	 * Rials per unit of each supported currency code.
@@ -226,8 +247,13 @@ final class Payments {
 		}
 		$token     = bin2hex( random_bytes( 16 ) );
 		$public_id = bin2hex( random_bytes( 16 ) );
-		$extra     = isset( $args['meta'] ) && is_array( $args['meta'] ) ? array_diff_key( $args['meta'], array_flip( array( 'redirect', 'callback' ) ) ) : array();
-		$payment   = $this->repository->insert(
+		$extra     = isset( $args['meta'] ) && is_array( $args['meta'] ) ? array_diff_key( $args['meta'], array_flip( self::RESERVED_META ) ) : array();
+		$settings  = Gateway_Settings::get( $gateway );
+		if ( $gateway->is_test( $settings ) ) {
+			// Test mode is stored on the payment: consumers never treat it as real money (ADR-0052).
+			$extra['test'] = true;
+		}
+		$payment = $this->repository->insert(
 			array(
 				'public_id'    => $public_id,
 				'gateway'      => $gateway_id,
@@ -250,7 +276,7 @@ final class Payments {
 			'email'    => isset( $args['email'] ) ? (string) $args['email'] : '',
 		);
 		try {
-			$result = $gateway->request( $payment, Gateway_Settings::get( $gateway ), $context );
+			$result = $gateway->request( $payment, $settings, $context );
 		} catch ( \Throwable $error ) {
 			$result = array(
 				'ok'      => false,
@@ -271,13 +297,19 @@ final class Payments {
 			return new WP_Error( 'optikit_payment_request', __( 'The payment gateway did not accept the payment. Please try again or choose another payment method.', 'optikit' ), array( 'code' => $code ) );
 		}
 		$redirect = $result['redirect'];
+		// The redirect page has its own key (M1, ADR-0052): the callback token never shows in the browser before the bank answers.
+		$redirect_key = bin2hex( random_bytes( 16 ) );
+		$stored       = array_merge( $extra, array( 'redirect' => $redirect ) );
+		if ( 'GET' !== $redirect['method'] ) {
+			$stored['redirect_hash'] = self::hash( 'redirect|' . $redirect_key );
+		}
 		$this->repository->update(
 			$payment->id(),
 			array(
 				'status'        => Payment::REDIRECTED,
 				'authority'     => substr( (string) $result['authority'], 0, 191 ),
 				'gateway_order' => substr( (string) $result['gateway_order'], 0, 64 ),
-				'meta'          => (string) wp_json_encode( array_merge( $extra, array( 'redirect' => $redirect ) ) ),
+				'meta'          => (string) wp_json_encode( $stored ),
 			)
 		);
 		$this->repository->log( $payment->id(), 'info', 'request', 'redirected', array( 'authority' => (string) $result['authority'] ) );
@@ -288,7 +320,7 @@ final class Payments {
 		$url = 'GET' === $redirect['method'] ? $redirect['url'] : add_query_arg(
 			array(
 				'optikit_pay' => $public_id,
-				'key'         => $token,
+				'key'         => $redirect_key,
 			),
 			home_url( '/' )
 		);
@@ -325,8 +357,31 @@ final class Payments {
 	}
 
 	/**
+	 * The payment a redirect-page key belongs to (constant-time check). A
+	 * payment started before 1.15.0 has no redirect key: its state token is
+	 * accepted as before.
+	 *
+	 * @param string $public_id Public id.
+	 * @param string $key       Redirect key.
+	 * @return Payment|null
+	 */
+	public function authorize_redirect( string $public_id, string $key ): ?Payment {
+		$payment = $this->repository->find_public( $public_id );
+		if ( null === $payment || ! preg_match( '/^[a-f0-9]{32}$/', $key ) ) {
+			return null;
+		}
+		$meta = $payment->meta();
+		if ( isset( $meta['redirect_hash'] ) && is_string( $meta['redirect_hash'] ) ) {
+			return hash_equals( $meta['redirect_hash'], self::hash( 'redirect|' . $key ) ) ? $payment : null;
+		}
+		return hash_equals( $payment->state_hash(), self::hash( $key ) ) ? $payment : null;
+	}
+
+	/**
 	 * Handles the payer's return from the gateway: verifies once, tells the
-	 * consumer, and gives the URL to send the payer to.
+	 * consumer, and gives the URL to send the payer to. The first callback's
+	 * parameters are kept for later checks (admin "Check again", the
+	 * background re-check); later ones are kept as history (at most five).
 	 *
 	 * @param Payment               $payment Authorized payment.
 	 * @param array<string, string> $params  Sanitized callback parameters.
@@ -334,8 +389,14 @@ final class Payments {
 	 */
 	public function complete( Payment $payment, array $params ): string {
 		if ( ! $payment->is_final() && array() !== $params ) {
-			$meta             = $payment->meta();
-			$meta['callback'] = $params;
+			$meta = $payment->meta();
+			if ( ! isset( $meta['callback'] ) ) {
+				$meta['callback'] = $params;
+			} elseif ( $meta['callback'] !== $params ) {
+				$history           = isset( $meta['callbacks'] ) && is_array( $meta['callbacks'] ) ? $meta['callbacks'] : array();
+				$history[]         = $params;
+				$meta['callbacks'] = array_slice( $history, -5 );
+			}
 			$this->repository->update( $payment->id(), array( 'meta' => (string) wp_json_encode( $meta ) ) );
 			$payment = $this->repository->find( $payment->id() );
 		}
@@ -357,16 +418,22 @@ final class Payments {
 		}
 		// Only one process verifies a payment: the conditional UPDATE is the lock (double callback, replay).
 		if ( ! $this->repository->transition( $payment->id(), array( Payment::REDIRECTED ), Payment::VERIFYING ) ) {
-			$fresh = $this->repository->find( $payment->id() );
-			return null !== $fresh && $fresh->is_final() ? $fresh->status() : 'pending';
+			$fresh   = $this->repository->find( $payment->id() );
+			$claimed = null !== $fresh && ! $fresh->is_final() && $this->release_stale( $fresh ) && $this->claim( $payment->id() );
+			if ( ! $claimed ) {
+				return null !== $fresh && $fresh->is_final() ? $fresh->status() : 'pending';
+			}
 		}
+		// Should this process die midway, the background re-check picks the payment up (M2, ADR-0052).
+		self::schedule_recheck( 3 * MINUTE_IN_SECONDS );
 		$gateway = $this->gateway( $payment->gateway() );
 		if ( null === $gateway ) {
 			$this->finish( $payment, 'failed', 'gateway_missing' );
 			return 'failed';
 		}
 		try {
-			$result = $gateway->verify( $payment, $params, Gateway_Settings::get( $gateway ) );
+			// Verified in the mode (test or live) the payment was created in (ADR-0052).
+			$result = $gateway->verify( $payment, $params, $gateway->settings_for_mode( Gateway_Settings::get( $gateway ), $payment->is_test() ) );
 		} catch ( \Throwable $error ) {
 			$result = array(
 				'status'    => 'unknown',
@@ -388,26 +455,171 @@ final class Payments {
 			)
 		);
 		if ( 'unknown' === $result['status'] ) {
-			// No reliable answer: the payment waits for another callback or an admin "Check again".
-			$this->repository->update( $payment->id(), array( 'error_code' => substr( (string) $result['code'], 0, 40 ) ) );
-			$this->repository->transition( $payment->id(), array( Payment::VERIFYING ), Payment::REDIRECTED );
-			return 'pending';
+			return $this->undecided( $payment, (string) $result['code'] );
 		}
 		if ( 'paid' === $result['status'] ) {
 			if ( $result['amount'] > 0 && $result['amount'] !== $payment->amount() ) {
 				$this->finish( $payment, 'failed', 'amount_mismatch' );
 				return 'failed';
 			}
-			$reference = '' !== $result['reference'] ? $result['reference'] : $payment->reference();
+			$reference = Repository::normalize_reference( '' !== $result['reference'] ? $result['reference'] : $payment->reference() );
 			if ( $this->repository->reference_used( $payment->gateway(), $reference, $payment->id() ) ) {
 				$this->finish( $payment, 'failed', 'reference_reused' );
 				return 'failed';
+			}
+			if ( '' !== $reference ) {
+				// The atomic claim (H1, ADR-0052): two payments verified at the same moment cannot both hold one receipt.
+				$claimed = $this->repository->claim_reference( $payment->gateway(), $reference, $payment->id() );
+				if ( null === $claimed ) {
+					return $this->undecided( $payment, 'receipt_storage' );
+				}
+				if ( ! $claimed ) {
+					$this->finish( $payment, 'failed', 'reference_reused' );
+					return 'failed';
+				}
+			}
+			if ( $payment->is_test() ) {
+				$this->repository->log( $payment->id(), 'warning', 'test', 'Test mode payment: no real money was received.' );
 			}
 			$this->finish( $payment, 'paid', (string) $result['code'], $reference, (string) $result['card'] );
 			return 'paid';
 		}
 		$this->finish( $payment, (string) $result['status'], (string) $result['code'] );
 		return (string) $result['status'];
+	}
+
+	/**
+	 * Claims a waiting payment for verification (the conditional UPDATE is the lock).
+	 *
+	 * @param int $id Payment id.
+	 * @return bool
+	 */
+	private function claim( int $id ): bool {
+		return $this->repository->transition( $id, array( Payment::REDIRECTED ), Payment::VERIFYING );
+	}
+
+	/**
+	 * No reliable answer: the payment waits for another callback, the
+	 * background re-check or an admin "Check again".
+	 *
+	 * @param Payment $payment Payment (verifying).
+	 * @param string  $code    Gateway or OptiKit code.
+	 * @return string pending
+	 */
+	private function undecided( Payment $payment, string $code ): string {
+		$this->repository->update( $payment->id(), array( 'error_code' => substr( $code, 0, 40 ) ) );
+		$this->repository->transition( $payment->id(), array( Payment::VERIFYING ), Payment::REDIRECTED );
+		self::schedule_recheck( 5 * MINUTE_IN_SECONDS );
+		return 'pending';
+	}
+
+	/**
+	 * Releases a verification that never finished (fatal error, timeout):
+	 * verifying for longer than STALE_VERIFYING seconds goes back to redirected.
+	 *
+	 * @param Payment $payment Payment.
+	 * @return bool Whether the payment is now waiting (redirected).
+	 */
+	public function release_stale( Payment $payment ): bool {
+		if ( Payment::REDIRECTED === $payment->status() ) {
+			return true;
+		}
+		if ( Payment::VERIFYING !== $payment->status() || strtotime( $payment->updated_at() . ' UTC' ) >= time() - self::STALE_VERIFYING ) {
+			return false;
+		}
+		$released = $this->repository->transition( $payment->id(), array( Payment::VERIFYING ), Payment::REDIRECTED );
+		if ( $released ) {
+			$this->repository->log( $payment->id(), 'warning', 'released', 'A verification that did not finish was released.' );
+		}
+		return $released;
+	}
+
+	/**
+	 * Schedules one background re-check (WP-Cron dedupes events of the same hook within ten minutes).
+	 *
+	 * @param int $delay Seconds from now.
+	 * @return void
+	 */
+	public static function schedule_recheck( int $delay ): void {
+		if ( function_exists( 'wp_next_scheduled' ) && false === wp_next_scheduled( self::RECHECK_HOOK ) ) {
+			wp_schedule_single_event( time() + $delay, self::RECHECK_HOOK );
+		}
+	}
+
+	/**
+	 * Background re-check (M2, ADR-0052): payments that came back from the
+	 * gateway but stayed undecided (no answer, a timeout, a verification that
+	 * died) are verified again with their first callback's parameters, up to
+	 * ten times within the first hour. Payments without a callback are never
+	 * verified here: the payer may still be on the payment page.
+	 *
+	 * @return int Payments checked.
+	 */
+	public function recheck(): int {
+		/**
+		 * Filters how long (seconds) after its creation a payment is re-checked in the background.
+		 *
+		 * @param int $window Default 3600.
+		 */
+		$window  = max( 600, (int) apply_filters( 'optikit_payments_recheck_window', HOUR_IN_SECONDS ) );
+		$checked = 0;
+		$waiting = false;
+		foreach ( $this->repository->undecided( $window, self::STALE_VERIFYING, 20 ) as $payment ) {
+			if ( ! $this->release_stale( $payment ) ) {
+				continue;
+			}
+			$fresh = $this->repository->find( $payment->id() );
+			if ( null === $fresh || Payment::REDIRECTED !== $fresh->status() ) {
+				continue;
+			}
+			$meta  = $fresh->meta();
+			$tries = isset( $meta['rechecks'] ) ? (int) $meta['rechecks'] : 0;
+			if ( $tries >= 10 ) {
+				continue;
+			}
+			$meta['rechecks'] = $tries + 1;
+			$this->repository->update( $fresh->id(), array( 'meta' => (string) wp_json_encode( $meta ) ) );
+			$this->repository->log( $fresh->id(), 'info', 'recheck', 'checked again in the background' );
+			$fresh = $this->repository->find( $fresh->id() );
+			if ( null === $fresh ) {
+				continue;
+			}
+			$params = isset( $meta['callback'] ) && is_array( $meta['callback'] ) ? Rest::clean_params( $meta['callback'] ) : array();
+			if ( 'pending' === $this->process( $fresh, $params ) ) {
+				$waiting = true;
+			}
+			++$checked;
+		}
+		if ( $waiting ) {
+			self::schedule_recheck( 5 * MINUTE_IN_SECONDS );
+		}
+		return $checked;
+	}
+
+	/**
+	 * Daily maintenance (M4, M5, ADR-0052): deletes unpaid payments (pending,
+	 * abandoned, failed, cancelled) older than 90 days with their log lines,
+	 * and erases payer details of form payments older than the retention set
+	 * by the filter (default: kept).
+	 *
+	 * @return void
+	 */
+	public function maintenance(): void {
+		/**
+		 * Filters after how many days unpaid payments (pending, abandoned, failed, cancelled) are deleted; 0 keeps them.
+		 *
+		 * @param int $days Default 90.
+		 */
+		$days = max( 0, (int) apply_filters( 'optikit_payments_unpaid_retention_days', 90 ) );
+		if ( $days > 0 ) {
+			$this->repository->delete_unpaid_older_than( $days );
+		}
+		/**
+		 * Fires during the daily maintenance of the payment layer (consumers erase their own old data here).
+		 *
+		 * @param Payments $payments The payment layer.
+		 */
+		do_action( 'optikit_payments_cleanup', $this );
 	}
 
 	/**
@@ -485,7 +697,7 @@ final class Payments {
 	}
 
 	/**
-	 * Front end: `?optikit_pay=<id>&key=<token>` renders a small page that
+	 * Front end: `?optikit_pay=<id>&key=<redirect key>` renders a small page that
 	 * POSTs the payer to a gateway that needs a form (Mellat, Saman).
 	 *
 	 * @return void
@@ -495,7 +707,7 @@ final class Payments {
 		if ( ! isset( $_GET['optikit_pay'], $_GET['key'] ) ) {
 			return;
 		}
-		$payment = $this->authorize( sanitize_key( wp_unslash( $_GET['optikit_pay'] ) ), sanitize_key( wp_unslash( $_GET['key'] ) ) );
+		$payment = $this->authorize_redirect( sanitize_key( wp_unslash( $_GET['optikit_pay'] ) ), sanitize_key( wp_unslash( $_GET['key'] ) ) );
 		// phpcs:enable
 		$meta     = null === $payment ? array() : $payment->meta();
 		$redirect = isset( $meta['redirect'] ) && is_array( $meta['redirect'] ) ? $meta['redirect'] : array();

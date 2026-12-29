@@ -68,14 +68,16 @@ final class PaymentFormsTest extends Test_Case {
 		$this->assertArrayHasKey( 'gateway', $result[1] );
 	}
 
-	public function test_token_age_and_signature(): void {
+	public function test_token_age_signature_and_form(): void {
 		$now   = time();
-		$token = Rest::make_token( $now - 10 );
-		$this->assertTrue( Rest::token_ok( $token, $now ) );
-		$this->assertFalse( Rest::token_ok( Rest::make_token( $now ), $now ), 'too young' );
-		$this->assertFalse( Rest::token_ok( Rest::make_token( $now - Rest::TOKEN_MAX_AGE - 1 ), $now ), 'too old' );
+		$token = Rest::make_token( $now - 10, 7 );
+		$this->assertTrue( Rest::token_ok( $token, $now, 7 ) );
+		$this->assertFalse( Rest::token_ok( $token, $now, 8 ), 'a token is for one form only (ADR-0052)' );
+		$this->assertFalse( Rest::token_ok( Rest::make_token( $now, 7 ), $now, 7 ), 'too young' );
+		$this->assertFalse( Rest::token_ok( Rest::make_token( $now - Rest::TOKEN_MAX_AGE - 1, 7 ), $now, 7 ), 'too old' );
 		$forged = substr( $token, 0, -1 ) . ( '0' === substr( $token, -1 ) ? '1' : '0' );
-		$this->assertFalse( Rest::token_ok( $forged, $now ), 'forged signature' );
-		$this->assertFalse( Rest::token_ok( ( $now - 10 ) . '.zz', $now ), 'malformed' );
+		$this->assertFalse( Rest::token_ok( $forged, $now, 7 ), 'forged signature' );
+		$this->assertFalse( Rest::token_ok( ( $now - 10 ) . '.zz', $now, 7 ), 'malformed' );
+		$this->assertNotSame( Rest::make_token( $now - 10, 7 ), Rest::make_token( $now - 10, 7 ), 'random nonce: every token differs' );
 	}
 }

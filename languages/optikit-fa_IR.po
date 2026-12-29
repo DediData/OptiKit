@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Persian (Iran)\n"
 "Last-Translator: DediData\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-29T23:03:26+00:00\n"
+"PO-Revision-Date: 2026-12-29T23:32:03+00:00\n"
 "POT-Creation-Date: 2026-12-27T21:53:26+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.9.0\n"
@@ -39,13 +39,13 @@ msgstr "DediData"
 msgid "https://profiles.wordpress.org/dedidata/"
 msgstr "https://profiles.wordpress.org/dedidata/"
 
-#: features/payment-forms/class-payment-forms.php:51
+#: features/payment-forms/class-payment-forms.php:58
 #: modules/persian-digit-input/module.php:35
 #: src/Admin/Tabs/Tab.php:300
 msgid "Forms"
 msgstr "فرم‌ها"
 
-#: features/payment-forms/class-payment-forms.php:56
+#: features/payment-forms/class-payment-forms.php:63
 msgid "Add or edit a form"
 msgstr "افزودن یا ویرایش فرم"
 
@@ -58,20 +58,34 @@ msgstr "فرم‌های پرداخت"
 msgid "Simple online payment forms: the visitor enters their details and the amount (fixed, free or chosen from preset amounts) and pays through the Payment Gateways. Block and shortcode, receipt with tracking code, e-mails, anti-spam."
 msgstr "فرم‌های ساده‌ی پرداخت آنلاین: بازدیدکننده مشخصات و مبلغ (ثابت، دلخواه یا انتخاب از مبلغ‌های آماده) را وارد می‌کند و از طریق درگاه‌های پرداخت می‌پردازد. بلوک و کد کوتاه، رسید با کد رهگیری، ایمیل، ضد اسپم."
 
-#: features/payments/class-payments.php:55
+#: features/payments/class-payments.php:108
+msgid "OptiKit Payment Gateways:"
+msgstr "درگاه‌های پرداخت OptiKit:"
+
+#. translators: %s: gateway names, e.g. Zarinpal, Zibal.
+#: features/payments/class-payments.php:110
+#, php-format
+msgid "test mode is on for %s. Payments made now are not real money; WooCommerce orders paid this way are put on hold and marked as test payments."
+msgstr "حالت آزمایشی برای %s روشن است. پرداخت‌هایی که اکنون انجام می‌شوند پول واقعی نیستند؛ سفارش‌های ووکامرسی که این‌گونه پرداخت شوند در حالت «در انتظار بررسی» قرار می‌گیرند و پرداخت آزمایشی علامت می‌خورند."
+
+#: features/payments/class-payments.php:112
+msgid "Gateway settings"
+msgstr "تنظیمات درگاه"
+
+#: features/payments/class-payments.php:125
 msgid "Gateways"
 msgstr "درگاه‌ها"
 
-#: features/payments/class-payments.php:60
+#: features/payments/class-payments.php:130
 msgid "Transactions"
 msgstr "تراکنش‌ها"
 
-#: features/payments/feature.php:34
-#: features/payments/feature.php:35
+#: features/payments/feature.php:38
+#: features/payments/feature.php:39
 msgid "Payment Gateways"
 msgstr "درگاه‌های پرداخت"
 
-#: features/payments/feature.php:36
+#: features/payments/feature.php:40
 msgid "Iranian online payment gateways (Zarinpal, Zibal, Bank Mellat, Saman, Pasargad) for WooCommerce, with a transaction log. One payment layer that other forms can use later."
 msgstr "درگاه‌های پرداخت اینترنتی ایرانی (زرین‌پال، زیبال، بانک ملت، سامان، پاسارگاد) برای ووکامرس، همراه با گزارش تراکنش‌ها. یک لایهٔ پرداخت که فرم‌های دیگر هم بعداً می‌توانند از آن استفاده کنند."
 
@@ -1241,10 +1255,11 @@ msgstr "هنوز واریزی ثبت نشده است."
 #: src/Payment_Forms/Admin.php:161
 #: src/Payment_Forms/Admin.php:210
 #: src/Payment_Forms/Admin.php:218
-#: src/Payment_Forms/Consumer.php:139
-#: src/Payment_Forms/Front.php:190
-#: src/Payment_Forms/Front.php:335
-#: src/Payment_Forms/Front.php:367
+#: src/Payment_Forms/Consumer.php:143
+#: src/Payment_Forms/Front.php:198
+#: src/Payment_Forms/Front.php:347
+#: src/Payment_Forms/Front.php:379
+#: src/Payment_Forms/Privacy.php:127
 msgid "Amount"
 msgstr "مبلغ"
 
@@ -1471,7 +1486,7 @@ msgstr "در حال بارگذاری…"
 
 #: src/Admin/Dashboard.php:179
 #: src/Admin/Tab_Registry.php:167
-#: src/Core/Feature_Registry.php:667
+#: src/Core/Feature_Registry.php:711
 msgid "This tab could not be loaded."
 msgstr "این زبانه بارگذاری نشد."
 
@@ -1498,8 +1513,8 @@ msgid "Saved."
 msgstr "ذخیره شد."
 
 #: src/Admin/Dashboard.php:185
-#: src/Core/Feature_Registry.php:482
-#: src/Payment_Forms/Rest.php:200
+#: src/Core/Feature_Registry.php:514
+#: src/Payment_Forms/Rest.php:208
 msgid "Could not save. Please try again."
 msgstr "ذخیره نشد. لطفاً دوباره تلاش کنید."
 
@@ -1571,8 +1586,8 @@ msgid "Unknown module."
 msgstr "ماژول ناشناخته."
 
 #: src/Admin/Rest_Controller.php:262
-#: src/Payment_Forms/Rest.php:190
-#: src/Payment_Forms/Rest.php:315
+#: src/Payment_Forms/Rest.php:198
+#: src/Payment_Forms/Rest.php:398
 msgid "Please correct the highlighted fields."
 msgstr "لطفاً فیلدهای مشخص‌شده را اصلاح کنید."
 
@@ -1865,6 +1880,7 @@ msgstr "دانلودشده از انتشارهای OptiKit در GitHub (DediData
 #: src/Admin/Tabs/Pro_Tab.php:87
 #: src/Payments/Admin/Screens.php:147
 #: src/Payment_Forms/Admin.php:162
+#: src/Payment_Forms/Privacy.php:128
 msgid "Status"
 msgstr "وضعیت"
 
@@ -2348,42 +2364,42 @@ msgid "\"%s\" needs this module. Turn it off first."
 msgstr "«%s» به این ماژول نیاز دارد. ابتدا آن را خاموش کنید."
 
 #. translators: %s: PHP version.
-#: src/Core/Feature_Registry.php:209
+#: src/Core/Feature_Registry.php:228
 #, php-format
 msgid "Needs PHP %s or newer."
 msgstr "به PHP نسخهٔ %s یا جدیدتر نیاز دارد."
 
 #. translators: %s: WordPress version.
-#: src/Core/Feature_Registry.php:213
+#: src/Core/Feature_Registry.php:232
 #, php-format
 msgid "Needs WordPress %s or newer."
 msgstr "به وردپرس نسخهٔ %s یا جدیدتر نیاز دارد."
 
 #. translators: %s: PHP extension name.
-#: src/Core/Feature_Registry.php:218
+#: src/Core/Feature_Registry.php:237
 #, php-format
 msgid "Needs the PHP extension %s."
 msgstr "به افزونهٔ PHP به نام %s نیاز دارد."
 
 #. translators: %s: plugin name.
-#: src/Core/Feature_Registry.php:223
+#: src/Core/Feature_Registry.php:242
 #, php-format
 msgid "Needs the plugin %s."
 msgstr "به افزونهٔ %s نیاز دارد."
 
-#: src/Core/Feature_Registry.php:450
+#: src/Core/Feature_Registry.php:482
 msgid "Unknown feature."
 msgstr "قابلیت ناشناخته است."
 
-#: src/Core/Feature_Registry.php:457
+#: src/Core/Feature_Registry.php:489
 msgid "This feature could not be loaded."
 msgstr "این قابلیت بارگذاری نشد."
 
-#: src/Core/Feature_Registry.php:461
+#: src/Core/Feature_Registry.php:493
 msgid "This feature is not for this site's language, country or currency, or nothing on this site uses it. Turn on \"Show all items\" on the Tools tab to use it anyway."
 msgstr "این قابلیت برای زبان، کشور یا واحد پول این سایت نیست، یا چیزی در این سایت از آن استفاده نمی‌کند. برای استفاده در هر حال، «نمایش همهٔ موارد» را در زبانهٔ ابزارها روشن کنید."
 
-#: src/Core/Feature_Registry.php:472
+#: src/Core/Feature_Registry.php:504
 msgid "This feature could not be turned on."
 msgstr "این قابلیت روشن نشد."
 
@@ -2498,12 +2514,12 @@ msgctxt "language name"
 msgid "Chinese"
 msgstr "چینی"
 
-#: src/Core/Scope.php:216
+#: src/Core/Scope.php:265
 msgctxt "country name"
 msgid "Iran"
 msgstr "ایران"
 
-#: src/Core/Scope.php:219
+#: src/Core/Scope.php:268
 msgctxt "country name"
 msgid "Afghanistan"
 msgstr "افغانستان"
@@ -2777,7 +2793,8 @@ msgid "ID"
 msgstr "شناسه"
 
 #: src/Payments/Admin/Screens.php:154
-#: src/Payment_Forms/Front.php:194
+#: src/Payment_Forms/Front.php:202
+#: src/Payment_Forms/Privacy.php:126
 msgid "Date"
 msgstr "تاریخ"
 
@@ -2839,6 +2856,14 @@ msgstr "بررسی دوباره با درگاه"
 msgid "Checking…"
 msgstr "در حال بررسی…"
 
+#: src/Payments/Admin/Screens.php:172
+msgid "Test"
+msgstr "آزمایشی"
+
+#: src/Payments/Admin/Screens.php:173
+msgid "Made in the gateway's test mode: no real money was received."
+msgstr "در حالت آزمایشی درگاه انجام شده است: هیچ پول واقعی دریافت نشد."
+
 #: src/Payments/Gateways/Mellat.php:53
 msgid "Bank Mellat (Behpardakht)"
 msgstr "بانک ملت (به‌پرداخت)"
@@ -2853,12 +2878,12 @@ msgid "Terminal ID"
 msgstr "شمارهٔ پایانه (ترمینال)"
 
 #: src/Payments/Gateways/Mellat.php:80
-#: src/Payments/Gateways/Pasargad.php:88
+#: src/Payments/Gateways/Pasargad.php:92
 msgid "User name"
 msgstr "نام کاربری"
 
 #: src/Payments/Gateways/Mellat.php:86
-#: src/Payments/Gateways/Pasargad.php:94
+#: src/Payments/Gateways/Pasargad.php:98
 msgid "Password"
 msgstr "رمز عبور"
 
@@ -3002,7 +3027,7 @@ msgstr "نشانی سرویس"
 msgid "Given by PEP with your terminal data."
 msgstr "پپ آن را همراه اطلاعات پایانه به شما می‌دهد."
 
-#: src/Payments/Gateways/Pasargad.php:82
+#: src/Payments/Gateways/Pasargad.php:86
 msgid "Terminal number"
 msgstr "شمارهٔ پایانه (ترمینال)"
 
@@ -3047,107 +3072,121 @@ msgstr "پرداخت‌یار (شاپرک). به مرچنت کد از پنل ز�
 msgid "Test mode (Zibal test merchant, no real money)"
 msgstr "حالت آزمایشی (مرچنت آزمایشی زیبال، بدون پول واقعی)"
 
-#: src/Payments/Gateway_Settings.php:105
-#: src/Payments/Gateway_Settings.php:115
+#: src/Payments/Gateway_Settings.php:106
+#: src/Payments/Gateway_Settings.php:116
 msgid "Invalid value."
 msgstr "مقدار نامعتبر است."
 
-#: src/Payments/Gateway_Settings.php:124
+#: src/Payments/Gateway_Settings.php:125
 msgid "This value does not have the expected format."
 msgstr "این مقدار قالب مورد انتظار را ندارد."
 
+#. translators: %s: allowed host names, e.g. pep.shaparak.ir, *.shaparak.ir.
 #: src/Payments/Gateway_Settings.php:130
+#, php-format
+msgid "This address must be on one of these hosts: %s"
+msgstr "این نشانی باید روی یکی از این میزبان‌ها باشد: %s"
+
+#: src/Payments/Gateway_Settings.php:145
+msgid "Type this secret again when you change the service address."
+msgstr "وقتی نشانی سرویس را تغییر می‌دهید، این مقدار محرمانه را دوباره وارد کنید."
+
+#: src/Payments/Gateway_Settings.php:150
 msgid "Fill in the required fields before turning this gateway on."
 msgstr "پیش از روشن کردن این درگاه، فیلدهای ضروری را پر کنید."
 
-#: src/Payments/Payments.php:216
+#: src/Payments/Payments.php:237
 msgid "This payment method is not available."
 msgstr "این روش پرداخت در دسترس نیست."
 
-#: src/Payments/Payments.php:220
+#: src/Payments/Payments.php:241
 msgid "Unknown payment consumer."
 msgstr "استفاده‌کنندهٔ پرداخت ناشناخته است."
 
-#: src/Payments/Payments.php:225
+#: src/Payments/Payments.php:246
 msgid "The amount cannot be paid with this payment method."
 msgstr "این مبلغ با این روش پرداخت قابل پرداخت نیست."
 
-#: src/Payments/Payments.php:245
-#: src/Payments/Payments.php:286
+#: src/Payments/Payments.php:271
+#: src/Payments/Payments.php:318
 msgid "The payment could not be started. Please try again."
 msgstr "پرداخت آغاز نشد. لطفاً دوباره تلاش کنید."
 
-#: src/Payments/Payments.php:271
+#: src/Payments/Payments.php:297
 msgid "The payment gateway did not accept the payment. Please try again or choose another payment method."
 msgstr "درگاه پرداخت این پرداخت را نپذیرفت. لطفاً دوباره تلاش کنید یا روش پرداخت دیگری را انتخاب کنید."
 
-#: src/Payments/Payments.php:503
+#: src/Payments/Payments.php:715
 msgid "This payment link is no longer valid."
 msgstr "این پیوند پرداخت دیگر معتبر نیست."
 
-#: src/Payments/Payments.php:517
-#: src/Payments/Payments.php:524
+#: src/Payments/Payments.php:729
+#: src/Payments/Payments.php:736
 msgid "Redirecting to the payment page…"
 msgstr "در حال انتقال به صفحهٔ پرداخت…"
 
-#: src/Payments/Payments.php:525
+#: src/Payments/Payments.php:737
 msgid "Continue to the payment page"
 msgstr "ادامه به صفحهٔ پرداخت"
 
-#: src/Payments/Rest.php:207
-#: src/Payments/Rest.php:380
-#: src/Payments/Rest.php:427
-#: src/Payments/Rest.php:443
+#: src/Payments/Rest.php:218
+#: src/Payments/Rest.php:398
+#: src/Payments/Rest.php:445
+#: src/Payments/Rest.php:460
 msgid "Payment not found."
 msgstr "پرداخت پیدا نشد."
 
-#: src/Payments/Rest.php:277
+#: src/Payments/Rest.php:288
 msgid "Unknown gateway."
 msgstr "درگاه ناشناخته است."
 
-#: src/Payments/Rest.php:289
+#: src/Payments/Rest.php:301
 msgid "Some values are not valid."
 msgstr "برخی مقادیر معتبر نیستند."
 
-#: src/Payments/Rest.php:435
+#: src/Payments/Rest.php:452
 msgid "This payment is not waiting for verification."
 msgstr "این پرداخت در انتظار تأیید نیست."
 
-#: src/Payments/WooCommerce/Integration.php:63
+#: src/Payments/WooCommerce/Integration.php:65
 msgid "WooCommerce order"
 msgstr "سفارش ووکامرس"
 
 #. translators: 1: payment method, 2: amount in rials, 3: bank reference, 4: masked card, 5: OptiKit payment id.
-#: src/Payments/WooCommerce/Integration.php:132
+#: src/Payments/WooCommerce/Integration.php:142
 #, php-format
 msgid "%1$s: payment of %2$s rials verified. Reference: %3$s. Card: %4$s. (OptiKit payment #%5$d)"
 msgstr "%1$s: پرداخت %2$s ریال تأیید شد. شمارهٔ مرجع: %3$s. کارت: %4$s. (پرداخت OptiKit #%5$d)"
 
-#: src/Payments/WooCommerce/Integration.php:135
+#: src/Payments/WooCommerce/Integration.php:145
+msgid "TEST MODE: this payment was made on the gateway's test system and no money was received. Do not ship this order."
+msgstr "حالت آزمایشی: این پرداخت در سامانهٔ آزمایشی درگاه انجام شد و هیچ پولی دریافت نشد. این سفارش را ارسال نکنید."
+
+#: src/Payments/WooCommerce/Integration.php:150
 msgid "The order was already paid: refund this payment to the customer."
 msgstr "این سفارش پیش‌تر پرداخت شده بود: این مبلغ را به مشتری برگردانید."
 
-#: src/Payments/WooCommerce/Integration.php:140
+#: src/Payments/WooCommerce/Integration.php:155
 msgid "The amount does not match the order total: check the order before shipping."
 msgstr "مبلغ با جمع سفارش یکسان نیست: پیش از ارسال، سفارش را بررسی کنید."
 
 #. translators: 1: payment method, 2: OptiKit payment id.
-#: src/Payments/WooCommerce/Integration.php:161
+#: src/Payments/WooCommerce/Integration.php:176
 #, php-format
 msgid "%1$s: the customer cancelled the payment (OptiKit payment #%2$d)."
 msgstr "%1$s: مشتری پرداخت را لغو کرد (پرداخت OptiKit #%2$d)."
 
 #. translators: 1: payment method, 2: error code, 3: OptiKit payment id.
-#: src/Payments/WooCommerce/Integration.php:165
+#: src/Payments/WooCommerce/Integration.php:180
 #, php-format
 msgid "%1$s: payment not verified (code %2$s, OptiKit payment #%3$d)."
 msgstr "%1$s: پرداخت تأیید نشد (کد %2$s، پرداخت OptiKit #%3$d)."
 
-#: src/Payments/WooCommerce/Integration.php:218
+#: src/Payments/WooCommerce/Integration.php:233
 msgid "The payment was cancelled. You can try again or choose another payment method."
 msgstr "پرداخت لغو شد. می‌توانید دوباره تلاش کنید یا روش پرداخت دیگری را انتخاب کنید."
 
-#: src/Payments/WooCommerce/Integration.php:220
+#: src/Payments/WooCommerce/Integration.php:235
 msgid "The payment was not completed. If money was taken from your account, the bank returns it automatically. You can try again."
 msgstr "پرداخت کامل نشد. اگر مبلغی از حساب شما کم شده باشد، بانک آن را خودکار برمی‌گرداند. می‌توانید دوباره تلاش کنید."
 
@@ -3275,7 +3314,7 @@ msgid "All forms"
 msgstr "همه‌ی فرم‌ها"
 
 #: src/Payment_Forms/Admin.php:206
-#: src/Payment_Forms/Consumer.php:115
+#: src/Payment_Forms/Consumer.php:119
 msgid "Form"
 msgstr "فرم"
 
@@ -3336,30 +3375,30 @@ msgid "Payer details"
 msgstr "مشخصات پرداخت‌کننده"
 
 #: src/Payment_Forms/Admin.php:226
-#: src/Payment_Forms/Consumer.php:119
-#: src/Payment_Forms/Consumer.php:184
-#: src/Payment_Forms/Front.php:273
+#: src/Payment_Forms/Consumer.php:123
+#: src/Payment_Forms/Consumer.php:194
+#: src/Payment_Forms/Front.php:285
 msgid "Full name"
 msgstr "نام و نام خانوادگی"
 
 #: src/Payment_Forms/Admin.php:227
-#: src/Payment_Forms/Consumer.php:123
-#: src/Payment_Forms/Consumer.php:185
-#: src/Payment_Forms/Front.php:274
+#: src/Payment_Forms/Consumer.php:127
+#: src/Payment_Forms/Consumer.php:195
+#: src/Payment_Forms/Front.php:286
 msgid "Mobile"
 msgstr "شماره موبایل"
 
 #: src/Payment_Forms/Admin.php:228
-#: src/Payment_Forms/Consumer.php:127
-#: src/Payment_Forms/Consumer.php:186
-#: src/Payment_Forms/Front.php:275
+#: src/Payment_Forms/Consumer.php:131
+#: src/Payment_Forms/Consumer.php:196
+#: src/Payment_Forms/Front.php:287
 msgid "E-mail"
 msgstr "ایمیل"
 
 #: src/Payment_Forms/Admin.php:229
-#: src/Payment_Forms/Consumer.php:131
-#: src/Payment_Forms/Consumer.php:187
-#: src/Payment_Forms/Front.php:276
+#: src/Payment_Forms/Consumer.php:135
+#: src/Payment_Forms/Consumer.php:197
+#: src/Payment_Forms/Front.php:288
 msgid "Description"
 msgstr "توضیحات"
 
@@ -3416,9 +3455,9 @@ msgid "Payments of this form"
 msgstr "پرداخت‌های این فرم"
 
 #: src/Payment_Forms/Admin.php:248
-#: src/Payment_Forms/Rest.php:169
-#: src/Payment_Forms/Rest.php:183
-#: src/Payment_Forms/Rest.php:213
+#: src/Payment_Forms/Rest.php:177
+#: src/Payment_Forms/Rest.php:191
+#: src/Payment_Forms/Rest.php:221
 msgid "Form not found."
 msgstr "فرم پیدا نشد."
 
@@ -3428,47 +3467,55 @@ msgstr "فرم پیدا نشد."
 msgid "Payment form"
 msgstr "فرم پرداخت"
 
-#: src/Payment_Forms/Consumer.php:135
+#: src/Payment_Forms/Consumer.php:139
 msgid "Page"
 msgstr "برگه"
 
 #. translators: %s: form title.
-#: src/Payment_Forms/Consumer.php:172
+#: src/Payment_Forms/Consumer.php:176
 #, php-format
 msgid "Form: %s"
 msgstr "فرم: %s"
 
 #. translators: %s: amount with currency.
-#: src/Payment_Forms/Consumer.php:174
+#: src/Payment_Forms/Consumer.php:178
 #, php-format
 msgid "Amount: %s"
 msgstr "مبلغ: %s"
 
 #. translators: %s: bank reference (tracking code).
-#: src/Payment_Forms/Consumer.php:176
+#: src/Payment_Forms/Consumer.php:180
 #, php-format
 msgid "Tracking code: %s"
 msgstr "کد رهگیری: %s"
 
 #. translators: %d: payment number.
-#: src/Payment_Forms/Consumer.php:178
+#: src/Payment_Forms/Consumer.php:182
 #, php-format
 msgid "Payment number: %d"
 msgstr "شماره‌ی پرداخت: %d"
 
+#: src/Payment_Forms/Consumer.php:187
+msgid "TEST PAYMENT: made in the gateway's test mode, no money was received."
+msgstr "پرداخت آزمایشی: در حالت آزمایشی درگاه انجام شد و هیچ پولی دریافت نشد."
+
+#: src/Payment_Forms/Consumer.php:189
+msgid "[TEST]"
+msgstr "[آزمایشی]"
+
 #. translators: 1: site name, 2: form title.
-#: src/Payment_Forms/Consumer.php:197
+#: src/Payment_Forms/Consumer.php:207
 #, php-format
 msgid "[%1$s] Payment received: %2$s"
 msgstr "[%1$s] پرداخت دریافت شد: %2$s"
 
-#: src/Payment_Forms/Consumer.php:202
-#: src/Payment_Forms/Front.php:178
+#: src/Payment_Forms/Consumer.php:212
+#: src/Payment_Forms/Front.php:186
 msgid "Thank you. Your payment was successful."
 msgstr "سپاسگزاریم. پرداخت شما با موفقیت انجام شد."
 
 #. translators: %s: site name.
-#: src/Payment_Forms/Consumer.php:207
+#: src/Payment_Forms/Consumer.php:217
 #, php-format
 msgid "Your payment receipt from %s"
 msgstr "رسید پرداخت شما از %s"
@@ -3498,7 +3545,7 @@ msgid "The maximum must not be smaller than the minimum."
 msgstr "حداکثر نباید از حداقل کمتر باشد."
 
 #: src/Payment_Forms/Forms.php:230
-#: src/Payment_Forms/Forms.php:423
+#: src/Payment_Forms/Forms.php:424
 msgid "Enter a valid e-mail address."
 msgstr "یک نشانی ایمیل معتبر وارد کنید."
 
@@ -3506,180 +3553,205 @@ msgstr "یک نشانی ایمیل معتبر وارد کنید."
 msgid "Show the e-mail field to send the payer a receipt."
 msgstr "برای ارسال رسید به پرداخت‌کننده، فیلد ایمیل را نمایش دهید."
 
-#: src/Payment_Forms/Forms.php:392
+#: src/Payment_Forms/Forms.php:393
 msgid "Choose one of the amounts."
 msgstr "یکی از مبلغ‌ها را انتخاب کنید."
 
-#: src/Payment_Forms/Forms.php:394
+#: src/Payment_Forms/Forms.php:395
 msgid "Enter the amount."
 msgstr "مبلغ را وارد کنید."
 
 #. translators: %s: smallest amount with its currency.
-#: src/Payment_Forms/Forms.php:397
+#: src/Payment_Forms/Forms.php:398
 #, php-format
 msgid "The amount must be at least %s."
 msgstr "مبلغ باید دست‌کم %s باشد."
 
 #. translators: %s: largest amount with its currency.
-#: src/Payment_Forms/Forms.php:400
+#: src/Payment_Forms/Forms.php:401
 #, php-format
 msgid "The amount must not be more than %s."
 msgstr "مبلغ نباید بیشتر از %s باشد."
 
-#: src/Payment_Forms/Forms.php:402
+#: src/Payment_Forms/Forms.php:403
 msgid "The amount is too large."
 msgstr "مبلغ بیش از حد بزرگ است."
 
-#: src/Payment_Forms/Forms.php:418
+#: src/Payment_Forms/Forms.php:419
 msgid "Enter a valid Iranian mobile number, e.g. 09121234567."
 msgstr "یک شماره موبایل معتبر ایران وارد کنید، مانند 09121234567."
 
-#: src/Payment_Forms/Forms.php:431
+#: src/Payment_Forms/Forms.php:432
 msgid "This field is required."
 msgstr "این فیلد الزامی است."
 
-#: src/Payment_Forms/Forms.php:440
+#: src/Payment_Forms/Forms.php:441
 msgid "Choose a payment method."
 msgstr "یک روش پرداخت انتخاب کنید."
 
-#: src/Payment_Forms/Forms.php:454
+#: src/Payment_Forms/Forms.php:455
 msgid "Rials"
 msgstr "ریال"
 
-#: src/Payment_Forms/Forms.php:454
+#: src/Payment_Forms/Forms.php:455
 msgid "Tomans"
 msgstr "تومان"
 
 #. translators: 1: amount with thousands separators, 2: currency name (Rials, Tomans).
-#: src/Payment_Forms/Forms.php:466
+#: src/Payment_Forms/Forms.php:467
 #, php-format
 msgid "%1$s %2$s"
 msgstr "%1$s %2$s"
 
-#: src/Payment_Forms/Front.php:137
+#: src/Payment_Forms/Front.php:145
 msgid "Payment form: choose an existing form."
 msgstr "فرم پرداخت: یکی از فرم‌های موجود را انتخاب کنید."
 
-#: src/Payment_Forms/Front.php:140
+#: src/Payment_Forms/Front.php:148
 msgid "This payment form is inactive: visitors do not see it."
 msgstr "این فرم پرداخت غیرفعال است: بازدیدکنندگان آن را نمی‌بینند."
 
-#: src/Payment_Forms/Front.php:177
+#: src/Payment_Forms/Front.php:185
 msgid "Payment successful"
 msgstr "پرداخت موفق"
 
-#: src/Payment_Forms/Front.php:181
+#: src/Payment_Forms/Front.php:189
 msgid "Payment not confirmed yet"
 msgstr "پرداخت هنوز تأیید نشده است"
 
-#: src/Payment_Forms/Front.php:182
+#: src/Payment_Forms/Front.php:190
 msgid "The bank has not confirmed this payment yet. If money was taken from your account, it is confirmed or returned by the bank automatically; keep this page's address and contact us with the payment number."
 msgstr "بانک هنوز این پرداخت را تأیید نکرده است. اگر مبلغی از حساب شما کسر شده باشد، بانک به‌طور خودکار آن را تأیید یا بازمی‌گرداند؛ نشانی این صفحه را نگه دارید و با شماره‌ی پرداخت با ما تماس بگیرید."
 
-#: src/Payment_Forms/Front.php:185
+#: src/Payment_Forms/Front.php:193
 msgid "Payment cancelled"
 msgstr "پرداخت لغو شد"
 
-#: src/Payment_Forms/Front.php:185
+#: src/Payment_Forms/Front.php:193
 msgid "Payment failed"
 msgstr "پرداخت ناموفق بود"
 
-#: src/Payment_Forms/Front.php:186
+#: src/Payment_Forms/Front.php:194
 msgid "The payment was not completed. No money was taken; if it was, the bank returns it automatically. You can try again."
 msgstr "پرداخت کامل نشد. مبلغی کسر نشده است؛ اگر کسر شده باشد، بانک به‌طور خودکار آن را بازمی‌گرداند. می‌توانید دوباره تلاش کنید."
 
-#: src/Payment_Forms/Front.php:191
-#: src/Payment_Forms/Front.php:204
+#: src/Payment_Forms/Front.php:199
+#: src/Payment_Forms/Front.php:216
+#: src/Payment_Forms/Privacy.php:130
 msgid "Tracking code"
 msgstr "کد رهگیری"
 
-#: src/Payment_Forms/Front.php:192
-#: src/Payment_Forms/Front.php:204
+#: src/Payment_Forms/Front.php:200
+#: src/Payment_Forms/Front.php:216
+#: src/Payment_Forms/Privacy.php:125
 msgid "Payment number"
 msgstr "شماره‌ی پرداخت"
 
-#: src/Payment_Forms/Front.php:193
-#: src/Payment_Forms/Front.php:301
+#: src/Payment_Forms/Front.php:201
+#: src/Payment_Forms/Front.php:313
+#: src/Payment_Forms/Privacy.php:129
 msgid "Payment method"
 msgstr "روش پرداخت"
 
-#: src/Payment_Forms/Front.php:210
+#: src/Payment_Forms/Front.php:208
+msgid "Test payment: made in the gateway's test mode, no money was received."
+msgstr "پرداخت آزمایشی: در حالت آزمایشی درگاه انجام شد و هیچ پولی دریافت نشد."
+
+#: src/Payment_Forms/Front.php:222
 msgid "Back to the form"
 msgstr "بازگشت به فرم"
 
 #. translators: %s: amount with currency, e.g. 150,000 Tomans.
-#: src/Payment_Forms/Front.php:253
-#: src/Payment_Forms/Front.php:316
+#: src/Payment_Forms/Front.php:265
+#: src/Payment_Forms/Front.php:328
 #, php-format
 msgid "Pay %s"
 msgstr "پرداخت %s"
 
-#: src/Payment_Forms/Front.php:254
+#: src/Payment_Forms/Front.php:266
 msgid "Connecting to the payment gateway…"
 msgstr "در حال اتصال به درگاه پرداخت…"
 
-#: src/Payment_Forms/Front.php:255
+#: src/Payment_Forms/Front.php:267
 msgid "The form could not be sent. Please check your connection and try again."
 msgstr "فرم ارسال نشد. لطفاً اتصال خود را بررسی کنید و دوباره تلاش کنید."
 
-#: src/Payment_Forms/Front.php:256
+#: src/Payment_Forms/Front.php:268
 msgid "Redirecting to the payment gateway…"
 msgstr "در حال انتقال به درگاه پرداخت…"
 
-#: src/Payment_Forms/Front.php:265
-#: src/Payment_Forms/Rest.php:309
+#: src/Payment_Forms/Front.php:277
+#: src/Payment_Forms/Rest.php:392
 msgid "Online payment is not available at the moment."
 msgstr "پرداخت آنلاین در حال حاضر در دسترس نیست."
 
-#: src/Payment_Forms/Front.php:266
+#: src/Payment_Forms/Front.php:278
 msgid "Enable a payment gateway (OptiKit → Payment Gateways) or tick an enabled one in this form."
 msgstr "یک درگاه پرداخت را فعال کنید (OptiKit ← درگاه‌های پرداخت) یا یکی از درگاه‌های فعال را در این فرم انتخاب کنید."
 
-#: src/Payment_Forms/Front.php:295
+#: src/Payment_Forms/Front.php:307
 msgid "optional"
 msgstr "اختیاری"
 
-#: src/Payment_Forms/Front.php:317
+#: src/Payment_Forms/Front.php:329
 msgid "Pay"
 msgstr "پرداخت"
 
-#: src/Payment_Forms/Front.php:320
+#: src/Payment_Forms/Front.php:332
 msgid "Please turn on JavaScript to pay with this form."
 msgstr "برای پرداخت با این فرم، لطفاً جاوااسکریپت را فعال کنید."
 
 #. translators: %s: amount with currency.
-#: src/Payment_Forms/Front.php:340
+#: src/Payment_Forms/Front.php:352
 #, php-format
 msgid "at least %s"
 msgstr "حداقل %s"
 
 #. translators: %s: amount with currency.
-#: src/Payment_Forms/Front.php:344
+#: src/Payment_Forms/Front.php:356
 #, php-format
 msgid "at most %s"
 msgstr "حداکثر %s"
 
 #. translators: %s: currency name (Rials, Tomans).
 #. translators: %s: currency name.
-#: src/Payment_Forms/Front.php:365
-#: src/Payment_Forms/Front.php:375
+#: src/Payment_Forms/Front.php:377
+#: src/Payment_Forms/Front.php:387
 #, php-format
 msgid "Amount (%s)"
 msgstr "مبلغ (%s)"
 
-#: src/Payment_Forms/Front.php:374
+#: src/Payment_Forms/Front.php:386
 msgid "Another amount"
 msgstr "مبلغ دیگر"
 
-#: src/Payment_Forms/Rest.php:300
+#: src/Payment_Forms/Privacy.php:46
+#: src/Payment_Forms/Privacy.php:59
+msgid "OptiKit payment form payments"
+msgstr "پرداخت‌های فرم پرداخت OptiKit"
+
+#: src/Payment_Forms/Privacy.php:145
+msgid "Payment form payments"
+msgstr "پرداخت‌های فرم پرداخت"
+
+#: src/Payment_Forms/Privacy.php:173
+msgid "Payment form payments: the payer's details were removed; amounts, dates and bank references were kept as accounting records."
+msgstr "پرداخت‌های فرم پرداخت: اطلاعات پرداخت‌کننده حذف شد؛ مبلغ، تاریخ و کد پیگیری بانکی به‌عنوان سابقهٔ حسابداری نگه داشته شد."
+
+#: src/Payment_Forms/Privacy.php:234
+msgid "When you pay through a payment form, we store the details you enter (name, mobile number, e-mail address and description, as the form asks), the amount and the result of the payment, with the bank's tracking code. The payment is processed by the payment gateway you choose, which receives the amount, an order number, the address to return to and, when you enter them, your mobile number and e-mail address. Payment records are kept as accounting records; you can ask us to export or erase your details."
+msgstr "هنگام پرداخت از طریق فرم پرداخت، اطلاعاتی را که وارد می‌کنید (نام، شمارهٔ موبایل، نشانی ایمیل و توضیح، بنا به خواستهٔ فرم)، مبلغ و نتیجهٔ پرداخت را همراه با کد پیگیری بانک نگه می‌داریم. پرداخت را درگاهی که انتخاب می‌کنید انجام می‌دهد؛ این درگاه مبلغ، شمارهٔ سفارش، نشانی بازگشت و در صورت وارد کردن، شمارهٔ موبایل و نشانی ایمیل شما را دریافت می‌کند. سوابق پرداخت به‌عنوان سابقهٔ حسابداری نگه داشته می‌شوند؛ می‌توانید از ما بخواهید اطلاعات شما را برون‌بری یا پاک کنیم."
+
+#: src/Payment_Forms/Rest.php:382
 msgid "This form is not available."
 msgstr "این فرم در دسترس نیست."
 
-#: src/Payment_Forms/Rest.php:304
+#: src/Payment_Forms/Rest.php:387
+#: src/Payment_Forms/Rest.php:419
 msgid "The form could not be sent. Please reload the page and try again."
 msgstr "فرم ارسال نشد. لطفاً صفحه را دوباره بارگذاری کنید و دوباره تلاش کنید."
 
-#: src/Payment_Forms/Rest.php:323
+#: src/Payment_Forms/Rest.php:422
 msgid "Too many payment attempts. Please wait a few minutes and try again."
 msgstr "تلاش‌های پرداخت بیش از حد مجاز است. لطفاً چند دقیقه صبر کنید و دوباره تلاش کنید."
 

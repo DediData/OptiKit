@@ -117,7 +117,11 @@ final class PaymentsTest extends Test_Case {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Test cleanup of our own tables.
 		$wpdb->query( "DELETE FROM {$logs} WHERE payment_id IN (SELECT id FROM {$table} WHERE consumer = 'phpunit')" );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Test cleanup of our own tables.
+		$wpdb->query( 'DELETE FROM ' . Repository::receipts_table() . " WHERE payment_id IN (SELECT id FROM {$table} WHERE consumer = 'phpunit')" );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Test cleanup of our own tables.
 		$wpdb->query( "DELETE FROM {$table} WHERE consumer = 'phpunit'" );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Test cleanup of our own tables.
+		$wpdb->query( 'DELETE FROM ' . Repository::receipts_table() . " WHERE gateway LIKE 'phpunit%' OR reference LIKE 'phpunit-%'" );
 		if ( null === $this->gateway_option ) {
 			delete_option( Gateway_Settings::OPTION );
 		} else {
@@ -426,6 +430,237 @@ final class PaymentsTest extends Test_Case {
 		$this->assertSame( 'pass', Gateway_Settings::get( $gateway )['password'] );
 	}
 
+	/**
+	 * Moves a payment's last change back in time (background re-check, stale verification).
+	 *
+	 * @param Payment $payment Payment.
+	 * @param int     $seconds Seconds.
+	 */
+	private function age( Payment $payment, int $seconds ): void {
+		global $wpdb;
+		$wpdb->update( Repository::table(), array( 'updated_at' => gmdate( 'Y-m-d H:i:s', time() - $seconds ) ), array( 'id' => $payment->id() ) );
+	}
+
+	public function test_receipt_claim_is_atomic_across_payments(): void {
+		$repository = $this->payments->repository();
+		// One receipt, one holder: the INSERT on the primary key decides, not a SELECT (H1, ADR-0052).
+		$this->assertTrue( $repository->claim_reference( 'phpunit', 'phpunit-R1', 1001 ) );
+		$this->assertFalse( $repository->claim_reference( 'phpunit', 'phpunit-R1', 1002 ) );
+		$this->assertTrue( $repository->claim_reference( 'phpunit', 'phpunit-R1', 1001 ), 'the holder may claim again (re-check)' );
+		$this->assertTrue( $repository->claim_reference( 'phpunit-other', 'phpunit-R1', 1002 ), 'receipts are per gateway' );
+
+		// The race the SELECT check could not stop: payment A holds the receipt but is not marked paid yet.
+		$this->answer( 'onlinepg/onlinepg', array( 'status' => 1, 'token' => '2c3c1fefac5a48eeb9f9be7e445dd9c1' ) );
+		$second = $this->start( 'saman' )['payment'];
+		$this->assertTrue( $repository->claim_reference( 'saman', 'phpunit-race', 999999 ) );
+		$this->answer(
+			'VerifyTransaction',
+			array(
+				'TransactionDetail' => array(
+					'RefNum'         => 'phpunit-race',
+					'TerminalNumber' => 2015,
+					'OrginalAmount'  => 150000,
+				),
+				'ResultCode'        => 2,
+			)
+		);
+		$outcome = $this->payments->process(
+			$second,
+			array(
+				'State'  => 'OK',
+				'Status' => '2',
+				'RefNum' => 'phpunit-race',
+				'ResNum' => $second->public_id(),
+			)
+		);
+		$this->assertSame( 'failed', $outcome );
+		$this->assertSame( 'reference_reused', $this->fresh( $second )->error_code() );
+	}
+
+	public function test_receipts_backfill_from_paid_payments(): void {
+		global $wpdb;
+		$this->answer( 'v1/request', array( 'result' => 100, 'trackId' => 3714061670 ) );
+		$payment = $this->start( 'zibal' )['payment'];
+		$wpdb->update(
+			Repository::table(),
+			array(
+				'status'    => Payment::PAID,
+				'reference' => 'phpunit-old-receipt',
+			),
+			array( 'id' => $payment->id() )
+		);
+		$this->assertGreaterThanOrEqual( 1, $this->payments->repository()->backfill_receipts() );
+		$this->assertFalse( $this->payments->repository()->claim_reference( 'zibal', 'phpunit-old-receipt', $payment->id() + 1 ) );
+		$this->assertTrue( $this->payments->repository()->claim_reference( 'zibal', 'phpunit-old-receipt', $payment->id() ) );
+	}
+
+	public function test_test_mode_is_stored_and_verified_in_its_mode(): void {
+		$all                        = get_option( Gateway_Settings::OPTION );
+		$all['zarinpal']['sandbox'] = true;
+		update_option( Gateway_Settings::OPTION, $all, false );
+		$this->answer( 'request.json', array( 'data' => array( 'code' => 100, 'authority' => 'S0000000000000000000000000000000abcd' ) ) );
+		$started = $this->start( 'zarinpal' );
+		$this->assertTrue( $started['payment']->is_test() );
+		$this->assertStringStartsWith( 'https://sandbox.zarinpal.com/', $started['redirect'] );
+		// The owner turns test mode off before the payer comes back: verified on the sandbox anyway (H2, ADR-0052).
+		$all['zarinpal']['sandbox'] = false;
+		update_option( Gateway_Settings::OPTION, $all, false );
+		$this->answer( 'verify.json', array( 'data' => array( 'code' => 100, 'ref_id' => 'phpunit-test-ref' ) ) );
+		$this->assertSame( 'paid', $this->payments->process( $started['payment'], array( 'Status' => 'OK' ) ) );
+		$this->assertStringStartsWith( 'https://sandbox.zarinpal.com/', end( $this->requests )[0] );
+		// A live payment is verified live.
+		$this->answer( 'request.json', array( 'data' => array( 'code' => 100, 'authority' => 'L0000000000000000000000000000000abcd' ) ) );
+		$live = $this->start( 'zarinpal' )['payment'];
+		$this->assertFalse( $live->is_test() );
+	}
+
+	public function test_test_mode_woocommerce_order_is_put_on_hold(): void {
+		if ( ! function_exists( 'wc_create_order' ) ) {
+			$this->markTestSkipped( 'WooCommerce is not active on the test site.' );
+		}
+		( new \Optikit\Payments\WooCommerce\Integration( $this->payments ) )->register_consumer();
+		$order = wc_create_order();
+		$order->set_currency( 'IRT' );
+		$order->set_total( 15000 );
+		$order->save();
+		$all                     = get_option( Gateway_Settings::OPTION );
+		$all['zibal']['sandbox'] = true;
+		update_option( Gateway_Settings::OPTION, $all, false );
+		try {
+			$this->answer( 'v1/request', array( 'result' => 100, 'trackId' => 3714061671 ) );
+			$result = $this->payments->create(
+				array(
+					'gateway'      => 'zibal',
+					'consumer'     => 'woocommerce',
+					'consumer_ref' => (string) $order->get_id(),
+					'amount'       => 15000,
+					'currency'     => 'IRT',
+				)
+			);
+			$this->assertIsArray( $result );
+			$this->answer( 'v1/verify', array( 'result' => 100, 'amount' => 150000, 'refNumber' => 'phpunit-wc-test' ) );
+			$this->assertSame( 'paid', $this->payments->process( $result['payment'], array( 'success' => '1' ) ) );
+			$order = wc_get_order( $order->get_id() );
+			$this->assertInstanceOf( \WC_Order::class, $order );
+			$this->assertSame( 'on-hold', $order->get_status(), 'a test payment never makes an order paid' );
+			$this->assertFalse( $order->is_paid() );
+		} finally {
+			global $wpdb;
+			$wpdb->query( $wpdb->prepare( 'DELETE FROM ' . Repository::table() . ' WHERE consumer = %s AND consumer_ref = %s', 'woocommerce', (string) $order->get_id() ) );
+			$order->delete( true );
+		}
+	}
+
+	public function test_redirect_page_has_its_own_key(): void {
+		$this->answer( 'bpPayRequest', self::soap( 'bpPayRequest', '0,AF82041a2Bf6989c7fA1' ) );
+		$started = $this->start( 'mellat' );
+		$payment = $started['payment'];
+		$query   = array();
+		wp_parse_str( (string) wp_parse_url( $started['redirect'], PHP_URL_QUERY ), $query );
+		$key = (string) $query['key'];
+		$this->assertNotNull( $this->payments->authorize_redirect( $payment->public_id(), $key ) );
+		// The redirect page's key is not the callback token (M1, ADR-0052).
+		$this->assertNull( $this->payments->authorize( $payment->public_id(), $key ) );
+		$this->assertNull( $this->payments->authorize_redirect( $payment->public_id(), str_repeat( 'b', 32 ) ) );
+	}
+
+	public function test_first_callback_is_kept_and_background_recheck_decides(): void {
+		$this->answer( 'request.json', array( 'data' => array( 'code' => 100, 'authority' => 'A0000000000000000000000000000000cccc' ) ) );
+		$payment = $this->start( 'zarinpal' )['payment'];
+		// No answer from the gateway: undecided.
+		$this->payments->complete( $payment, array( 'Authority' => 'A0000000000000000000000000000000cccc', 'Status' => 'OK' ) );
+		$this->payments->complete( $this->fresh( $payment ), array( 'Authority' => 'FORGED', 'Status' => 'NOK' ) );
+		$meta = $this->fresh( $payment )->meta();
+		$this->assertSame( 'OK', $meta['callback']['Status'], 'the first callback is kept' );
+		$this->assertSame( 'NOK', $meta['callbacks'][0]['Status'] );
+		$this->assertSame( Payment::REDIRECTED, $this->fresh( $payment )->status() );
+		$this->assertNotFalse( wp_next_scheduled( Payments::RECHECK_HOOK ), 'a background re-check is scheduled (M2)' );
+		// The background re-check verifies it once the payment has been idle for two minutes.
+		$this->age( $payment, 300 );
+		$this->answer( 'verify.json', array( 'data' => array( 'code' => 100, 'ref_id' => 'phpunit-recheck' ) ) );
+		$this->assertGreaterThanOrEqual( 1, $this->payments->recheck() );
+		$this->assertSame( Payment::PAID, $this->fresh( $payment )->status() );
+
+		// A verification that died midway (verifying for minutes) is released and decided.
+		$this->answer( 'request.json', array( 'data' => array( 'code' => 100, 'authority' => 'A0000000000000000000000000000000dddd' ) ) );
+		$stuck = $this->start( 'zarinpal' )['payment'];
+		$this->payments->complete( $stuck, array() );
+		$this->payments->repository()->update( $stuck->id(), array( 'meta' => (string) wp_json_encode( array_merge( $stuck->meta(), array( 'callback' => array( 'Status' => 'OK' ) ) ) ) ) );
+		$this->assertTrue( $this->payments->repository()->transition( $stuck->id(), array( Payment::REDIRECTED ), Payment::VERIFYING ) );
+		$this->age( $stuck, 600 );
+		$this->answer( 'verify.json', array( 'data' => array( 'code' => 101, 'ref_id' => 'phpunit-stuck' ) ) );
+		$this->payments->recheck();
+		$this->assertSame( Payment::PAID, $this->fresh( $stuck )->status() );
+		wp_clear_scheduled_hook( Payments::RECHECK_HOOK );
+	}
+
+	public function test_pasargad_address_must_be_a_pep_host(): void {
+		$gateway = $this->payments->gateway( 'pasargad' );
+		$this->assertNotNull( $gateway );
+		$errors = Gateway_Settings::save( $gateway, array( 'base_url' => 'https://attacker.example/dorsa1', 'password' => 'x' ) );
+		$this->assertArrayHasKey( 'base_url', $errors );
+		// Another PEP host is allowed, but only with the password typed again (M3, ADR-0052).
+		$errors = Gateway_Settings::save( $gateway, array( 'base_url' => 'https://pep.shaparak.ir/dorsa2' ) );
+		$this->assertArrayHasKey( 'password', $errors );
+		$this->assertSame( array(), Gateway_Settings::save( $gateway, array( 'base_url' => 'https://pep.shaparak.ir/dorsa2', 'password' => 'new-pass' ) ) );
+		$this->assertSame( 'https://pep.shaparak.ir/dorsa2', Gateway_Settings::get( $gateway )['base_url'] );
+	}
+
+	public function test_maintenance_deletes_old_unpaid_payments_only(): void {
+		global $wpdb;
+		$this->answer( 'v1/request', array( 'result' => 100, 'trackId' => 3714061672 ) );
+		$old = $this->start( 'zibal' )['payment'];
+		$this->answer( 'v1/request', array( 'result' => 100, 'trackId' => 3714061673 ) );
+		$paid = $this->start( 'zibal' )['payment'];
+		$wpdb->update( Repository::table(), array( 'created_at' => gmdate( 'Y-m-d H:i:s', time() - 100 * DAY_IN_SECONDS ) ), array( 'id' => $old->id() ) );
+		$wpdb->update(
+			Repository::table(),
+			array(
+				'created_at' => gmdate( 'Y-m-d H:i:s', time() - 100 * DAY_IN_SECONDS ),
+				'status'     => Payment::PAID,
+			),
+			array( 'id' => $paid->id() )
+		);
+		$this->payments->maintenance();
+		$this->assertNull( $this->payments->repository()->find( $old->id() ) );
+		$this->assertNotNull( $this->payments->repository()->find( $paid->id() ) );
+	}
+
+	public function test_privacy_export_and_erase_of_form_payers(): void {
+		global $wpdb;
+		$repository = $this->payments->repository();
+		$payment    = $repository->insert(
+			array(
+				'public_id'    => bin2hex( random_bytes( 16 ) ),
+				'gateway'      => 'zibal',
+				'consumer'     => 'payment-forms',
+				'consumer_ref' => '999999',
+				'amount'       => 150000,
+				'currency'     => 'IRT',
+				'status'       => Payment::PAID,
+				'reference'    => 'phpunit-privacy',
+				'description'  => 'Donation - Ali Rezaei',
+				'meta'         => (string) wp_json_encode( array( 'payment_form' => array( 'title' => 'Donation', 'name' => 'Ali Rezaei', 'mobile' => '09121234567', 'email' => 'Payer@Example.com', 'note' => 'hi', 'page' => '' ) ) ),
+			)
+		);
+		$this->assertNotNull( $payment );
+		try {
+			$export = \Optikit\Payment_Forms\Privacy::export( $repository, $this->payments, 'payer@example.com', 1 );
+			$this->assertCount( 1, $export['data'] );
+			$this->assertContains( 'Ali Rezaei', array_column( $export['data'][0]['data'], 'value' ) );
+			$this->assertSame( array(), \Optikit\Payment_Forms\Privacy::export( $repository, $this->payments, 'other@example.com', 1 )['data'] );
+			$erase = \Optikit\Payment_Forms\Privacy::erase( $repository, 'payer@example.com', 1 );
+			$this->assertTrue( $erase['items_removed'] );
+			$erased = $this->fresh( $payment );
+			$this->assertStringNotContainsString( 'Ali', (string) wp_json_encode( $erased->meta() ) . $erased->description() );
+			$this->assertSame( 'phpunit-privacy', $erased->reference(), 'the accounting record stays' );
+			$this->assertSame( array(), \Optikit\Payment_Forms\Privacy::export( $repository, $this->payments, 'payer@example.com', 1 )['data'] );
+		} finally {
+			$wpdb->delete( Repository::table(), array( 'id' => $payment->id() ) );
+			$wpdb->delete( Repository::log_table(), array( 'payment_id' => $payment->id() ) );
+		}
+	}
+
 	public function test_feature_capabilities_are_granted_without_role_writes(): void {
 		$features = optikit()->features();
 		$meta     = $features->get( 'payments' );
@@ -462,8 +697,11 @@ final class PaymentsTest extends Test_Case {
 		$this->assertIsInt( $subscriber );
 		( new \WP_User( $manager ) )->add_cap( 'manage_woocommerce' );
 		try {
-			$this->assertTrue( user_can( $manager, 'optikit_payments_manage' ) );
+			// Store managers see transactions; only administrators manage gateways (ADR-0052).
+			$this->assertFalse( user_can( $manager, 'optikit_payments_manage' ) );
 			$this->assertTrue( user_can( $manager, 'optikit_payments_view' ) );
+			( new \WP_User( $manager ) )->add_cap( 'manage_options' );
+			$this->assertTrue( user_can( $manager, 'optikit_payments_manage' ) );
 			$this->assertFalse( user_can( $subscriber, 'optikit_payments_view' ) );
 			$this->assertFalse( user_can( $manager, 'optikit_payments_delete' ) );
 			remove_filter( 'optikit_feature_consumers', $consumers, 10 );

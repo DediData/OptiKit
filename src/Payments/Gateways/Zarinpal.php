@@ -96,6 +96,28 @@ final class Zarinpal extends Gateway {
 	}
 
 	/**
+	 * Whether these settings use the test system (ADR-0052).
+	 *
+	 * @param array<string, mixed> $settings Gateway settings.
+	 * @return bool
+	 */
+	public function is_test( array $settings ): bool {
+		return ! empty( $settings['sandbox'] );
+	}
+
+	/**
+	 * The settings in the mode a payment was created in (ADR-0052).
+	 *
+	 * @param array<string, mixed> $settings Gateway settings.
+	 * @param bool                 $test     Mode stored on the payment.
+	 * @return array<string, mixed>
+	 */
+	public function settings_for_mode( array $settings, bool $test ): array {
+		$settings['sandbox'] = $test;
+		return $settings;
+	}
+
+	/**
 	 * Whether a required field may stay empty because test mode is on.
 	 *
 	 * @param string               $key      Field key.

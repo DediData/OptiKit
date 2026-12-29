@@ -43,6 +43,23 @@ final class Scope {
 	const DIMENSIONS = array( 'languages', 'countries', 'currencies' );
 
 	/**
+	 * Resolved contexts of this request, keyed by their inputs (ADR-0052).
+	 *
+	 * @var array<string, array{languages: array<int, string>, countries: array<int, string>, currencies: array<int, string>}>
+	 */
+	private static $cache = array();
+
+	/**
+	 * Forgets the resolved contexts (after a setting that feeds the
+	 * optikit_scope_context filter changed in this request).
+	 *
+	 * @return void
+	 */
+	public static function flush(): void {
+		self::$cache = array();
+	}
+
+	/**
 	 * Currencies assumed for a site without WooCommerce, by the region of
 	 * the site language (ADR-0047). Only regions OptiKit has items for.
 	 */
@@ -133,13 +150,22 @@ final class Scope {
 		}
 		$countries  = array();
 		$currencies = array();
-		if ( self::woocommerce_active() ) {
+		$woo        = self::woocommerce_active();
+		// The store's own currency option, not get_woocommerce_currency(): multi-currency plugins
+		// filter that per visitor, and a payment in flight must not lose its gateway (ADR-0052).
+		$store_currency = $woo ? strtoupper( (string) get_option( 'woocommerce_currency', '' ) ) : '';
+		// Per-request cache (ADR-0052): the inputs and the callbacks of the filter make the key.
+		$key = implode( '|', array( $with_user ? '1' : '0', implode( ',', $languages ), $woo ? (string) get_option( 'woocommerce_default_country', '' ) : '-', $store_currency, self::filter_signature() ) );
+		if ( isset( self::$cache[ $key ] ) ) {
+			return self::$cache[ $key ];
+		}
+		if ( $woo ) {
 			$base = (string) get_option( 'woocommerce_default_country', '' );
 			if ( '' !== $base ) {
 				$countries[] = strtoupper( (string) strtok( $base, ':' ) );
 			}
-			if ( function_exists( 'get_woocommerce_currency' ) ) {
-				$currencies[] = strtoupper( (string) get_woocommerce_currency() );
+			if ( '' !== $store_currency ) {
+				$currencies[] = $store_currency;
 			}
 		} else {
 			$region = self::locale_region( $site );
@@ -168,11 +194,34 @@ final class Scope {
 			),
 			$with_user
 		);
-		return array(
+		$result  = array(
 			'languages'  => array_values( array_unique( array_filter( array_map( 'strval', isset( $context['languages'] ) ? (array) $context['languages'] : array() ) ) ) ),
 			'countries'  => self::codes( isset( $context['countries'] ) ? $context['countries'] : array(), '/^[A-Z]{2}$/' ),
 			'currencies' => self::codes( isset( $context['currencies'] ) ? $context['currencies'] : array(), '/^[A-Z]{3,4}$/' ),
 		);
+		if ( count( self::$cache ) > 20 ) {
+			self::$cache = array();
+		}
+		self::$cache[ $key ] = $result;
+		return $result;
+	}
+
+	/**
+	 * Identifies the callbacks currently hooked to optikit_scope_context, so
+	 * the cache never outlives an added or removed filter.
+	 *
+	 * @return string
+	 */
+	private static function filter_signature(): string {
+		global $wp_filter;
+		if ( ! isset( $wp_filter['optikit_scope_context'] ) || ! $wp_filter['optikit_scope_context'] instanceof \WP_Hook ) {
+			return '';
+		}
+		$ids = array();
+		foreach ( $wp_filter['optikit_scope_context']->callbacks as $priority => $callbacks ) {
+			$ids[] = $priority . ':' . implode( ',', array_keys( (array) $callbacks ) );
+		}
+		return md5( implode( ';', $ids ) );
 	}
 
 	/**

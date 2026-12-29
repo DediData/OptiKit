@@ -24,17 +24,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Payment_Forms extends Feature {
 
 	/**
+	 * Registers the consumer whenever Payment Gateways is enabled, so a form
+	 * payment in flight is recorded even where either Feature is not
+	 * available any more (ADR-0052).
+	 *
+	 * @return void
+	 */
+	public function boot_always(): void {
+		if ( optikit()->features()->is_active( 'payments' ) ) {
+			Consumer::register( optikit_payments_layer() );
+		}
+	}
+
+	/**
 	 * Adds the hooks.
 	 *
 	 * @return void
 	 */
 	public function boot(): void {
-		$payments = optikit_payments();
-		if ( null !== $payments ) {
-			Consumer::register( $payments );
-		} else {
-			add_action( 'optikit_payments_ready', array( Consumer::class, 'register' ) );
-		}
 		$front = new Front();
 		add_action( 'init', array( $front, 'register' ) );
 		add_action( 'template_redirect', array( $front, 'no_cache_receipt' ) );

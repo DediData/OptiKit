@@ -13,15 +13,19 @@ return array(
 	'id'                => 'payments',
 	'class'             => 'Optikit\\Features\\Payments',
 	'file'              => __DIR__ . '/class-payments.php',
-	// Data schema version: tables optikit_payments and optikit_payment_logs (ADR-0041).
-	'version'           => 1,
+	// Data schema version: tables optikit_payments and optikit_payment_logs (1, ADR-0041), optikit_payment_receipts (2, ADR-0052).
+	'version'           => 2,
 	'requires'          => array(
 		'php_extensions' => array( 'json' ),
 	),
 	// optikit_payments_view (transactions), optikit_payments_manage (gateways).
 	'capabilities'      => array( 'view', 'manage' ),
-	// Store managers and site administrators (ADR-0033 §5: granted dynamically).
-	'base_capabilities' => array( 'manage_woocommerce', 'manage_options' ),
+	// Granted dynamically (ADR-0033 §5). Store managers see and re-check transactions; only site
+	// administrators change gateways (merchant codes, terminals, service addresses), ADR-0052.
+	'base_capabilities' => array(
+		'view'   => array( 'manage_woocommerce', 'manage_options' ),
+		'manage' => array( 'manage_options' ),
+	),
 	'docs_url'          => 'https://github.com/DediData/OptiKit/blob/main/docs/PAYMENTS.md',
 	// Scope (ADR-0044, ADR-0046): Iranian (Shaparak) gateways, shown only where the store charges in rials or tomans, whatever the store country.
 	'currencies'        => array( 'IRR', 'IRT', 'IRHR', 'IRHT' ),

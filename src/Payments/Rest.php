@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * - POST     optikit/v1/payments/gateways/{id}               optikit_payments_manage: enabled, title, description, settings, clear
  * - GET      optikit/v1/payments/transactions                optikit_payments_view: page, per_page, status, gateway, search
  * - GET      optikit/v1/payments/transactions/{id}           optikit_payments_view: one payment and its log
- * - POST     optikit/v1/payments/transactions/{id}/check     optikit_payments_manage: verify again a payment still waiting
+ * - POST     optikit/v1/payments/transactions/{id}/check     optikit_payments_view: verify again a payment still waiting
  */
 final class Rest {
 
@@ -44,14 +44,15 @@ final class Rest {
 	}
 
 	/**
-	 * Registers the routes.
+	 * Registers the public callback route. It exists whenever the Feature is
+	 * enabled, whatever the scope (M7, ADR-0052): a payment in flight must
+	 * find its way back even if the store currency changed meanwhile.
 	 *
 	 * @return void
 	 */
-	public function register(): void {
-		$ns = 'optikit/v1';
+	public function register_public(): void {
 		register_rest_route(
-			$ns,
+			'optikit/v1',
 			'/payments/callback/(?P<payment>[a-f0-9]{32})/(?P<key>[a-f0-9]{32})',
 			array(
 				'methods'             => array( 'GET', 'POST' ),
@@ -60,6 +61,15 @@ final class Rest {
 				'permission_callback' => '__return_true',
 			)
 		);
+	}
+
+	/**
+	 * Registers the admin routes (while the Feature is available).
+	 *
+	 * @return void
+	 */
+	public function register(): void {
+		$ns = 'optikit/v1';
 		register_rest_route(
 			$ns,
 			'/payments/gateways',
@@ -154,7 +164,8 @@ final class Rest {
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'check_transaction' ),
-				'permission_callback' => array( self::class, 'can_manage' ),
+				// Verifying again only asks the gateway; whoever sees the transactions may do it.
+				'permission_callback' => array( self::class, 'can_view' ),
 			)
 		);
 	}
@@ -282,6 +293,7 @@ final class Rest {
 				$input[ $key ] = $request[ $key ];
 			}
 		}
+		$before = Gateway_Settings::get( $gateway );
 		$errors = Gateway_Settings::save( $gateway, $input, is_array( $request['clear'] ) ? array_map( 'strval', $request['clear'] ) : array() );
 		if ( array() !== $errors ) {
 			return new WP_Error(
@@ -292,6 +304,11 @@ final class Rest {
 					'fields' => $errors,
 				)
 			);
+		}
+		$changed = Gateway_Settings::changed( $before, Gateway_Settings::get( $gateway ) );
+		if ( array() !== $changed ) {
+			// Who changed which setting (never the values: secrets stay out of the log), M3 (ADR-0052).
+			$this->payments->repository()->log( 0, 'info', 'settings', sprintf( '%s settings changed by user #%d', $gateway->id(), get_current_user_id() ), array( 'fields' => $changed ) );
 		}
 		return $this->gateway_data( $gateway );
 	}
@@ -326,6 +343,7 @@ final class Rest {
 			'error'       => $payment->error_code(),
 			'authority'   => $payment->authority(),
 			'canCheck'    => Payment::REDIRECTED === $payment->status() || Payment::VERIFYING === $payment->status(),
+			'test'        => $payment->is_test(),
 		);
 	}
 
@@ -427,8 +445,7 @@ final class Rest {
 			return new WP_Error( 'optikit_payment_not_found', __( 'Payment not found.', 'optikit' ), array( 'status' => 404 ) );
 		}
 		// A verification that died midway (fatal error, timeout) leaves "verifying": release it after two minutes.
-		if ( Payment::VERIFYING === $payment->status() && strtotime( $payment->updated_at() . ' UTC' ) < time() - 120 ) {
-			$repository->transition( $payment->id(), array( Payment::VERIFYING ), Payment::REDIRECTED );
+		if ( Payment::VERIFYING === $payment->status() && $this->payments->release_stale( $payment ) ) {
 			$payment = $repository->find( $payment->id() );
 		}
 		if ( null === $payment || Payment::REDIRECTED !== $payment->status() ) {

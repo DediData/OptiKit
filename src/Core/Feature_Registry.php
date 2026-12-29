@@ -66,6 +66,13 @@ final class Feature_Registry {
 	private $booted = array();
 
 	/**
+	 * Ids of the enabled Features whose boot_always() ran on this request (ADR-0052).
+	 *
+	 * @var array<int, string>
+	 */
+	private $always = array();
+
+	/**
 	 * Creates the registry.
 	 *
 	 * @param Settings $settings Settings service.
@@ -147,10 +154,22 @@ final class Feature_Registry {
 				$actions[] = $action;
 			}
 		}
+		// A list (any one grants every action) or a map action => list (ADR-0052).
 		$base = array();
-		foreach ( isset( $meta['base_capabilities'] ) ? (array) $meta['base_capabilities'] : array() as $cap ) {
-			if ( is_string( $cap ) && '' !== $cap ) {
-				$base[] = $cap;
+		foreach ( isset( $meta['base_capabilities'] ) ? (array) $meta['base_capabilities'] : array() as $key => $caps ) {
+			if ( is_string( $key ) ) {
+				if ( in_array( $key, $actions, true ) ) {
+					$base[ $key ] = array_values( array_filter( array_map( 'strval', (array) $caps ) ) );
+				}
+			} elseif ( is_string( $caps ) && '' !== $caps ) {
+				foreach ( $actions as $action ) {
+					$base[ $action ][] = $caps;
+				}
+			}
+		}
+		foreach ( $actions as $action ) {
+			if ( empty( $base[ $action ] ) ) {
+				$base[ $action ] = array( Plugin::capability() );
 			}
 		}
 		$scope                 = Scope::of( $meta );
@@ -161,7 +180,7 @@ final class Feature_Registry {
 			'version'           => isset( $meta['version'] ) ? max( 0, (int) $meta['version'] ) : 0,
 			'requires'          => Dependencies::normalize_requires( isset( $meta['requires'] ) ? $meta['requires'] : array() ),
 			'capabilities'      => $actions,
-			'base_capabilities' => array() === $base ? array( Plugin::capability() ) : $base,
+			'base_capabilities' => $base,
 			'assets_url'        => isset( $meta['assets_url'] ) && is_string( $meta['assets_url'] ) ? trailingslashit( $meta['assets_url'] ) : trailingslashit( OPTIKIT_URL . 'features/' . $id . '/assets' ),
 			'tier'              => 'addon' === $source ? 'pro' : 'free',
 			'source'            => $source,
@@ -334,6 +353,19 @@ final class Feature_Registry {
 				self::debug_log( $id, $error );
 			}
 		}
+		// In-flight work (payment callbacks…) of every enabled Feature, whatever its scope (ADR-0052).
+		foreach ( $this->settings->enabled_features() as $id ) {
+			$feature = $this->is_active( $id ) ? $this->instance( $id ) : null;
+			if ( null === $feature ) {
+				continue;
+			}
+			try {
+				$feature->boot_always();
+				$this->always[] = $id;
+			} catch ( \Throwable $error ) {
+				self::debug_log( $id, $error );
+			}
+		}
 		$with_user = in_array( Plugin::request_context(), array( 'admin', 'ajax' ), true );
 		foreach ( $this->settings->enabled_features() as $id ) {
 			$meta = $this->get( $id );
@@ -423,7 +455,7 @@ final class Feature_Registry {
 					 * @param string             $id     Feature id.
 					 * @param string             $action Action, e.g. manage.
 					 */
-					$base = (array) apply_filters( 'optikit_feature_capabilities', (array) $meta['base_capabilities'], $cap, $id, (string) $action );
+					$base = (array) apply_filters( 'optikit_feature_capabilities', (array) $meta['base_capabilities'][ (string) $action ], $cap, $id, (string) $action );
 					foreach ( $base as $base_cap ) {
 						if ( ! empty( $allcaps[ (string) $base_cap ] ) ) {
 							$allcaps[ $cap ] = true;
@@ -529,20 +561,21 @@ final class Feature_Registry {
 			$feature->migrate( $from );
 			$versions        = self::versions();
 			$versions[ $id ] = $to;
-			update_option( self::VERSIONS_OPTION, $versions, false );
+			// Autoloaded (small): maybe_migrate() reads it on every admin request.
+			update_option( self::VERSIONS_OPTION, $versions, true );
 		} finally {
 			delete_transient( $lock );
 		}
 	}
 
 	/**
-	 * Admin requests: migrates booted Features after a plugin update.
+	 * Admin requests: migrates enabled Features after a plugin update.
 	 *
 	 * @return void
 	 */
 	public function maybe_migrate(): void {
 		$versions = self::versions();
-		foreach ( $this->booted as $id ) {
+		foreach ( $this->always as $id ) {
 			$meta = $this->get( $id );
 			if ( null === $meta || ( isset( $versions[ $id ] ) && $versions[ $id ] >= (int) $meta['version'] ) ) {
 				continue;
@@ -604,6 +637,17 @@ final class Feature_Registry {
 				),
 			)
 		);
+		foreach ( $this->always as $id ) {
+			$feature = $this->instance( $id );
+			if ( null === $feature ) {
+				continue;
+			}
+			try {
+				$feature->register_always_routes();
+			} catch ( \Throwable $error ) {
+				self::debug_log( $id, $error );
+			}
+		}
 		foreach ( $this->booted as $id ) {
 			$feature = $this->instance( $id );
 			if ( null === $feature ) {

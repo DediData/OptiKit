@@ -4,6 +4,27 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-29
+
+### Security
+- **One bank receipt pays one payment** (R112, ADR-0052): a new table `optikit_payment_receipts` (Payment Gateways schema 2, filled from earlier paid payments on update) lets the database refuse a second payment with the same gateway receipt, also when callbacks arrive at the same moment (Saman double spending).
+- **Test mode** (R113): each payment stores whether it was made in test mode and is verified in that mode; a WooCommerce order paid in test mode is put on hold with a "TEST MODE: no money was received" note instead of being completed; payment form e-mails and receipts say TEST; Transactions shows a "Test" badge; an admin warning is shown while a gateway is in test mode.
+- The Mellat/Saman redirect page has its own key; the callback token no longer appears in the browser before the bank answers. The first callback's values are kept for later checks (R114).
+- Gateway settings can be changed only by administrators (`manage_options`); store managers keep the transactions and "Check again". Changes are logged (user and field names). Pasargad's service address must be on a PEP host and changing it needs the password typed again (R116).
+- Payment Forms: tokens are bound to the form and single use; rate limits per IP (IPv6 per /64) and per form; filter `optikit_payment_forms_verify_submission` for CAPTCHA plugins (R117).
+
+### Added
+- Background re-check (WP-Cron) of payments that came back from the gateway but stayed undecided, for up to an hour; a verification that stopped midway is released after two minutes (R115).
+- Daily maintenance: unpaid payments older than 90 days are deleted with their logs (filter `optikit_payments_unpaid_retention_days`) (R117).
+- Privacy: WordPress personal-data export and erase for payment form payers, suggested privacy-policy text, retention filter `optikit_payment_forms_payer_retention_days` (R118).
+- Feature API: `boot_always()` / `register_always_routes()` for work in flight, and `base_capabilities` per action (ADR-0052).
+
+### Changed
+- The payer's name is no longer sent to the gateway in the description of a form payment (filter `optikit_payment_forms_description_with_name` to turn it back on) (R118).
+- The payment callback route, the redirect page and the consumers work whenever Payment Gateways is on, even when the store currency changed or a multi-currency plugin shows another currency; the scope reads the store's own currency option (R119).
+- Docs: the WordPress.org SVN deployment is now a manual step outside this repository (the separate deploy tool was removed; ADR-0053).
+- Fewer per-request costs: the scope context is cached per request, the block editor's form list is built only in the block editor, Feature schema versions are autoloaded. Pasargad's invoice date uses Tehran time (R119).
+
 ## [1.14.1] - 2026-12-29
 
 ### Fixed

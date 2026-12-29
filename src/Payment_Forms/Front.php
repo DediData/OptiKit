@@ -50,30 +50,38 @@ final class Front {
 			true
 		);
 		wp_set_script_translations( 'optikit-payment-form-editor', 'optikit' );
-		if ( is_admin() ) {
-			$forms = array();
-			foreach ( Forms::all() as $form ) {
-				$forms[] = array(
-					'id'    => (int) $form['id'],
-					'title' => (string) $form['title'],
-				);
-			}
-			wp_add_inline_script(
-				'optikit-payment-form-editor',
-				'window.optikitPaymentForms = ' . wp_json_encode(
-					array(
-						'forms'  => $forms,
-						'manage' => current_user_can( 'optikit_payment_forms_manage' ) ? \Optikit\Core\Feature_Registry::screen_url( 'payment-forms', 'edit' ) : '',
-					)
-				) . ';',
-				'before'
-			);
-		}
+		// The form list is read only when the block editor loads (L5, ADR-0052), not on every admin request.
+		add_action( 'enqueue_block_editor_assets', array( $this, 'editor_data' ) );
 		register_block_type(
 			OPTIKIT_PATH . 'features/payment-forms/block.json',
 			array(
 				'render_callback' => array( $this, 'render_block' ),
 			)
+		);
+	}
+
+	/**
+	 * The list of forms for the block's form picker (block editor only).
+	 *
+	 * @return void
+	 */
+	public function editor_data(): void {
+		$forms = array();
+		foreach ( Forms::all() as $form ) {
+			$forms[] = array(
+				'id'    => (int) $form['id'],
+				'title' => (string) $form['title'],
+			);
+		}
+		wp_add_inline_script(
+			'optikit-payment-form-editor',
+			'window.optikitPaymentForms = ' . wp_json_encode(
+				array(
+					'forms'  => $forms,
+					'manage' => current_user_can( 'optikit_payment_forms_manage' ) ? \Optikit\Core\Feature_Registry::screen_url( 'payment-forms', 'edit' ) : '',
+				)
+			) . ';',
+			'before'
 		);
 	}
 
@@ -195,8 +203,12 @@ final class Front {
 		);
 		$html    = '<section class="optikit-pf optikit-pf--receipt is-' . esc_attr( $state ) . '" role="status">';
 		$html   .= '<h3 class="optikit-pf__title">' . esc_html( $heading ) . '</h3>';
-		$html   .= '<p class="optikit-pf__message">' . nl2br( esc_html( $message ) ) . '</p>';
-		$html   .= '<dl class="optikit-pf__receipt">';
+		if ( $payment->is_test() ) {
+			// Test mode (H2, ADR-0052).
+			$html .= '<p class="optikit-pf__message"><strong>' . esc_html__( 'Test payment: made in the gateway\'s test mode, no money was received.', 'optikit' ) . '</strong></p>';
+		}
+		$html .= '<p class="optikit-pf__message">' . nl2br( esc_html( $message ) ) . '</p>';
+		$html .= '<dl class="optikit-pf__receipt">';
 		foreach ( $rows as $label => $value ) {
 			if ( '' === $value ) {
 				continue;
@@ -245,7 +257,7 @@ final class Front {
 			array(
 				'data-form'      => $id,
 				'data-submit'    => rest_url( 'optikit/v1/payment-forms/submit/' . $id ),
-				'data-token'     => rest_url( 'optikit/v1/payment-forms/token' ),
+				'data-token'     => add_query_arg( 'form', $id, rest_url( 'optikit/v1/payment-forms/token' ) ),
 				'data-mode'      => (string) $form['mode'],
 				'data-fixed'     => 'fixed' === $form['mode'] ? (int) $form['amount'] : false,
 				'data-unit'      => $unit,

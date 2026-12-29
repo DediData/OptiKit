@@ -74,6 +74,7 @@ final class Gateway_Settings {
 	 */
 	public static function save( Gateway $gateway, array $input, array $clear = array() ): array {
 		$values = self::get( $gateway );
+		$stored = $values;
 		$errors = array();
 		if ( array_key_exists( 'enabled', $input ) ) {
 			$values['enabled'] = (bool) $input['enabled'];
@@ -124,7 +125,26 @@ final class Gateway_Settings {
 				$errors[ $key ] = __( 'This value does not have the expected format.', 'optikit' );
 				continue;
 			}
+			if ( '' !== $value && isset( $field['hosts'] ) && ! self::host_allowed( $value, (array) $field['hosts'] ) ) {
+				/* translators: %s: allowed host names, e.g. pep.shaparak.ir, *.shaparak.ir. */
+				$errors[ $key ] = sprintf( __( 'This address must be on one of these hosts: %s', 'optikit' ), implode( ', ', array_map( 'strval', (array) $field['hosts'] ) ) );
+				continue;
+			}
 			$values[ $key ] = $value;
+		}
+		// A field that "protects" secrets (e.g. the service address the password is sent to) can only
+		// change together with those secrets typed again (ADR-0052).
+		foreach ( $gateway->fields() as $key => $field ) {
+			if ( empty( $field['protects'] ) || isset( $errors[ $key ] ) || (string) $values[ $key ] === (string) $stored[ $key ] ) {
+				continue;
+			}
+			foreach ( (array) $field['protects'] as $secret ) {
+				$secret = (string) $secret;
+				$typed  = isset( $input[ $secret ] ) && is_scalar( $input[ $secret ] ) && '' !== trim( (string) $input[ $secret ] );
+				if ( isset( $stored[ $secret ] ) && '' !== (string) $stored[ $secret ] && ! $typed ) {
+					$errors[ $secret ] = __( 'Type this secret again when you change the service address.', 'optikit' );
+				}
+			}
 		}
 		if ( array() === $errors && $values['enabled'] && ! $gateway->is_configured( $values ) ) {
 			$errors[''] = __( 'Fill in the required fields before turning this gateway on.', 'optikit' );
@@ -140,6 +160,51 @@ final class Gateway_Settings {
 			update_option( self::OPTION, $all, false );
 		}
 		return array();
+	}
+
+	/**
+	 * Whether a URL's host is one of the allowed hosts ("*.example.com" allows
+	 * example.com and every subdomain).
+	 *
+	 * @param string             $url   URL.
+	 * @param array<int, string> $hosts Allowed hosts.
+	 * @return bool
+	 */
+	public static function host_allowed( string $url, array $hosts ): bool {
+		$host = wp_parse_url( $url, PHP_URL_HOST );
+		if ( ! is_string( $host ) || '' === $host ) {
+			return false;
+		}
+		$host = strtolower( $host );
+		foreach ( $hosts as $allowed ) {
+			$allowed = strtolower( (string) $allowed );
+			if ( 0 === strpos( $allowed, '*.' ) ) {
+				$domain = substr( $allowed, 2 );
+				if ( $host === $domain || substr( $host, -strlen( '.' . $domain ) ) === '.' . $domain ) {
+					return true;
+				}
+			} elseif ( $host === $allowed ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Keys whose value differs between two value sets (secrets by key only).
+	 *
+	 * @param array<string, mixed> $before Values before.
+	 * @param array<string, mixed> $after  Values after.
+	 * @return array<int, string>
+	 */
+	public static function changed( array $before, array $after ): array {
+		$out = array();
+		foreach ( $after as $key => $value ) {
+			if ( ! array_key_exists( $key, $before ) || $before[ $key ] !== $value ) {
+				$out[] = (string) $key;
+			}
+		}
+		return $out;
 	}
 
 	/**

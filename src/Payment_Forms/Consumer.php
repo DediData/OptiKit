@@ -65,7 +65,11 @@ final class Consumer {
 	public static function submission( Payment $payment ): array {
 		$meta = $payment->meta();
 		$data = isset( $meta['payment_form'] ) && is_array( $meta['payment_form'] ) ? $meta['payment_form'] : array();
-		$out  = array();
+		if ( array() === $data && isset( $meta['payment_form_erased'] ) && is_array( $meta['payment_form_erased'] ) ) {
+			// Payer details erased (privacy eraser or retention, ADR-0052): only the form title is left.
+			$data = $meta['payment_form_erased'];
+		}
+		$out = array();
 		foreach ( array( 'name', 'mobile', 'email', 'note', 'page', 'title' ) as $key ) {
 			$out[ $key ] = isset( $data[ $key ] ) && is_scalar( $data[ $key ] ) ? (string) $data[ $key ] : '';
 		}
@@ -177,6 +181,12 @@ final class Consumer {
 			/* translators: %d: payment number. */
 			sprintf( __( 'Payment number: %d', 'optikit' ), $payment->id() ),
 		);
+		$test  = $payment->is_test();
+		if ( $test ) {
+			// Test mode (H2, ADR-0052): say so in every e-mail.
+			array_unshift( $lines, __( 'TEST PAYMENT: made in the gateway\'s test mode, no money was received.', 'optikit' ), '' );
+		}
+		$prefix = $test ? __( '[TEST]', 'optikit' ) . ' ' : '';
 		if ( ! empty( $form['notify_admin'] ) ) {
 			$admin = '' !== (string) $form['admin_email'] ? (string) $form['admin_email'] : (string) get_option( 'admin_email' );
 			$body  = $lines;
@@ -194,7 +204,7 @@ final class Consumer {
 			$body[] = add_query_arg( 'for', self::ID . ':' . (int) $form['id'], Feature_Registry::screen_url( 'payments', 'transactions' ) );
 			if ( is_email( $admin ) ) {
 				/* translators: 1: site name, 2: form title. */
-				wp_mail( $admin, sprintf( __( '[%1$s] Payment received: %2$s', 'optikit' ), $site, (string) $form['title'] ), implode( "\n", $body ) );
+				wp_mail( $admin, $prefix . sprintf( __( '[%1$s] Payment received: %2$s', 'optikit' ), $site, (string) $form['title'] ), implode( "\n", $body ) );
 			}
 		}
 		if ( ! empty( $form['notify_payer'] ) && '' !== $data['email'] && is_email( $data['email'] ) ) {
@@ -204,7 +214,7 @@ final class Consumer {
 				array( '', $site, home_url( '/' ) )
 			);
 			/* translators: %s: site name. */
-			wp_mail( $data['email'], sprintf( __( 'Your payment receipt from %s', 'optikit' ), $site ), implode( "\n", $body ) );
+			wp_mail( $data['email'], $prefix . sprintf( __( 'Your payment receipt from %s', 'optikit' ), $site ), implode( "\n", $body ) );
 		}
 	}
 }

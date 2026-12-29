@@ -169,6 +169,8 @@ final class Screens {
 				'check'     => __( 'Check again with the gateway', 'optikit' ),
 				'checking'  => __( 'Checking…', 'optikit' ),
 				'openOrder' => __( 'Open', 'optikit' ),
+				'test'      => __( 'Test', 'optikit' ),
+				'testHelp'  => __( 'Made in the gateway\'s test mode: no real money was received.', 'optikit' ),
 			),
 		);
 	}

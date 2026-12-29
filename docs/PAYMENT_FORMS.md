@@ -14,16 +14,18 @@ Visitors see nothing from an inactive or deleted form; site managers see a short
 
 ## How a payment works
 
-1. The page holds the form HTML only (no nonce, so page caches are fine). When the visitor starts filling it in, the script fetches a signed token: `GET /wp-json/optikit/v1/payment-forms/token`.
-2. Submit: `POST /wp-json/optikit/v1/payment-forms/submit/{id}` with `token`, `amount`, `name`, `mobile`, `email`, `note`, `gateway`, `website` (honeypot, must be empty), `page`. Refused: missing/forged token, token younger than 2 s or older than 12 h, filled honeypot (400 `optikit_form_token`); invalid fields (400 `optikit_form_invalid`, `data.fields` = errors per field); over 10 starts per IP per 10 minutes (429 `optikit_form_rate`).
-3. The server decides the amount (fixed amount, presets, min/max; Persian digits and separators accepted), creates the payment (consumer `payment-forms`, ref = form id, payer details in the payment's meta) and answers `{ redirect }`; the browser goes to the gateway.
+1. The page holds the form HTML only (no nonce, so page caches are fine). When the visitor starts filling it in, the script fetches a signed token for that form: `GET /wp-json/optikit/v1/payment-forms/token?form={id}` (`<time>.<form>.<random>.<hmac>`).
+2. Submit: `POST /wp-json/optikit/v1/payment-forms/submit/{id}` with `token`, `amount`, `name`, `mobile`, `email`, `note`, `gateway`, `website` (honeypot, must be empty), `page`. Refused: missing/forged token, a token of another form, a token already used to start a payment (single use), token younger than 2 s or older than 12 h, filled honeypot (400 `optikit_form_token`); invalid fields (400 `optikit_form_invalid`, `data.fields` = errors per field); a refusal by a CAPTCHA plugin through `optikit_payment_forms_verify_submission` (400, its own error); over 10 starts per IP (IPv6: per /64 network) per 10 minutes, or over 30 starts per form per minute from all visitors (429 `optikit_form_rate`). ADR-0052.
+3. The server decides the amount (fixed amount, presets, min/max; Persian digits and separators accepted), creates the payment (consumer `payment-forms`, ref = form id, payer details in the payment's meta) and answers `{ redirect }`; the browser goes to the gateway. The gateway gets the form title as the description; the payer's name is added only with the filter `optikit_payment_forms_description_with_name` (default off since 1.15.0, ADR-0052).
 4. The gateway calls back the payment layer, which verifies once (stored amount and authority; reused bank reference refused), runs `on_paid` (admin e-mail, optional payer receipt e-mail) and sends the payer back to the form's page with `?optikit_receipt=<public id>&optikit_key=<key>`.
 5. That page shows the receipt in place of the form (paid / not confirmed yet / cancelled / failed; amount, tracking code, payment number, method, date) and is sent with no-cache headers. A wrong key or a receipt of another form shows the normal form.
 
 ## Developer notes
 
 - Classes: `Optikit\Payment_Forms\{Forms, Consumer, Front, Admin, Rest}`; Feature class `Optikit\Features\Payment_Forms` (`features/payment-forms/`).
-- Filters: `optikit_payment_forms_rate_limit` (int, default 10 per 10 minutes), `optikit_payment_forms_client_ip` (string, default `REMOTE_ADDR`; set it behind a proxy/CDN).
+- Filters: `optikit_payment_forms_rate_limit` (int, default 10 per IP or IPv6 /64 per 10 minutes), `optikit_payment_forms_form_rate_limit` (int, default 30 per form per minute), `optikit_payment_forms_client_ip` (string, default `REMOTE_ADDR`; **set it behind a proxy/CDN**, otherwise every visitor shares the proxy's address), `optikit_payment_forms_verify_submission` (true or WP_Error; for a CAPTCHA plugin), `optikit_payment_forms_description_with_name` (bool, default false), `optikit_payment_forms_payer_retention_days` (int, default 0 = keep; erase payer details of older payments in the daily maintenance).
+- Privacy (ADR-0052): WordPress's *Export/Erase Personal Data* tools find form payments by the payer's e-mail (`Optikit\Payment_Forms\Privacy`); erasing removes name, mobile, e-mail, description and page from the payment (the name also from its description) and keeps amount, status, date and bank reference as accounting records. A suggested privacy-policy paragraph is added under *Settings › Privacy*.
+- Limits: anti-spam is a signed single-use token, a honeypot and rate limits (no CAPTCHA unless a plugin hooks the filter); the rate limit counters are transients (not atomic under heavy parallel load).
 - Admin REST (capability `optikit_payment_forms_manage`): `GET|POST payment-forms/forms`, `GET|PUT|DELETE payment-forms/forms/{id}`.
 - Amounts are stored in the form's currency (toman or rial); the payment layer converts to rials for the gateway.
 - Data: table `{prefix}optikit_payment_forms`, option `optikit_payment_forms_currencies` (currencies of saved forms, part of the scope context, ADR-0047 §8). Payments live in the payment layer's tables. Removed on uninstall (unless "Keep data" is on), kept when the Feature is turned off.
@@ -31,4 +33,4 @@ Visitors see nothing from an inactive or deleted form; site managers see a short
 
 ## Tests
 
-`tests/PaymentFormsTest.php`: amount parsing (Persian digits, separators), fixed amount ignores the submitted one, min/max, presets only, offered gateway, token age and signature.
+`tests/PaymentFormsTest.php`: amount parsing (Persian digits, separators), fixed amount ignores the submitted one, min/max, presets only, offered gateway, token age, signature and form binding. `tests/unit/PaymentGuardsTest.php`: IPv6 /64 rate-limit key. `tests/PaymentsTest.php`: privacy export and erase.

@@ -65,6 +65,28 @@ abstract class Feature {
 	}
 
 	/**
+	 * Hooks that must work whenever the Feature is enabled, even where it is
+	 * not available (outside its language, country or currency scope, or
+	 * without a consumer): work already in flight, such as the payer's return
+	 * from a payment gateway (ADR-0052). Runs before boot(); keep it to
+	 * add_action()/add_filter() calls. boot() still runs only where the
+	 * Feature is available.
+	 *
+	 * @return void
+	 */
+	public function boot_always(): void {
+	}
+
+	/**
+	 * REST routes that must exist whenever the Feature is enabled (see
+	 * boot_always()), e.g. a public payment callback.
+	 *
+	 * @return void
+	 */
+	public function register_always_routes(): void {
+	}
+
+	/**
 	 * Runs once when the owner turns the Feature on (after migrate()).
 	 *
 	 * @return void

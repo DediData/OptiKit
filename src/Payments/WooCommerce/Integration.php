@@ -52,11 +52,13 @@ final class Integration {
 	}
 
 	/**
-	 * Adds the hooks.
+	 * Registers WooCommerce as a consumer of the payment layer. Runs whenever
+	 * the Feature is enabled (boot_always, ADR-0052), so an order paid while
+	 * the store currency changed is still updated.
 	 *
 	 * @return void
 	 */
-	public function register(): void {
+	public function register_consumer(): void {
 		$this->payments->register_consumer(
 			self::CONSUMER,
 			array(
@@ -67,6 +69,14 @@ final class Integration {
 				'edit_url'   => array( $this, 'edit_url' ),
 			)
 		);
+	}
+
+	/**
+	 * Adds the payment methods and notices (only where the Feature is available).
+	 *
+	 * @return void
+	 */
+	public function register(): void {
 		add_filter( 'woocommerce_payment_gateways', array( $this, 'add_methods' ) );
 		add_action( 'woocommerce_blocks_payment_method_type_registration', array( $this, 'add_block_methods' ) );
 		add_action( 'before_woocommerce_pay', array( $this, 'print_notice' ) );
@@ -130,6 +140,11 @@ final class Integration {
 		$label = $this->label( $payment );
 		/* translators: 1: payment method, 2: amount in rials, 3: bank reference, 4: masked card, 5: OptiKit payment id. */
 		$note = sprintf( __( '%1$s: payment of %2$s rials verified. Reference: %3$s. Card: %4$s. (OptiKit payment #%5$d)', 'optikit' ), $label, number_format_i18n( $payment->amount() ), $payment->reference(), '' !== $payment->card_mask() ? $payment->card_mask() : '-', $payment->id() );
+		if ( $payment->is_test() ) {
+			// Test mode (H2, ADR-0052): never a paid order; the owner sees why on the order.
+			$order->update_status( 'on-hold', $note . ' ' . __( 'TEST MODE: this payment was made on the gateway\'s test system and no money was received. Do not ship this order.', 'optikit' ) );
+			return;
+		}
 		if ( $order->is_paid() ) {
 			// A second attempt that was also paid: the money must go back to the customer by hand.
 			$order->add_order_note( $note . ' ' . __( 'The order was already paid: refund this payment to the customer.', 'optikit' ) );

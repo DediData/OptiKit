@@ -136,7 +136,12 @@
 						item.editUrl ? el( 'a', { text: '#' + item.ref, attrs: { href: item.editUrl, dir: 'ltr' } } ) : el( 'span', { text: item.ref ? '#' + item.ref : '', attrs: { dir: 'ltr' } } ),
 					] ),
 					el( 'td', { class: 'optikit-table__center', text: item.amountText } ),
-					el( 'td', { class: 'optikit-table__center' }, [ el( 'span', { class: 'optikit-state ' + ( STATE_CLASS[ item.status ] || '' ), text: statusLabel( data, item.status ) } ) ] ),
+					el( 'td', { class: 'optikit-table__center' }, [
+						el( 'span', { class: 'optikit-state ' + ( STATE_CLASS[ item.status ] || '' ), text: statusLabel( data, item.status ) } ),
+						// Test-mode payments carry a badge: no real money (ADR-0052).
+						item.test ? ' ' : false,
+						item.test ? el( 'span', { class: 'optikit-state is-planned', text: i18n.test || 'Test', attrs: { title: i18n.testHelp || '' } } ) : false,
+					] ),
 					el( 'td', { class: 'optikit-table__center' }, [ item.reference ? el( 'code', { text: item.reference, attrs: { dir: 'ltr' } } ) : el( 'span', { class: 'optikit-muted', text: '—' } ) ] ),
 					el( 'td', { class: 'optikit-table__center' }, [ toggle ] ),
 				] );

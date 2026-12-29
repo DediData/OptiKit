@@ -230,6 +230,20 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Refund Bank Details rewrite check throttled; font uninstall deletes only OptiKit folders | R110 | Done (ADR-0051) |
 | Docs refresh (README, ARCHITECTURE, SECURITY) and `composer test:unit` | R111 | Done (ADR-0051) |
 
+## 1.15.0: payment layer hardening after the code review (fix/payments-security-review)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Receipts table + atomic claim, schema 2 migration with backfill | R112 | Done (ADR-0052) |
+| Test mode stored per payment, on-hold orders, labels, admin warning | R113 | Done (ADR-0052) |
+| Separate redirect key, first callback kept | R114 | Done (ADR-0052) |
+| Background re-check of undecided payments | R115 | Done (ADR-0052) |
+| Pasargad host allowlist, `manage` for administrators only, settings log | R116 | Done (ADR-0052) |
+| Form token per form and single use, rate limits, CAPTCHA hook, cleanup | R117 | Done (ADR-0052) |
+| Privacy exporter/eraser, retention filter, no payer name to the gateway | R118 | Done (ADR-0052) |
+| Work in flight independent of the scope; small per-request costs | R119 | Done (ADR-0052) |
+| Hide test gateways from customers; Mellat order prefix; secrets in wp-config | — | Proposed (owner decision) |
+
 ## Planned free modules ("Coming soon" cards, `planned-modules.php`, ADR-0050)
 
 | Item | Requirement | Status |
@@ -288,4 +302,4 @@ Not in scope of the audit releases (2026-12-26); they need owner decisions.
 - Upgrade/"Learn about OptiKit Pro" link: stays `https://dedidata.com/` (filter `optikit_pro_url`) until the owner names the final page.
 - Default state of modules on a fresh install: all off (current). Should some modules be on by default?
 - OptiKit Pro licensing server and the Pro updater (`Update URI` endpoint) are designed in `DediData/OptiKit-Pro`; the core needs no change for them unless the owner wants a license field on a core tab.
-- WordPress.org SVN deployment is done by the separate Rust tool in `DediData/tools`, not by this repository's scripts.
+- WordPress.org SVN deployment is a manual step outside this repository (the former Rust tool in `DediData/tools` was removed on 2026-12-30, ADR-0053), not done by this repository's scripts.

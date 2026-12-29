@@ -23,13 +23,13 @@ Run `php tools/build-manifest.php` after adding or removing a Feature (writes `f
 | `version` | no | integer data-schema version (0 = no data); `migrate( $from )` runs when it grows |
 | `requires` | no | as modules: `php`, `wp`, `php_extensions`, `plugins` (ADR-0019, ADR-0036). Unmet = cannot be turned on (409), does not boot |
 | `capabilities` | no | actions, e.g. `array( 'view', 'manage' )` |
-| `base_capabilities` | no | any one of them grants the Feature's capabilities (default the OptiKit capability). Filter `optikit_feature_capabilities` |
+| `base_capabilities` | no | a list (any one of them grants every capability of the Feature) or a map `action => list` (since 1.15.0, ADR-0052: e.g. `view` for store managers, `manage` for administrators only); an action without an entry gets the OptiKit capability. Filter `optikit_feature_capabilities` |
 | `docs_url` | no | https link shown on the Features tab |
 | `languages`, `countries`, `currencies` | no | scope (ADR-0044): the Feature is shown, can be turned on and boots only where every declared dimension matches (site/admin language; WooCommerce store country and currency; filter `optikit_scope_context`), or with "Show all items" on |
 | `setup` | no | callable run early on every request while the Feature is enabled (before any Feature boots, also outside its scope check), for cross-Feature filters such as `optikit_feature_consumers` and `optikit_scope_context` (ADR-0047). Keep it tiny: no queries beyond cached options |
 | `consumers` | no | callable returning the ids of the built-in consumers active now (e.g. `array( 'woocommerce' )` when WooCommerce is loaded). When set, the Feature also needs one active consumer; plugins add theirs with the filter `optikit_feature_consumers( $list, $feature_id )` (add it when the plugin file loads) |
 
-A Feature that is not available here (ADR-0044) has no card on the Features tab (the tab is left out when no Feature is available), no menu, no REST routes, no capabilities and does not boot; turning it on answers 409 `optikit_feature_unavailable`. Its stored state and data are kept.
+A Feature that is not available here (ADR-0044) has no card on the Features tab (the tab is left out when no Feature is available), no menu, no admin REST routes, no capabilities and does not boot; turning it on answers 409 `optikit_feature_unavailable`. Its stored state and data are kept. What is already in flight still works (ADR-0052): `boot_always()` and `register_always_routes()` run whenever the Feature is enabled, whatever its scope (e.g. the payment callback route, consumers that record a payment's result, background re-checks); `boot()` and `register_routes()` only where it is available.
 
 ## Class (`Optikit\Core\Feature`)
 
@@ -41,7 +41,9 @@ final class My_Feature extends \Optikit\Core\Feature {
 			'items' => array( 'label' => __( 'Items', 'optikit' ), 'capability' => $this->cap( 'view' ), 'data' => array( $this, 'items_data' ) ),
 		);
 	}
-	public function register_routes(): void {} // rest_api_init, only while enabled; check $this->cap(…) in every permission_callback
+	public function register_routes(): void {} // rest_api_init, only while enabled and available; check $this->cap(…) in every permission_callback
+	public function boot_always(): void {}      // optional: hooks for work in flight, run whenever enabled (also outside the scope), before boot()
+	public function register_always_routes(): void {} // optional: routes that must exist whenever enabled (a public callback)
 	public function migrate( int $from ): void {} // idempotent (dbDelta), runs before on_enable() and after updates
 	public function on_enable(): void {}
 	public function on_disable(): void {}       // never delete data here
@@ -61,7 +63,7 @@ Helpers: `$this->id()`, `$this->name()`, `$this->cap( 'manage' )`, `$this->url( 
 ## Lifecycle, data and uninstall
 
 - On: requirements checked → `migrate( stored → version )` → `on_enable()` → stored in `optikit_settings['features']`. Off: `on_disable()`; data kept.
-- Schema versions in `optikit_feature_versions` (not autoloaded). Tables: `{prefix}optikit_<id>_<table>` (or a clear `{prefix}optikit_<name>`), every query through `$wpdb->prepare()`.
+- Schema versions in `optikit_feature_versions` (autoloaded since 1.15.0: read on every admin request). Migrations run on `admin_init` for every enabled Feature, also outside its scope (ADR-0052). Tables: `{prefix}optikit_<id>_<table>` (or a clear `{prefix}optikit_<name>`), every query through `$wpdb->prepare()`.
 - `uninstall.php` calls `on_uninstall()` of every free Feature unless "Keep data" is on.
 
 ## Not yet available
