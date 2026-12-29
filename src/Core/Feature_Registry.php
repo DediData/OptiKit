@@ -173,6 +173,8 @@ final class Feature_Registry {
 			'currencies'        => $scope['currencies'],
 			// Callable returning the built-in consumers active now; when set, the Feature needs at least one (ADR-0044).
 			'consumers'         => isset( $meta['consumers'] ) && is_callable( $meta['consumers'] ) ? $meta['consumers'] : null,
+			// Callable run early on every request while the Feature is on, for filters such as optikit_feature_consumers (ADR-0047).
+			'setup'             => isset( $meta['setup'] ) && is_callable( $meta['setup'] ) ? $meta['setup'] : null,
 		);
 		return true;
 	}
@@ -319,6 +321,18 @@ final class Feature_Registry {
 		add_action( 'admin_init', array( $this, 'maybe_migrate' ), 2 );
 		if ( Fail_Safe::safe_mode() ) {
 			return;
+		}
+		// Setup callables first: a Feature may be the consumer or the scope context of another one (ADR-0047).
+		foreach ( $this->settings->enabled_features() as $id ) {
+			$meta = $this->get( $id );
+			if ( null === $meta || null === $meta['setup'] || ! $this->is_active( $id ) ) {
+				continue;
+			}
+			try {
+				call_user_func( $meta['setup'] );
+			} catch ( \Throwable $error ) {
+				self::debug_log( $id, $error );
+			}
 		}
 		$with_user = in_array( Plugin::request_context(), array( 'admin', 'ajax' ), true );
 		foreach ( $this->settings->enabled_features() as $id ) {

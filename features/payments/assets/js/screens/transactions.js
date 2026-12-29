@@ -27,7 +27,9 @@
 		mount: function ( root, data, ctx ) {
 			const el = ctx.el;
 			const i18n = data.i18n || {};
-			const query = { page: 1, status: '', gateway: '', search: '' };
+			// A real link may preselect the source: …&tab=transactions&for=<consumer>[:<ref>] (e.g. a payment form).
+			const initial = new URLSearchParams( window.location.search ).get( 'for' ) || '';
+			const query = { page: 1, status: '', gateway: '', search: '', source: /^[a-z0-9-]+(:[A-Za-z0-9_-]{1,64})?$/.test( initial ) ? initial : '' };
 
 			function select( label, options, key ) {
 				const id = 'optikit-tx-' + key;
@@ -38,9 +40,16 @@
 			}
 			const status = select( i18n.status, data.statuses || [], 'status' );
 			const gateway = select( i18n.gateway, data.gateways || [], 'gateway' );
+			const source = select( i18n.source, data.sources || [], 'source' );
+			if ( query.source && ! ( data.sources || [] ).some( function ( item ) {
+				return item.id === query.source;
+			} ) ) {
+				source.node.appendChild( el( 'option', { text: query.source, attrs: { value: query.source } } ) );
+			}
+			source.node.value = query.source;
 			const search = el( 'input', { attrs: { type: 'search', id: 'optikit-tx-search', dir: 'ltr', maxlength: 100, placeholder: i18n.search, 'aria-label': i18n.search } } );
 			const filter = el( 'button', { class: 'button', text: i18n.filter, attrs: { type: 'submit' } } );
-			const form = el( 'form', { class: 'optikit-tx__filters' }, [ status.wrap, gateway.wrap, el( 'div', { class: 'optikit-field' }, [ el( 'label', { class: 'optikit-field__label', text: i18n.search, attrs: { for: 'optikit-tx-search' } } ), search ] ), filter ] );
+			const form = el( 'form', { class: 'optikit-tx__filters' }, [ status.wrap, gateway.wrap, source.wrap, el( 'div', { class: 'optikit-field' }, [ el( 'label', { class: 'optikit-field__label', text: i18n.search, attrs: { for: 'optikit-tx-search' } } ), search ] ), filter ] );
 			const body = el( 'tbody' );
 			const pager = el( 'nav', { class: 'optikit-tx__pager', attrs: { 'aria-label': i18n.pageOf } } );
 			const columns = [ i18n.id, i18n.date, i18n.gateway, i18n.for, i18n.amount, i18n.status, i18n.reference, '' ];
@@ -63,7 +72,14 @@
 					].filter( function ( pair ) {
 						return pair[ 1 ];
 					} );
+					const details = ( full.details || [] ).map( function ( pair ) {
+						return [ pair.label, pair.value ];
+					} );
 					const parts = [
+						details.length ? el( 'h4', { text: i18n.payer } ) : null,
+						details.length ? el( 'dl', { class: 'optikit-tx__facts' }, details.reduce( function ( list, pair ) {
+							return list.concat( [ el( 'dt', { text: pair[ 0 ] } ), el( 'dd', { text: pair[ 1 ], attrs: { dir: 'auto' } } ) ] );
+						}, [] ) ) : null,
 						el( 'dl', { class: 'optikit-tx__facts' }, facts.reduce( function ( list, pair ) {
 							return list.concat( [ el( 'dt', { text: pair[ 0 ] } ), el( 'dd', { text: pair[ 1 ], attrs: { dir: 'ltr' } } ) ] );
 						}, [] ) ),
@@ -100,7 +116,7 @@
 						} );
 						parts.push( el( 'p', {}, [ button, ' ', out ] ) );
 					}
-					cell.replaceChildren.apply( cell, parts );
+					cell.replaceChildren.apply( cell, parts.filter( Boolean ) );
 				}
 				ctx.api( 'optikit/v1/payments/transactions/' + item.id, 'GET' ).then( show ).catch( function ( error ) {
 					cell.replaceChildren( el( 'p', { class: 'optikit-field__error', text: ( error && error.message ) || ctx.l10n.loadError } ) );
@@ -164,6 +180,13 @@
 						params.set( key, query[ key ] );
 					}
 				} );
+				if ( query.source ) {
+					const split = query.source.split( ':' );
+					params.set( 'consumer', split[ 0 ] );
+					if ( split[ 1 ] ) {
+						params.set( 'ref', split[ 1 ] );
+					}
+				}
 				return ctx.api( 'optikit/v1/payments/transactions?' + params.toString(), 'GET' ).then( render ).catch( function ( error ) {
 					body.replaceChildren( el( 'tr', {}, [ el( 'td', { class: 'optikit-field__error', text: ( error && error.message ) || ctx.l10n.loadError, attrs: { colspan: columns.length } } ) ] ) );
 				} ).finally( function () {
@@ -175,6 +198,7 @@
 				event.preventDefault();
 				query.status = status.node.value;
 				query.gateway = gateway.node.value;
+				query.source = source.node.value;
 				query.search = search.value.trim();
 				load( 1 );
 			} );
@@ -182,7 +206,11 @@
 			root.appendChild( form );
 			root.appendChild( el( 'div', { class: 'optikit-table-wrap' }, [ table ] ) );
 			root.appendChild( pager );
-			render( data.list || { items: [], page: 1, pages: 1, total: 0 } );
+			if ( query.source ) {
+				load( 1 );
+			} else {
+				render( data.list || { items: [], page: 1, pages: 1, total: 0 } );
+			}
 		},
 	} );
 }() );

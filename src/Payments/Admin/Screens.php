@@ -45,13 +45,15 @@ final class Screens {
 		$rest     = new Rest( $this->payments );
 		$woo      = class_exists( 'WooCommerce' );
 		$currency = $woo && function_exists( 'get_woocommerce_currency' ) ? (string) get_woocommerce_currency() : '';
+		$others   = array_values( array_diff( optikit()->features()->consumers( 'payments' ), array( 'woocommerce' ) ) );
 		return array(
 			'gateways'   => $rest->list_gateways(),
 			'woo'        => $woo,
+			'others'     => array() !== $others,
 			'currency'   => $currency,
 			'currencyOk' => '' === $currency || isset( Payments::CURRENCIES[ strtoupper( $currency ) ] ),
 			'i18n'       => array(
-				'intro'         => __( 'Turn on a gateway, fill in the details your bank or payment facilitator gave you, and save. Enabled gateways appear as payment methods at checkout.', 'optikit' ),
+				'intro'         => __( 'Turn on a gateway, fill in the details your bank or payment facilitator gave you, and save. Enabled gateways appear as payment methods at checkout and on payment forms.', 'optikit' ),
 				'noWoo'         => __( 'WooCommerce is not active: the gateways are saved but no checkout uses them yet.', 'optikit' ),
 				/* translators: %s: currency code. */
 				'badCurrency'   => __( 'The store currency (%s) is not Iranian rial or toman: the gateways are hidden at checkout.', 'optikit' ),
@@ -89,10 +91,31 @@ final class Screens {
 				'label' => $gateway->label(),
 			);
 		}
+		$sources = array();
+		foreach ( $this->payments->consumers() as $id => $consumer ) {
+			$sources[] = array(
+				'id'    => $id,
+				'label' => isset( $consumer['label'] ) ? (string) $consumer['label'] : $id,
+			);
+			if ( isset( $consumer['sources'] ) && is_callable( $consumer['sources'] ) ) {
+				try {
+					$refs = (array) call_user_func( $consumer['sources'] );
+				} catch ( \Throwable $error ) {
+					$refs = array();
+				}
+				foreach ( $refs as $ref => $label ) {
+					$sources[] = array(
+						'id'    => $id . ':' . $ref,
+						'label' => '— ' . (string) $label,
+					);
+				}
+			}
+		}
 		return array(
 			'list'     => $rest->transactions( array(), 1, 20 ),
 			'perPage'  => 20,
 			'gateways' => $gateways,
+			'sources'  => $sources,
 			'statuses' => array(
 				array(
 					'id'    => Payment::PAID,
@@ -123,6 +146,8 @@ final class Screens {
 				'all'       => __( 'All', 'optikit' ),
 				'status'    => __( 'Status', 'optikit' ),
 				'gateway'   => __( 'Gateway', 'optikit' ),
+				'source'    => __( 'Source', 'optikit' ),
+				'payer'     => __( 'Details', 'optikit' ),
 				'search'    => __( 'Order, reference or payment ID', 'optikit' ),
 				'filter'    => __( 'Filter', 'optikit' ),
 				'id'        => __( 'ID', 'optikit' ),

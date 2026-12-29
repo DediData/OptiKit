@@ -1,0 +1,34 @@
+# Payment Forms (Feature `payment-forms`, since 1.14.0)
+
+Simple online payment forms paid through the Payment Gateways feature, without WooCommerce. Decision record: ADR-0047. Requirements: R100–R102. Payment layer: docs/PAYMENTS.md.
+
+## For site owners
+
+1. *OptiKit › Features*: turn on **Payment Forms**, then **Payment Gateways** (it appears once Payment Forms is on). Both are shown on Persian sites (or with WooCommerce in rial/toman, or with "Show all items").
+2. *OptiKit › Payment Gateways*: enable and configure at least one gateway (Zarinpal and Zibal have a test mode).
+3. *OptiKit › Payment Forms › Add or edit a form*: title, currency (toman or rial), amount (fixed / payer enters it with optional min-max / preset buttons with optional "another amount"), which payer fields to show (full name, mobile, e-mail, description: hidden, optional or required), gateways, button text, messages, e-mails.
+4. Put the form on a page with the **Payment Form** block or the shortcode shown in the list, e.g. `[optikit_payment_form id="3"]`.
+5. Payments appear in *Payment Gateways › Transactions*; the *Payments* link of a form opens them filtered by that form (filter *Source*), and each row's *Details* shows the payer.
+
+Visitors see nothing from an inactive or deleted form; site managers see a short note instead.
+
+## How a payment works
+
+1. The page holds the form HTML only (no nonce, so page caches are fine). When the visitor starts filling it in, the script fetches a signed token: `GET /wp-json/optikit/v1/payment-forms/token`.
+2. Submit: `POST /wp-json/optikit/v1/payment-forms/submit/{id}` with `token`, `amount`, `name`, `mobile`, `email`, `note`, `gateway`, `website` (honeypot, must be empty), `page`. Refused: missing/forged token, token younger than 2 s or older than 12 h, filled honeypot (400 `optikit_form_token`); invalid fields (400 `optikit_form_invalid`, `data.fields` = errors per field); over 10 starts per IP per 10 minutes (429 `optikit_form_rate`).
+3. The server decides the amount (fixed amount, presets, min/max; Persian digits and separators accepted), creates the payment (consumer `payment-forms`, ref = form id, payer details in the payment's meta) and answers `{ redirect }`; the browser goes to the gateway.
+4. The gateway calls back the payment layer, which verifies once (stored amount and authority; reused bank reference refused), runs `on_paid` (admin e-mail, optional payer receipt e-mail) and sends the payer back to the form's page with `?optikit_receipt=<public id>&optikit_key=<key>`.
+5. That page shows the receipt in place of the form (paid / not confirmed yet / cancelled / failed; amount, tracking code, payment number, method, date) and is sent with no-cache headers. A wrong key or a receipt of another form shows the normal form.
+
+## Developer notes
+
+- Classes: `Optikit\Payment_Forms\{Forms, Consumer, Front, Admin, Rest}`; Feature class `Optikit\Features\Payment_Forms` (`features/payment-forms/`).
+- Filters: `optikit_payment_forms_rate_limit` (int, default 10 per 10 minutes), `optikit_payment_forms_client_ip` (string, default `REMOTE_ADDR`; set it behind a proxy/CDN).
+- Admin REST (capability `optikit_payment_forms_manage`): `GET|POST payment-forms/forms`, `GET|PUT|DELETE payment-forms/forms/{id}`.
+- Amounts are stored in the form's currency (toman or rial); the payment layer converts to rials for the gateway.
+- Data: table `{prefix}optikit_payment_forms`, option `optikit_payment_forms_currencies` (currencies of saved forms, part of the scope context, ADR-0047 §8). Payments live in the payment layer's tables. Removed on uninstall (unless "Keep data" is on), kept when the Feature is turned off.
+- OptiKit Pro order forms will register their own consumer id on the same API (ADR-0047 §9).
+
+## Tests
+
+`tests/PaymentFormsTest.php`: amount parsing (Persian digits, separators), fixed amount ignores the submitted one, min/max, presets only, offered gateway, token age and signature.

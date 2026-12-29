@@ -207,7 +207,7 @@ KEY payment_id (payment_id)
 	/**
 	 * A page of payments, newest first.
 	 *
-	 * @param array<string, string> $filters status, gateway, consumer, search.
+	 * @param array<string, string> $filters status, gateway, consumer, ref (exact consumer_ref), search.
 	 * @param int                   $page    Page (1-based).
 	 * @param int                   $per     Rows per page.
 	 * @return array{items: array<int, Payment>, total: int}
@@ -217,15 +217,16 @@ KEY payment_id (payment_id)
 		$status   = isset( $filters['status'] ) ? (string) $filters['status'] : '';
 		$gateway  = isset( $filters['gateway'] ) ? (string) $filters['gateway'] : '';
 		$consumer = isset( $filters['consumer'] ) ? (string) $filters['consumer'] : '';
+		$ref      = isset( $filters['ref'] ) ? (string) $filters['ref'] : '';
 		$search   = isset( $filters['search'] ) ? (string) $filters['search'] : '';
 		$like     = '%' . $wpdb->esc_like( $search ) . '%';
 		$per      = max( 1, min( 100, $per ) );
 		$page     = max( 1, $page );
 		// One static statement: an empty filter value disables its condition.
-		$where = array( $status, $status, $gateway, $gateway, $consumer, $consumer, $search, $search, $like, $like, $search, (int) $search );
+		$where = array( $status, $status, $gateway, $gateway, $consumer, $consumer, $ref, $ref, $search, $search, $like, $like, $search, (int) $search );
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- Own table, money state is never cached; replacements passed as one array.
-		$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}optikit_payments WHERE (%s = '' OR status = %s) AND (%s = '' OR gateway = %s) AND (%s = '' OR consumer = %s) AND (%s = '' OR consumer_ref = %s OR reference LIKE %s OR authority LIKE %s OR public_id = %s OR id = %d)", $where ) );
-		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}optikit_payments WHERE (%s = '' OR status = %s) AND (%s = '' OR gateway = %s) AND (%s = '' OR consumer = %s) AND (%s = '' OR consumer_ref = %s OR reference LIKE %s OR authority LIKE %s OR public_id = %s OR id = %d) ORDER BY id DESC LIMIT %d OFFSET %d", array_merge( $where, array( $per, ( $page - 1 ) * $per ) ) ), ARRAY_A );
+		$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}optikit_payments WHERE (%s = '' OR status = %s) AND (%s = '' OR gateway = %s) AND (%s = '' OR consumer = %s) AND (%s = '' OR consumer_ref = %s) AND (%s = '' OR consumer_ref = %s OR reference LIKE %s OR authority LIKE %s OR public_id = %s OR id = %d)", $where ) );
+		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}optikit_payments WHERE (%s = '' OR status = %s) AND (%s = '' OR gateway = %s) AND (%s = '' OR consumer = %s) AND (%s = '' OR consumer_ref = %s) AND (%s = '' OR consumer_ref = %s OR reference LIKE %s OR authority LIKE %s OR public_id = %s OR id = %d) ORDER BY id DESC LIMIT %d OFFSET %d", array_merge( $where, array( $per, ( $page - 1 ) * $per ) ) ), ARRAY_A );
 		// phpcs:enable
 		$items = array();
 		foreach ( is_array( $rows ) ? $rows : array() as $row ) {

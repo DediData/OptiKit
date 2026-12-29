@@ -4,6 +4,7 @@ Chronological project-level events (newest first).
 
 ## 2026-12-29
 
+- Version 1.14.0: **Payment Forms** (R100–R101, ADR-0047): free online payment forms without WooCommerce, paid through the Payment Gateways (consumer API extended with payer details and source filters). Pro order forms designed in OptiKit-Pro (R102), waiting for the owner's answers.
 - Version 1.13.3: owner reclassified the planned catalogue (R106, ADR-0050): four items stay Pro, six become planned free modules (`planned-modules.php`); every not-built item shows a compact "Coming soon" badge (R105), also planned Pro items while OptiKit Pro is active.
 - Version 1.13.2: owner bug "Pro installed but Pro modules still locked" (R103, ADR-0048). Cause: the Pro catalogue lists only planned modules; OptiKit Pro has shipped no module since 1.2.0. Cards now say "Coming soon" without an upgrade offer, and with OptiKit Pro active no Pro teaser is shown at all; the single admin menu, page title and header then read "OptiKit Pro" (R104, ADR-0049).
 - Version 1.13.1: owner decision (ADR-0046): Payment Gateways depends on the currency only (rial/toman), not on the store country; Refund Bank Details back to Persian-language scope only, so existing users keep it.

@@ -4,7 +4,7 @@ Tags: performance, optimization, persian, jalali, fonts
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.13.3
+Stable tag: 1.14.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -84,6 +84,16 @@ Bigger tools are **Features** with their own page in the OptiKit menu (OptiKit �
 * Shown only for stores that sell in rial or toman: WooCommerce active with the store currency rial or toman, whatever the store country (or when a form plugin that uses it is installed). Refunds are not sent to the gateways.
 * Developers can use the same payment layer for their own forms: https://github.com/DediData/OptiKit/blob/main/docs/PAYMENTS.md
 
+= Features: Payment Forms =
+
+**Payment Forms** takes online payments without WooCommerce, through the same gateways: donations, fees, tickets, invoices.
+
+* The amount is fixed, entered by the payer (with an optional minimum and maximum) or chosen from preset amounts (optionally "another amount"), in toman or rial. The server decides the amount; changing it in the browser has no effect.
+* Choose which payer details to ask for (full name, mobile, e-mail, description) and which gateways each form offers.
+* Put a form on any page with the "Payment Form" block or its shortcode. After paying, the payer sees a receipt with the tracking code on the same page; you get an e-mail, and the payer can get a receipt by e-mail.
+* Spam protection that works with page caches (a signed token, a hidden trap field and a limit of 10 payments per visitor IP per 10 minutes).
+* Shown on Persian sites and on stores selling in rial or toman. Guide: https://github.com/DediData/OptiKit/blob/main/docs/PAYMENT_FORMS.md
+
 = Built to be safe =
 
 * Every setting is checked against the module's own list of allowed values before it is saved.
@@ -105,7 +115,7 @@ All fonts are under the SIL Open Font License 1.1; the license text is saved nex
 
 OptiKit's font library downloads font files from GitHub, from the releases of the plugin's own repository: `https://github.com/DediData/OptiKit/releases/download/fonts-1/` (GitHub redirects the download to its file host `release-assets.githubusercontent.com`). This happens only when an administrator chooses a font that is not installed yet (and saves), installs or repairs a font on the Fonts tab or with WP-CLI, or after an update or settings import when a selected font is missing (then through WP-Cron). The request contains only the file name and a generic user agent (`OptiKit/<version> (WordPress)`); no data about your site or its visitors is sent. Each file is checked against a SHA-256 checksum built into the plugin before it is used. Visitors never contact GitHub: fonts are served from your own site. GitHub terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service — privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
-**Payment gateways (Payment Gateways feature).** Nothing is sent to a gateway until an administrator turns on the Payment Gateways feature, turns that gateway on and enters its details. Then, when a customer chooses that gateway at checkout (or an administrator presses "Check again" on the Transactions tab), OptiKit sends from your server: the amount in rials, the order number OptiKit generated for the payment (not the WooCommerce order number), a short description ("Order #…"), the return (callback) address on your site, your merchant/terminal credentials, and, where the gateway accepts it, the customer's mobile number and e-mail address from the order (used by the gateway to list the payer's saved cards). After payment the customer's browser is sent to the gateway's payment page and back to your site, and OptiKit asks the gateway to confirm the payment. Card details are entered only on the gateway's page and never reach your site.
+**Payment gateways (Payment Gateways feature).** Nothing is sent to a gateway until an administrator turns on the Payment Gateways feature, turns that gateway on and enters its details. Then, when a customer chooses that gateway at checkout (or an administrator presses "Check again" on the Transactions tab), OptiKit sends from your server: the amount in rials, the order number OptiKit generated for the payment (not the WooCommerce order number), a short description ("Order #…"), the return (callback) address on your site, your merchant/terminal credentials, and, where the gateway accepts it, the customer's mobile number and e-mail address from the order (used by the gateway to list the payer's saved cards). For a payment form (Payment Forms feature) the same is sent, with the form title and the payer's name as the description and the mobile number and e-mail address the payer entered. After payment the customer's browser is sent to the gateway's payment page and back to your site, and OptiKit asks the gateway to confirm the payment. Card details are entered only on the gateway's page and never reach your site.
 
 * Zarinpal (`https://payment.zarinpal.com`, test mode `https://sandbox.zarinpal.com`): amount, description, callback address, merchant code, order number, mobile and e-mail. Terms: https://www.zarinpal.com/terms — privacy: https://www.zarinpal.com/policy
 * Zibal (`https://gateway.zibal.ir`): amount, description, callback address, merchant code, order number, mobile. Terms and privacy: https://zibal.ir/privacy-policy
@@ -162,19 +172,28 @@ Apps that still use XML-RPC (for example some Jetpack features or old mobile and
 
 They were removed in 1.1.0. OptiKit no longer loads front-end libraries, and it no longer prints a `<meta name="description">` tag (the 1.0.3 "Meta Booster" added one automatically on every front-end page). Its old option is deleted on update. If your theme needs Bootstrap or Font Awesome, load them from the theme or a dedicated plugin; for meta descriptions use an SEO plugin.
 
-= I cannot find Payment Gateways or a Persian module. Why? =
+= I cannot find Payment Gateways, Payment Forms or a Persian module. Why? =
 
-They are shown only where they make sense: Persian modules when the site language (or your admin language) is Persian; Payment Gateways when WooCommerce is active and the store currency is rial or toman (WooCommerce › Settings › General › Currency), whatever the store country. Turn on "Show all items" on OptiKit › Tools to see everything anyway.
+They are shown only where they make sense: Persian modules when the site language (or your admin language) is Persian; Payment Gateways when WooCommerce is active and the store currency is rial or toman (WooCommerce › Settings › General › Currency), whatever the store country, or when Payment Forms is on; Payment Forms on Persian sites and on stores selling in rial or toman. Turn on "Show all items" on OptiKit › Tools to see everything anyway.
 
 = A module broke my site. What can I do? =
 
 OptiKit turns a module off when it causes errors. If you cannot reach the admin screens, add `define( 'OPTIKIT_SAFE_MODE', true );` to wp-config.php: no OptiKit module runs until you remove it. With `define( 'OPTIKIT_DEBUG', true );` module errors are written to the PHP error log with a stack trace.
+
+= How do I take a payment without WooCommerce? =
+
+Turn on Payment Forms and then Payment Gateways under OptiKit › Features, enable a gateway under OptiKit › Payment Gateways, create a form under OptiKit › Payment Forms and add the "Payment Form" block (or the shortcode shown in the list) to a page. Payments appear under Payment Gateways › Transactions; the Payments link of a form shows only that form's payments.
 
 = Where do I get support? =
 
 Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
+
+= 1.14.0 =
+* New feature Payment Forms: online payment forms without WooCommerce (fixed, free or preset amount in toman or rial; payer details; block and shortcode; receipt with tracking code; e-mails; spam protection that works with page caches).
+* Payment Gateways works without WooCommerce when Payment Forms is on. Transactions: new Source filter and the payer's details.
+* Persian sites without WooCommerce now see items made for rial and toman.
 
 = 1.13.3 =
 * Modules that are not available yet now show a short "Coming soon" badge.
@@ -285,6 +304,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.14.0 =
+New Payment Forms feature: take online payments through the Iranian gateways without WooCommerce. Nothing changes until you turn it on under OptiKit › Features.
 
 = 1.13.3 =
 Six planned modules will be free; modules that are not available yet show a short "Coming soon" badge.

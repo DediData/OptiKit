@@ -31,7 +31,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * - countries:  the WooCommerce store country when WooCommerce is active,
  *               otherwise the region of the site language (fa_IR → IR);
  * - currencies: the WooCommerce store currency when WooCommerce is active,
- *               otherwise none;
+ *               otherwise the currencies of the site language's region
+ *               (REGION_CURRENCIES: fa_IR → IRR, IRT; ADR-0047);
  * - filter `optikit_scope_context` adds values (e.g. a form plugin's currency).
  */
 final class Scope {
@@ -40,6 +41,14 @@ final class Scope {
 	 * Scope dimensions, in display order.
 	 */
 	const DIMENSIONS = array( 'languages', 'countries', 'currencies' );
+
+	/**
+	 * Currencies assumed for a site without WooCommerce, by the region of
+	 * the site language (ADR-0047). Only regions OptiKit has items for.
+	 */
+	const REGION_CURRENCIES = array(
+		'IR' => array( 'IRR', 'IRT' ),
+	);
 
 	/**
 	 * The scope declared in metadata, normalized.
@@ -136,6 +145,9 @@ final class Scope {
 			$region = self::locale_region( $site );
 			if ( '' !== $region ) {
 				$countries[] = $region;
+				if ( isset( self::REGION_CURRENCIES[ $region ] ) ) {
+					$currencies = self::REGION_CURRENCIES[ $region ];
+				}
 			}
 		}
 		/**

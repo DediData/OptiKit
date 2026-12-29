@@ -211,6 +211,15 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Catalogue split: 4 Pro items stay in `pro-modules.php`; 6 free items move to `planned-modules.php` (planned free modules, `Registry::planned_modules()`), shown with scope rules, not toggleable, REST 403 `optikit_module_planned`, WP-CLI `planned` | R106 | Done (ADR-0050) |
 | Planned Pro items still listed ("Coming soon") while OptiKit Pro is active | R106 | Done (ADR-0050, amends ADR-0049 §4) |
 
+## 1.14.0: Payment Forms (feat/payment-forms-1-14-0)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Payment Forms Feature: forms screen + editor, fixed/free/preset amounts, payer fields, gateways per form, messages, e-mails; block `optikit/payment-form` and shortcode | R100 | Done (ADR-0047) |
+| Signed token + honeypot + rate limit; server-side amount; keyed receipt with no-cache | R100 | Done (ADR-0047) |
+| Consumer API `details`/`sources`/`meta`, Transactions *Source* filter and payer details; Payment Gateways without WooCommerce; Feature `setup`; region currencies | R101 | Done (ADR-0047) |
+| OptiKit Pro order forms (design in OptiKit-Pro; owner answers needed) | R102 | Planned (Pro) |
+
 ## Planned free modules ("Coming soon" cards, `planned-modules.php`, ADR-0050)
 
 | Item | Requirement | Status |

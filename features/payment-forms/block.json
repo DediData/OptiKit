@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "optikit/payment-form",
+	"title": "Payment Form",
+	"category": "widgets",
+	"icon": "money-alt",
+	"description": "An OptiKit payment form: the visitor enters their details and the amount and pays online.",
+	"keywords": [ "payment", "pay", "donation", "zarinpal" ],
+	"textdomain": "optikit",
+	"attributes": {
+		"formId": { "type": "integer", "default": 0 }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ], "spacing": { "margin": true, "padding": true } },
+	"editorScript": "optikit-payment-form-editor",
+	"style": "optikit-payment-form"
+}

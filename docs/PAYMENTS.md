@@ -41,7 +41,7 @@ gateway  → GET|POST /wp-json/optikit/v1/payments/callback/<id>/<token>   (publ
 
 Statuses: `pending`, `redirected` (waiting for payment), `verifying`, `paid`, `failed`, `cancelled`. Actions `optikit_payment_paid` and `optikit_payment_failed` receive the `Payment`.
 
-## Consumer API (for developers; forms will use it)
+## Consumer API (for developers; used by Payment Forms, docs/PAYMENT_FORMS.md)
 
 First make the Feature appear without WooCommerce (ADR-0044): when your plugin file loads (before `plugins_loaded`), register as a consumer and say which currency you charge in, so the scope (rial/toman; the country does not matter, ADR-0046) matches:
 
@@ -67,6 +67,10 @@ add_action( 'optikit_payments_ready', function ( \Optikit\Payments\Payments $pay
 		'on_paid'    => function ( \Optikit\Payments\Payment $payment ) { /* mark entry $payment->consumer_ref() paid */ },
 		'on_failed'  => function ( \Optikit\Payments\Payment $payment ) { /* … */ },
 		'edit_url'   => function ( \Optikit\Payments\Payment $payment ) { return admin_url( '…' ); }, // optional
+		'details'    => function ( \Optikit\Payments\Payment $payment ) { // optional: shown in the Transactions row details (plain text)
+			return array( array( 'label' => 'Name', 'value' => $payment->meta()['my_form']['name'] ?? '' ) );
+		},
+		'sources'    => function () { return array( '42' => 'Donation form' ); }, // optional: consumer_ref => label for the Source filter
 	) );
 } );
 
@@ -81,9 +85,12 @@ $result   = $payments ? $payments->create( array(
 	'description'  => 'Entry #42',
 	'mobile'       => '09121234567',              // optional, any Iranian format
 	'email'        => 'payer@example.com',        // optional
+	'meta'         => array( 'my_form' => array( 'name' => 'Ali' ) ), // optional, stored with the payment (keys redirect/callback reserved)
 ) ) : null;
 if ( is_array( $result ) ) { wp_redirect( $result['redirect'] ); exit; } // WP_Error otherwise: show its message
 ```
+
+`$payments->consumers()` lists the registered consumers. The Transactions screen accepts `?for=<consumer>` or `?for=<consumer>:<ref>` and REST `transactions?consumer=…&ref=…`.
 
 Rules for consumers: re-check your own amount in `on_paid` (the layer already checks the gateway's amount against the stored one); `on_paid`/`on_failed` run once per payment; never mark something paid from your own return page, only from `on_paid`.
 

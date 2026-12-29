@@ -1060,3 +1060,54 @@ fieldset.optikit-field > legend {
 	gap: 12px;
 	margin-block-start: 12px;
 }
+
+/* Payment Forms: list and editor */
+
+.optikit-pf-list code {
+	font-size: 12px;
+}
+
+.optikit-row-actions {
+	white-space: nowrap;
+}
+
+.optikit-link-danger.button-link {
+	color: #b32d2e;
+}
+
+.optikit-pf-editor {
+	max-inline-size: 60rem;
+	gap: 18px;
+}
+
+.optikit-pf-editor .optikit-section.optikit-card {
+	padding: 16px 20px 20px;
+}
+
+.optikit-pf-editor .optikit-section__title {
+	float: inline-start;
+	inline-size: 100%;
+	margin-block-end: 6px;
+	font-size: 15px;
+}
+
+.optikit-pf-editor .optikit-section__title + * {
+	clear: both;
+}
+
+.optikit-pf-editor input[inputmode="numeric"] {
+	font-variant-numeric: tabular-nums;
+	max-inline-size: 16em;
+}
+
+.optikit-pf-editor__title {
+	margin-block: 8px 4px;
+}
+
+.optikit-pf-info:empty {
+	display: none;
+}
+
+.optikit-pf-info p {
+	margin: 4px 0;
+}

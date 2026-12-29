@@ -10,4 +10,4 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-return array( 'payments' );
+return array( 'payment-forms', 'payments' );

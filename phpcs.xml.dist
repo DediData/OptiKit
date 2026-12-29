@@ -46,6 +46,7 @@
 				<element value="manage_woocommerce"/>
 				<element value="optikit_payments_view"/>
 				<element value="optikit_payments_manage"/>
+				<element value="optikit_payment_forms_manage"/>
 			</property>
 		</properties>
 	</rule>

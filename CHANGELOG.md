@@ -4,6 +4,18 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-29
+
+### Added
+- **Payment Forms** (new free Feature, R100–R101, ADR-0047, docs/PAYMENT_FORMS.md): online payment forms without WooCommerce. A form takes a fixed amount, an amount the payer enters (optional minimum/maximum) or preset amount buttons (optionally "another amount"), in toman or rial; shows the payer fields you choose (full name, mobile, e-mail, description); offers the gateways you tick. Block "Payment Form" and shortcode `[optikit_payment_form id="N"]`. Receipt on the same page after the gateway (tracking code, payment number), admin e-mail and optional receipt e-mail to the payer. Works with page caches: a signed token fetched when the visitor starts, a honeypot and a rate limit (10 payments per IP per 10 minutes; filters `optikit_payment_forms_rate_limit`, `optikit_payment_forms_client_ip`). The server decides the amount.
+- Payment layer consumer API: optional `details` and `sources` callbacks, `meta` stored with a payment, `Payments::consumers()`; Transactions screen: *Source* filter (consumer and, for forms, each form) and payer details in a row's details; REST `transactions?consumer=…&ref=…`.
+- Feature metadata `setup` (callable run early while the Feature is enabled), docs/FEATURE_API.md.
+
+### Changed
+- Payment Gateways works without WooCommerce when Payment Forms is on (Payment Forms is a consumer); its intro mentions payment forms.
+- Without WooCommerce, the scope context takes the currencies of the site language's region (Persian/Iran ⇒ rial and toman), so rial/toman items appear on Persian sites without WooCommerce. English sites are unchanged.
+- Persian (fa_IR) translation completed for the new strings.
+
 ## [1.13.3] - 2026-12-29
 
 ### Changed

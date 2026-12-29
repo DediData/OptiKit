@@ -195,7 +195,7 @@
 			const el = ctx.el;
 			const i18n = data.i18n || {};
 			root.appendChild( el( 'p', { class: 'optikit-intro', text: i18n.intro } ) );
-			if ( ! data.woo ) {
+			if ( ! data.woo && ! data.others ) {
 				root.appendChild( el( 'div', { class: 'notice notice-info inline' }, [ el( 'p', { text: i18n.noWoo } ) ] ) );
 			} else if ( ! data.currencyOk ) {
 				root.appendChild( el( 'div', { class: 'notice notice-warning inline' }, [ el( 'p', { text: ctx.sprintf( i18n.badCurrency, data.currency ) } ) ] ) );

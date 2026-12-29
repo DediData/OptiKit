@@ -29,10 +29,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  *         'on_paid'    => function ( Payment $payment ) { … },
  *         'on_failed'  => function ( Payment $payment ) { … },
  *         'edit_url'   => function ( Payment $payment ) { return …; }, // optional, admin link
+ *         'details'    => function ( Payment $payment ) { return array( array( 'label' => …, 'value' => … ) ); }, // optional, admin details
+ *         'sources'    => function () { return array( '3' => 'Donation form' ); }, // optional, consumer_ref => label for the transactions filter
  *     ) );
  *     $result = $payments->create( array( 'gateway' => 'zarinpal', 'consumer' => 'my-form',
  *         'consumer_ref' => '42', 'amount' => 150000, 'currency' => 'IRT', 'description' => '…',
- *         'mobile' => '0912…', 'email' => '…' ) );
+ *         'mobile' => '0912…', 'email' => '…', 'meta' => array( 'payer' => … ) ) ); // meta: optional, stored with the payment
  *     // WP_Error, or array( 'payment' => Payment, 'redirect' => URL to send the payer to ).
  */
 final class Payments {
@@ -144,7 +146,7 @@ final class Payments {
 	 * Registers a consumer (WooCommerce, a form…).
 	 *
 	 * @param string               $id   Consumer id ([a-z0-9-]).
-	 * @param array<string, mixed> $args label, return_url, on_paid, on_failed, edit_url.
+	 * @param array<string, mixed> $args label, return_url, on_paid, on_failed, edit_url, details, sources.
 	 * @return bool
 	 */
 	public function register_consumer( string $id, array $args ): bool {
@@ -153,6 +155,15 @@ final class Payments {
 		}
 		$this->consumers[ $id ] = $args;
 		return true;
+	}
+
+	/**
+	 * Every registered consumer.
+	 *
+	 * @return array<string, array<string, mixed>>
+	 */
+	public function consumers(): array {
+		return $this->consumers;
 	}
 
 	/**
@@ -194,7 +205,7 @@ final class Payments {
 	/**
 	 * Creates a payment and asks the gateway for a token.
 	 *
-	 * @param array<string, mixed> $args gateway, consumer, consumer_ref, amount, currency, description, mobile, email.
+	 * @param array<string, mixed> $args gateway, consumer, consumer_ref, amount, currency, description, mobile, email, meta (array stored with the payment; keys redirect and callback are reserved).
 	 * @return array{payment: Payment, redirect: string}|WP_Error
 	 */
 	public function create( array $args ) {
@@ -215,6 +226,7 @@ final class Payments {
 		}
 		$token     = bin2hex( random_bytes( 16 ) );
 		$public_id = bin2hex( random_bytes( 16 ) );
+		$extra     = isset( $args['meta'] ) && is_array( $args['meta'] ) ? array_diff_key( $args['meta'], array_flip( array( 'redirect', 'callback' ) ) ) : array();
 		$payment   = $this->repository->insert(
 			array(
 				'public_id'    => $public_id,
@@ -226,6 +238,7 @@ final class Payments {
 				'status'       => Payment::PENDING,
 				'state_hash'   => self::hash( $token ),
 				'description'  => mb_substr( sanitize_text_field( isset( $args['description'] ) ? (string) $args['description'] : '' ), 0, 250 ),
+				'meta'         => array() === $extra ? null : (string) wp_json_encode( $extra ),
 			)
 		);
 		if ( null === $payment ) {
@@ -264,7 +277,7 @@ final class Payments {
 				'status'        => Payment::REDIRECTED,
 				'authority'     => substr( (string) $result['authority'], 0, 191 ),
 				'gateway_order' => substr( (string) $result['gateway_order'], 0, 64 ),
-				'meta'          => (string) wp_json_encode( array( 'redirect' => $redirect ) ),
+				'meta'          => (string) wp_json_encode( array_merge( $extra, array( 'redirect' => $redirect ) ) ),
 			)
 		);
 		$this->repository->log( $payment->id(), 'info', 'request', 'redirected', array( 'authority' => (string) $result['authority'] ) );

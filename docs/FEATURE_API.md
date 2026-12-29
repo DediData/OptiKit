@@ -26,6 +26,7 @@ Run `php tools/build-manifest.php` after adding or removing a Feature (writes `f
 | `base_capabilities` | no | any one of them grants the Feature's capabilities (default the OptiKit capability). Filter `optikit_feature_capabilities` |
 | `docs_url` | no | https link shown on the Features tab |
 | `languages`, `countries`, `currencies` | no | scope (ADR-0044): the Feature is shown, can be turned on and boots only where every declared dimension matches (site/admin language; WooCommerce store country and currency; filter `optikit_scope_context`), or with "Show all items" on |
+| `setup` | no | callable run early on every request while the Feature is enabled (before any Feature boots, also outside its scope check), for cross-Feature filters such as `optikit_feature_consumers` and `optikit_scope_context` (ADR-0047). Keep it tiny: no queries beyond cached options |
 | `consumers` | no | callable returning the ids of the built-in consumers active now (e.g. `array( 'woocommerce' )` when WooCommerce is loaded). When set, the Feature also needs one active consumer; plugins add theirs with the filter `optikit_feature_consumers( $list, $feature_id )` (add it when the plugin file loads) |
 
 A Feature that is not available here (ADR-0044) has no card on the Features tab (the tab is left out when no Feature is available), no menu, no REST routes, no capabilities and does not boot; turning it on answers 409 `optikit_feature_unavailable`. Its stored state and data are kept.

@@ -39,6 +39,7 @@ In the owner's words: "Not everything in OptiKit must be a module. Some things a
 11. `docs/FONTS.md`: the font manager (catalogue and licences, on-demand downloads, storage, how fonts are applied).
 12. `docs/FEATURE_API.md`: the Feature contract (own pages, capabilities, REST, data). Read it before writing a Feature.
 13. `docs/PAYMENTS.md`: the payment layer, gateways, consumer API (forms) and how to add a gateway.
+14. `docs/PAYMENT_FORMS.md`: the Payment Forms Feature (forms, token/honeypot/rate limit, receipt), the first non-WooCommerce consumer.
 
 Also maintained: `docs/REQUIREMENTS.md` (owner requests and their status), `docs/WORKLOG.md` (one entry per change/PR) and `CHANGELOG.md` (released versions, Keep a Changelog style).
 

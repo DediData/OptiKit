@@ -128,6 +128,14 @@ final class Rest {
 						'type'      => 'string',
 						'maxLength' => 100,
 					),
+					'consumer' => array(
+						'type'    => 'string',
+						'pattern' => '^[a-z0-9-]*$',
+					),
+					'ref'      => array(
+						'type'    => 'string',
+						'pattern' => '^[A-Za-z0-9_-]{0,64}$',
+					),
 				),
 			)
 		);
@@ -329,9 +337,11 @@ final class Rest {
 	 */
 	public function list_transactions( WP_REST_Request $request ): array {
 		$filters = array(
-			'status'  => (string) $request['status'],
-			'gateway' => (string) $request['gateway'],
-			'search'  => sanitize_text_field( (string) $request['search'] ),
+			'status'   => (string) $request['status'],
+			'gateway'  => (string) $request['gateway'],
+			'consumer' => (string) $request['consumer'],
+			'ref'      => '' === (string) $request['consumer'] ? '' : (string) $request['ref'],
+			'search'   => sanitize_text_field( (string) $request['search'] ),
 		);
 		return $this->transactions( $filters, (int) $request['page'], (int) $request['per_page'] );
 	}
@@ -369,9 +379,38 @@ final class Rest {
 		if ( null === $payment ) {
 			return new WP_Error( 'optikit_payment_not_found', __( 'Payment not found.', 'optikit' ), array( 'status' => 404 ) );
 		}
-		$data         = $this->payment_data( $payment );
-		$data['logs'] = $this->payments->repository()->logs( $payment->id() );
+		$data            = $this->payment_data( $payment );
+		$data['details'] = $this->details( $payment );
+		$data['logs']    = $this->payments->repository()->logs( $payment->id() );
 		return $data;
+	}
+
+	/**
+	 * Consumer-supplied details of a payment (e.g. the payer of a payment form), plain text pairs.
+	 *
+	 * @param Payment $payment Payment.
+	 * @return array<int, array{label: string, value: string}>
+	 */
+	public function details( Payment $payment ): array {
+		$consumer = $this->payments->consumer( $payment->consumer() );
+		if ( null === $consumer || ! isset( $consumer['details'] ) || ! is_callable( $consumer['details'] ) ) {
+			return array();
+		}
+		try {
+			$pairs = (array) call_user_func( $consumer['details'], $payment );
+		} catch ( \Throwable $error ) {
+			return array();
+		}
+		$out = array();
+		foreach ( $pairs as $pair ) {
+			if ( is_array( $pair ) && isset( $pair['label'], $pair['value'] ) && '' !== (string) $pair['value'] ) {
+				$out[] = array(
+					'label' => sanitize_text_field( (string) $pair['label'] ),
+					'value' => sanitize_textarea_field( (string) $pair['value'] ),
+				);
+			}
+		}
+		return $out;
 	}
 
 	/**
@@ -403,8 +442,9 @@ final class Rest {
 		if ( null === $fresh ) {
 			return new WP_Error( 'optikit_payment_not_found', __( 'Payment not found.', 'optikit' ), array( 'status' => 404 ) );
 		}
-		$data         = $this->payment_data( $fresh );
-		$data['logs'] = $repository->logs( $fresh->id() );
+		$data            = $this->payment_data( $fresh );
+		$data['details'] = $this->details( $fresh );
+		$data['logs']    = $repository->logs( $fresh->id() );
 		return $data;
 	}
 }
