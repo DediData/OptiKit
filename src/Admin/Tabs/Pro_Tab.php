@@ -53,7 +53,8 @@ final class Pro_Tab extends Tab {
 						$status = $module['enabled'] ? 'on' : 'off';
 						++$available;
 					} else {
-						// Only without OptiKit Pro (ADR-0049); planned = no OptiKit Pro version ships it yet (ADR-0048).
+						// planned = no OptiKit Pro version ships it yet (ADR-0048), listed also with OptiKit Pro
+						// active (ADR-0050); locked = upgrade offer, only without OptiKit Pro (ADR-0049).
 						$status = 'planned' === $module['lock'] ? 'planned' : 'locked';
 					}
 					$modules[] = array(

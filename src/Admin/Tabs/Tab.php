@@ -105,10 +105,18 @@ abstract class Tab {
 				),
 			);
 		}
-		// With OptiKit Pro active there are no locked cards or upgrade offers at all (ADR-0049);
-		// only the modules the add-on registered are listed.
-		$locked = \Optikit\Core\Plugin::pro_active() ? array() : $this->registry->locked_pro_modules();
-		foreach ( $locked as $id => $meta ) {
+		// Not-yet-built modules (ADR-0050): planned free modules (planned-modules.php) and
+		// planned Pro catalogue entries (ADR-0048) are "Coming soon" cards, also with
+		// OptiKit Pro active. Other locked Pro cards (upgrade offers) only without
+		// OptiKit Pro (ADR-0049).
+		$pro_active = \Optikit\Core\Plugin::pro_active();
+		$pending    = $this->registry->planned_modules();
+		foreach ( $this->registry->locked_pro_modules() as $id => $meta ) {
+			if ( 'planned' === $meta['lock'] || ! $pro_active ) {
+				$pending[ $id ] = $meta;
+			}
+		}
+		foreach ( $pending as $id => $meta ) {
 			if ( ! $this->registry->available( $meta ) ) {
 				continue;
 			}
@@ -119,11 +127,12 @@ abstract class Tab {
 					'id'           => (string) $id,
 					'name'         => $labels['name'],
 					'description'  => $labels['description'],
-					'tier'         => 'pro',
+					'tier'         => (string) $meta['tier'],
 					'addon'        => '',
 					'enabled'      => false,
+					// Cannot be turned on here.
 					'locked'       => true,
-					// Why it is locked: planned, addon or pro (ADR-0048).
+					// Why: planned (not built yet: "Coming soon"), addon or pro (ADR-0048, ADR-0050).
 					'lock'         => (string) $meta['lock'],
 					'hasSettings'  => false,
 					'problems'     => array(),

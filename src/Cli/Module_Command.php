@@ -69,18 +69,18 @@ final class Module_Command {
 				'status'   => $shown ? $status : 'hidden (' . $status . ')',
 			);
 		}
-		foreach ( $registry->locked_pro_modules() as $id => $meta ) {
+		foreach ( $registry->planned_modules() + $registry->locked_pro_modules() as $id => $meta ) {
 			$shown = $registry->available( $meta );
 			if ( ! $shown && ! $all ) {
 				continue;
 			}
-			// planned = no OptiKit Pro version ships it yet (ADR-0048).
+			// planned = not built yet, free or Pro (ADR-0048, ADR-0050).
 			$lock   = 'planned' === $meta['lock'] ? 'planned' : 'locked';
 			$rows[] = array(
 				'id'       => $id,
 				'name'     => Module::labels( $meta )['name'],
 				'category' => isset( $meta['category'] ) ? (string) $meta['category'] : '',
-				'tier'     => 'pro',
+				'tier'     => (string) $meta['tier'],
 				'version'  => '',
 				'scope'    => self::scope( $meta ),
 				'status'   => $shown ? $lock : 'hidden (' . $lock . ')',
@@ -280,6 +280,9 @@ final class Module_Command {
 		$registry->load_catalogue();
 		$meta = $registry->get( $id );
 		if ( null === $meta ) {
+			if ( isset( $registry->planned_modules()[ $id ] ) ) {
+				\WP_CLI::error( sprintf( 'Module "%s" is a planned module (coming soon); no OptiKit version includes it yet.', $id ) );
+			}
 			$locked = $registry->locked_pro_modules();
 			if ( isset( $locked[ $id ] ) && 'planned' === $locked[ $id ]['lock'] ) {
 				\WP_CLI::error( sprintf( 'Module "%s" is a planned OptiKit Pro module; no OptiKit Pro version includes it yet.', $id ) );

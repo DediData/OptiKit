@@ -4,7 +4,7 @@ Tags: performance, optimization, persian, jalali, fonts
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.13.2
+Stable tag: 1.13.3
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -72,7 +72,7 @@ Developers can use the Jalali calendar and Persian digit functions in their own 
 
 Modules and features made for one language, country or currency (for example Persian, Iran or the rial) are only shown when your site uses it: the site language (or your own admin language), the WooCommerce store country and the store currency. An English site never sees Persian tools, and a store selling in US dollars never sees the rial gateways. The Tools tab has an option to show all items anyway.
 
-More modules are planned. The OptiKit screen also lists the modules planned for the separate OptiKit Pro add-on, marked "Pro" and "Coming soon" until an OptiKit Pro release includes them; they are not part of this plugin.
+More modules are planned. The OptiKit screen lists upcoming free modules with a "Coming soon" badge until a release includes them. It also lists the modules planned for the separate OptiKit Pro add-on, marked "Pro" and "Coming soon"; they are not part of this plugin.
 
 = Features: Payment Gateways =
 
@@ -175,6 +175,10 @@ OptiKit turns a module off when it causes errors. If you cannot reach the admin 
 Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
+
+= 1.13.3 =
+* Modules that are not available yet now show a short "Coming soon" badge.
+* Six modules announced for OptiKit Pro will come to the free plugin instead: Normalize Existing Content, WooCommerce Persian Prices and E-mails, WooCommerce Jalali Date Pickers, Iran Mobile and Postcode Validation, Iran Provinces and Cities, and Rank Math Toman Schema Fix.
 
 = 1.13.2 =
 * Pro module cards tell the truth: modules planned for OptiKit Pro but not released yet now say "Coming soon" instead of offering an upgrade.
@@ -281,6 +285,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.13.3 =
+Six planned modules will be free; modules that are not available yet show a short "Coming soon" badge.
 
 = 1.13.2 =
 Pro module cards now show "Coming soon" for modules that no OptiKit Pro version includes yet. With OptiKit Pro installed, the menu reads "OptiKit Pro" and no upgrade offers appear.

@@ -448,10 +448,25 @@
 	color: #8a4b00;
 }
 
-/* Planned Pro module (ADR-0048): neutral, not an upsell. */
+/* Planned module, free or Pro (ADR-0048, ADR-0050): neutral, not an upsell. */
 .optikit-state.is-planned {
-	background: #eef4fb;
-	color: #1d4f80;
+	background: #f1ecfb;
+	color: #4f3a8c;
+}
+
+/* "Coming soon" badge in a card header, where the switch would be (ADR-0050). */
+.optikit-card__soon {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 3px;
+}
+
+.optikit-card__soon .dashicons {
+	width: 13px;
+	height: 13px;
+	font-size: 13px;
+	line-height: 1;
 }
 
 /* Switch */

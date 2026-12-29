@@ -2,6 +2,13 @@
 
 One entry per PR (newest first): what, why, files, validation run locally, follow-ups.
 
+## fix: catalogue reclassification and "Coming soon" badge, version 1.13.3 (fix/catalogue-coming-soon)
+
+- **What:** docs first (R105, R106; ADR-0050 amends ADR-0048/0049/0029), then `planned-modules.php` (six planned free modules, moved from `pro-modules.php`, which keeps four), `Registry::planned_modules()` + optional 4th constructor argument, `FORMER_PRO_MODULES` (+`persian-normalize-tool`, `rank-math-irt`), `Admin/Tabs/Tab.php` (planned free + planned Pro cards, planned Pro also with Pro active), `Modules_Tab` i18n (`Coming soon`, `This module is not available yet.`), `assets/admin/js/tabs/modules.js` + `admin.css` (header badge `.optikit-card__soon`, no empty footer), `Rest_Controller` (403 `optikit_module_planned`), `Cli/Module_Command` (list/enable), `tests/RestTest.php`, fa_IR, phpstan path; version 1.13.3.
+- **Why:** owner decisions 2026-12-29 23:47.
+- **Validation (local; there is no CI):** tools/release.sh (PHPUnit, PHPStan, PHPCS, Plugin Check, fa_IR); browser on the second test site, en_US (LTR) and fa_IR (RTL), with and without OptiKit Pro 1.4.0.
+- **Follow-ups:** build the six free modules (owner to schedule); first real Pro modules (owner).
+
 ## fix: honest Pro catalogue cards and "OptiKit Pro" branding, version 1.13.2 (fix/planned-pro-modules)
 
 - **What:** docs first (R103, ADR-0048; R104, ADR-0049), then `Core\Plugin::pro_active()` / `brand_name()` (menu label, page title, header h1 in `Admin\Dashboard`; no locked cards, teasers or notice while Pro is active), `pro-modules.php` (`status: planned` on all ten entries), `Registry::locked_pro_modules()` (`status`, `lock`) + `Registry::lock_reason()`, `Admin/Tabs/Tab.php` (`lock` in entries), `Modules_Tab` + `assets/admin/js/tabs/modules.js` (card text per reason; Upgrade link only for `pro`), `Pro_Tab` (statuses `planned`/`addonOff`, text when this Pro adds no module), `assets/admin/css/admin.css` (state colours), `Rest_Controller` (403 `optikit_pro_planned`), `Cli/Module_Command` (status `planned`, error texts), `Dashboard` (notice only for available Pro modules, no Jalali claim), fa_IR strings; test fixture + `RestTest` assertion.

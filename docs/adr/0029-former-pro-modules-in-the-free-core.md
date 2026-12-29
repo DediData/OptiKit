@@ -1,6 +1,6 @@
 # ADR-0029: Former Pro Persian modules move to the free core
 
-- Status: Accepted (amends ADR-0002 for the listed modules)
+- Status: Accepted (amends ADR-0002 for the listed modules; ADR-0050 adds `persian-normalize-tool` and `rank-math-irt` to `FORMER_PRO_MODULES`)
 - Date: 2026-12-27
 
 ## Context

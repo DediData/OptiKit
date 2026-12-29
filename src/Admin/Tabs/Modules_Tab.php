@@ -55,7 +55,9 @@ final class Modules_Tab extends Tab {
 				'settings'    => __( 'Settings', 'optikit' ),
 				'pro'         => __( 'Pro', 'optikit' ),
 				'locked'      => __( 'Available in OptiKit Pro.', 'optikit' ),
-				'planned'     => __( 'Coming soon to OptiKit Pro. No OptiKit Pro version includes this module yet.', 'optikit' ),
+				// Badge of a module that is not built yet, free or Pro (ADR-0050).
+				'planned'     => __( 'Coming soon', 'optikit' ),
+				'plannedHint' => __( 'This module is not available yet.', 'optikit' ),
 				'upgrade'     => __( 'Upgrade', 'optikit' ),
 				'newTab'      => __( '(opens in a new tab)', 'optikit' ),
 				'enabledNow'  => __( 'On', 'optikit' ),

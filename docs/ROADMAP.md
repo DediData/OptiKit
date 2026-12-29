@@ -203,6 +203,25 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | One menu branded "OptiKit Pro" (menu, title, header, Pro version badge) while Pro is active; no teasers or locked cards with Pro | R104 | Done (ADR-0049) |
 | First real OptiKit Pro modules (owner to choose); their catalogue entries drop `status: planned` in the next core release | R103 | Planned (owner) |
 
+## 1.13.3: catalogue reclassification and "Coming soon" badge (fix/catalogue-coming-soon)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Compact "Coming soon" badge for every not-built item (free and Pro), no long text, no Upgrade link | R105 | Done (ADR-0050) |
+| Catalogue split: 4 Pro items stay in `pro-modules.php`; 6 free items move to `planned-modules.php` (planned free modules, `Registry::planned_modules()`), shown with scope rules, not toggleable, REST 403 `optikit_module_planned`, WP-CLI `planned` | R106 | Done (ADR-0050) |
+| Planned Pro items still listed ("Coming soon") while OptiKit Pro is active | R106 | Done (ADR-0050, amends ADR-0049 §4) |
+
+## Planned free modules ("Coming soon" cards, `planned-modules.php`, ADR-0050)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Normalize Existing Content (`persian-normalize-tool`) | R106 | Planned (free) |
+| WooCommerce Persian Prices and E-mails (`woocommerce-persian-prices`) | R106, R80 | Planned (free) |
+| WooCommerce Jalali Date Pickers (`woocommerce-jalali-pickers`) | R106, R80 | Planned (free) |
+| Iran Mobile and Postcode Validation (`iran-checkout-validation`) | R106, R80 | Planned (free) |
+| Iran Provinces and Cities (`iran-provinces-cities`) | R106, R80 | Planned (free) |
+| Rank Math Toman Schema Fix (`rank-math-irt`) | R106 | Planned (free) |
+
 ## Free WooCommerce modules (on hold since 2026-12-27; version to be decided)
 
 The owner first reviews a study of his own WooCommerce plugins, which overlap these modules; this list may change.
@@ -218,21 +237,21 @@ The owner first reviews a study of his own WooCommerce plugins, which overlap th
 
 | Item | Requirement | Status |
 |---|---|---|
-| Regional Jalali month names (Dari, Kurdish, Pashto) | R69 | Planned |
+| Regional Jalali month names (Dari, Kurdish, Pashto) | R69, R106 | Planned (Pro) |
 | Dual date (Jalali + Gregorian) | R69 | Moved to the free core (R75, 1.7.0) |
 | Jalali URL archives (`/1405/10/`) | R69 | Moved to the free core (R76, 1.7.0) |
 | Jalali calendar widget | R69 | Moved to the free core (R77, 1.7.0) |
 | Persian digits in `number_format_i18n` | R69 | Moved to the free core (R78, 1.7.0) |
-| WooCommerce Persian prices and e-mails | R69 | Moving to the free core (R80, on hold) |
-| WooCommerce Jalali date pickers (display/input layer only, round-trip tested) | R69 | Moving to the free core (R80, on hold) |
-| Iran mobile and postcode validation | R69 | Moving to the free core (R80, on hold) |
-| Iran provinces and cities | R69 | Moving to the free core (R80, on hold) |
-| Easy Digital Downloads Toman | R69 | Planned |
-| Rank Math schema IRT → IRR | R69 | Planned |
-| Jalali date fields for ACF, Elementor Forms, JetEngine, Dokan | R69 | Planned |
+| WooCommerce Persian prices and e-mails | R69 | Moved to planned free modules (R106, ADR-0050; R80) |
+| WooCommerce Jalali date pickers (display/input layer only, round-trip tested) | R69 | Moved to planned free modules (R106, ADR-0050; R80) |
+| Iran mobile and postcode validation | R69 | Moved to planned free modules (R106, ADR-0050; R80) |
+| Iran provinces and cities | R69 | Moved to planned free modules (R106, ADR-0050; R80) |
+| Easy Digital Downloads Toman | R69, R106 | Planned (Pro) |
+| Rank Math schema IRT → IRR | R69 | Moved to planned free modules (R106, ADR-0050) |
+| Jalali date fields for ACF, Elementor Forms, JetEngine, Dokan | R69, R106 | Planned (Pro) |
 | Persian half-space (ZWNJ) fixer | R69 | Moved to the free core (R79, 1.7.0; display-only) |
-| Iran official holidays calendar | R69 | Planned |
-| Normalize-on-save tool with preview | R69 | Planned |
+| Iran official holidays calendar | R69, R106 | Planned (Pro) |
+| Normalize-on-save tool with preview | R69 | Moved to planned free modules (R106, ADR-0050) |
 | Persian Date reuses the core's Jalali engine | R59 | Done: Persian Date moved to the free core on the engine (R74, 1.7.0) |
 
 ## Next (proposed, not yet requested)

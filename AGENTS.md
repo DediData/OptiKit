@@ -70,7 +70,8 @@ Also maintained: `docs/REQUIREMENTS.md` (owner requests and their status), `docs
 | `modules/manifest.php` | Generated list of free modules (`php tools/build-manifest.php`, ADR-0020). |
 | `modules/<id>/module.php` | Module metadata (array). Read without loading the module class. |
 | `modules/<id>/class-<id>.php` | Module class, loaded only when the module is enabled and the context matches. |
-| `pro-modules.php` | Metadata-only catalogue of Pro modules, shown as locked cards. |
+| `pro-modules.php` | Metadata-only catalogue of Pro modules, shown as locked or "Coming soon" cards. |
+| `planned-modules.php` | Metadata-only catalogue of planned free modules, shown as "Coming soon" cards (ADR-0050). |
 | `assets/admin/` | Admin CSS (one file, LTR + RTL via logical properties), shell JS `js/admin.js`, one script per tab `js/tabs/<id>.js`, `js/notices.js`; each with a committed `.min` file and `.map`. `assets/images/logo.webp` is the menu icon. |
 | `tools/` | Local scripts: `build-assets.sh` (minify + source maps), `build-zip.sh` (release zip), `release.sh` (whole release, ADR-0017), `smoke.sh` (runtime smoke test), `build-manifest.php` (module manifest). |
 | `languages/optikit.pot` | Translation template (`wp i18n make-pot`). |

@@ -227,6 +227,10 @@ final class Rest_Controller {
 		$meta = $this->registry->get( $id );
 
 		if ( null === $meta ) {
+			if ( isset( $this->registry->planned_modules()[ $id ] ) ) {
+				// Planned free module: listed as "Coming soon", nothing to turn on yet (ADR-0050).
+				return new WP_Error( 'optikit_module_planned', __( 'This module is not available yet.', 'optikit' ), array( 'status' => 403 ) );
+			}
 			$locked = $this->registry->locked_pro_modules();
 			if ( isset( $locked[ $id ] ) && 'planned' === $locked[ $id ]['lock'] ) {
 				return new WP_Error( 'optikit_pro_planned', __( 'This OptiKit Pro module is not available yet.', 'optikit' ), array( 'status' => 403 ) );

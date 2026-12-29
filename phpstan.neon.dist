@@ -8,6 +8,7 @@ parameters:
 		- optikit.php
 		- uninstall.php
 		- pro-modules.php
+		- planned-modules.php
 		- src
 		- modules
 		- features

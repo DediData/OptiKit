@@ -416,7 +416,7 @@ final class Plugin {
 		$this->set(
 			'registry',
 			static function ( Plugin $plugin ): Registry {
-				return new Registry( $plugin->settings(), OPTIKIT_PATH . 'modules', OPTIKIT_PATH . 'pro-modules.php' );
+				return new Registry( $plugin->settings(), OPTIKIT_PATH . 'modules', OPTIKIT_PATH . 'pro-modules.php', OPTIKIT_PATH . 'planned-modules.php' );
 			}
 		);
 		$this->set(

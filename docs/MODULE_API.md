@@ -87,7 +87,7 @@ The Modules and Settings tabs group modules by `category`, then by `subgroup`, w
 | `utilities` | Utilities | anything else (default) |
 | `localization` | Language & Localization | language-specific modules (dates, digits, letters); always shown last (ADR-0028) |
 
-`subgroup` ids: `dates`, `digits`, `letters`, `editor`, `fonts`, `forms`, `store` (add more with the `optikit_subgroups` filter; unknown ids are shown humanized). In `localization`, a module with exactly one language is shown under that language: `'languages' => array( 'fa' ), 'subgroup' => 'digits'` appears under Language & Localization › "فارسی / Persian" Digits. Add-ons can add categories with `optikit_categories` (id => translated label, in display order). The same keys work on entries of `pro-modules.php` (locked cards). Catalogue entries also take `'status' => 'planned'` while no OptiKit Pro release ships the module ("Coming soon" card, no upgrade offer; ADR-0048); drop it in the core release after the Pro release that ships it.
+`subgroup` ids: `dates`, `digits`, `letters`, `editor`, `fonts`, `forms`, `store` (add more with the `optikit_subgroups` filter; unknown ids are shown humanized). In `localization`, a module with exactly one language is shown under that language: `'languages' => array( 'fa' ), 'subgroup' => 'digits'` appears under Language & Localization › "فارسی / Persian" Digits. Add-ons can add categories with `optikit_categories` (id => translated label, in display order). The same keys work on entries of `pro-modules.php` (locked cards). Catalogue entries also take `'status' => 'planned'` while no OptiKit Pro release ships the module ("Coming soon" card, no upgrade offer; ADR-0048); drop it in the core release after the Pro release that ships it. Planned **free** modules are listed in `planned-modules.php` instead (section 6b, ADR-0050).
 
 ### 2.2 Language modules (ADR-0021)
 
@@ -230,6 +230,28 @@ Asset helpers (only call them from `boot()`):
 - `$path` is relative to the module directory; ship `x.js` and `x.min.js` (+ `.map`), the `.min` file is used unless `SCRIPT_DEBUG`.
 - `$args`: `where` (`frontend`, `admin`, `login`; default `frontend`), `when` (callable returning bool; on admin screens it receives the page hook), `deps`, `media`, `in_footer` (default true), `strategy` (`defer`/`async`), `data` + `data_name` (JSON object as `window[ data_name ]`).
 - Handle: `optikit-<id>-<handle>`. Front-end scripts must follow the anti-XSS rules (no `innerHTML` etc.).
+
+## 6b. Planned free modules (`planned-modules.php`, ADR-0050)
+
+A free module the core will ship but has not built yet is declared in `planned-modules.php` (plugin root, metadata only, no code), keyed by its future id, with the same keys as `pro-modules.php` entries: `category`, `subgroup`, `languages` / `countries` / `currencies` (ADR-0044, ADR-0046), `labels` (callable returning `name`, `description`), optional `docs_url`. No `status` key: every entry is planned.
+
+```php
+'rank-math-irt' => array(
+	'category'  => 'localization',
+	'languages' => array( 'fa' ),
+	'labels'    => static function (): array {
+		return array(
+			'name'        => __( 'Rank Math Toman Schema Fix', 'optikit' ),
+			'description' => __( 'Turns the unofficial IRT (Toman) currency into IRR in Rank Math product schema, so search engines accept it.', 'optikit' ),
+		);
+	},
+),
+```
+
+- `Registry::planned_modules()` returns the entries (tier `free`, `status`/`lock` `planned`), skipping ids that are registered.
+- Modules tab: a card with a compact "Coming soon" badge instead of the switch; no settings, no Pro badge, no upgrade wording; scope rules apply (hidden outside its language/country/currency unless "Show all items"). Planned Pro catalogue entries look the same plus their Pro badge, also while OptiKit Pro is active.
+- REST answers 403 `optikit_module_planned`; `wp optikit module list` shows `planned`; `module enable` refuses.
+- To build it: add `modules/<id>/` with the same id (manifest, `CORE_MODULES`) and remove the entry from `planned-modules.php` in the same release.
 
 ## 7. Errors and the fail-safe
 

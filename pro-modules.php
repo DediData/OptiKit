@@ -10,7 +10,9 @@
  * `status` (ADR-0048): 'planned' while no released OptiKit Pro version ships
  * the module (the card says "Coming soon" and never offers an upgrade for it);
  * remove the key (or set 'available') in the core release that follows the
- * OptiKit Pro release shipping the module.
+ * OptiKit Pro release shipping the module. Planned entries stay listed (with
+ * a "Coming soon" badge) also while OptiKit Pro is active (ADR-0050).
+ * Planned FREE modules are not listed here but in planned-modules.php.
  *
  * @package Optikit
  */
@@ -20,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'jalali-regional-months'     => array(
+	'jalali-regional-months' => array(
 		'status'    => 'planned',
 		'category'  => 'localization',
 		'languages' => array( 'prs', 'fa_AF', 'ckb', 'ps' ),
@@ -32,7 +34,7 @@ return array(
 			);
 		},
 	),
-	'iran-holidays-calendar'     => array(
+	'iran-holidays-calendar' => array(
 		'status'    => 'planned',
 		'category'  => 'localization',
 		'languages' => array( 'fa' ),
@@ -44,67 +46,7 @@ return array(
 			);
 		},
 	),
-	'persian-normalize-tool'     => array(
-		'status'    => 'planned',
-		'category'  => 'localization',
-		'languages' => array( 'fa' ),
-		'subgroup'  => 'letters',
-		'labels'    => static function (): array {
-			return array(
-				'name'        => __( 'Normalize Existing Content', 'optikit' ),
-				'description' => __( 'A tool that turns Arabic ي/ك into Persian ی/ک and fixes digits in existing posts, with a preview of every change before anything is saved.', 'optikit' ),
-			);
-		},
-	),
-	'woocommerce-persian-prices' => array(
-		'status'    => 'planned',
-		'category'  => 'woocommerce',
-		'languages' => array( 'fa' ),
-		'subgroup'  => 'store',
-		'labels'    => static function (): array {
-			return array(
-				'name'        => __( 'WooCommerce Persian Prices and E-mails', 'optikit' ),
-				'description' => __( 'Persian digits and Toman/Rial labels in WooCommerce prices, the cart, invoices and customer e-mails.', 'optikit' ),
-			);
-		},
-	),
-	'woocommerce-jalali-pickers' => array(
-		'status'    => 'planned',
-		'category'  => 'woocommerce',
-		'languages' => array( 'fa' ),
-		'subgroup'  => 'store',
-		'labels'    => static function (): array {
-			return array(
-				'name'        => __( 'WooCommerce Jalali Date Pickers', 'optikit' ),
-				'description' => __( 'Jalali date pickers for sale dates, coupons and order dates in WooCommerce, saving the same Gregorian dates.', 'optikit' ),
-			);
-		},
-	),
-	'iran-checkout-validation'   => array(
-		'status'    => 'planned',
-		'category'  => 'woocommerce',
-		'languages' => array( 'fa' ),
-		'subgroup'  => 'store',
-		'labels'    => static function (): array {
-			return array(
-				'name'        => __( 'Iran Mobile and Postcode Validation', 'optikit' ),
-				'description' => __( 'Checks Iranian mobile numbers and 10-digit postcodes at checkout, accepting Persian digits.', 'optikit' ),
-			);
-		},
-	),
-	'iran-provinces-cities'      => array(
-		'status'    => 'planned',
-		'category'  => 'woocommerce',
-		'languages' => array( 'fa' ),
-		'subgroup'  => 'store',
-		'labels'    => static function (): array {
-			return array(
-				'name'        => __( 'Iran Provinces and Cities', 'optikit' ),
-				'description' => __( 'Lists the provinces of Iran and their cities as drop-downs at checkout and in addresses.', 'optikit' ),
-			);
-		},
-	),
-	'edd-toman'                  => array(
+	'edd-toman'              => array(
 		'status'    => 'planned',
 		'category'  => 'woocommerce',
 		'languages' => array( 'fa' ),
@@ -116,18 +58,7 @@ return array(
 			);
 		},
 	),
-	'rank-math-irt'              => array(
-		'status'    => 'planned',
-		'category'  => 'localization',
-		'languages' => array( 'fa' ),
-		'labels'    => static function (): array {
-			return array(
-				'name'        => __( 'Rank Math Toman Schema Fix', 'optikit' ),
-				'description' => __( 'Turns the unofficial IRT (Toman) currency into IRR in Rank Math product schema, so search engines accept it.', 'optikit' ),
-			);
-		},
-	),
-	'jalali-form-fields'         => array(
+	'jalali-form-fields'     => array(
 		'status'    => 'planned',
 		'category'  => 'localization',
 		'languages' => array( 'fa' ),

@@ -6,7 +6,7 @@ This is the **public development repository of the free plugin** published on Wo
 
 - Requirements: WordPress 6.0+, PHP 7.4+.
 - Modules in 1.1.0: Disable Emojis, Disable XML-RPC.
-- OptiKit Pro is a separate commercial add-on; its code is **not** in this repository. The free plugin only lists Pro modules (metadata) as locked cards.
+- OptiKit Pro is a separate commercial add-on; its code is **not** in this repository. The free plugin only lists Pro modules (metadata) as locked or "Coming soon" cards; planned free modules are listed the same way from `planned-modules.php`.
 
 ## Development
 

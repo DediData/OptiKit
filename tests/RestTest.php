@@ -97,6 +97,10 @@ final class RestTest extends Test_Case {
 		$planned = $this->request( 'POST', '/modules/test-planned', array( 'enabled' => true ) );
 		$this->assertSame( 403, $planned->get_status() );
 		$this->assertSame( 'optikit_pro_planned', $planned->get_data()['code'] );
+		// A planned free module (planned-modules.php) is listed as "Coming soon" and cannot be turned on (ADR-0050).
+		$soon = $this->request( 'POST', '/modules/persian-normalize-tool', array( 'enabled' => true ) );
+		$this->assertSame( 403, $soon->get_status() );
+		$this->assertSame( 'optikit_module_planned', $soon->get_data()['code'] );
 		$this->assertSame( 404, $this->request( 'GET', '/admin/tabs/no-such-tab' )->get_status() );
 	}
 

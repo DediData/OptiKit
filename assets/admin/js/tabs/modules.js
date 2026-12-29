@@ -68,8 +68,12 @@
 		if ( module.enabled ) {
 			classes.push( 'is-enabled' );
 		}
+		const planned = 'planned' === module.lock;
 		if ( module.locked ) {
 			classes.push( 'is-locked' );
+		}
+		if ( planned ) {
+			classes.push( 'is-planned' );
 		}
 		const node = el( 'article', {
 			class: classes.join( ' ' ),
@@ -87,6 +91,14 @@
 		const header = el( 'header', { class: 'optikit-card__header' }, [
 			el( 'h3', { class: 'optikit-card__title', text: module.name } ),
 			'pro' === module.tier ? el( 'span', { class: 'optikit-badge optikit-badge--pro', text: i18n.pro } ) : null,
+			// Not built yet, free or Pro (ADR-0050): a compact "Coming soon" badge instead of the switch.
+			planned ? el( 'span', {
+				class: 'optikit-state is-planned optikit-card__soon',
+				attrs: { title: i18n.plannedHint },
+			}, [
+				el( 'span', { class: 'dashicons dashicons-clock', attrs: { 'aria-hidden': 'true' } } ),
+				el( 'span', { text: i18n.planned } ),
+			] ) : null,
 		].concat( languages, [
 			module.locked ? null : switchControl( ctx, module, i18n, node, status ),
 		] ) );
@@ -118,14 +130,17 @@
 				attrs: { href: module.docsUrl, target: '_blank', rel: 'noopener noreferrer' },
 			}, [ el( 'span', { class: 'screen-reader-text', text: ' ' + i18n.newTab } ) ] )
 			: null;
-		if ( module.locked ) {
-			// Locked cards exist only without OptiKit Pro (ADR-0049). Why (ADR-0048):
-			// planned (no OptiKit Pro version ships it yet) or pro (needs OptiKit Pro).
-			const lockText = 'planned' === module.lock ? i18n.planned : i18n.locked;
+		if ( planned ) {
+			// Planned (ADR-0048, ADR-0050): the header badge says it all; no upgrade offer.
+			if ( docs ) {
+				footer.appendChild( docs );
+			}
+		} else if ( module.locked ) {
+			// Upgrade offers exist only without OptiKit Pro (ADR-0049).
 			footer.appendChild(
 				el( 'p', { class: 'optikit-card__locked' }, [
-					el( 'span', { class: 'dashicons ' + ( 'planned' === module.lock ? 'dashicons-clock' : 'dashicons-lock' ), attrs: { 'aria-hidden': 'true' } } ),
-					el( 'span', { text: lockText } ),
+					el( 'span', { class: 'dashicons dashicons-lock', attrs: { 'aria-hidden': 'true' } } ),
+					el( 'span', { text: i18n.locked } ),
 					'pro' === module.lock ? ' ' : null,
 					'pro' === module.lock ? el( 'a', {
 						class: 'optikit-link',
@@ -155,7 +170,9 @@
 				);
 			}
 		}
-		node.appendChild( footer );
+		if ( footer.firstChild ) {
+			node.appendChild( footer );
+		}
 		return node;
 	}
 

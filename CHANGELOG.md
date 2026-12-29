@@ -4,6 +4,13 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.13.3] - 2026-12-29
+
+### Changed
+- Not-yet-built modules, free or Pro, show only a compact **"Coming soon"** badge (fa «به‌زودی») where the switch would be, instead of the long "Coming soon to OptiKit Pro…" text; no upgrade link (R105, ADR-0050).
+- Catalogue reclassified (R106, ADR-0050): the Pro catalogue keeps Regional Month Names (Dari, Kurdish, Pashto), Iran Official Holidays, Easy Digital Downloads Toman and Jalali Date Fields for Form and Field Plugins. Normalize Existing Content, WooCommerce Persian Prices and E-mails, WooCommerce Jalali Date Pickers, Iran Mobile and Postcode Validation, Iran Provinces and Cities and Rank Math Toman Schema Fix become **planned free modules** (`planned-modules.php`, `Registry::planned_modules()`): "Coming soon" cards on the Modules tab (scope rules apply), no Pro wording, cannot be turned on (REST 403 `optikit_module_planned`, WP-CLI status `planned`).
+- Planned Pro modules stay listed with the "Coming soon" badge while OptiKit Pro is active (amends ADR-0049 §4 for planned entries only).
+
 ## [1.13.2] - 2026-12-29
 
 ### Fixed

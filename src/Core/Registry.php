@@ -27,11 +27,12 @@ final class Registry {
 
 	/**
 	 * Modules that were (or were announced as) OptiKit Pro modules and are free
-	 * since 1.7.0 / 1.8.0 (ADR-0029). An add-on that still registers one of
+	 * since 1.7.0 / 1.8.0 (ADR-0029), or planned as free modules since 1.13.3
+	 * (ADR-0050). An add-on that still registers one of
 	 * these ids is ignored without a developer notice; the free module, with the
 	 * same id and settings, is used.
 	 */
-	const FORMER_PRO_MODULES = array( 'persian-date', 'jalali-dual-date', 'jalali-url-archives', 'jalali-calendar-widget', 'persian-number-format', 'persian-zwnj-fixer', 'woocommerce-persian-prices', 'woocommerce-jalali-pickers', 'iran-checkout-validation', 'iran-provinces-cities' );
+	const FORMER_PRO_MODULES = array( 'persian-date', 'jalali-dual-date', 'jalali-url-archives', 'jalali-calendar-widget', 'persian-number-format', 'persian-zwnj-fixer', 'woocommerce-persian-prices', 'woocommerce-jalali-pickers', 'iran-checkout-validation', 'iran-provinces-cities', 'persian-normalize-tool', 'rank-math-irt' );
 
 	/**
 	 * Request contexts a module may declare (ADR-0020).
@@ -85,6 +86,13 @@ final class Registry {
 	private $pro_catalogue_file;
 
 	/**
+	 * File returning the catalogue of planned free modules (metadata only, ADR-0050).
+	 *
+	 * @var string
+	 */
+	private $planned_file;
+
+	/**
 	 * Registered module metadata, keyed by id.
 	 *
 	 * @var array<string, array<string, mixed>>
@@ -118,11 +126,14 @@ final class Registry {
 	 * @param Settings $settings           Settings service.
 	 * @param string   $modules_dir        Directory holding the free modules.
 	 * @param string   $pro_catalogue_file File returning the Pro module catalogue.
+	 * @param string   $planned_file       File returning the planned free modules (ADR-0050);
+	 *                                     default: planned-modules.php next to the modules directory.
 	 */
-	public function __construct( Settings $settings, string $modules_dir, string $pro_catalogue_file ) {
+	public function __construct( Settings $settings, string $modules_dir, string $pro_catalogue_file, string $planned_file = '' ) {
 		$this->settings           = $settings;
 		$this->modules_dir        = rtrim( $modules_dir, '/\\' );
 		$this->pro_catalogue_file = $pro_catalogue_file;
+		$this->planned_file       = '' !== $planned_file ? $planned_file : dirname( $this->modules_dir ) . '/planned-modules.php';
 	}
 
 	/**
@@ -222,6 +233,39 @@ final class Registry {
 			$locked[ $id ]  = $meta;
 		}
 		return $locked;
+	}
+
+	/**
+	 * Planned free modules (ADR-0050): free modules the core will ship but does
+	 * not yet. Metadata only (planned-modules.php), shown as "Coming soon"
+	 * cards that cannot be turned on; an id that is registered (the module was
+	 * built) is left out.
+	 *
+	 * @return array<string, array<string, mixed>>
+	 */
+	public function planned_modules(): array {
+		if ( ! is_readable( $this->planned_file ) ) {
+			return array();
+		}
+		$catalogue = require $this->planned_file;
+		$planned   = array();
+		foreach ( (array) $catalogue as $id => $meta ) {
+			if ( ! is_string( $id ) || ! is_array( $meta ) || isset( $this->modules[ $id ] ) ) {
+				continue;
+			}
+			$meta['id']         = $id;
+			$meta['tier']       = 'free';
+			$scope              = Scope::of( $meta );
+			$meta['languages']  = $scope['languages'];
+			$meta['countries']  = $scope['countries'];
+			$meta['currencies'] = $scope['currencies'];
+			$meta['category']   = self::category_id( $meta );
+			$meta['subgroup']   = isset( $meta['subgroup'] ) && is_string( $meta['subgroup'] ) ? sanitize_key( $meta['subgroup'] ) : '';
+			$meta['status']     = 'planned';
+			$meta['lock']       = 'planned';
+			$planned[ $id ]     = $meta;
+		}
+		return $planned;
 	}
 
 	/**

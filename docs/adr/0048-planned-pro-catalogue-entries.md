@@ -1,6 +1,6 @@
 # ADR-0048: Planned Pro catalogue entries and why a Pro card is locked
 
-- Status: Accepted (amended by ADR-0049: with OptiKit Pro active no locked cards are shown at all)
+- Status: Accepted (amended by ADR-0049: with OptiKit Pro active no locked cards are shown at all; amended by ADR-0050: planned entries show only a compact "Coming soon" badge and stay listed while OptiKit Pro is active; six entries moved to the planned free modules)
 - Date: 2026-12-29
 - Amends: ADR-0002 / R69 (Pro catalogue cards); the metadata-only rule is unchanged
 - Requirements: R103

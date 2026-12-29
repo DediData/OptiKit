@@ -1,6 +1,6 @@
 # ADR-0049: One menu, branded "OptiKit Pro" while the add-on is active; no Pro teasers with Pro
 
-- Status: Accepted
+- Status: Accepted (§4 amended by ADR-0050: planned Pro entries stay listed with a "Coming soon" badge while OptiKit Pro is active)
 - Date: 2026-12-29
 - Amends: ADR-0048 (the "addon" card text is never shown: with OptiKit Pro active there are no locked cards), ADR-0007 (screen header)
 - Requirements: R104

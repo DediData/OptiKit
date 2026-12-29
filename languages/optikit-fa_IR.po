@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Persian (Iran)\n"
 "Last-Translator: DediData\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-29T20:03:54+00:00\n"
+"PO-Revision-Date: 2026-12-29T20:28:12+00:00\n"
 "POT-Creation-Date: 2026-12-27T21:53:26+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.9.0\n"
@@ -199,7 +199,7 @@ msgstr "برای متن عبری و ییدیش فونتی انتخاب کنید 
 
 #: modules/fonts/module.php:42
 #: src/Admin/Tabs/Fonts_Tab.php:39
-#: src/Admin/Tabs/Tab.php:290
+#: src/Admin/Tabs/Tab.php:299
 msgid "Fonts"
 msgstr "فونت‌ها"
 
@@ -363,7 +363,7 @@ msgstr "بلوک و ابزارک «تقویم شمسی» را اضافه می‌
 #: modules/jalali-calendar-widget/module.php:33
 #: modules/jalali-date-picker/module.php:45
 #: modules/persian-date/module.php:48
-#: src/Admin/Tabs/Tab.php:287
+#: src/Admin/Tabs/Tab.php:296
 msgid "Digits"
 msgstr "ارقام"
 
@@ -627,7 +627,7 @@ msgid "Visitors often type numbers with a Persian keyboard (۰۹۱۲…). This m
 msgstr "بازدیدکنندگان اغلب اعداد را با صفحه‌کلید فارسی تایپ می‌کنند (۰۹۱۲…). این ماژول ارقام فارسی و عربی را در فرم‌های انتخاب‌شده پیش از بررسی وردپرس به ارقام لاتین تبدیل می‌کند تا ورود، جست‌وجو و شمارهٔ تلفن و کد پستی صورت‌حساب بی‌دردسر کار کنند."
 
 #: modules/persian-digit-input/module.php:35
-#: src/Admin/Tabs/Tab.php:291
+#: src/Admin/Tabs/Tab.php:300
 msgid "Forms"
 msgstr "فرم‌ها"
 
@@ -1030,8 +1030,8 @@ msgstr "اختیاری"
 
 #: modules/refund-bank-details/module.php:95
 #: src/Admin/Site_Health.php:200
-#: src/Admin/Tabs/Modules_Tab.php:62
-#: src/Admin/Tabs/Pro_Tab.php:88
+#: src/Admin/Tabs/Modules_Tab.php:64
+#: src/Admin/Tabs/Pro_Tab.php:89
 #: src/Admin/Tabs/Settings_Tab.php:99
 #: src/Payments/Admin/Screens.php:61
 msgid "Off"
@@ -1348,83 +1348,83 @@ msgstr "px (۳۲۰ تا ۳۸۴۰)، % (۳۰ تا ۱۰۰) یا rem (۲۰ تا ۲�
 msgid "px (320–3840), % (30–100) or rem (20–240)."
 msgstr "px (۳۲۰ تا ۳۸۴۰)، % (۳۰ تا ۱۰۰) یا rem (۲۰ تا ۲۴۰)."
 
-#: pro-modules.php:30
-msgid "Regional Month Names (Dari, Kurdish, Pashto)"
-msgstr "نام‌های منطقه‌ای ماه‌ها (دری، کردی، پشتو)"
-
-#: pro-modules.php:31
-msgid "Uses the month names of Afghanistan (Dari and Pashto) or Kurdish for Jalali dates."
-msgstr "برای تاریخ‌های شمسی از نام ماه‌های افغانستان (دری و پشتو) یا کردی استفاده می‌کند."
-
-#: pro-modules.php:42
-msgid "Iran Official Holidays"
-msgstr "تعطیلات رسمی ایران"
-
-#: pro-modules.php:43
-msgid "Marks the official holidays of Iran in the Jalali calendar widget and the date pickers, with a list for developers."
-msgstr "تعطیلات رسمی ایران را در ابزارک تقویم شمسی و انتخابگرهای تاریخ مشخص می‌کند، همراه با فهرستی برای توسعه‌دهندگان."
-
-#: pro-modules.php:54
+#: planned-modules.php:30
 msgid "Normalize Existing Content"
 msgstr "یکسان‌سازی محتوای موجود"
 
-#: pro-modules.php:55
+#: planned-modules.php:31
 msgid "A tool that turns Arabic ي/ك into Persian ی/ک and fixes digits in existing posts, with a preview of every change before anything is saved."
 msgstr "ابزاری که ي/ك عربی را در نوشته‌های موجود به ی/ک فارسی تبدیل و ارقام را اصلاح می‌کند، با پیش‌نمایش هر تغییر پیش از ذخیرهٔ هر چیز."
 
-#: pro-modules.php:66
+#: planned-modules.php:41
 msgid "WooCommerce Persian Prices and E-mails"
 msgstr "قیمت‌ها و ایمیل‌های فارسی ووکامرس"
 
-#: pro-modules.php:67
+#: planned-modules.php:42
 msgid "Persian digits and Toman/Rial labels in WooCommerce prices, the cart, invoices and customer e-mails."
 msgstr "ارقام فارسی و برچسب تومان/ریال در قیمت‌ها، سبد خرید، فاکتورها و ایمیل‌های مشتری ووکامرس."
 
-#: pro-modules.php:78
+#: planned-modules.php:52
 msgid "WooCommerce Jalali Date Pickers"
 msgstr "انتخابگرهای تاریخ شمسی ووکامرس"
 
-#: pro-modules.php:79
+#: planned-modules.php:53
 msgid "Jalali date pickers for sale dates, coupons and order dates in WooCommerce, saving the same Gregorian dates."
 msgstr "انتخابگرهای تاریخ شمسی برای تاریخ فروش ویژه، کدهای تخفیف و تاریخ سفارش در ووکامرس که همان تاریخ‌های میلادی را ذخیره می‌کنند."
 
-#: pro-modules.php:90
+#: planned-modules.php:63
 msgid "Iran Mobile and Postcode Validation"
 msgstr "اعتبارسنجی موبایل و کد پستی ایران"
 
-#: pro-modules.php:91
+#: planned-modules.php:64
 msgid "Checks Iranian mobile numbers and 10-digit postcodes at checkout, accepting Persian digits."
 msgstr "شماره‌های موبایل ایران و کدهای پستی ۱۰ رقمی را هنگام تسویه‌حساب بررسی می‌کند و ارقام فارسی را می‌پذیرد."
 
-#: pro-modules.php:102
+#: planned-modules.php:74
 msgid "Iran Provinces and Cities"
 msgstr "استان‌ها و شهرهای ایران"
 
-#: pro-modules.php:103
+#: planned-modules.php:75
 msgid "Lists the provinces of Iran and their cities as drop-downs at checkout and in addresses."
 msgstr "استان‌های ایران و شهرهایشان را به‌صورت فهرست کشویی در صفحهٔ پرداخت و نشانی‌ها نشان می‌دهد."
 
-#: pro-modules.php:114
-msgid "Easy Digital Downloads Toman"
-msgstr "تومان برای Easy Digital Downloads"
-
-#: pro-modules.php:115
-msgid "Adds the Toman and Rial currencies to Easy Digital Downloads."
-msgstr "واحدهای پول تومان و ریال را به Easy Digital Downloads اضافه می‌کند."
-
-#: pro-modules.php:125
+#: planned-modules.php:84
 msgid "Rank Math Toman Schema Fix"
 msgstr "اصلاح اسکیمای تومان در Rank Math"
 
-#: pro-modules.php:126
+#: planned-modules.php:85
 msgid "Turns the unofficial IRT (Toman) currency into IRR in Rank Math product schema, so search engines accept it."
 msgstr "واحد پول غیررسمی IRT (تومان) را در اسکیمای محصول Rank Math به IRR تبدیل می‌کند تا موتورهای جست‌وجو آن را بپذیرند."
 
-#: pro-modules.php:137
+#: pro-modules.php:32
+msgid "Regional Month Names (Dari, Kurdish, Pashto)"
+msgstr "نام‌های منطقه‌ای ماه‌ها (دری، کردی، پشتو)"
+
+#: pro-modules.php:33
+msgid "Uses the month names of Afghanistan (Dari and Pashto) or Kurdish for Jalali dates."
+msgstr "برای تاریخ‌های شمسی از نام ماه‌های افغانستان (دری و پشتو) یا کردی استفاده می‌کند."
+
+#: pro-modules.php:44
+msgid "Iran Official Holidays"
+msgstr "تعطیلات رسمی ایران"
+
+#: pro-modules.php:45
+msgid "Marks the official holidays of Iran in the Jalali calendar widget and the date pickers, with a list for developers."
+msgstr "تعطیلات رسمی ایران را در ابزارک تقویم شمسی و انتخابگرهای تاریخ مشخص می‌کند، همراه با فهرستی برای توسعه‌دهندگان."
+
+#: pro-modules.php:56
+msgid "Easy Digital Downloads Toman"
+msgstr "تومان برای Easy Digital Downloads"
+
+#: pro-modules.php:57
+msgid "Adds the Toman and Rial currencies to Easy Digital Downloads."
+msgstr "واحدهای پول تومان و ریال را به Easy Digital Downloads اضافه می‌کند."
+
+#: pro-modules.php:68
 msgid "Jalali Date Fields for Form and Field Plugins"
 msgstr "فیلدهای تاریخ شمسی برای افزونه‌های فرم و فیلد"
 
-#: pro-modules.php:138
+#: pro-modules.php:69
 msgid "Jalali date fields for ACF, Elementor Forms, JetEngine and Dokan, saving the same Gregorian values these plugins expect."
 msgstr "فیلدهای تاریخ شمسی برای ACF، فرم‌های المنتور، JetEngine و Dokan که همان مقادیر میلادی مورد انتظار این افزونه‌ها را ذخیره می‌کنند."
 
@@ -1495,7 +1495,7 @@ msgid "OptiKit Pro adds more modules."
 msgstr "OptiKit Pro ماژول‌های بیشتری اضافه می‌کند."
 
 #: src/Admin/Dashboard.php:266
-#: src/Admin/Tabs/Pro_Tab.php:82
+#: src/Admin/Tabs/Pro_Tab.php:83
 msgid "Learn about OptiKit Pro"
 msgstr "دربارهٔ OptiKit Pro بیشتر بدانید"
 
@@ -1518,40 +1518,45 @@ msgid "Your site keeps working; you can turn the module on again from the OptiKi
 msgstr "سایت شما همچنان کار می‌کند؛ می‌توانید ماژول را دوباره از صفحهٔ OptiKit روشن کنید."
 
 #: src/Admin/Rest_Controller.php:232
+#: src/Admin/Tabs/Modules_Tab.php:60
+msgid "This module is not available yet."
+msgstr "این ماژول هنوز در دسترس نیست."
+
+#: src/Admin/Rest_Controller.php:236
 msgid "This OptiKit Pro module is not available yet."
 msgstr "این ماژول OptiKit Pro هنوز در دسترس نیست."
 
-#: src/Admin/Rest_Controller.php:235
+#: src/Admin/Rest_Controller.php:239
 msgid "OptiKit Pro has not turned this module on. Check the OptiKit Pro license, or update OptiKit Pro."
 msgstr "OptiKit Pro این ماژول را روشن نکرده است. مجوز OptiKit Pro را بررسی کنید یا OptiKit Pro را به‌روزرسانی کنید."
 
-#: src/Admin/Rest_Controller.php:238
+#: src/Admin/Rest_Controller.php:242
 msgid "This module needs OptiKit Pro."
 msgstr "این ماژول به OptiKit Pro نیاز دارد."
 
-#: src/Admin/Rest_Controller.php:240
+#: src/Admin/Rest_Controller.php:244
 #: src/Core/Settings_Transfer.php:220
 msgid "Unknown module."
 msgstr "ماژول ناشناخته."
 
-#: src/Admin/Rest_Controller.php:258
+#: src/Admin/Rest_Controller.php:262
 msgid "Please correct the highlighted fields."
 msgstr "لطفاً فیلدهای مشخص‌شده را اصلاح کنید."
 
-#: src/Admin/Rest_Controller.php:320
+#: src/Admin/Rest_Controller.php:324
 msgid "Unknown tab."
 msgstr "زبانهٔ ناشناخته."
 
-#: src/Admin/Rest_Controller.php:375
+#: src/Admin/Rest_Controller.php:379
 #: src/Core/Settings_Transfer.php:273
 msgid "The settings are being saved by another request. Please try again."
 msgstr "تنظیمات در حال ذخیره شدن توسط درخواست دیگری است. لطفاً دوباره تلاش کنید."
 
-#: src/Admin/Rest_Controller.php:379
+#: src/Admin/Rest_Controller.php:383
 msgid "No option was given."
 msgstr "هیچ گزینه‌ای داده نشد."
 
-#: src/Admin/Rest_Controller.php:416
+#: src/Admin/Rest_Controller.php:420
 msgid "Unknown notice."
 msgstr "اعلان ناشناخته."
 
@@ -1643,8 +1648,8 @@ msgid "Safe mode"
 msgstr "حالت امن"
 
 #: src/Admin/Site_Health.php:200
-#: src/Admin/Tabs/Modules_Tab.php:61
-#: src/Admin/Tabs/Pro_Tab.php:87
+#: src/Admin/Tabs/Modules_Tab.php:63
+#: src/Admin/Tabs/Pro_Tab.php:88
 #: src/Admin/Tabs/Settings_Tab.php:98
 #: src/Payments/Admin/Screens.php:60
 msgid "On"
@@ -1726,8 +1731,8 @@ msgstr "پیوندها"
 
 #: src/Admin/Tabs/About_Tab.php:91
 #: src/Admin/Tabs/Features_Tab.php:90
-#: src/Admin/Tabs/Modules_Tab.php:60
-#: src/Admin/Tabs/Pro_Tab.php:83
+#: src/Admin/Tabs/Modules_Tab.php:62
+#: src/Admin/Tabs/Pro_Tab.php:84
 msgid "(opens in a new tab)"
 msgstr "(در زبانهٔ تازه باز می‌شود)"
 
@@ -1753,7 +1758,7 @@ msgid "Open"
 msgstr "باز کردن"
 
 #: src/Admin/Tabs/Features_Tab.php:89
-#: src/Admin/Tabs/Modules_Tab.php:69
+#: src/Admin/Tabs/Modules_Tab.php:71
 msgid "Documentation"
 msgstr "مستندات"
 
@@ -1766,7 +1771,7 @@ msgid "Off. Its data is kept."
 msgstr "خاموش شد. داده‌های آن نگه داشته می‌شود."
 
 #: src/Admin/Tabs/Features_Tab.php:93
-#: src/Admin/Tabs/Modules_Tab.php:64
+#: src/Admin/Tabs/Modules_Tab.php:66
 msgid "Cannot be turned on:"
 msgstr "نمی‌توان روشن کرد:"
 
@@ -1779,7 +1784,7 @@ msgid "Only for these languages, countries or currencies"
 msgstr "فقط برای این زبان‌ها، کشورها یا واحدهای پول"
 
 #: src/Admin/Tabs/Features_Tab.php:112
-#: src/Admin/Tabs/Tab.php:247
+#: src/Admin/Tabs/Tab.php:256
 msgid "Not meant for this site's language, country or currency; shown because \"Show all items\" is on."
 msgstr "برای زبان، کشور یا واحد پول این سایت نیست؛ چون «نمایش همهٔ موارد» روشن است نشان داده می‌شود."
 
@@ -1824,7 +1829,7 @@ msgid "Downloaded from the OptiKit releases on GitHub (DediData/OptiKit)."
 msgstr "دانلودشده از انتشارهای OptiKit در GitHub (DediData/OptiKit)."
 
 #: src/Admin/Tabs/Fonts_Tab.php:77
-#: src/Admin/Tabs/Pro_Tab.php:86
+#: src/Admin/Tabs/Pro_Tab.php:87
 #: src/Payments/Admin/Screens.php:124
 msgid "Status"
 msgstr "وضعیت"
@@ -1976,72 +1981,69 @@ msgstr "Pro"
 msgid "Available in OptiKit Pro."
 msgstr "در OptiKit Pro در دسترس است."
 
-#: src/Admin/Tabs/Modules_Tab.php:58
-msgid "Coming soon to OptiKit Pro. No OptiKit Pro version includes this module yet."
-msgstr "به‌زودی در OptiKit Pro. هنوز هیچ نسخه‌ای از OptiKit Pro این ماژول را ندارد."
-
 #: src/Admin/Tabs/Modules_Tab.php:59
+#: src/Admin/Tabs/Pro_Tab.php:91
+msgid "Coming soon"
+msgstr "به‌زودی"
+
+#: src/Admin/Tabs/Modules_Tab.php:61
 msgid "Upgrade"
 msgstr "ارتقا"
 
-#: src/Admin/Tabs/Modules_Tab.php:63
+#: src/Admin/Tabs/Modules_Tab.php:65
 msgid "On, but not running:"
 msgstr "روشن، اما اجرا نمی‌شود:"
 
 #. translators: %s: add-on name.
-#: src/Admin/Tabs/Modules_Tab.php:66
+#: src/Admin/Tabs/Modules_Tab.php:68
 #, php-format
 msgid "From %s"
 msgstr "از %s"
 
-#: src/Admin/Tabs/Modules_Tab.php:67
+#: src/Admin/Tabs/Modules_Tab.php:69
 msgid "Language"
 msgstr "زبان"
 
-#: src/Admin/Tabs/Modules_Tab.php:68
+#: src/Admin/Tabs/Modules_Tab.php:70
 #: src/Admin/Tabs/Settings_Tab.php:109
 msgid "Categories"
 msgstr "دسته‌ها"
 
 #. translators: %s: OptiKit Pro version.
-#: src/Admin/Tabs/Pro_Tab.php:76
+#: src/Admin/Tabs/Pro_Tab.php:77
 #, php-format
 msgid "OptiKit Pro %s is active"
 msgstr "OptiKit Pro %s فعال است"
 
-#: src/Admin/Tabs/Pro_Tab.php:78
+#: src/Admin/Tabs/Pro_Tab.php:79
 msgid "Pro modules are listed below and appear on the Modules tab, where you turn them on."
 msgstr "ماژول‌های Pro در زیر فهرست شده‌اند و در زبانهٔ ماژول‌ها، جایی که روشنشان می‌کنید، نمایش داده می‌شوند."
 
-#: src/Admin/Tabs/Pro_Tab.php:79
+#: src/Admin/Tabs/Pro_Tab.php:80
 msgid "This version of OptiKit Pro does not add any module yet. New Pro modules appear here and on the Modules tab when an OptiKit Pro update includes them."
 msgstr "این نسخه از OptiKit Pro هنوز هیچ ماژولی اضافه نمی‌کند. ماژول‌های Pro تازه، وقتی به‌روزرسانی‌ای از OptiKit Pro آن‌ها را داشته باشد، اینجا و در زبانهٔ ماژول‌ها نمایش داده می‌شوند."
 
-#: src/Admin/Tabs/Pro_Tab.php:80
+#: src/Admin/Tabs/Pro_Tab.php:81
 msgid "Get more with OptiKit Pro"
 msgstr "با OptiKit Pro بیشتر داشته باشید"
 
-#: src/Admin/Tabs/Pro_Tab.php:81
+#: src/Admin/Tabs/Pro_Tab.php:82
 msgid "OptiKit Pro is a separate add-on that adds the modules below to this screen."
 msgstr "OptiKit Pro افزونهٔ جداگانه‌ای است که ماژول‌های زیر را به این صفحه اضافه می‌کند."
 
-#: src/Admin/Tabs/Pro_Tab.php:84
+#: src/Admin/Tabs/Pro_Tab.php:85
 msgid "Module"
 msgstr "ماژول"
 
-#: src/Admin/Tabs/Pro_Tab.php:85
+#: src/Admin/Tabs/Pro_Tab.php:86
 msgid "Category"
 msgstr "دسته"
 
-#: src/Admin/Tabs/Pro_Tab.php:89
+#: src/Admin/Tabs/Pro_Tab.php:90
 msgid "Locked"
 msgstr "قفل"
 
-#: src/Admin/Tabs/Pro_Tab.php:90
-msgid "Coming soon"
-msgstr "به‌زودی"
-
-#: src/Admin/Tabs/Pro_Tab.php:91
+#: src/Admin/Tabs/Pro_Tab.php:92
 msgid "No Pro modules yet."
 msgstr "هنوز ماژول Pro وجود ندارد."
 
@@ -2087,56 +2089,56 @@ msgstr "جست‌وجوی تنظیمات"
 msgid "Add-on"
 msgstr "افزودنی"
 
-#: src/Admin/Tabs/Tab.php:249
+#: src/Admin/Tabs/Tab.php:258
 msgid "The site language is different; this module runs only on admin screens of users whose admin language matches."
 msgstr "زبان سایت متفاوت است؛ این ماژول فقط در صفحه‌های مدیریت کاربرانی اجرا می‌شود که زبان مدیریتشان جور است."
 
-#: src/Admin/Tabs/Tab.php:260
+#: src/Admin/Tabs/Tab.php:269
 msgid "Performance"
 msgstr "کارایی"
 
-#: src/Admin/Tabs/Tab.php:261
+#: src/Admin/Tabs/Tab.php:270
 msgid "Security"
 msgstr "امنیت"
 
-#: src/Admin/Tabs/Tab.php:262
+#: src/Admin/Tabs/Tab.php:271
 msgid "Cleanup"
 msgstr "پاک‌سازی"
 
-#: src/Admin/Tabs/Tab.php:263
-#: src/Admin/Tabs/Tab.php:289
+#: src/Admin/Tabs/Tab.php:272
+#: src/Admin/Tabs/Tab.php:298
 msgid "Editor"
 msgstr "ویرایشگر"
 
-#: src/Admin/Tabs/Tab.php:264
+#: src/Admin/Tabs/Tab.php:273
 msgid "Fonts & Appearance"
 msgstr "فونت‌ها و ظاهر"
 
-#: src/Admin/Tabs/Tab.php:265
+#: src/Admin/Tabs/Tab.php:274
 msgid "WooCommerce"
 msgstr "ووکامرس"
 
-#: src/Admin/Tabs/Tab.php:266
+#: src/Admin/Tabs/Tab.php:275
 msgid "Developer"
 msgstr "توسعه‌دهنده"
 
-#: src/Admin/Tabs/Tab.php:267
+#: src/Admin/Tabs/Tab.php:276
 msgid "Utilities"
 msgstr "ابزارهای کاربردی"
 
-#: src/Admin/Tabs/Tab.php:268
+#: src/Admin/Tabs/Tab.php:277
 msgid "Language & Localization"
 msgstr "زبان و بومی‌سازی"
 
-#: src/Admin/Tabs/Tab.php:286
+#: src/Admin/Tabs/Tab.php:295
 msgid "Dates"
 msgstr "تاریخ‌ها"
 
-#: src/Admin/Tabs/Tab.php:288
+#: src/Admin/Tabs/Tab.php:297
 msgid "Letters"
 msgstr "حروف"
 
-#: src/Admin/Tabs/Tab.php:292
+#: src/Admin/Tabs/Tab.php:301
 msgid "Store"
 msgstr "فروشگاه"
 
