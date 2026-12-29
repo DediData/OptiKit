@@ -95,7 +95,9 @@ A module that only makes sense for some languages declares them: `'languages' =>
 
 - the site language (`get_locale()`) counts on every request;
 - the current user's admin language counts on that user's admin screens, admin AJAX, and the OptiKit screen/REST actions — never for the front end, REST booting, cron, login or WP-CLI, so public output does not depend on who is logged in;
-- the "Show modules for all languages" option (Tools tab; `wp optikit settings general all_languages on`) makes every language module available everywhere.
+- the "Show all items" option (Tools tab; `wp optikit settings general show_all on`; `all_languages` before 1.13.0) makes every language module available everywhere.
+
+Since 1.13.0 (ADR-0044) the language is one dimension of a **scope**: a module may also declare `'countries' => array( 'IR' )` (ISO 3166-1 alpha-2; WooCommerce store country, or the site language's region without WooCommerce) and `'currencies' => array( 'IRR', 'IRT' )` (WooCommerce store currency). Every declared dimension must match (values inside one dimension are alternatives); unknown context does not match. Badges show each language and country and the currencies. Use it for anything tied to a country or currency (Iranian banking, a national postcode format, a currency format).
 
 Otherwise the module is hidden everywhere, enabling or configuring it answers 409 `optikit_language_inactive`, import reports it under `language`; turning it off always works. Its card shows a language badge ("فارسی / Persian"). Pseudo-languages for groups (`Optikit\Core\Languages::GROUPS`): `arab` (every language written in the Arabic script: ar, arq, ary, azb, ckb, fa, haz, ps, prs, sd, skr, ug, ur; badge "Arabic-script languages") and `hebr` (he, yi) since 1.6.0. For features that apply to every right-to-left language, use the pseudo-language `'languages' => array( 'rtl' )` (≥ 1.5.0; matches every locale in `Optikit\Core\Languages::RTL`: ar, arq, ary, azb, ckb, dv, fa, haz, he, ps, prs, sd, skr, ug, ur, yi; badge "Right-to-left languages"), and still check `is_rtl()` inside the module when the admin user's language may differ.
 

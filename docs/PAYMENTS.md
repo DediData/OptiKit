@@ -4,6 +4,7 @@ Online payments through Iranian gateways for WooCommerce today and, through the 
 
 ## For site owners
 
+0. Where it appears (ADR-0044): only for Iranian stores, i.e. WooCommerce active with store country **Iran** (WooCommerce → Settings → General → Store address; WooCommerce starts with United States) and currency rial or toman (`IRR`, `IRT`, `IRHR`, `IRHT`). Otherwise the Feature card, the Features tab entry and the menu are hidden and nothing of it runs. Without WooCommerce it appears only when another plugin registers itself as a consumer (below), or when "Show all items" (OptiKit → Tools) is on.
 1. OptiKit → Features → turn on **Payment Gateways**. A new menu item **OptiKit → Payment Gateways** appears.
 2. **Gateways** tab: turn a gateway on, fill in the details from your bank or payment facilitator, Save. Optional title and description shown at checkout. Zarinpal and Zibal have a test mode (sandbox / test merchant `zibal`, no real money).
 3. The store currency must be Iranian rial or toman (`IRR`, `IRT`, or the thousand units `IRHR`, `IRHT`); amounts are always sent to the gateways in rials.
@@ -19,7 +20,11 @@ Who can use it: users with `manage_woocommerce` or `manage_options` (capabilitie
 | Saman (SEP) | terminal ID; server IP registered with SEP | **Not live-tested** |
 | Pasargad (PEP) | service address, terminal number, user name, password | **Not live-tested** |
 
-Make a small real payment first with a bank gateway and report any problem.
+Make a small real payment first with a bank gateway and report any problem. The bank drivers were reviewed against the official documentation in 1.13.0 (ADR-0045): Mellat reverses a sale whose verify or settle fails and logs the meaning of its result codes (for example 421 = server IP not registered, 24 = wrong terminal/user/password, 62 = callback domain not registered); Saman keeps a payment pending when the bank says "verified before" without details; Pasargad keeps undecided sales pending and reverses a confirmed sale with a wrong amount.
+
+Zibal's public test merchant (`zibal`) is a low-quality sandbox: for example its "failed" and "cancel" buttons both return status 3, so both show as cancelled. Known and accepted (owner, 2026-12-29); a real merchant reports them separately.
+
+WooCommerce → Settings → Payments shows on/off toggles for the OptiKit methods, but they are ignored on purpose: a gateway is turned on or off only on the OptiKit page (owner decision, 2026-12-29).
 
 Requirements and limits: the payer returns through the REST API (`/wp-json/optikit/v1/payments/callback/…`), which must be reachable for logged-out visitors (some security plugins block it). Refunds are not sent to the gateways; refund by bank transfer (Refund Bank Details module). The WooCommerce → Payments screen lists the methods, but their settings are on the OptiKit page.
 
@@ -37,6 +42,21 @@ gateway  → GET|POST /wp-json/optikit/v1/payments/callback/<id>/<token>   (publ
 Statuses: `pending`, `redirected` (waiting for payment), `verifying`, `paid`, `failed`, `cancelled`. Actions `optikit_payment_paid` and `optikit_payment_failed` receive the `Payment`.
 
 ## Consumer API (for developers; forms will use it)
+
+First make the Feature appear without WooCommerce (ADR-0044): when your plugin file loads (before `plugins_loaded`), register as a consumer and say which currency you charge in, so the scope (Iran, rial/toman) matches:
+
+```php
+add_filter( 'optikit_feature_consumers', function ( array $list, string $feature ) {
+	return 'payments' === $feature ? array_merge( $list, array( 'my-form' ) ) : $list;
+}, 10, 2 );
+add_filter( 'optikit_scope_context', function ( array $context ) {
+	$context['currencies'][] = 'IRT';   // the currency your form charges in
+	$context['countries'][]  = 'IR';    // when the site language is not fa_IR
+	return $context;
+} );
+```
+
+Then register the runtime callbacks:
 
 ```php
 add_action( 'optikit_payments_ready', function ( \Optikit\Payments\Payments $payments ) {

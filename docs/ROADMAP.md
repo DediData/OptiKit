@@ -177,6 +177,16 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Order forms and "connect any form to a gateway" (Pro, on the consumer API) | R90 | Planned (Pro) |
 | Gateways without a free plugin elsewhere | R92 | Planned (Pro, ADR-0043) |
 
+## 1.13.0: scopes for languages, countries and currencies; bank driver review (feat/scopes-and-bank-review-1-13-0)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Generic scope (`languages`, `countries`, `currencies`) for modules and Features, one context resolver, combination rule | R93 | Done (ADR-0044) |
+| "Show all items" option replacing "Show modules for all languages" (migrated) | R94 | Done (ADR-0044) |
+| Payment Gateways scoped to Iran/rial and hidden without a consumer (WooCommerce or a registered form) | R93, R95 | Done (ADR-0044) |
+| Review of the Mellat, Saman and Pasargad drivers against the official docs; fixes and tests | R96 | Done (ADR-0045); live test by the owner pending |
+| Documentation notes for the owner's 1.12.0 answers | R97 | Done |
+
 ## Free WooCommerce modules (on hold since 2026-12-27; version to be decided)
 
 The owner first reviews a study of his own WooCommerce plugins, which overlap these modules; this list may change.

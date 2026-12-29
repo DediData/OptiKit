@@ -41,14 +41,14 @@ final class Tools_Tab extends Tab {
 	 */
 	public function data(): array {
 		return array(
-			'keepData'     => (bool) $this->settings->general( 'keep_data' ),
-			'allLanguages' => (bool) $this->settings->general( 'all_languages' ),
-			'rest'         => array(
+			'keepData' => (bool) $this->settings->general( 'keep_data' ),
+			'showAll'  => (bool) $this->settings->general( 'show_all' ),
+			'rest'     => array(
 				'export'  => 'optikit/v1/settings/export',
 				'import'  => 'optikit/v1/settings/import',
 				'general' => 'optikit/v1/settings/general',
 			),
-			'i18n'         => array(
+			'i18n'     => array(
 				'exportTitle'  => __( 'Export settings', 'optikit' ),
 				'exportText'   => __( 'Download every OptiKit setting (enabled modules and their options) as a JSON file, for a backup or another site.', 'optikit' ),
 				'exportButton' => __( 'Download settings file', 'optikit' ),
@@ -71,12 +71,12 @@ final class Tools_Tab extends Tab {
 				'dataTitle'    => __( 'Data on uninstall', 'optikit' ),
 				'dataText'     => __( 'By default, deleting OptiKit from the Plugins screen removes all of its settings. Turn this on to keep them, for example before reinstalling.', 'optikit' ),
 				'keepData'     => __( 'Keep OptiKit data when the plugin is deleted', 'optikit' ),
-				'language'     => __( 'Skipped (language not active on this site)', 'optikit' ),
+				'language'     => __( 'Skipped (its language, country or currency is not active on this site)', 'optikit' ),
 				'plugin'       => __( 'Skipped (a plugin it needs is not active)', 'optikit' ),
-				'langTitle'    => __( 'Language modules', 'optikit' ),
-				'langText'     => __( 'Some modules are only for sites in a certain language (for example Persian). They are hidden unless the site language, or your admin language, is one of theirs. Turn this on to show and run them anyway.', 'optikit' ),
-				'allLanguages' => __( 'Show modules for all languages', 'optikit' ),
-				'reloadNote'   => __( 'Saved. Use Refresh on the Modules and Settings tabs, or reload the page, to see the changed list.', 'optikit' ),
+				'langTitle'    => __( 'Language, country and currency items', 'optikit' ),
+				'langText'     => __( 'Some modules and features are only for a certain language, country or currency (for example Persian, Iran or the rial). They are hidden and do not run unless the site language (or your admin language), the store country and the store currency match. Turn this on to show and run them anyway.', 'optikit' ),
+				'showAll'      => __( 'Show all items (all languages, countries and currencies)', 'optikit' ),
+				'reloadNote'   => __( 'Saved. Reload the page to see the changed lists and menus.', 'optikit' ),
 			),
 		);
 	}

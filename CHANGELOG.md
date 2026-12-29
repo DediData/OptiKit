@@ -4,6 +4,22 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-29
+
+### Added
+- **Scopes for languages, countries and currencies** (R93, ADR-0044): modules and Features declare `languages`, `countries` and/or `currencies`; one context resolver (`Optikit\Core\Scope`: site/admin language, WooCommerce store country and currency, filter `optikit_scope_context`); every declared dimension must match. Items outside their scope are hidden everywhere (cards, Settings tab, WP-CLI list, menus) and never boot; turning them on answers 409. Country and currency badges on cards.
+- **Consumers of a Feature** (R95, ADR-0044): Feature metadata `consumers` and filter `optikit_feature_consumers`; a Feature that declares consumers is hidden and boots nothing until one is active.
+- Mellat result codes explained in the transaction log (`Mellat::message()`, R96).
+
+### Changed
+- "Show modules for all languages" (`general.all_languages`) is now **"Show all items"** (`general.show_all`, R94): it also reveals country/currency-scoped items and Features without a consumer; the stored value is migrated; `all_languages` stays accepted by REST, WP-CLI and import; exports write `show_all`.
+- Payment Gateways is scoped to Iran and rial/toman (`IRR`, `IRT`, `IRHR`, `IRHT`) and needs a consumer (WooCommerce, or a plugin registered with `optikit_feature_consumers`); without one it has no card, no menu and does not boot. The Features tab is left out when no Feature is available. Feature capabilities are granted only while the Feature is available.
+- Refund Bank Details also needs the store country Iran (`countries: IR`).
+- `wp optikit module list` shows a `scope` column (languages, countries, currencies) instead of `languages`.
+
+### Fixed
+- Bank driver review against the official documentation (R96, ADR-0045): Bank Mellat reverses a sale whose verify (or inquiry) fails, not only a failed settle; Saman keeps a payment pending when the bank answers "verified before" without details, and ignores an answer about another RefNum; Pasargad keeps undecided inquiry states (2, 13034) pending instead of failing them and reverses a confirmed sale whose amount differs from the stored one.
+
 ## [1.12.0] - 2026-12-29
 
 ### Added

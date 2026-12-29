@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-29T09:07:01+00:00\n"
-"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.12.0\n"
+"POT-Creation-Date: 2026-12-29T09:51:03+00:00\n"
+"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.13.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/optikit\n"
 "X-Domain: optikit\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -47,12 +47,12 @@ msgstr ""
 msgid "Transactions"
 msgstr ""
 
-#: features/payments/feature.php:28
-#: features/payments/feature.php:29
+#: features/payments/feature.php:35
+#: features/payments/feature.php:36
 msgid "Payment Gateways"
 msgstr ""
 
-#: features/payments/feature.php:30
+#: features/payments/feature.php:37
 msgid "Iranian online payment gateways (Zarinpal, Zibal, Bank Mellat, Saman, Pasargad) for WooCommerce, with a transaction log. One payment layer that other forms can use later."
 msgstr ""
 
@@ -199,7 +199,7 @@ msgstr ""
 
 #: modules/fonts/module.php:42
 #: src/Admin/Tabs/Fonts_Tab.php:39
-#: src/Admin/Tabs/Tab.php:283
+#: src/Admin/Tabs/Tab.php:284
 msgid "Fonts"
 msgstr ""
 
@@ -363,7 +363,7 @@ msgstr ""
 #: modules/jalali-calendar-widget/module.php:33
 #: modules/jalali-date-picker/module.php:45
 #: modules/persian-date/module.php:48
-#: src/Admin/Tabs/Tab.php:280
+#: src/Admin/Tabs/Tab.php:281
 msgid "Digits"
 msgstr ""
 
@@ -627,7 +627,7 @@ msgid "Visitors often type numbers with a Persian keyboard (۰۹۱۲…). This m
 msgstr ""
 
 #: modules/persian-digit-input/module.php:35
-#: src/Admin/Tabs/Tab.php:284
+#: src/Admin/Tabs/Tab.php:285
 msgid "Forms"
 msgstr ""
 
@@ -798,18 +798,18 @@ msgid "Enter a valid Sheba (IR + 24 digits) or a valid 16-digit card number as t
 msgstr ""
 
 #: modules/refund-bank-details/class-refund-bank-details.php:276
-#: modules/refund-bank-details/module.php:106
-#: modules/refund-bank-details/module.php:131
+#: modules/refund-bank-details/module.php:107
+#: modules/refund-bank-details/module.php:132
 msgid "Account holder name"
 msgstr ""
 
 #: modules/refund-bank-details/class-refund-bank-details.php:278
-#: modules/refund-bank-details/module.php:132
+#: modules/refund-bank-details/module.php:133
 msgid "Sheba number for refunds"
 msgstr ""
 
 #: modules/refund-bank-details/class-refund-bank-details.php:280
-#: modules/refund-bank-details/module.php:133
+#: modules/refund-bank-details/module.php:134
 msgid "Bank card number for refunds"
 msgstr ""
 
@@ -1007,7 +1007,7 @@ msgid "Refund transfer records were kept as accounting records; their bank numbe
 msgstr ""
 
 #: modules/refund-bank-details/class-refund-bank-details.php:1938
-#: modules/refund-bank-details/module.php:98
+#: modules/refund-bank-details/module.php:99
 msgid "Refund Bank Details"
 msgstr ""
 
@@ -1015,20 +1015,20 @@ msgstr ""
 msgid "We ask for the bank account a refund would be paid to (account holder name and Sheba number, possibly a bank card number). If you have an account, these details are saved on your account, where you can change or remove them at any time; if you order as a guest, they are saved with that order. We use them only to pay refunds. They are shown in full only to our store managers. When we refund money by bank transfer we keep a record of the amount, date, destination account and bank reference with the order. The details are not erased automatically; you can ask us to erase your personal data at any time, in which case the bank details are removed and the account numbers in refund records are masked."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:43
+#: modules/refund-bank-details/module.php:44
 msgid "Collect at least the Sheba number or the card number."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:93
+#: modules/refund-bank-details/module.php:94
 #: src/Payments/Admin/Screens.php:72
 msgid "Required"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:94
+#: modules/refund-bank-details/module.php:95
 msgid "Optional"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:95
+#: modules/refund-bank-details/module.php:96
 #: src/Admin/Site_Health.php:200
 #: src/Admin/Tabs/Modules_Tab.php:61
 #: src/Admin/Tabs/Pro_Tab.php:83
@@ -1037,95 +1037,95 @@ msgstr ""
 msgid "Off"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:99
+#: modules/refund-bank-details/module.php:100
 msgid "Customers save the bank account a refund is paid to (Sheba number and account holder, optionally a bank card number) in My Account or at checkout; guests give it with their order. Shop managers see the details on the order and record each refund transfer (amount, date, destination, bank reference, note). Checks the numbers, accepts Persian digits, shows customers and e-mails only the last 4 digits."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:101
+#: modules/refund-bank-details/module.php:102
 msgid "Fields"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:102
+#: modules/refund-bank-details/module.php:103
 msgid "Field labels"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:103
+#: modules/refund-bank-details/module.php:104
 msgid "Display"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:107
+#: modules/refund-bank-details/module.php:108
 msgid "Sheba number (IBAN)"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:108
+#: modules/refund-bank-details/module.php:109
 msgid "Bank card number"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:109
+#: modules/refund-bank-details/module.php:110
 msgid "At checkout"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:110
+#: modules/refund-bank-details/module.php:111
 msgid "Label of the account holder field"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:111
+#: modules/refund-bank-details/module.php:112
 msgid "Label of the Sheba field"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:112
+#: modules/refund-bank-details/module.php:113
 msgid "Label of the card number field"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:113
+#: modules/refund-bank-details/module.php:114
 msgid "In order e-mails"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:114
+#: modules/refund-bank-details/module.php:115
 msgid "Show refund transfers to the customer"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:121
+#: modules/refund-bank-details/module.php:122
 msgid "Show them with only the last 4 digits"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:122
+#: modules/refund-bank-details/module.php:123
 msgid "Do not show them"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:125
+#: modules/refund-bank-details/module.php:126
 msgid "Ask for the details; required fields are required"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:126
+#: modules/refund-bank-details/module.php:127
 msgid "Ask for the details; nothing is required"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:127
+#: modules/refund-bank-details/module.php:128
 msgid "Do not ask; customers use My Account"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:136
+#: modules/refund-bank-details/module.php:137
 msgid "IR followed by 24 digits; the check digits are verified."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:137
+#: modules/refund-bank-details/module.php:138
 msgid "16 digits, checked with the Luhn algorithm. A card number is more sensitive than a Sheba number; collect it only if you really refund to cards."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:138
+#: modules/refund-bank-details/module.php:139
 msgid "Leave empty to use the default label."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:139
+#: modules/refund-bank-details/module.php:140
 msgid "Customers on the order page see only the last 4 digits too. The full numbers are shown only in the admin (order screen and user profile), to users who manage WooCommerce."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:140
+#: modules/refund-bank-details/module.php:141
 msgid "Registered customers keep the details on their account (My Account › Refund bank details) and enter them once; a customer with saved details sees them masked at checkout and can change them there. Guests enter them with each order. The details are never erased automatically: only by the customer, a shop manager or a personal data erasure request."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:141
+#: modules/refund-bank-details/module.php:142
 msgid "On the order page and in order e-mails, one line per transfer you recorded, with only the last 4 digits of the destination."
 msgstr ""
 
@@ -1450,8 +1450,8 @@ msgid "Loading…"
 msgstr ""
 
 #: src/Admin/Dashboard.php:178
-#: src/Admin/Tab_Registry.php:163
-#: src/Core/Feature_Registry.php:592
+#: src/Admin/Tab_Registry.php:167
+#: src/Core/Feature_Registry.php:653
 msgid "This tab could not be loaded."
 msgstr ""
 
@@ -1477,7 +1477,7 @@ msgid "Saved."
 msgstr ""
 
 #: src/Admin/Dashboard.php:184
-#: src/Core/Feature_Registry.php:407
+#: src/Core/Feature_Registry.php:468
 msgid "Could not save. Please try again."
 msgstr ""
 
@@ -1526,33 +1526,33 @@ msgstr ""
 msgid "Your site keeps working; you can turn the module on again from the OptiKit screen."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:228
+#: src/Admin/Rest_Controller.php:232
 msgid "This module needs OptiKit Pro."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:230
-#: src/Core/Settings_Transfer.php:213
+#: src/Admin/Rest_Controller.php:234
+#: src/Core/Settings_Transfer.php:220
 msgid "Unknown module."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:248
+#: src/Admin/Rest_Controller.php:252
 msgid "Please correct the highlighted fields."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:310
+#: src/Admin/Rest_Controller.php:314
 msgid "Unknown tab."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:365
-#: src/Core/Settings_Transfer.php:266
+#: src/Admin/Rest_Controller.php:369
+#: src/Core/Settings_Transfer.php:273
 msgid "The settings are being saved by another request. Please try again."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:369
+#: src/Admin/Rest_Controller.php:373
 msgid "No option was given."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:406
+#: src/Admin/Rest_Controller.php:410
 msgid "Unknown notice."
 msgstr ""
 
@@ -1720,53 +1720,66 @@ msgid "Links"
 msgstr ""
 
 #: src/Admin/Tabs/About_Tab.php:91
-#: src/Admin/Tabs/Features_Tab.php:68
+#: src/Admin/Tabs/Features_Tab.php:90
 #: src/Admin/Tabs/Modules_Tab.php:59
 #: src/Admin/Tabs/Pro_Tab.php:78
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: src/Admin/Tabs/Features_Tab.php:36
+#: src/Admin/Tabs/Features_Tab.php:37
 msgid "Features"
 msgstr ""
 
-#: src/Admin/Tabs/Features_Tab.php:63
+#: src/Admin/Tabs/Features_Tab.php:85
 msgid "Features are bigger tools with their own page in the OptiKit menu. Turn one on, then open it."
 msgstr ""
 
 #. translators: %s: feature name.
 #. translators: %s: gateway name.
-#: src/Admin/Tabs/Features_Tab.php:65
+#: src/Admin/Tabs/Features_Tab.php:87
 #: src/Payments/Admin/Screens.php:59
 #, php-format
 msgid "Turn %s on or off"
 msgstr ""
 
-#: src/Admin/Tabs/Features_Tab.php:66
+#: src/Admin/Tabs/Features_Tab.php:88
 #: src/Payments/Admin/Screens.php:146
 msgid "Open"
 msgstr ""
 
-#: src/Admin/Tabs/Features_Tab.php:67
+#: src/Admin/Tabs/Features_Tab.php:89
 #: src/Admin/Tabs/Modules_Tab.php:68
 msgid "Documentation"
 msgstr ""
 
-#: src/Admin/Tabs/Features_Tab.php:69
+#: src/Admin/Tabs/Features_Tab.php:91
 msgid "On. Its page is in the OptiKit menu."
 msgstr ""
 
-#: src/Admin/Tabs/Features_Tab.php:70
+#: src/Admin/Tabs/Features_Tab.php:92
 msgid "Off. Its data is kept."
 msgstr ""
 
-#: src/Admin/Tabs/Features_Tab.php:71
+#: src/Admin/Tabs/Features_Tab.php:93
 #: src/Admin/Tabs/Modules_Tab.php:63
 msgid "Cannot be turned on:"
 msgstr ""
 
-#: src/Admin/Tabs/Features_Tab.php:72
-msgid "No features yet."
+#: src/Admin/Tabs/Features_Tab.php:94
+msgid "No features for this site yet."
+msgstr ""
+
+#: src/Admin/Tabs/Features_Tab.php:95
+msgid "Only for these languages, countries or currencies"
+msgstr ""
+
+#: src/Admin/Tabs/Features_Tab.php:112
+#: src/Admin/Tabs/Tab.php:241
+msgid "Not meant for this site's language, country or currency; shown because \"Show all items\" is on."
+msgstr ""
+
+#: src/Admin/Tabs/Features_Tab.php:115
+msgid "Nothing on this site uses it yet (for example WooCommerce is not active); shown because \"Show all items\" is on."
 msgstr ""
 
 #: src/Admin/Tabs/Fonts_Tab.php:59
@@ -2057,60 +2070,56 @@ msgstr ""
 msgid "Add-on"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:240
-msgid "The site language is different; this module is shown because \"Show modules for all languages\" is on."
-msgstr ""
-
-#: src/Admin/Tabs/Tab.php:242
+#: src/Admin/Tabs/Tab.php:243
 msgid "The site language is different; this module runs only on admin screens of users whose admin language matches."
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:253
+#: src/Admin/Tabs/Tab.php:254
 msgid "Performance"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:254
+#: src/Admin/Tabs/Tab.php:255
 msgid "Security"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:255
+#: src/Admin/Tabs/Tab.php:256
 msgid "Cleanup"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:256
-#: src/Admin/Tabs/Tab.php:282
+#: src/Admin/Tabs/Tab.php:257
+#: src/Admin/Tabs/Tab.php:283
 msgid "Editor"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:257
+#: src/Admin/Tabs/Tab.php:258
 msgid "Fonts & Appearance"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:258
+#: src/Admin/Tabs/Tab.php:259
 msgid "WooCommerce"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:259
+#: src/Admin/Tabs/Tab.php:260
 msgid "Developer"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:260
+#: src/Admin/Tabs/Tab.php:261
 msgid "Utilities"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:261
+#: src/Admin/Tabs/Tab.php:262
 msgid "Language & Localization"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:279
+#: src/Admin/Tabs/Tab.php:280
 msgid "Dates"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:281
+#: src/Admin/Tabs/Tab.php:282
 msgid "Letters"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:285
+#: src/Admin/Tabs/Tab.php:286
 msgid "Store"
 msgstr ""
 
@@ -2208,7 +2217,7 @@ msgid "Keep OptiKit data when the plugin is deleted"
 msgstr ""
 
 #: src/Admin/Tabs/Tools_Tab.php:74
-msgid "Skipped (language not active on this site)"
+msgid "Skipped (its language, country or currency is not active on this site)"
 msgstr ""
 
 #: src/Admin/Tabs/Tools_Tab.php:75
@@ -2216,19 +2225,19 @@ msgid "Skipped (a plugin it needs is not active)"
 msgstr ""
 
 #: src/Admin/Tabs/Tools_Tab.php:76
-msgid "Language modules"
+msgid "Language, country and currency items"
 msgstr ""
 
 #: src/Admin/Tabs/Tools_Tab.php:77
-msgid "Some modules are only for sites in a certain language (for example Persian). They are hidden unless the site language, or your admin language, is one of theirs. Turn this on to show and run them anyway."
+msgid "Some modules and features are only for a certain language, country or currency (for example Persian, Iran or the rial). They are hidden and do not run unless the site language (or your admin language), the store country and the store currency match. Turn this on to show and run them anyway."
 msgstr ""
 
 #: src/Admin/Tabs/Tools_Tab.php:78
-msgid "Show modules for all languages"
+msgid "Show all items (all languages, countries and currencies)"
 msgstr ""
 
 #: src/Admin/Tabs/Tools_Tab.php:79
-msgid "Saved. Use Refresh on the Modules and Settings tabs, or reload the page, to see the changed list."
+msgid "Saved. Reload the page to see the changed lists and menus."
 msgstr ""
 
 #. translators: %s: PHP extension name, e.g. intl.
@@ -2286,38 +2295,42 @@ msgid "\"%s\" needs this module. Turn it off first."
 msgstr ""
 
 #. translators: %s: PHP version.
-#: src/Core/Feature_Registry.php:200
+#: src/Core/Feature_Registry.php:207
 #, php-format
 msgid "Needs PHP %s or newer."
 msgstr ""
 
 #. translators: %s: WordPress version.
-#: src/Core/Feature_Registry.php:204
+#: src/Core/Feature_Registry.php:211
 #, php-format
 msgid "Needs WordPress %s or newer."
 msgstr ""
 
 #. translators: %s: PHP extension name.
-#: src/Core/Feature_Registry.php:209
+#: src/Core/Feature_Registry.php:216
 #, php-format
 msgid "Needs the PHP extension %s."
 msgstr ""
 
 #. translators: %s: plugin name.
-#: src/Core/Feature_Registry.php:214
+#: src/Core/Feature_Registry.php:221
 #, php-format
 msgid "Needs the plugin %s."
 msgstr ""
 
-#: src/Core/Feature_Registry.php:378
+#: src/Core/Feature_Registry.php:436
 msgid "Unknown feature."
 msgstr ""
 
-#: src/Core/Feature_Registry.php:385
+#: src/Core/Feature_Registry.php:443
 msgid "This feature could not be loaded."
 msgstr ""
 
-#: src/Core/Feature_Registry.php:397
+#: src/Core/Feature_Registry.php:447
+msgid "This feature is not for this site's language, country or currency, or nothing on this site uses it. Turn on \"Show all items\" on the Tools tab to use it anyway."
+msgstr ""
+
+#: src/Core/Feature_Registry.php:458
 msgid "This feature could not be turned on."
 msgstr ""
 
@@ -2325,134 +2338,144 @@ msgstr ""
 msgid "This value is not valid."
 msgstr ""
 
-#: src/Core/Languages.php:217
+#: src/Core/Languages.php:219
 msgctxt "language name"
 msgid "Arabic"
 msgstr ""
 
-#: src/Core/Languages.php:219
+#: src/Core/Languages.php:221
 msgctxt "language name"
 msgid "Azerbaijani"
 msgstr ""
 
-#: src/Core/Languages.php:221
+#: src/Core/Languages.php:223
 msgctxt "language name"
 msgid "Central Kurdish"
 msgstr ""
 
-#: src/Core/Languages.php:223
+#: src/Core/Languages.php:225
 msgctxt "language name"
 msgid "German"
 msgstr ""
 
-#: src/Core/Languages.php:225
+#: src/Core/Languages.php:227
 msgctxt "language name"
 msgid "English"
 msgstr ""
 
-#: src/Core/Languages.php:227
+#: src/Core/Languages.php:229
 msgctxt "language name"
 msgid "Spanish"
 msgstr ""
 
-#: src/Core/Languages.php:229
+#: src/Core/Languages.php:231
 msgctxt "language name"
 msgid "Persian"
 msgstr ""
 
-#: src/Core/Languages.php:231
+#: src/Core/Languages.php:233
 msgctxt "language name"
 msgid "French"
 msgstr ""
 
-#: src/Core/Languages.php:233
+#: src/Core/Languages.php:235
 msgctxt "language name"
 msgid "Hebrew"
 msgstr ""
 
-#: src/Core/Languages.php:235
+#: src/Core/Languages.php:237
 msgctxt "language name"
 msgid "Italian"
 msgstr ""
 
-#: src/Core/Languages.php:237
+#: src/Core/Languages.php:239
 msgctxt "language name"
 msgid "Japanese"
 msgstr ""
 
-#: src/Core/Languages.php:239
+#: src/Core/Languages.php:241
 msgctxt "language name"
 msgid "Dutch"
 msgstr ""
 
-#: src/Core/Languages.php:241
+#: src/Core/Languages.php:243
 msgctxt "language name"
 msgid "Pashto"
 msgstr ""
 
-#: src/Core/Languages.php:243
+#: src/Core/Languages.php:245
 msgctxt "language name"
 msgid "Portuguese"
 msgstr ""
 
-#: src/Core/Languages.php:245
+#: src/Core/Languages.php:247
 msgid "Right-to-left languages"
 msgstr ""
 
-#: src/Core/Languages.php:247
+#: src/Core/Languages.php:249
 msgid "Arabic-script languages"
 msgstr ""
 
-#: src/Core/Languages.php:249
-msgid "Hebrew-script languages"
-msgstr ""
-
 #: src/Core/Languages.php:251
-msgctxt "language name"
-msgid "Dari"
+msgid "Hebrew-script languages"
 msgstr ""
 
 #: src/Core/Languages.php:253
 msgctxt "language name"
-msgid "Russian"
+msgid "Dari"
 msgstr ""
 
 #: src/Core/Languages.php:255
 msgctxt "language name"
-msgid "Turkish"
+msgid "Russian"
 msgstr ""
 
 #: src/Core/Languages.php:257
 msgctxt "language name"
-msgid "Urdu"
+msgid "Turkish"
 msgstr ""
 
 #: src/Core/Languages.php:259
 msgctxt "language name"
+msgid "Urdu"
+msgstr ""
+
+#: src/Core/Languages.php:261
+msgctxt "language name"
 msgid "Chinese"
 msgstr ""
 
-#: src/Core/Settings_Transfer.php:106
+#: src/Core/Scope.php:204
+msgctxt "country name"
+msgid "Iran"
+msgstr ""
+
+#: src/Core/Scope.php:207
+msgctxt "country name"
+msgid "Afghanistan"
+msgstr ""
+
+#: src/Core/Settings_Transfer.php:107
 msgid "This is not an OptiKit settings file."
 msgstr ""
 
-#: src/Core/Settings_Transfer.php:109
+#: src/Core/Settings_Transfer.php:110
 msgid "This settings file was made by a newer OptiKit. Update OptiKit first."
 msgstr ""
 
-#: src/Core/Settings_Transfer.php:247
-#: src/Core/Settings_Transfer.php:263
+#: src/Core/Settings_Transfer.php:254
+#: src/Core/Settings_Transfer.php:270
 msgid "The module reported an error and was turned off."
 msgstr ""
 
-#. translators: %s: language names, e.g. "فارسی / Persian".
-#: src/Core/Settings_Transfer.php:285
+#. translators: %s: languages, countries or currencies, e.g. "فارسی / Persian".
+#: src/Core/Settings_Transfer.php:292
 #, php-format
-msgid "This module is only for sites in %s, and that language is not active here. Turn on \"Show modules for all languages\" on the Tools tab to use it anyway."
+msgid "This module is only for sites with %s, and that is not active here. Turn on \"Show all items\" on the Tools tab to use it anyway."
 msgstr ""
 
 #. translators: %s: plugin name, e.g. WooCommerce.
-#: src/Core/Settings_Transfer.php:318
+#: src/Core/Settings_Transfer.php:325
 #, php-format
 msgid "This module needs %s. Install and activate it first."
 msgstr ""
@@ -2754,46 +2777,170 @@ msgstr ""
 msgid "Checking…"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:50
+#: src/Payments/Gateways/Mellat.php:53
 msgid "Bank Mellat (Behpardakht)"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:59
+#: src/Payments/Gateways/Mellat.php:62
 msgid "Bank gateway. Needs a terminal, user name and password from Behpardakht, and your server IP registered with the bank."
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:71
+#: src/Payments/Gateways/Mellat.php:74
 #: src/Payments/Gateways/Saman.php:72
 msgid "Terminal ID"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:77
-#: src/Payments/Gateways/Pasargad.php:86
+#: src/Payments/Gateways/Mellat.php:80
+#: src/Payments/Gateways/Pasargad.php:88
 msgid "User name"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:83
-#: src/Payments/Gateways/Pasargad.php:92
+#: src/Payments/Gateways/Mellat.php:86
+#: src/Payments/Gateways/Pasargad.php:94
 msgid "Password"
 msgstr ""
 
-#: src/Payments/Gateways/Pasargad.php:51
+#: src/Payments/Gateways/Mellat.php:171
+msgid "Successful"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:173
+msgid "Invalid card number"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:175
+msgid "Insufficient balance"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:177
+msgid "Wrong PIN"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:179
+msgid "Too many PIN attempts"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:181
+msgid "Invalid card"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:183
+msgid "The payer cancelled the payment"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:185
+msgid "The card has expired"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:187
+msgid "Invalid merchant"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:189
+msgid "Security error"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:191
+msgid "Invalid merchant credentials (terminal, user name or password)"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:193
+msgid "Invalid amount"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:196
+msgid "Invalid request data"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:198
+msgid "System error at the bank"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:200
+msgid "Invalid date"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:202
+msgid "Duplicate order number"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:204
+msgid "Sale transaction not found"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:206
+msgid "Already verified"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:208
+msgid "Verify request not found"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:210
+msgid "Already settled"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:212
+msgid "Not settled"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:214
+msgid "Settle transaction not found"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:216
+msgid "Transaction reversed"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:218
+msgid "Duplicate transaction"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:220
+msgid "Reference transaction not found"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:222
+msgid "Invalid transaction"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:224
+msgid "Settlement to the merchant failed"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:226
+msgid "The callback address is not on the domain registered with the bank"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:231
+msgid "Card issuer error or not allowed for this card"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:233
+msgid "The payment session expired"
+msgstr ""
+
+#: src/Payments/Gateways/Mellat.php:235
+msgid "Invalid IP: register this server's IP address with the bank"
+msgstr ""
+
+#: src/Payments/Gateways/Pasargad.php:53
 msgid "Bank Pasargad (PEP)"
 msgstr ""
 
-#: src/Payments/Gateways/Pasargad.php:60
+#: src/Payments/Gateways/Pasargad.php:62
 msgid "Bank gateway of Pasargad Electronic Payment (new REST service). Needs the terminal number, user name, password and base address PEP gave you."
 msgstr ""
 
-#: src/Payments/Gateways/Pasargad.php:72
+#: src/Payments/Gateways/Pasargad.php:74
 msgid "Service address"
 msgstr ""
 
-#: src/Payments/Gateways/Pasargad.php:73
+#: src/Payments/Gateways/Pasargad.php:75
 msgid "Given by PEP with your terminal data."
 msgstr ""
 
-#: src/Payments/Gateways/Pasargad.php:80
+#: src/Payments/Gateways/Pasargad.php:82
 msgid "Terminal number"
 msgstr ""
 

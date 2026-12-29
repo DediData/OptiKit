@@ -23,6 +23,13 @@ return array(
 	// Store managers and site administrators (ADR-0033 §5: granted dynamically).
 	'base_capabilities' => array( 'manage_woocommerce', 'manage_options' ),
 	'docs_url'          => 'https://github.com/DediData/OptiKit/blob/main/docs/PAYMENTS.md',
+	// Scope (ADR-0044): Iranian (Shaparak) gateways, shown only for Iranian stores charging in rials or tomans.
+	'countries'         => array( 'IR' ),
+	'currencies'        => array( 'IRR', 'IRT', 'IRHR', 'IRHT' ),
+	// Built-in consumers active now; forms add theirs with the optikit_feature_consumers filter (ADR-0044).
+	'consumers'         => static function (): array {
+		return class_exists( 'WooCommerce', false ) ? array( 'woocommerce' ) : array();
+	},
 	'labels'            => static function (): array {
 		return array(
 			'name'        => __( 'Payment Gateways', 'optikit' ),

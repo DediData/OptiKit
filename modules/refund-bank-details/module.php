@@ -17,8 +17,9 @@ return array(
 	'file'      => __DIR__ . '/class-refund-bank-details.php',
 	'category'  => 'woocommerce',
 	'subgroup'  => 'store',
-	// Sheba and Shetab are Iranian (ADR-0021); hidden unless WooCommerce is active (ADR-0036).
+	// Sheba and Shetab are Iranian (ADR-0021, ADR-0044): Persian sites whose store country is Iran; hidden unless WooCommerce is active (ADR-0036).
 	'languages' => array( 'fa' ),
+	'countries' => array( 'IR' ),
 	'requires'  => array(
 		'plugins' => array( 'woocommerce' => '8.9' ),
 	),

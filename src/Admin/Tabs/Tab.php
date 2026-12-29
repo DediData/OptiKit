@@ -97,8 +97,9 @@ abstract class Tab {
 					'hasSettings'  => array() !== (array) $meta['settings'],
 					// Turning on is refused while these hold; an enabled module with problems does not run (ADR-0019).
 					'problems'     => \Optikit\Core\Dependencies::messages( $problems, $this->registry ),
-					'languages'    => Languages::labels( (array) $meta['languages'] ),
-					'languageNote' => $this->language_note( (array) $meta['languages'] ),
+					// Scope badges (ADR-0021, ADR-0044): languages, countries, currencies.
+					'languages'    => \Optikit\Core\Scope::labels( $meta ),
+					'languageNote' => $this->language_note( $meta ),
 					'docsUrl'      => (string) $meta['docs_url'],
 				),
 			);
@@ -120,7 +121,7 @@ abstract class Tab {
 					'locked'       => true,
 					'hasSettings'  => false,
 					'problems'     => array(),
-					'languages'    => Languages::labels( (array) $meta['languages'] ),
+					'languages'    => \Optikit\Core\Scope::labels( $meta ),
 					'languageNote' => '',
 					'docsUrl'      => \Optikit\Core\Registry::docs_url( $meta ),
 				),
@@ -225,19 +226,19 @@ abstract class Tab {
 	}
 
 	/**
-	 * A note for a shown language module whose language is not the site
-	 * language: it is available through the user's admin language or the
-	 * "all languages" option, and boots accordingly (ADR-0021).
+	 * A note for a shown scoped module or Feature whose scope does not match
+	 * the site: it is available through the user's admin language or the
+	 * "Show all items" option, and boots accordingly (ADR-0021, ADR-0044).
 	 *
-	 * @param array<int, string> $codes Module languages.
+	 * @param array<string, mixed> $meta Module or Feature metadata.
 	 * @return string
 	 */
-	protected function language_note( array $codes ): string {
-		if ( array() === $codes || Languages::site_matches( $codes ) ) {
+	protected function language_note( array $meta ): string {
+		if ( ! \Optikit\Core\Scope::is_scoped( $meta ) || \Optikit\Core\Scope::site_matches( $meta ) ) {
 			return '';
 		}
-		if ( (bool) $this->settings->general( 'all_languages' ) ) {
-			return __( 'The site language is different; this module is shown because "Show modules for all languages" is on.', 'optikit' );
+		if ( (bool) $this->settings->general( 'show_all' ) ) {
+			return __( 'Not meant for this site\'s language, country or currency; shown because "Show all items" is on.', 'optikit' );
 		}
 		return __( 'The site language is different; this module runs only on admin screens of users whose admin language matches.', 'optikit' );
 	}

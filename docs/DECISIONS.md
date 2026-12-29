@@ -24,7 +24,7 @@ Index of Architecture Decision Records. Full records live in `docs/adr/` (format
 | [0018](adr/0018-module-api-v2-settings-fields.md) | Module API v2: settings field types, sections, conditions and validation | Accepted | 2026-12-26 |
 | [0019](adr/0019-module-metadata-v2-requirements-source-assets.md) | Module metadata v2: requirements, conflicts, source label, asset helpers | Accepted | 2026-12-26 |
 | [0020](adr/0020-request-contexts-v2-and-module-manifest.md) | Request contexts ajax, cli, login; generated module manifest | Accepted | 2026-12-26 |
-| [0021](adr/0021-language-scoped-modules.md) | Language-scoped modules | Accepted | 2026-12-26 |
+| [0021](adr/0021-language-scoped-modules.md) | Language-scoped modules | Accepted (extended by 0044) | 2026-12-26 |
 | [0022](adr/0022-category-grouped-module-screens.md) | Category-grouped Modules and Settings tabs | Accepted | 2026-12-26 |
 | [0023](adr/0023-jalali-engine-and-developer-api.md) | Jalali engine and developer API in the core | Accepted | 2026-12-27 |
 | [0024](adr/0024-display-layer-only-conversions.md) | Persian conversions only in the display layer | Accepted | 2026-12-27 |
@@ -47,3 +47,5 @@ Index of Architecture Decision Records. Full records live in `docs/adr/` (format
 | [0041](adr/0041-payments-architecture.md) | Payment layer architecture: records, request → callback → verify once, security rules, WooCommerce consumer | Accepted | 2026-12-29 |
 | [0042](adr/0042-gateway-api-choices.md) | API chosen for each payment gateway (Zarinpal v4, Zibal v1, Mellat SOAP, SEP REST, PEP Dorsa) | Accepted | 2026-12-29 |
 | [0043](adr/0043-free-and-pro-gateways.md) | Free gateways (free plugins exist) vs Pro-only gateways | Accepted | 2026-12-29 |
+| [0044](adr/0044-scopes-for-languages-countries-and-currencies.md) | Scopes for languages, countries and currencies of modules and Features; consumers of a Feature; "Show all items" (extends 0021) | Accepted | 2026-12-29 |
+| [0045](adr/0045-bank-driver-review-reversal-and-undecided-states.md) | Bank driver review: reversal on failure, undecided states (amends 0042) | Accepted | 2026-12-29 |

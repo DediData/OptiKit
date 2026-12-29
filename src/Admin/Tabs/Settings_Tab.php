@@ -73,7 +73,7 @@ final class Settings_Tab extends Tab {
 					'name'      => $labels['name'],
 					'tier'      => (string) $meta['tier'],
 					'addon'     => 'core' === $meta['source'] ? '' : (string) $meta['addon'],
-					'languages' => \Optikit\Core\Languages::labels( (array) $meta['languages'] ),
+					'languages' => \Optikit\Core\Scope::labels( $meta ),
 					'enabled'   => $this->settings->is_enabled( $id ),
 					'sections'  => array_values( $sections ),
 				),

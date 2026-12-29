@@ -4,7 +4,7 @@ Tags: performance, optimization, persian, jalali, fonts
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.12.0
+Stable tag: 1.13.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -70,7 +70,7 @@ Editor:
 
 Developers can use the Jalali calendar and Persian digit functions in their own code (`optikit_jalali_date()` and more): see https://github.com/DediData/OptiKit/blob/main/docs/DEVELOPER_API.md
 
-Some modules are made for one language (for example Persian). They are only shown when your site, or your own admin language, uses that language; the Tools tab has an option to show modules for all languages.
+Modules and features made for one language, country or currency (for example Persian, Iran or the rial) are only shown when your site uses it: the site language (or your own admin language), the WooCommerce store country and the store currency. An English site never sees Persian tools, and a store selling in US dollars never sees the rial gateways. The Tools tab has an option to show all items anyway.
 
 More modules are planned. The OptiKit screen also lists the modules of the separate OptiKit Pro add-on, marked "Pro"; they need that add-on and are not part of this plugin.
 
@@ -81,7 +81,7 @@ Bigger tools are **Features** with their own page in the OptiKit menu (OptiKit �
 * Gateways: Zarinpal, Zibal, Bank Mellat (Behpardakht), Saman (SEP) and Pasargad (PEP). Turn each one on and enter the details your bank or payment facilitator gave you. Zarinpal and Zibal have a test mode.
 * Zarinpal and Zibal were tested end to end with their test services. **Bank Mellat, Saman and Pasargad are not live-tested yet** (they need a real terminal and an Iranian server IP): they follow the official documentation and are covered by automated tests; make a small real payment first.
 * Every payment is recorded on the Transactions tab with its log. A payment is confirmed with the gateway once, from your server, with the stored amount: values sent back in the browser are never trusted.
-* The store currency must be Iranian rial or toman. Refunds are not sent to the gateways.
+* Shown only for Iranian stores: WooCommerce active, store country Iran and currency rial or toman (or when a form plugin that uses it is installed). Refunds are not sent to the gateways.
 * Developers can use the same payment layer for their own forms: https://github.com/DediData/OptiKit/blob/main/docs/PAYMENTS.md
 
 = Built to be safe =
@@ -162,6 +162,10 @@ Apps that still use XML-RPC (for example some Jetpack features or old mobile and
 
 They were removed in 1.1.0. OptiKit no longer loads front-end libraries, and it no longer prints a `<meta name="description">` tag (the 1.0.3 "Meta Booster" added one automatically on every front-end page). Its old option is deleted on update. If your theme needs Bootstrap or Font Awesome, load them from the theme or a dedicated plugin; for meta descriptions use an SEO plugin.
 
+= I cannot find Payment Gateways or a Persian module. Why? =
+
+They are shown only where they make sense: Persian modules when the site language (or your admin language) is Persian; Payment Gateways when WooCommerce is active, the store country is Iran (WooCommerce › Settings › General › Store address; a new WooCommerce store starts with United States) and the store currency is rial or toman. Turn on "Show all items" on OptiKit › Tools to see everything anyway.
+
 = A module broke my site. What can I do? =
 
 OptiKit turns a module off when it causes errors. If you cannot reach the admin screens, add `define( 'OPTIKIT_SAFE_MODE', true );` to wp-config.php: no OptiKit module runs until you remove it. With `define( 'OPTIKIT_DEBUG', true );` module errors are written to the PHP error log with a stack trace.
@@ -171,6 +175,11 @@ OptiKit turns a module off when it causes errors. If you cannot reach the admin 
 Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
+
+= 1.13.0 =
+* Modules and features made for a language, country or currency are shown and run only where that language, country or currency is active. Payment Gateways now appears only for Iranian WooCommerce stores (store country Iran, currency rial or toman); Refund Bank Details also needs the store country Iran.
+* "Show modules for all languages" on the Tools tab is now "Show all items" (languages, countries and currencies); your previous choice is kept.
+* Bank Mellat: a sale whose confirmation fails is returned to the payer at once, and the transaction log explains the bank's result codes. Saman and Pasargad: undecided answers keep the payment waiting instead of failing it; Pasargad returns a sale with a wrong amount.
 
 = 1.12.0 =
 * New: Features, bigger tools with their own page in the OptiKit menu (OptiKit › Features).
@@ -263,6 +272,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.13.0 =
+Persian tools and Payment Gateways are now hidden where their language, country or currency is not active. Iranian stores: set the store country to Iran in WooCommerce › Settings › General.
 
 = 1.12.0 =
 New Payment Gateways feature (Iranian gateways for WooCommerce). Nothing changes until you turn it on under OptiKit › Features.

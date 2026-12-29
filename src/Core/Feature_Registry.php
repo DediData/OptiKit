@@ -153,6 +153,7 @@ final class Feature_Registry {
 				$base[] = $cap;
 			}
 		}
+		$scope                 = Scope::of( $meta );
 		$this->features[ $id ] = array(
 			'id'                => $id,
 			'class'             => $meta['class'],
@@ -166,6 +167,12 @@ final class Feature_Registry {
 			'source'            => $source,
 			'labels'            => $meta['labels'],
 			'docs_url'          => isset( $meta['docs_url'] ) && is_string( $meta['docs_url'] ) ? $meta['docs_url'] : '',
+			// Scope (ADR-0044): shown and booted only where these are active.
+			'languages'         => $scope['languages'],
+			'countries'         => $scope['countries'],
+			'currencies'        => $scope['currencies'],
+			// Callable returning the built-in consumers active now; when set, the Feature needs at least one (ADR-0044).
+			'consumers'         => isset( $meta['consumers'] ) && is_callable( $meta['consumers'] ) ? $meta['consumers'] : null,
 		);
 		return true;
 	}
@@ -214,6 +221,53 @@ final class Feature_Registry {
 			$problems[] = sprintf( __( 'Needs the plugin %s.', 'optikit' ), Dependencies::plugin_name( Dependencies::inactive_plugin( $meta ) ) );
 		}
 		return $problems;
+	}
+
+	/**
+	 * Ids of the consumers of a Feature that are active now: the built-in
+	 * ones from its `consumers` callable plus those added by the
+	 * `optikit_feature_consumers` filter (ADR-0044).
+	 *
+	 * @param string $id Feature id.
+	 * @return array<int, string>
+	 */
+	public function consumers( string $id ): array {
+		$meta = $this->get( $id );
+		if ( null === $meta ) {
+			return array();
+		}
+		$list = null === $meta['consumers'] ? array() : (array) call_user_func( $meta['consumers'] );
+		/**
+		 * Filters the active consumers of a Feature. A plugin that uses a
+		 * Feature (for example a form plugin taking payments through Payment
+		 * Gateways) adds its id here so the Feature appears and boots even
+		 * when its built-in consumer (WooCommerce) is not active. Add the
+		 * filter when your plugin file loads, before plugins_loaded.
+		 *
+		 * @param array<int, string> $list Consumer ids, e.g. array( 'woocommerce' ).
+		 * @param string             $id   Feature id, e.g. payments.
+		 */
+		$list = (array) apply_filters( 'optikit_feature_consumers', $list, $id );
+		return array_values( array_unique( array_filter( array_map( 'strval', $list ) ) ) );
+	}
+
+	/**
+	 * Whether a Feature may be shown and booted here (ADR-0044): its scope
+	 * (languages, countries, currencies) matches and, when it declares
+	 * consumers, at least one consumer is active; or "Show all items" is on.
+	 *
+	 * @param array<string, mixed> $meta      Feature metadata.
+	 * @param bool                 $with_user Also count the current user's admin language.
+	 * @return bool
+	 */
+	public function available( array $meta, bool $with_user = true ): bool {
+		if ( (bool) $this->settings->general( 'show_all' ) ) {
+			return true;
+		}
+		if ( ! Scope::available( $meta, false, $with_user ) ) {
+			return false;
+		}
+		return null === $meta['consumers'] || array() !== $this->consumers( (string) $meta['id'] );
 	}
 
 	/**
@@ -266,8 +320,11 @@ final class Feature_Registry {
 		if ( Fail_Safe::safe_mode() ) {
 			return;
 		}
+		$with_user = in_array( Plugin::request_context(), array( 'admin', 'ajax' ), true );
 		foreach ( $this->settings->enabled_features() as $id ) {
-			if ( ! $this->is_active( $id ) ) {
+			$meta = $this->get( $id );
+			if ( null === $meta || ! $this->is_active( $id ) || ! $this->available( $meta, $with_user ) ) {
+				// Not for this site's language, country or currency, or nothing uses it (ADR-0044).
 				continue;
 			}
 			$feature = $this->instance( $id );
@@ -319,7 +376,7 @@ final class Feature_Registry {
 	}
 
 	/**
-	 * Filter `user_has_cap`: grants the capabilities of each enabled Feature
+	 * Filter `user_has_cap`: grants the capabilities of each enabled and available Feature
 	 * to users who hold one of its base capabilities. Nothing is written to
 	 * roles, so nothing is left behind on uninstall (ADR-0033 §5).
 	 *
@@ -336,7 +393,8 @@ final class Feature_Registry {
 			}
 			foreach ( $this->settings->enabled_features() as $id ) {
 				$meta = $this->get( $id );
-				if ( null === $meta ) {
+				if ( null === $meta || ! $this->available( $meta ) ) {
+					// Hidden here (ADR-0044): no capabilities either.
 					continue;
 				}
 				foreach ( (array) $meta['capabilities'] as $action ) {
@@ -385,6 +443,9 @@ final class Feature_Registry {
 			return new WP_Error( 'optikit_feature_broken', __( 'This feature could not be loaded.', 'optikit' ), array( 'status' => 500 ) );
 		}
 		if ( $enabled ) {
+			if ( ! $this->available( $meta ) ) {
+				return new WP_Error( 'optikit_feature_unavailable', __( 'This feature is not for this site\'s language, country or currency, or nothing on this site uses it. Turn on "Show all items" on the Tools tab to use it anyway.', 'optikit' ), array( 'status' => 409 ) );
+			}
 			$problems = $this->problems( $meta );
 			if ( array() !== $problems ) {
 				return new WP_Error( 'optikit_feature_requirements', implode( ' ', $problems ), array( 'status' => 409 ) );
@@ -461,13 +522,13 @@ final class Feature_Registry {
 	}
 
 	/**
-	 * Admin requests: migrates enabled Features after a plugin update.
+	 * Admin requests: migrates booted Features after a plugin update.
 	 *
 	 * @return void
 	 */
 	public function maybe_migrate(): void {
 		$versions = self::versions();
-		foreach ( $this->settings->enabled_features() as $id ) {
+		foreach ( $this->booted as $id ) {
 			$meta = $this->get( $id );
 			if ( null === $meta || ( isset( $versions[ $id ] ) && $versions[ $id ] >= (int) $meta['version'] ) ) {
 				continue;

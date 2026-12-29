@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * - GET  optikit/v1/admin/tabs/{tab}           structured data of one screen tab (ADR-0007)
  * - GET  optikit/v1/settings/export            settings as a JSON document (ADR-0014)
  * - POST optikit/v1/settings/import            document (object), dry_run (bool)
- * - POST optikit/v1/settings/general           keep_data (bool) and/or all_languages (bool)
+ * - POST optikit/v1/settings/general           keep_data (bool) and/or show_all (bool; all_languages is the pre-1.13.0 alias)
  * - GET  optikit/v1/site-health/xmlrpc         async Site Health test (view_site_health_checks)
  *
  * Every route requires the OptiKit capability (manage_options, filter optikit_capability). Cookie-authenticated requests must send
@@ -167,6 +167,10 @@ final class Rest_Controller {
 					'keep_data'     => array(
 						'type' => 'boolean',
 					),
+					'show_all'      => array(
+						'type' => 'boolean',
+					),
+					// Name before 1.13.0 (ADR-0044).
 					'all_languages' => array(
 						'type' => 'boolean',
 					),
@@ -348,14 +352,14 @@ final class Rest_Controller {
 	}
 
 	/**
-	 * Saves plugin-wide options (keep data on uninstall, show modules for all languages).
+	 * Saves plugin-wide options (keep data on uninstall, show all items).
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function update_general( WP_REST_Request $request ) {
 		$changed = false;
-		foreach ( Settings::GENERAL_KEYS as $key ) {
+		foreach ( array_merge( Settings::GENERAL_KEYS, array_keys( Settings::GENERAL_ALIASES ) ) as $key ) {
 			$value = $request->get_param( $key );
 			if ( null === $value ) {
 				continue;
@@ -370,8 +374,8 @@ final class Rest_Controller {
 		}
 		return new WP_REST_Response(
 			array(
-				'keep_data'     => (bool) $this->settings->general( 'keep_data' ),
-				'all_languages' => (bool) $this->settings->general( 'all_languages' ),
+				'keep_data' => (bool) $this->settings->general( 'keep_data' ),
+				'show_all'  => (bool) $this->settings->general( 'show_all' ),
 			)
 		);
 	}

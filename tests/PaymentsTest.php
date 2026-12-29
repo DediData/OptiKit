@@ -300,6 +300,23 @@ final class PaymentsTest extends Test_Case {
 		);
 		$this->assertSame( 'failed', $outcome );
 		$this->assertStringContainsString( 'bpReversalRequest', end( $this->requests )[1] );
+
+		// A failed verify is reversed too (no settle).
+		$this->answer( 'bpPayRequest', self::soap( 'bpPayRequest', '0,AF82041a2Bf6989c7fF7' ) );
+		$second = $this->start( 'mellat' )['payment'];
+		$this->answer( 'bpVerifyRequest', self::soap( 'bpVerifyRequest', '34' ) );
+		$this->answer( 'bpReversalRequest', self::soap( 'bpReversalRequest', '0' ) );
+		$outcome = $this->payments->process(
+			$second,
+			array(
+				'RefId'           => 'AF82041a2Bf6989c7fF7',
+				'ResCode'         => '0',
+				'SaleReferenceId' => '155589476791',
+			)
+		);
+		$this->assertSame( 'failed', $outcome );
+		$this->assertStringContainsString( 'bpReversalRequest', end( $this->requests )[1] );
+		$this->assertStringNotContainsString( 'bpSettleRequest', implode( ' ', array_column( array_slice( $this->requests, -2 ), 1 ) ) );
 	}
 
 	public function test_saman_receipt_is_used_once_and_amount_checked(): void {
@@ -346,6 +363,14 @@ final class PaymentsTest extends Test_Case {
 		$callback['RefNum'] = 'other';
 		$this->assertSame( 'failed', $this->payments->process( $third, $callback ) );
 		$this->assertStringContainsString( 'ReverseTransaction', end( $this->requests )[0] );
+
+		// "Verified before" without details is never marked failed: the payment waits.
+		$this->answer( 'onlinepg/onlinepg', array( 'status' => 1, 'token' => '2c3c1fefac5a48eeb9f9be7e445dd9b5' ) );
+		$fourth = $this->start( 'saman' )['payment'];
+		$this->answer( 'VerifyTransaction', array( 'ResultCode' => 2, 'ResultDescription' => 'repeated', 'Success' => true ) );
+		$callback['ResNum'] = $fourth->public_id();
+		$callback['RefNum'] = 'fourth';
+		$this->assertSame( 'pending', $this->payments->process( $fourth, $callback ) );
 	}
 
 	public function test_pasargad_confirm_and_confirmed_before(): void {
@@ -367,6 +392,24 @@ final class PaymentsTest extends Test_Case {
 		);
 		$this->assertSame( 'paid', $outcome );
 		$this->assertSame( '141010000008', $this->fresh( $started['payment'] )->reference() );
+
+		// Undecided at the bank (inquiry status 2): the payment waits instead of failing.
+		$this->answer( 'getToken', $token );
+		$this->answer( 'payment/purchase', array( 'resultCode' => 0, 'data' => array( 'urlId' => '8dcc5cd0ef7348548f8dc2ab29ebe11b', 'url' => 'https://pep.shaparak.ir/dorsa1/8dcc5cd0ef7348548f8dc2ab29ebe11b' ) ) );
+		$second = $this->start( 'pasargad' )['payment'];
+		$this->answer( 'getToken', $token );
+		$this->answer( 'confirm-transactions', array( 'resultCode' => 13029 ) );
+		$this->answer( 'getToken', $token );
+		$this->answer( 'payment-inquiry', array( 'resultCode' => 0, 'data' => array( 'status' => 2 ) ) );
+		$this->assertSame( 'pending', $this->payments->process( $second, array( 'status' => 'unknown' ) ) );
+
+		// Confirmed for another amount: reversed and failed.
+		$this->answer( 'getToken', $token );
+		$this->answer( 'confirm-transactions', array( 'resultCode' => 0, 'data' => array( 'amount' => 1000, 'referenceNumber' => '141010000009' ) ) );
+		$this->answer( 'getToken', $token );
+		$this->answer( 'reverse-transactions', array( 'resultCode' => 0 ) );
+		$this->assertSame( 'failed', $this->payments->process( $this->fresh( $second ), array( 'status' => 'success' ) ) );
+		$this->assertStringContainsString( 'reverse-transactions', end( $this->requests )[0] );
 	}
 
 	public function test_state_token_and_secret_masking(): void {
@@ -385,6 +428,24 @@ final class PaymentsTest extends Test_Case {
 
 	public function test_feature_capabilities_are_granted_without_role_writes(): void {
 		$features = optikit()->features();
+		$meta     = $features->get( 'payments' );
+		$this->assertNotNull( $meta );
+		$this->assertTrue( true === $features->set_enabled( 'payments', false ), 'turning off is never refused' );
+		// English site without WooCommerce (ADR-0044): hidden, cannot be turned on.
+		$this->assertFalse( $features->available( $meta ) );
+		$this->assertTrue( is_wp_error( $features->set_enabled( 'payments', true ) ) );
+		// An Iranian rial consumer (e.g. a form plugin) makes it available.
+		$context   = static function ( array $context ): array {
+			$context['countries']  = array( 'IR' );
+			$context['currencies'] = array( 'IRT' );
+			return $context;
+		};
+		$consumers = static function ( array $list, string $id ): array {
+			return 'payments' === $id ? array_merge( $list, array( 'phpunit-forms' ) ) : $list;
+		};
+		add_filter( 'optikit_scope_context', $context );
+		add_filter( 'optikit_feature_consumers', $consumers, 10, 2 );
+		$this->assertTrue( $features->available( $meta ) );
 		$this->assertTrue( true === $features->set_enabled( 'payments', true ) );
 		require_once ABSPATH . 'wp-admin/includes/user.php';
 		$manager    = wp_insert_user( array( 'user_login' => 'optikit_pm_' . wp_generate_password( 6, false ), 'user_pass' => wp_generate_password(), 'role' => 'subscriber' ) );
@@ -397,7 +458,12 @@ final class PaymentsTest extends Test_Case {
 			$this->assertTrue( user_can( $manager, 'optikit_payments_view' ) );
 			$this->assertFalse( user_can( $subscriber, 'optikit_payments_view' ) );
 			$this->assertFalse( user_can( $manager, 'optikit_payments_delete' ) );
+			remove_filter( 'optikit_feature_consumers', $consumers, 10 );
+			$this->assertFalse( user_can( $manager, 'optikit_payments_view' ), 'no consumer: no capabilities' );
 		} finally {
+			remove_filter( 'optikit_scope_context', $context );
+			remove_filter( 'optikit_feature_consumers', $consumers, 10 );
+			$features->set_enabled( 'payments', false );
 			wp_delete_user( $manager );
 			wp_delete_user( $subscriber );
 		}

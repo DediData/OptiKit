@@ -1,10 +1,11 @@
 <?php
 /**
- * Language-scoped modules (ADR-0021).
+ * Language-scoped modules (ADR-0021) and scopes of languages, countries and
+ * currencies (ADR-0044).
  *
  * Kept because a wrong match would show Persian modules on English sites (or
- * hide them on Persian ones), and booting by a visitor-independent rule is
- * what keeps cached front-end pages consistent.
+ * rial gateways in a dollar store), and booting by a visitor-independent rule
+ * is what keeps cached front-end pages consistent.
  *
  * @package Optikit
  */
@@ -12,6 +13,8 @@
 namespace Optikit\Tests;
 
 use Optikit\Core\Languages;
+use Optikit\Core\Scope;
+use Optikit\Core\Settings;
 
 final class LanguagesTest extends Test_Case {
 
@@ -31,5 +34,38 @@ final class LanguagesTest extends Test_Case {
 		$this->assertTrue( Languages::available( array( 'fa' ), true, false ), 'the all-languages option shows every language module' );
 		$this->assertFalse( Languages::available( array( 'fa' ), false, true ), 'English site, logged-out: hidden' );
 		restore_previous_locale();
+	}
+
+	public function test_scope_combines_dimensions_with_and_values_with_or(): void {
+		$rial = array(
+			'countries'  => array( 'ir' ),
+			'currencies' => array( 'IRR', 'IRT' ),
+		);
+		$this->assertSame( array( 'IR' ), Scope::of( $rial )['countries'] );
+		$iran = array(
+			'languages'  => array( 'en_US' ),
+			'countries'  => array( 'IR' ),
+			'currencies' => array( 'IRT' ),
+		);
+		$this->assertTrue( Scope::matches( Scope::of( $rial ), $iran ) );
+		$this->assertFalse( Scope::matches( Scope::of( $rial ), array_merge( $iran, array( 'currencies' => array( 'USD' ) ) ) ), 'a dollar store does not get rial items' );
+		$this->assertFalse( Scope::matches( Scope::of( $rial ), array_merge( $iran, array( 'currencies' => array() ) ) ), 'an unknown currency does not match' );
+		$this->assertFalse( Scope::matches( Scope::of( array( 'languages' => array( 'fa' ) ) + $rial ), $iran ), 'every declared dimension must match' );
+		$this->assertTrue( Scope::matches( Scope::of( array() ), array() ), 'no scope: always' );
+		$this->assertSame( 'IR', Scope::locale_region( 'fa_IR' ) );
+		$this->assertSame( '', Scope::locale_region( 'fa' ) );
+	}
+
+	public function test_show_all_replaces_all_languages(): void {
+		$stored = get_option( Settings::OPTION, false );
+		update_option( Settings::OPTION, array( 'general' => array( 'all_languages' => true ) ) );
+		$settings = new Settings();
+		$this->assertTrue( $settings->general( 'show_all' ), 'the pre-1.13.0 value is kept' );
+		$this->assertTrue( $settings->general( 'all_languages' ), 'the old name still reads' );
+		if ( false === $stored ) {
+			delete_option( Settings::OPTION );
+		} else {
+			update_option( Settings::OPTION, $stored );
+		}
 	}
 }

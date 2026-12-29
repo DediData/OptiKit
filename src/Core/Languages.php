@@ -24,8 +24,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  *   WP-CLI requests boot by the site language only, so every visitor and every
  *   cached page sees the same behaviour.
  *
- * The plugin-wide option `all_languages` ("Show modules for all languages")
- * makes every language module available everywhere.
+ * The plugin-wide option `show_all` ("Show all items", `all_languages`
+ * before 1.13.0) makes every language module available everywhere.
+ * Since 1.13.0 the language is one dimension of a scope (languages,
+ * countries, currencies), see Scope and ADR-0044.
  */
 final class Languages {
 
@@ -118,7 +120,7 @@ final class Languages {
 	 * Whether a module with these languages is available.
 	 *
 	 * @param array<int, string> $codes     The module's languages (empty: general module).
-	 * @param bool               $show_all  The "Show modules for all languages" option.
+	 * @param bool               $show_all  The "Show all items" option.
 	 * @param bool               $with_user Also count the current user's admin language.
 	 * @return bool
 	 */

@@ -1,6 +1,6 @@
 # ADR-0042: API chosen for each payment gateway
 
-- Status: Accepted
+- Status: Accepted (amended by ADR-0045: bank driver review 1.13.0)
 - Date: 2026-12-29
 
 ## Context

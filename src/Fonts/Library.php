@@ -293,7 +293,7 @@ final class Library {
 			$choices = isset( $module['meta']['settings']['font']['choices'] ) ? (array) $module['meta']['settings']['font']['choices'] : array();
 			foreach ( $choices as $slug ) {
 				$font = Files::font( (string) $slug );
-				if ( null !== $font && ( ! $visible_only || $registry->language_available( $module['meta'] ) ) ) {
+				if ( null !== $font && ( ! $visible_only || $registry->scope_available( $module['meta'] ) ) ) {
 					$scripts[ (string) $font['script'] ] = true;
 				}
 			}

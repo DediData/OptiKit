@@ -93,6 +93,15 @@ These rules are recorded in ADR-0005. Follow them for every change, however smal
 6. **Versioning.** Bump `OPTIKIT_VERSION` and the `Version:` header in `optikit.php`, `Stable tag` and the changelog in `readme.txt`, and `CHANGELOG.md` together. Patch for fixes, minor for new modules/features, major for breaking changes to the module API.
 7. Check the current `main` and open PRs before starting; do not assume earlier work has merged.
 
+## Language, country and currency scope (owner rule 2026-12-29, ADR-0044)
+
+In the owner's words: "Anything tied to a specific language, country or currency is shown (and booted) only when that language/country/currency is active." Something not related to English must not show on an English site; Persian-only things don't show on English sites; if the store currency is USD, rial payment gateways must not show.
+
+- Every module and Feature tied to a language, country or currency declares `languages`, `countries` and/or `currencies` in its metadata (`Optikit\Core\Scope`). Inside a dimension any value matches; every declared dimension must match; unknown context does not match.
+- Context: site language (+ the user's admin language on admin screens/AJAX), WooCommerce store country and currency (country falls back to the site language's region without WooCommerce), filter `optikit_scope_context`.
+- A Feature that only makes sense with a consumer declares `consumers` (filter `optikit_feature_consumers`); without one it is hidden and boots nothing.
+- The only exception is the global "Show all items" option (`general.show_all`, default off; formerly `all_languages`).
+
 ## Standing owner rules (2026-12-25; ADR-0006, ADR-0007)
 
 1. **Minified assets.** CSS and JS ship as `.min.css`/`.min.js` with `.map` source maps, built locally by `tools/build-assets.sh` (esbuild via `npx`, development only) and committed. PHP enqueues the `.min` files; `SCRIPT_DEBUG` loads the sources. Sources stay in the repository and the zip (WordPress.org guideline 4).

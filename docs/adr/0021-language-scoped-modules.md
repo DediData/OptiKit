@@ -1,6 +1,6 @@
 # ADR-0021: Language-scoped modules
 
-- Status: Accepted
+- Status: Accepted (extended by ADR-0044: languages are one dimension of a scope; the option is now "Show all items")
 - Date: 2026-12-26
 
 ## Context

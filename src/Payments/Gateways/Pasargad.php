@@ -25,7 +25,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Callback: ?invoiceId=…&status=success|failed|unknown|cancel|expire&referenceNumber=…&trackId=…
  * Confirm: POST {base}/api/payment/confirm-transactions {invoice, urlId} with
  * the stored values → data.amount/referenceNumber/maskedCardNumber; 13029 =
- * confirmed before, then payment-inquiry gives the same data.
+ * confirmed before, then payment-inquiry gives the same data (status 0 or
+ * 13029 = paid; 2 or 13034 = not decided yet; others failed). A confirmed sale
+ * whose amount differs from the stored one is reversed (reverse-transactions).
  * The base URL differs per terminal (PEP sends it with the terminal data).
  * Not live-tested: needs a terminal and an Iranian server IP.
  */
@@ -225,26 +227,48 @@ final class Pasargad extends Gateway {
 			$response = self::call( $settings, '/api/payment/payment-inquiry', array( 'invoiceId' => $payment->gateway_order() ) );
 			$json     = $response['json'];
 			$data     = isset( $json['data'] ) && is_array( $json['data'] ) ? $json['data'] : array();
-			if ( ! $response['ok'] || ! isset( $data['status'] ) || ! in_array( (int) $data['status'], array( 0, 13029 ), true ) ) {
-				return $this->result( $response['ok'] ? 'failed' : 'unknown', isset( $data['status'] ) && is_scalar( $data['status'] ) ? (string) $data['status'] : 'inquiry' );
+			$state    = isset( $data['status'] ) && is_numeric( $data['status'] ) ? (int) $data['status'] : -1;
+			if ( ! $response['ok'] || ! isset( $json['resultCode'] ) || 0 !== (int) $json['resultCode'] || in_array( $state, array( -1, 2, 13034 ), true ) ) {
+				// No answer, or the bank has not decided yet (2 = unknown, 13034 = verify received): try again later.
+				return $this->result( 'unknown', -1 === $state ? 'inquiry' : (string) $state );
 			}
-			return $this->paid( $data, 'cardNumber', '13029' );
+			if ( ! in_array( $state, array( 0, 13029 ), true ) ) {
+				// 13025 unsuccessful, 13033 reversed, 13016 not found.
+				return $this->result( 'failed', (string) $state );
+			}
+			return $this->paid( $payment, $settings, $data, 'cardNumber', '13029' );
 		}
 		if ( 0 !== $code ) {
 			return $this->result( -1 === $code ? 'unknown' : 'failed', (string) $code, isset( $json['resultMsg'] ) && is_scalar( $json['resultMsg'] ) ? (string) $json['resultMsg'] : '' );
 		}
-		return $this->paid( isset( $json['data'] ) && is_array( $json['data'] ) ? $json['data'] : array(), 'maskedCardNumber', '0' );
+		return $this->paid( $payment, $settings, isset( $json['data'] ) && is_array( $json['data'] ) ? $json['data'] : array(), 'maskedCardNumber', '0' );
 	}
 
 	/**
-	 * Paid result from a confirm or inquiry data object.
+	 * Paid result from a confirm or inquiry data object. A sale for another
+	 * amount than the stored one is reversed and fails.
 	 *
+	 * @param Payment              $payment  Payment.
+	 * @param array<string, mixed> $settings Settings.
 	 * @param array<string, mixed> $data     Data.
 	 * @param string               $card_key Key of the masked card.
 	 * @param string               $code     Code to record.
 	 * @return array{status: string, reference: string, card: string, amount: int, code: string, message: string}
 	 */
-	private function paid( array $data, string $card_key, string $code ): array {
+	private function paid( Payment $payment, array $settings, array $data, string $card_key, string $code ): array {
+		$amount = isset( $data['amount'] ) && is_numeric( $data['amount'] ) ? (int) $data['amount'] : 0;
+		if ( $amount > 0 && $amount !== $payment->amount() ) {
+			$reverse = self::call(
+				$settings,
+				'/api/payment/reverse-transactions',
+				array(
+					'invoice' => $payment->gateway_order(),
+					'urlId'   => $payment->authority(),
+				)
+			);
+			$done    = isset( $reverse['json']['resultCode'] ) && 0 === (int) $reverse['json']['resultCode'];
+			return $this->result( 'failed', 'amount_mismatch', $done ? 'reversed' : 'reversal failed' );
+		}
 		return $this->result(
 			'paid',
 			$code,

@@ -154,8 +154,18 @@ final class Saman extends Gateway {
 		$json   = $response['json'];
 		$code   = isset( $json['ResultCode'] ) && is_scalar( $json['ResultCode'] ) ? (int) $json['ResultCode'] : -999;
 		$detail = isset( $json['TransactionDetail'] ) && is_array( $json['TransactionDetail'] ) ? $json['TransactionDetail'] : array();
+		$text   = isset( $json['ResultDescription'] ) && is_scalar( $json['ResultDescription'] ) ? (string) $json['ResultDescription'] : '';
+		if ( 2 === $code && array() === $detail ) {
+			// Verified before but without details: the sale may be ours and paid (an earlier answer was lost), never mark it failed.
+			return $this->result( 'unknown', '2', $text );
+		}
 		if ( ( 0 !== $code && 2 !== $code ) || array() === $detail ) {
-			return $this->result( -999 === $code ? 'unknown' : 'failed', (string) $code, isset( $json['ResultDescription'] ) && is_scalar( $json['ResultDescription'] ) ? (string) $json['ResultDescription'] : '' );
+			return $this->result( -999 === $code ? 'unknown' : 'failed', (string) $code, $text );
+		}
+		$detail_ref = isset( $detail['RefNum'] ) && is_scalar( $detail['RefNum'] ) ? (string) $detail['RefNum'] : '';
+		if ( '' !== $detail_ref && $detail_ref !== $ref_num ) {
+			// An answer about another sale: change nothing.
+			return $this->result( 'unknown', 'reference_mismatch' );
 		}
 		$amount       = isset( $detail['OrginalAmount'] ) && is_numeric( $detail['OrginalAmount'] ) ? (int) $detail['OrginalAmount'] : 0;
 		$detail_term  = isset( $detail['TerminalNumber'] ) && is_scalar( $detail['TerminalNumber'] ) ? (string) $detail['TerminalNumber'] : '';

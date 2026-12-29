@@ -60,13 +60,13 @@ final class Module_Command {
 			}
 			$status = $settings->is_enabled( (string) $id ) ? 'on' : 'off';
 			$rows[] = array(
-				'id'        => $id,
-				'name'      => Module::labels( $meta )['name'],
-				'category'  => $meta['category'],
-				'tier'      => $meta['tier'],
-				'version'   => $meta['version'],
-				'languages' => implode( ',', (array) $meta['languages'] ),
-				'status'    => $shown ? $status : 'hidden (' . $status . ')',
+				'id'       => $id,
+				'name'     => Module::labels( $meta )['name'],
+				'category' => $meta['category'],
+				'tier'     => $meta['tier'],
+				'version'  => $meta['version'],
+				'scope'    => self::scope( $meta ),
+				'status'   => $shown ? $status : 'hidden (' . $status . ')',
 			);
 		}
 		foreach ( $registry->locked_pro_modules() as $id => $meta ) {
@@ -75,13 +75,13 @@ final class Module_Command {
 				continue;
 			}
 			$rows[] = array(
-				'id'        => $id,
-				'name'      => Module::labels( $meta )['name'],
-				'category'  => isset( $meta['category'] ) ? (string) $meta['category'] : '',
-				'tier'      => 'pro',
-				'version'   => '',
-				'languages' => implode( ',', (array) $meta['languages'] ),
-				'status'    => $shown ? 'locked' : 'hidden (locked)',
+				'id'       => $id,
+				'name'     => Module::labels( $meta )['name'],
+				'category' => isset( $meta['category'] ) ? (string) $meta['category'] : '',
+				'tier'     => 'pro',
+				'version'  => '',
+				'scope'    => self::scope( $meta ),
+				'status'   => $shown ? 'locked' : 'hidden (locked)',
 			);
 		}
 		$format = isset( $assoc_args['format'] ) ? $assoc_args['format'] : 'table';
@@ -89,7 +89,17 @@ final class Module_Command {
 			\WP_CLI::line( implode( ' ', wp_list_pluck( $rows, 'id' ) ) );
 			return;
 		}
-		\WP_CLI\Utils\format_items( $format, $rows, array( 'id', 'name', 'category', 'tier', 'version', 'languages', 'status' ) );
+		\WP_CLI\Utils\format_items( $format, $rows, array( 'id', 'name', 'category', 'tier', 'version', 'scope', 'status' ) );
+	}
+
+	/**
+	 * Scope codes of a module, e.g. "fa,IR" (ADR-0044).
+	 *
+	 * @param array<string, mixed> $meta Module metadata.
+	 * @return string
+	 */
+	private static function scope( array $meta ): string {
+		return implode( ',', array_merge( ...array_values( \Optikit\Core\Scope::of( $meta ) ) ) );
 	}
 
 	/**

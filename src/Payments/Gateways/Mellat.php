@@ -21,8 +21,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Behpardakht: bpPayRequest → "0,RefId"; the payer is POSTed to startpay.mellat with RefId.
  * The bank POSTs back RefId, ResCode, SaleOrderId, SaleReferenceId, CardHolderPan.
- * bpVerifyRequest (0, or 43 = verified before) then bpSettleRequest (0, or
- * 45 = settled before); a failed settle is reversed with bpReversalRequest.
+ * bpVerifyRequest (0, or 43 = verified before; no answer → bpInquiryRequest)
+ * then bpSettleRequest (0, or 45 = settled before). A sale whose verify or
+ * settle fails is reversed with bpReversalRequest (guide: "in case of an
+ * unsuccessful Verify or Settle, call Reversal"), so the payer gets the
+ * money back at once instead of after the bank's automatic reversal.
  * SOAP envelopes are built by Http::soap() (no nusoap, no ext-soap needed).
  * Not live-tested: needs a terminal and an Iranian server IP.
  */
@@ -153,7 +156,97 @@ final class Mellat extends Gateway {
 			}
 			return $this->redirect( $parts[1], self::START, 'POST', $fields, $order );
 		}
-		return $this->request_failed( $parts[0] );
+		return $this->request_failed( $parts[0], self::message( $parts[0] ) );
+	}
+
+	/**
+	 * Meaning of a Behpardakht result code, for the transaction log (guide, "جدول کدهای پاسخ").
+	 *
+	 * @param string $code Result code.
+	 * @return string
+	 */
+	public static function message( string $code ): string {
+		switch ( $code ) {
+			case '0':
+				return __( 'Successful', 'optikit' );
+			case '11':
+				return __( 'Invalid card number', 'optikit' );
+			case '12':
+				return __( 'Insufficient balance', 'optikit' );
+			case '13':
+				return __( 'Wrong PIN', 'optikit' );
+			case '14':
+				return __( 'Too many PIN attempts', 'optikit' );
+			case '15':
+				return __( 'Invalid card', 'optikit' );
+			case '17':
+				return __( 'The payer cancelled the payment', 'optikit' );
+			case '18':
+				return __( 'The card has expired', 'optikit' );
+			case '21':
+				return __( 'Invalid merchant', 'optikit' );
+			case '23':
+				return __( 'Security error', 'optikit' );
+			case '24':
+				return __( 'Invalid merchant credentials (terminal, user name or password)', 'optikit' );
+			case '25':
+				return __( 'Invalid amount', 'optikit' );
+			case '31':
+			case '32':
+				return __( 'Invalid request data', 'optikit' );
+			case '34':
+				return __( 'System error at the bank', 'optikit' );
+			case '35':
+				return __( 'Invalid date', 'optikit' );
+			case '41':
+				return __( 'Duplicate order number', 'optikit' );
+			case '42':
+				return __( 'Sale transaction not found', 'optikit' );
+			case '43':
+				return __( 'Already verified', 'optikit' );
+			case '44':
+				return __( 'Verify request not found', 'optikit' );
+			case '45':
+				return __( 'Already settled', 'optikit' );
+			case '46':
+				return __( 'Not settled', 'optikit' );
+			case '47':
+				return __( 'Settle transaction not found', 'optikit' );
+			case '48':
+				return __( 'Transaction reversed', 'optikit' );
+			case '51':
+				return __( 'Duplicate transaction', 'optikit' );
+			case '54':
+				return __( 'Reference transaction not found', 'optikit' );
+			case '55':
+				return __( 'Invalid transaction', 'optikit' );
+			case '61':
+				return __( 'Settlement to the merchant failed', 'optikit' );
+			case '62':
+				return __( 'The callback address is not on the domain registered with the bank', 'optikit' );
+			case '111':
+			case '112':
+			case '113':
+			case '114':
+				return __( 'Card issuer error or not allowed for this card', 'optikit' );
+			case '415':
+				return __( 'The payment session expired', 'optikit' );
+			case '421':
+				return __( 'Invalid IP: register this server\'s IP address with the bank', 'optikit' );
+		}
+		return '';
+	}
+
+	/**
+	 * Asks the bank to return the money of a sale (best effort; the bank also
+	 * reverses unverified sales by itself).
+	 *
+	 * @param array<string, string> $ids Credentials and order ids.
+	 * @return string The answer code ('' without answer).
+	 */
+	private static function reverse( array $ids ): string {
+		$reversal = Http::soap( self::SERVICE, self::NAMESPACE, 'bpReversalRequest', $ids );
+		return $reversal['ok'] ? $reversal['value'] : '';
 	}
 
 	/**
@@ -174,7 +267,7 @@ final class Mellat extends Gateway {
 		$res_code = self::param( $params, 'ResCode' );
 		if ( '0' !== $res_code ) {
 			// 17 = the payer cancelled on the payment page.
-			return $this->result( '17' === $res_code ? 'cancelled' : 'failed', '' !== $res_code ? $res_code : 'no_code' );
+			return $this->result( '17' === $res_code ? 'cancelled' : 'failed', '' !== $res_code ? $res_code : 'no_code', self::message( $res_code ) );
 		}
 		$sale_reference = self::param( $params, 'SaleReferenceId' );
 		if ( ! preg_match( '/^\d{1,20}$/', $sale_reference ) ) {
@@ -188,14 +281,16 @@ final class Mellat extends Gateway {
 
 		$verify = Http::soap( self::SERVICE, self::NAMESPACE, 'bpVerifyRequest', $ids );
 		if ( ! $verify['ok'] ) {
-			// No answer: ask for the state of the sale instead.
+			// No answer: ask for the state of the sale instead (0 = verified).
 			$verify = Http::soap( self::SERVICE, self::NAMESPACE, 'bpInquiryRequest', $ids );
 			if ( ! $verify['ok'] ) {
 				return $this->result( 'unknown', $verify['error'] );
 			}
 		}
 		if ( ! in_array( $verify['value'], array( '0', '43' ), true ) ) {
-			return $this->result( 'failed', $verify['value'], 'verify' );
+			// Verify failed: return the money to the payer now.
+			$reversed = self::reverse( $ids );
+			return $this->result( 'failed', $verify['value'], trim( 'verify: ' . self::message( $verify['value'] ) . ( '' !== $reversed ? '; reversal ' . $reversed : '' ) ) );
 		}
 
 		$settle = Http::soap( self::SERVICE, self::NAMESPACE, 'bpSettleRequest', $ids );
@@ -206,7 +301,7 @@ final class Mellat extends Gateway {
 		if ( in_array( $settle['value'], array( '0', '45' ), true ) ) {
 			return $this->result( 'paid', $settle['value'], 'settled', $sale_reference, self::param( $params, 'CardHolderPan' ) );
 		}
-		Http::soap( self::SERVICE, self::NAMESPACE, 'bpReversalRequest', $ids );
-		return $this->result( 'failed', $settle['value'], 'settle failed, reversed' );
+		$reversed = self::reverse( $ids );
+		return $this->result( 'failed', $settle['value'], trim( 'settle: ' . self::message( $settle['value'] ) . ( '' !== $reversed ? '; reversal ' . $reversed : '' ) ) );
 	}
 }

@@ -79,6 +79,10 @@ final class Tab_Registry {
 		}
 		$tabs = array();
 		foreach ( array( Modules_Tab::class, Features_Tab::class, Settings_Tab::class, Fonts_Tab::class, Tools_Tab::class, Pro_Tab::class, About_Tab::class ) as $class ) {
+			if ( Features_Tab::class === $class && ! Features_Tab::has_any() ) {
+				// No Feature is meant for this site (ADR-0044): no empty tab.
+				continue;
+			}
 			$tab                = new $class( $this->settings, $this->registry );
 			$tabs[ $tab->id() ] = array(
 				'label'   => $tab->label(),

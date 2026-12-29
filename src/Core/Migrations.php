@@ -57,19 +57,31 @@ final class Migrations {
 	private function steps(): array {
 		return array(
 			// 1.0.x stored Bootstrap/Font Awesome flags in "optikit"; 1.1.0 replaced it with optikit_settings.
-			'1.1.0' => function (): void {
+			'1.1.0'  => function (): void {
 				delete_option( 'optikit' );
 				if ( ! $this->settings->exists() ) {
 					$this->settings->save();
 				}
 			},
 			// 1.2.0: the version moved out of the settings option into optikit_db_version; nothing to convert.
-			'1.2.0' => static function (): void {
+			'1.2.0'  => static function (): void {
 			},
 			// 1.9.0: only Vazirmatn is bundled; other selected fonts are downloaded once (ADR-0034).
 			// Until then their script's bundled font (or the system font) is used.
-			'1.9.0' => static function (): void {
+			'1.9.0'  => static function (): void {
 				\Optikit\Fonts\Library::schedule_missing();
+			},
+			// 1.13.0: "Show modules for all languages" (general.all_languages) became "Show all items" (general.show_all), ADR-0044.
+			'1.13.0' => static function (): void {
+				$raw = get_option( Settings::OPTION, false );
+				if ( ! is_array( $raw ) || ! isset( $raw['general'] ) || ! is_array( $raw['general'] ) || ! array_key_exists( 'all_languages', $raw['general'] ) ) {
+					return;
+				}
+				if ( ! array_key_exists( 'show_all', $raw['general'] ) ) {
+					$raw['general']['show_all'] = (bool) $raw['general']['all_languages'];
+				}
+				unset( $raw['general']['all_languages'] );
+				update_option( Settings::OPTION, $raw, true );
 			},
 		);
 	}

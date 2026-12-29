@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Persian (Iran)\n"
 "Last-Translator: DediData\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-29T09:07:03+00:00\n"
+"PO-Revision-Date: 2026-12-29T09:51:04+00:00\n"
 "POT-Creation-Date: 2026-12-27T21:53:26+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.9.0\n"
@@ -47,12 +47,12 @@ msgstr "درگاه‌ها"
 msgid "Transactions"
 msgstr "تراکنش‌ها"
 
-#: features/payments/feature.php:28
-#: features/payments/feature.php:29
+#: features/payments/feature.php:35
+#: features/payments/feature.php:36
 msgid "Payment Gateways"
 msgstr "درگاه‌های پرداخت"
 
-#: features/payments/feature.php:30
+#: features/payments/feature.php:37
 msgid "Iranian online payment gateways (Zarinpal, Zibal, Bank Mellat, Saman, Pasargad) for WooCommerce, with a transaction log. One payment layer that other forms can use later."
 msgstr "درگاه‌های پرداخت اینترنتی ایرانی (زرین‌پال، زیبال، بانک ملت، سامان، پاسارگاد) برای ووکامرس، همراه با گزارش تراکنش‌ها. یک لایهٔ پرداخت که فرم‌های دیگر هم بعداً می‌توانند از آن استفاده کنند."
 
@@ -199,7 +199,7 @@ msgstr "برای متن عبری و ییدیش فونتی انتخاب کنید 
 
 #: modules/fonts/module.php:42
 #: src/Admin/Tabs/Fonts_Tab.php:39
-#: src/Admin/Tabs/Tab.php:283
+#: src/Admin/Tabs/Tab.php:284
 msgid "Fonts"
 msgstr "فونت‌ها"
 
@@ -363,7 +363,7 @@ msgstr "بلوک و ابزارک «تقویم شمسی» را اضافه می‌
 #: modules/jalali-calendar-widget/module.php:33
 #: modules/jalali-date-picker/module.php:45
 #: modules/persian-date/module.php:48
-#: src/Admin/Tabs/Tab.php:280
+#: src/Admin/Tabs/Tab.php:281
 msgid "Digits"
 msgstr "ارقام"
 
@@ -627,7 +627,7 @@ msgid "Visitors often type numbers with a Persian keyboard (۰۹۱۲…). This m
 msgstr "بازدیدکنندگان اغلب اعداد را با صفحه‌کلید فارسی تایپ می‌کنند (۰۹۱۲…). این ماژول ارقام فارسی و عربی را در فرم‌های انتخاب‌شده پیش از بررسی وردپرس به ارقام لاتین تبدیل می‌کند تا ورود، جست‌وجو و شمارهٔ تلفن و کد پستی صورت‌حساب بی‌دردسر کار کنند."
 
 #: modules/persian-digit-input/module.php:35
-#: src/Admin/Tabs/Tab.php:284
+#: src/Admin/Tabs/Tab.php:285
 msgid "Forms"
 msgstr "فرم‌ها"
 
@@ -798,18 +798,18 @@ msgid "Enter a valid Sheba (IR + 24 digits) or a valid 16-digit card number as t
 msgstr "برای مقصد واریز یک شماره شبای معتبر (IR و ۲۴ رقم) یا یک شماره کارت ۱۶ رقمی معتبر وارد کنید."
 
 #: modules/refund-bank-details/class-refund-bank-details.php:276
-#: modules/refund-bank-details/module.php:106
-#: modules/refund-bank-details/module.php:131
+#: modules/refund-bank-details/module.php:107
+#: modules/refund-bank-details/module.php:132
 msgid "Account holder name"
 msgstr "نام صاحب حساب"
 
 #: modules/refund-bank-details/class-refund-bank-details.php:278
-#: modules/refund-bank-details/module.php:132
+#: modules/refund-bank-details/module.php:133
 msgid "Sheba number for refunds"
 msgstr "شماره شبا برای بازگشت وجه"
 
 #: modules/refund-bank-details/class-refund-bank-details.php:280
-#: modules/refund-bank-details/module.php:133
+#: modules/refund-bank-details/module.php:134
 msgid "Bank card number for refunds"
 msgstr "شماره کارت بانکی برای بازگشت وجه"
 
@@ -1007,7 +1007,7 @@ msgid "Refund transfer records were kept as accounting records; their bank numbe
 msgstr "سوابق واریز بازگشت وجه به‌عنوان سوابق حسابداری نگه داشته شدند؛ شماره‌های بانکی آن‌ها پوشانده و نام صاحب حساب حذف شد."
 
 #: modules/refund-bank-details/class-refund-bank-details.php:1938
-#: modules/refund-bank-details/module.php:98
+#: modules/refund-bank-details/module.php:99
 msgid "Refund Bank Details"
 msgstr "اطلاعات بانکی بازگشت وجه"
 
@@ -1015,20 +1015,20 @@ msgstr "اطلاعات بانکی بازگشت وجه"
 msgid "We ask for the bank account a refund would be paid to (account holder name and Sheba number, possibly a bank card number). If you have an account, these details are saved on your account, where you can change or remove them at any time; if you order as a guest, they are saved with that order. We use them only to pay refunds. They are shown in full only to our store managers. When we refund money by bank transfer we keep a record of the amount, date, destination account and bank reference with the order. The details are not erased automatically; you can ask us to erase your personal data at any time, in which case the bank details are removed and the account numbers in refund records are masked."
 msgstr "ما حساب بانکی‌ای را که بازگشت وجه به آن واریز می‌شود می‌پرسیم (نام صاحب حساب و شماره شبا، و شاید شماره کارت بانکی). اگر حساب کاربری دارید، این اطلاعات در حساب کاربری شما ذخیره می‌شود و هر زمان بخواهید می‌توانید آن را تغییر دهید یا حذف کنید؛ اگر به‌عنوان مهمان سفارش دهید، همراه همان سفارش ذخیره می‌شود. از این اطلاعات فقط برای بازگرداندن وجه استفاده می‌کنیم و کامل آن فقط به مدیران فروشگاه نشان داده می‌شود. وقتی وجهی را با انتقال بانکی بازمی‌گردانیم، سابقهٔ مبلغ، تاریخ، حساب مقصد و شمارهٔ پیگیری بانک را همراه سفارش نگه می‌داریم. این اطلاعات خودکار پاک نمی‌شود؛ هر زمان می‌توانید درخواست پاک کردن اطلاعات شخصی خود را بدهید؛ در آن صورت اطلاعات بانکی حذف و شماره حساب‌ها در سوابق بازگشت وجه پوشانده می‌شود."
 
-#: modules/refund-bank-details/module.php:43
+#: modules/refund-bank-details/module.php:44
 msgid "Collect at least the Sheba number or the card number."
 msgstr "دست‌کم شماره شبا یا شماره کارت را دریافت کنید."
 
-#: modules/refund-bank-details/module.php:93
+#: modules/refund-bank-details/module.php:94
 #: src/Payments/Admin/Screens.php:72
 msgid "Required"
 msgstr "الزامی"
 
-#: modules/refund-bank-details/module.php:94
+#: modules/refund-bank-details/module.php:95
 msgid "Optional"
 msgstr "اختیاری"
 
-#: modules/refund-bank-details/module.php:95
+#: modules/refund-bank-details/module.php:96
 #: src/Admin/Site_Health.php:200
 #: src/Admin/Tabs/Modules_Tab.php:61
 #: src/Admin/Tabs/Pro_Tab.php:83
@@ -1037,95 +1037,95 @@ msgstr "اختیاری"
 msgid "Off"
 msgstr "خاموش"
 
-#: modules/refund-bank-details/module.php:99
+#: modules/refund-bank-details/module.php:100
 msgid "Customers save the bank account a refund is paid to (Sheba number and account holder, optionally a bank card number) in My Account or at checkout; guests give it with their order. Shop managers see the details on the order and record each refund transfer (amount, date, destination, bank reference, note). Checks the numbers, accepts Persian digits, shows customers and e-mails only the last 4 digits."
 msgstr "مشتریان حساب بانکی بازگشت وجه (شماره شبا و صاحب حساب، و در صورت نیاز شماره کارت) را در «حساب کاربری من» یا هنگام تسویه حساب ذخیره می‌کنند؛ مهمانان آن را همراه سفارش وارد می‌کنند. مدیران فروشگاه اطلاعات را در صفحهٔ سفارش می‌بینند و هر واریز بازگشت وجه را ثبت می‌کنند (مبلغ، تاریخ، مقصد، شمارهٔ پیگیری بانک، یادداشت). شماره‌ها بررسی می‌شوند، ارقام فارسی پذیرفته می‌شوند و به مشتریان و در ایمیل‌ها فقط ۴ رقم آخر نشان داده می‌شود."
 
-#: modules/refund-bank-details/module.php:101
+#: modules/refund-bank-details/module.php:102
 msgid "Fields"
 msgstr "فیلدها"
 
-#: modules/refund-bank-details/module.php:102
+#: modules/refund-bank-details/module.php:103
 msgid "Field labels"
 msgstr "برچسب فیلدها"
 
-#: modules/refund-bank-details/module.php:103
+#: modules/refund-bank-details/module.php:104
 msgid "Display"
 msgstr "نمایش"
 
-#: modules/refund-bank-details/module.php:107
+#: modules/refund-bank-details/module.php:108
 msgid "Sheba number (IBAN)"
 msgstr "شماره شبا (IBAN)"
 
-#: modules/refund-bank-details/module.php:108
+#: modules/refund-bank-details/module.php:109
 msgid "Bank card number"
 msgstr "شماره کارت بانکی"
 
-#: modules/refund-bank-details/module.php:109
+#: modules/refund-bank-details/module.php:110
 msgid "At checkout"
 msgstr "در صفحهٔ تسویه حساب"
 
-#: modules/refund-bank-details/module.php:110
+#: modules/refund-bank-details/module.php:111
 msgid "Label of the account holder field"
 msgstr "برچسب فیلد صاحب حساب"
 
-#: modules/refund-bank-details/module.php:111
+#: modules/refund-bank-details/module.php:112
 msgid "Label of the Sheba field"
 msgstr "برچسب فیلد شبا"
 
-#: modules/refund-bank-details/module.php:112
+#: modules/refund-bank-details/module.php:113
 msgid "Label of the card number field"
 msgstr "برچسب فیلد شماره کارت"
 
-#: modules/refund-bank-details/module.php:113
+#: modules/refund-bank-details/module.php:114
 msgid "In order e-mails"
 msgstr "در ایمیل‌های سفارش"
 
-#: modules/refund-bank-details/module.php:114
+#: modules/refund-bank-details/module.php:115
 msgid "Show refund transfers to the customer"
 msgstr "نمایش واریزهای بازگشت وجه به مشتری"
 
-#: modules/refund-bank-details/module.php:121
+#: modules/refund-bank-details/module.php:122
 msgid "Show them with only the last 4 digits"
 msgstr "فقط با ۴ رقم آخر نمایش داده شود"
 
-#: modules/refund-bank-details/module.php:122
+#: modules/refund-bank-details/module.php:123
 msgid "Do not show them"
 msgstr "نمایش داده نشود"
 
-#: modules/refund-bank-details/module.php:125
+#: modules/refund-bank-details/module.php:126
 msgid "Ask for the details; required fields are required"
 msgstr "پرسیده شود؛ فیلدهای الزامی، الزامی باشند"
 
-#: modules/refund-bank-details/module.php:126
+#: modules/refund-bank-details/module.php:127
 msgid "Ask for the details; nothing is required"
 msgstr "پرسیده شود؛ هیچ فیلدی الزامی نباشد"
 
-#: modules/refund-bank-details/module.php:127
+#: modules/refund-bank-details/module.php:128
 msgid "Do not ask; customers use My Account"
 msgstr "پرسیده نشود؛ مشتریان از «حساب کاربری من» استفاده کنند"
 
-#: modules/refund-bank-details/module.php:136
+#: modules/refund-bank-details/module.php:137
 msgid "IR followed by 24 digits; the check digits are verified."
 msgstr "IR و پس از آن ۲۴ رقم؛ رقم‌های کنترلی بررسی می‌شوند."
 
-#: modules/refund-bank-details/module.php:137
+#: modules/refund-bank-details/module.php:138
 msgid "16 digits, checked with the Luhn algorithm. A card number is more sensitive than a Sheba number; collect it only if you really refund to cards."
 msgstr "۱۶ رقم، بررسی‌شده با الگوریتم لون (Luhn). شماره کارت از شماره شبا حساس‌تر است؛ فقط اگر واقعاً به کارت بازپرداخت می‌کنید آن را دریافت کنید."
 
-#: modules/refund-bank-details/module.php:138
+#: modules/refund-bank-details/module.php:139
 msgid "Leave empty to use the default label."
 msgstr "برای برچسب پیش‌فرض خالی بگذارید."
 
-#: modules/refund-bank-details/module.php:139
+#: modules/refund-bank-details/module.php:140
 msgid "Customers on the order page see only the last 4 digits too. The full numbers are shown only in the admin (order screen and user profile), to users who manage WooCommerce."
 msgstr "مشتریان در صفحهٔ سفارش هم فقط ۴ رقم آخر را می‌بینند. شماره‌های کامل فقط در پیشخوان (صفحهٔ سفارش و نمایه کاربر) و به کاربرانی نشان داده می‌شود که ووکامرس را مدیریت می‌کنند."
 
-#: modules/refund-bank-details/module.php:140
+#: modules/refund-bank-details/module.php:141
 msgid "Registered customers keep the details on their account (My Account › Refund bank details) and enter them once; a customer with saved details sees them masked at checkout and can change them there. Guests enter them with each order. The details are never erased automatically: only by the customer, a shop manager or a personal data erasure request."
 msgstr "مشتریان ثبت‌نام‌کرده اطلاعات را یک بار در حساب کاربری خود (حساب کاربری من › اطلاعات بانکی بازگشت وجه) ذخیره می‌کنند؛ مشتری‌ای که اطلاعات ذخیره‌شده دارد، آن را هنگام تسویه حساب به‌صورت پوشانده می‌بیند و می‌تواند همان‌جا تغییرش دهد. مهمانان آن را با هر سفارش وارد می‌کنند. اطلاعات هرگز خودکار پاک نمی‌شود: فقط توسط خود مشتری، مدیر فروشگاه یا درخواست پاک کردن اطلاعات شخصی."
 
-#: modules/refund-bank-details/module.php:141
+#: modules/refund-bank-details/module.php:142
 msgid "On the order page and in order e-mails, one line per transfer you recorded, with only the last 4 digits of the destination."
 msgstr "در صفحهٔ سفارش و ایمیل‌های سفارش، برای هر واریزی که ثبت کرده‌اید یک خط، با فقط ۴ رقم آخر حساب مقصد."
 
@@ -1450,8 +1450,8 @@ msgid "Loading…"
 msgstr "در حال بارگذاری…"
 
 #: src/Admin/Dashboard.php:178
-#: src/Admin/Tab_Registry.php:163
-#: src/Core/Feature_Registry.php:592
+#: src/Admin/Tab_Registry.php:167
+#: src/Core/Feature_Registry.php:653
 msgid "This tab could not be loaded."
 msgstr "این زبانه بارگذاری نشد."
 
@@ -1477,7 +1477,7 @@ msgid "Saved."
 msgstr "ذخیره شد."
 
 #: src/Admin/Dashboard.php:184
-#: src/Core/Feature_Registry.php:407
+#: src/Core/Feature_Registry.php:468
 msgid "Could not save. Please try again."
 msgstr "ذخیره نشد. لطفاً دوباره تلاش کنید."
 
@@ -1526,33 +1526,33 @@ msgstr "OptiKit ماژول «%s» را خاموش کرد، چون باعث خط�
 msgid "Your site keeps working; you can turn the module on again from the OptiKit screen."
 msgstr "سایت شما همچنان کار می‌کند؛ می‌توانید ماژول را دوباره از صفحهٔ OptiKit روشن کنید."
 
-#: src/Admin/Rest_Controller.php:228
+#: src/Admin/Rest_Controller.php:232
 msgid "This module needs OptiKit Pro."
 msgstr "این ماژول به OptiKit Pro نیاز دارد."
 
-#: src/Admin/Rest_Controller.php:230
-#: src/Core/Settings_Transfer.php:213
+#: src/Admin/Rest_Controller.php:234
+#: src/Core/Settings_Transfer.php:220
 msgid "Unknown module."
 msgstr "ماژول ناشناخته."
 
-#: src/Admin/Rest_Controller.php:248
+#: src/Admin/Rest_Controller.php:252
 msgid "Please correct the highlighted fields."
 msgstr "لطفاً فیلدهای مشخص‌شده را اصلاح کنید."
 
-#: src/Admin/Rest_Controller.php:310
+#: src/Admin/Rest_Controller.php:314
 msgid "Unknown tab."
 msgstr "زبانهٔ ناشناخته."
 
-#: src/Admin/Rest_Controller.php:365
-#: src/Core/Settings_Transfer.php:266
+#: src/Admin/Rest_Controller.php:369
+#: src/Core/Settings_Transfer.php:273
 msgid "The settings are being saved by another request. Please try again."
 msgstr "تنظیمات در حال ذخیره شدن توسط درخواست دیگری است. لطفاً دوباره تلاش کنید."
 
-#: src/Admin/Rest_Controller.php:369
+#: src/Admin/Rest_Controller.php:373
 msgid "No option was given."
 msgstr "هیچ گزینه‌ای داده نشد."
 
-#: src/Admin/Rest_Controller.php:406
+#: src/Admin/Rest_Controller.php:410
 msgid "Unknown notice."
 msgstr "اعلان ناشناخته."
 
@@ -1720,54 +1720,67 @@ msgid "Links"
 msgstr "پیوندها"
 
 #: src/Admin/Tabs/About_Tab.php:91
-#: src/Admin/Tabs/Features_Tab.php:68
+#: src/Admin/Tabs/Features_Tab.php:90
 #: src/Admin/Tabs/Modules_Tab.php:59
 #: src/Admin/Tabs/Pro_Tab.php:78
 msgid "(opens in a new tab)"
 msgstr "(در زبانهٔ تازه باز می‌شود)"
 
-#: src/Admin/Tabs/Features_Tab.php:36
+#: src/Admin/Tabs/Features_Tab.php:37
 msgid "Features"
 msgstr "قابلیت‌ها"
 
-#: src/Admin/Tabs/Features_Tab.php:63
+#: src/Admin/Tabs/Features_Tab.php:85
 msgid "Features are bigger tools with their own page in the OptiKit menu. Turn one on, then open it."
 msgstr "قابلیت‌ها ابزارهای بزرگ‌تری هستند که صفحهٔ خودشان را در منوی OptiKit دارند. یکی را روشن کنید و سپس آن را باز کنید."
 
 #. translators: %s: feature name.
 #. translators: %s: gateway name.
-#: src/Admin/Tabs/Features_Tab.php:65
+#: src/Admin/Tabs/Features_Tab.php:87
 #: src/Payments/Admin/Screens.php:59
 #, php-format
 msgid "Turn %s on or off"
 msgstr "روشن یا خاموش کردن %s"
 
-#: src/Admin/Tabs/Features_Tab.php:66
+#: src/Admin/Tabs/Features_Tab.php:88
 #: src/Payments/Admin/Screens.php:146
 msgid "Open"
 msgstr "باز کردن"
 
-#: src/Admin/Tabs/Features_Tab.php:67
+#: src/Admin/Tabs/Features_Tab.php:89
 #: src/Admin/Tabs/Modules_Tab.php:68
 msgid "Documentation"
 msgstr "مستندات"
 
-#: src/Admin/Tabs/Features_Tab.php:69
+#: src/Admin/Tabs/Features_Tab.php:91
 msgid "On. Its page is in the OptiKit menu."
 msgstr "روشن شد. صفحهٔ آن در منوی OptiKit است."
 
-#: src/Admin/Tabs/Features_Tab.php:70
+#: src/Admin/Tabs/Features_Tab.php:92
 msgid "Off. Its data is kept."
 msgstr "خاموش شد. داده‌های آن نگه داشته می‌شود."
 
-#: src/Admin/Tabs/Features_Tab.php:71
+#: src/Admin/Tabs/Features_Tab.php:93
 #: src/Admin/Tabs/Modules_Tab.php:63
 msgid "Cannot be turned on:"
 msgstr "نمی‌توان روشن کرد:"
 
-#: src/Admin/Tabs/Features_Tab.php:72
-msgid "No features yet."
-msgstr "هنوز قابلیتی وجود ندارد."
+#: src/Admin/Tabs/Features_Tab.php:94
+msgid "No features for this site yet."
+msgstr "هنوز قابلیتی برای این سایت نیست."
+
+#: src/Admin/Tabs/Features_Tab.php:95
+msgid "Only for these languages, countries or currencies"
+msgstr "فقط برای این زبان‌ها، کشورها یا واحدهای پول"
+
+#: src/Admin/Tabs/Features_Tab.php:112
+#: src/Admin/Tabs/Tab.php:241
+msgid "Not meant for this site's language, country or currency; shown because \"Show all items\" is on."
+msgstr "برای زبان، کشور یا واحد پول این سایت نیست؛ چون «نمایش همهٔ موارد» روشن است نشان داده می‌شود."
+
+#: src/Admin/Tabs/Features_Tab.php:115
+msgid "Nothing on this site uses it yet (for example WooCommerce is not active); shown because \"Show all items\" is on."
+msgstr "هنوز چیزی در این سایت از آن استفاده نمی‌کند (مثلاً ووکامرس فعال نیست)؛ چون «نمایش همهٔ موارد» روشن است نشان داده می‌شود."
 
 #: src/Admin/Tabs/Fonts_Tab.php:59
 msgid "Latin, Greek and Cyrillic"
@@ -2057,60 +2070,56 @@ msgstr "جست‌وجوی تنظیمات"
 msgid "Add-on"
 msgstr "افزودنی"
 
-#: src/Admin/Tabs/Tab.php:240
-msgid "The site language is different; this module is shown because \"Show modules for all languages\" is on."
-msgstr "زبان سایت متفاوت است؛ این ماژول نمایش داده می‌شود چون «نمایش ماژول‌های همهٔ زبان‌ها» روشن است."
-
-#: src/Admin/Tabs/Tab.php:242
+#: src/Admin/Tabs/Tab.php:243
 msgid "The site language is different; this module runs only on admin screens of users whose admin language matches."
 msgstr "زبان سایت متفاوت است؛ این ماژول فقط در صفحه‌های مدیریت کاربرانی اجرا می‌شود که زبان مدیریتشان جور است."
 
-#: src/Admin/Tabs/Tab.php:253
+#: src/Admin/Tabs/Tab.php:254
 msgid "Performance"
 msgstr "کارایی"
 
-#: src/Admin/Tabs/Tab.php:254
+#: src/Admin/Tabs/Tab.php:255
 msgid "Security"
 msgstr "امنیت"
 
-#: src/Admin/Tabs/Tab.php:255
+#: src/Admin/Tabs/Tab.php:256
 msgid "Cleanup"
 msgstr "پاک‌سازی"
 
-#: src/Admin/Tabs/Tab.php:256
-#: src/Admin/Tabs/Tab.php:282
+#: src/Admin/Tabs/Tab.php:257
+#: src/Admin/Tabs/Tab.php:283
 msgid "Editor"
 msgstr "ویرایشگر"
 
-#: src/Admin/Tabs/Tab.php:257
+#: src/Admin/Tabs/Tab.php:258
 msgid "Fonts & Appearance"
 msgstr "فونت‌ها و ظاهر"
 
-#: src/Admin/Tabs/Tab.php:258
+#: src/Admin/Tabs/Tab.php:259
 msgid "WooCommerce"
 msgstr "ووکامرس"
 
-#: src/Admin/Tabs/Tab.php:259
+#: src/Admin/Tabs/Tab.php:260
 msgid "Developer"
 msgstr "توسعه‌دهنده"
 
-#: src/Admin/Tabs/Tab.php:260
+#: src/Admin/Tabs/Tab.php:261
 msgid "Utilities"
 msgstr "ابزارهای کاربردی"
 
-#: src/Admin/Tabs/Tab.php:261
+#: src/Admin/Tabs/Tab.php:262
 msgid "Language & Localization"
 msgstr "زبان و بومی‌سازی"
 
-#: src/Admin/Tabs/Tab.php:279
+#: src/Admin/Tabs/Tab.php:280
 msgid "Dates"
 msgstr "تاریخ‌ها"
 
-#: src/Admin/Tabs/Tab.php:281
+#: src/Admin/Tabs/Tab.php:282
 msgid "Letters"
 msgstr "حروف"
 
-#: src/Admin/Tabs/Tab.php:285
+#: src/Admin/Tabs/Tab.php:286
 msgid "Store"
 msgstr "فروشگاه"
 
@@ -2208,28 +2217,28 @@ msgid "Keep OptiKit data when the plugin is deleted"
 msgstr "داده‌های OptiKit هنگام حذف افزونه نگه داشته شود"
 
 #: src/Admin/Tabs/Tools_Tab.php:74
-msgid "Skipped (language not active on this site)"
-msgstr "رد شد (زبان در این سایت فعال نیست)"
+msgid "Skipped (its language, country or currency is not active on this site)"
+msgstr "رد شد (زبان، کشور یا واحد پول آن در این سایت فعال نیست)"
 
 #: src/Admin/Tabs/Tools_Tab.php:75
 msgid "Skipped (a plugin it needs is not active)"
 msgstr "رد شد (افزونه‌ای که لازم دارد فعال نیست)"
 
 #: src/Admin/Tabs/Tools_Tab.php:76
-msgid "Language modules"
-msgstr "ماژول‌های زبان"
+msgid "Language, country and currency items"
+msgstr "موارد ویژهٔ زبان، کشور و واحد پول"
 
 #: src/Admin/Tabs/Tools_Tab.php:77
-msgid "Some modules are only for sites in a certain language (for example Persian). They are hidden unless the site language, or your admin language, is one of theirs. Turn this on to show and run them anyway."
-msgstr "برخی ماژول‌ها فقط برای سایت‌هایی به زبانی خاص هستند (برای نمونه فارسی). آن‌ها پنهان‌اند مگر زبان سایت یا زبان مدیریت شما یکی از زبان‌هایشان باشد. با روشن کردن این گزینه در هر حال نمایش داده و اجرا می‌شوند."
+msgid "Some modules and features are only for a certain language, country or currency (for example Persian, Iran or the rial). They are hidden and do not run unless the site language (or your admin language), the store country and the store currency match. Turn this on to show and run them anyway."
+msgstr "برخی ماژول‌ها و قابلیت‌ها فقط برای زبان، کشور یا واحد پول خاصی هستند (مثلاً فارسی، ایران یا ریال). تا وقتی زبان سایت (یا زبان پیشخوان شما)، کشور فروشگاه و واحد پول فروشگاه با آن‌ها جور نباشد، پنهان هستند و اجرا نمی‌شوند. این گزینه را روشن کنید تا در هر حال نمایش داده و اجرا شوند."
 
 #: src/Admin/Tabs/Tools_Tab.php:78
-msgid "Show modules for all languages"
-msgstr "نمایش ماژول‌های همهٔ زبان‌ها"
+msgid "Show all items (all languages, countries and currencies)"
+msgstr "نمایش همهٔ موارد (همهٔ زبان‌ها، کشورها و واحدهای پول)"
 
 #: src/Admin/Tabs/Tools_Tab.php:79
-msgid "Saved. Use Refresh on the Modules and Settings tabs, or reload the page, to see the changed list."
-msgstr "ذخیره شد. برای دیدن فهرست تغییریافته، دکمهٔ تازه‌سازی را در زبانه‌های ماژول‌ها و تنظیمات بزنید یا صفحه را دوباره بارگذاری کنید."
+msgid "Saved. Reload the page to see the changed lists and menus."
+msgstr "ذخیره شد. برای دیدن فهرست‌ها و منوهای تغییرکرده، صفحه را دوباره بارگذاری کنید."
 
 #. translators: %s: PHP extension name, e.g. intl.
 #: src/Core/Dependencies.php:281
@@ -2286,38 +2295,42 @@ msgid "\"%s\" needs this module. Turn it off first."
 msgstr "«%s» به این ماژول نیاز دارد. ابتدا آن را خاموش کنید."
 
 #. translators: %s: PHP version.
-#: src/Core/Feature_Registry.php:200
+#: src/Core/Feature_Registry.php:207
 #, php-format
 msgid "Needs PHP %s or newer."
 msgstr "به PHP نسخهٔ %s یا جدیدتر نیاز دارد."
 
 #. translators: %s: WordPress version.
-#: src/Core/Feature_Registry.php:204
+#: src/Core/Feature_Registry.php:211
 #, php-format
 msgid "Needs WordPress %s or newer."
 msgstr "به وردپرس نسخهٔ %s یا جدیدتر نیاز دارد."
 
 #. translators: %s: PHP extension name.
-#: src/Core/Feature_Registry.php:209
+#: src/Core/Feature_Registry.php:216
 #, php-format
 msgid "Needs the PHP extension %s."
 msgstr "به افزونهٔ PHP به نام %s نیاز دارد."
 
 #. translators: %s: plugin name.
-#: src/Core/Feature_Registry.php:214
+#: src/Core/Feature_Registry.php:221
 #, php-format
 msgid "Needs the plugin %s."
 msgstr "به افزونهٔ %s نیاز دارد."
 
-#: src/Core/Feature_Registry.php:378
+#: src/Core/Feature_Registry.php:436
 msgid "Unknown feature."
 msgstr "قابلیت ناشناخته است."
 
-#: src/Core/Feature_Registry.php:385
+#: src/Core/Feature_Registry.php:443
 msgid "This feature could not be loaded."
 msgstr "این قابلیت بارگذاری نشد."
 
-#: src/Core/Feature_Registry.php:397
+#: src/Core/Feature_Registry.php:447
+msgid "This feature is not for this site's language, country or currency, or nothing on this site uses it. Turn on \"Show all items\" on the Tools tab to use it anyway."
+msgstr "این قابلیت برای زبان، کشور یا واحد پول این سایت نیست، یا چیزی در این سایت از آن استفاده نمی‌کند. برای استفاده در هر حال، «نمایش همهٔ موارد» را در زبانهٔ ابزارها روشن کنید."
+
+#: src/Core/Feature_Registry.php:458
 msgid "This feature could not be turned on."
 msgstr "این قابلیت روشن نشد."
 
@@ -2325,134 +2338,144 @@ msgstr "این قابلیت روشن نشد."
 msgid "This value is not valid."
 msgstr "این مقدار معتبر نیست."
 
-#: src/Core/Languages.php:217
+#: src/Core/Languages.php:219
 msgctxt "language name"
 msgid "Arabic"
 msgstr "عربی"
 
-#: src/Core/Languages.php:219
+#: src/Core/Languages.php:221
 msgctxt "language name"
 msgid "Azerbaijani"
 msgstr "آذربایجانی"
 
-#: src/Core/Languages.php:221
+#: src/Core/Languages.php:223
 msgctxt "language name"
 msgid "Central Kurdish"
 msgstr "کردی مرکزی"
 
-#: src/Core/Languages.php:223
+#: src/Core/Languages.php:225
 msgctxt "language name"
 msgid "German"
 msgstr "آلمانی"
 
-#: src/Core/Languages.php:225
+#: src/Core/Languages.php:227
 msgctxt "language name"
 msgid "English"
 msgstr "انگلیسی"
 
-#: src/Core/Languages.php:227
+#: src/Core/Languages.php:229
 msgctxt "language name"
 msgid "Spanish"
 msgstr "اسپانیایی"
 
-#: src/Core/Languages.php:229
+#: src/Core/Languages.php:231
 msgctxt "language name"
 msgid "Persian"
 msgstr "فارسی"
 
-#: src/Core/Languages.php:231
+#: src/Core/Languages.php:233
 msgctxt "language name"
 msgid "French"
 msgstr "فرانسوی"
 
-#: src/Core/Languages.php:233
+#: src/Core/Languages.php:235
 msgctxt "language name"
 msgid "Hebrew"
 msgstr "عبری"
 
-#: src/Core/Languages.php:235
+#: src/Core/Languages.php:237
 msgctxt "language name"
 msgid "Italian"
 msgstr "ایتالیایی"
 
-#: src/Core/Languages.php:237
+#: src/Core/Languages.php:239
 msgctxt "language name"
 msgid "Japanese"
 msgstr "ژاپنی"
 
-#: src/Core/Languages.php:239
+#: src/Core/Languages.php:241
 msgctxt "language name"
 msgid "Dutch"
 msgstr "هلندی"
 
-#: src/Core/Languages.php:241
+#: src/Core/Languages.php:243
 msgctxt "language name"
 msgid "Pashto"
 msgstr "پشتو"
 
-#: src/Core/Languages.php:243
+#: src/Core/Languages.php:245
 msgctxt "language name"
 msgid "Portuguese"
 msgstr "پرتغالی"
 
-#: src/Core/Languages.php:245
+#: src/Core/Languages.php:247
 msgid "Right-to-left languages"
 msgstr "زبان‌های راست‌به‌چپ"
 
-#: src/Core/Languages.php:247
+#: src/Core/Languages.php:249
 msgid "Arabic-script languages"
 msgstr "زبان‌های خط عربی"
 
-#: src/Core/Languages.php:249
+#: src/Core/Languages.php:251
 msgid "Hebrew-script languages"
 msgstr "زبان‌های خط عبری"
 
-#: src/Core/Languages.php:251
+#: src/Core/Languages.php:253
 msgctxt "language name"
 msgid "Dari"
 msgstr "دری"
 
-#: src/Core/Languages.php:253
+#: src/Core/Languages.php:255
 msgctxt "language name"
 msgid "Russian"
 msgstr "روسی"
 
-#: src/Core/Languages.php:255
+#: src/Core/Languages.php:257
 msgctxt "language name"
 msgid "Turkish"
 msgstr "ترکی"
 
-#: src/Core/Languages.php:257
+#: src/Core/Languages.php:259
 msgctxt "language name"
 msgid "Urdu"
 msgstr "اردو"
 
-#: src/Core/Languages.php:259
+#: src/Core/Languages.php:261
 msgctxt "language name"
 msgid "Chinese"
 msgstr "چینی"
 
-#: src/Core/Settings_Transfer.php:106
+#: src/Core/Scope.php:204
+msgctxt "country name"
+msgid "Iran"
+msgstr "ایران"
+
+#: src/Core/Scope.php:207
+msgctxt "country name"
+msgid "Afghanistan"
+msgstr "افغانستان"
+
+#: src/Core/Settings_Transfer.php:107
 msgid "This is not an OptiKit settings file."
 msgstr "این یک پروندهٔ تنظیمات OptiKit نیست."
 
-#: src/Core/Settings_Transfer.php:109
+#: src/Core/Settings_Transfer.php:110
 msgid "This settings file was made by a newer OptiKit. Update OptiKit first."
 msgstr "این پروندهٔ تنظیمات با نسخهٔ جدیدتری از OptiKit ساخته شده است. ابتدا OptiKit را به‌روز کنید."
 
-#: src/Core/Settings_Transfer.php:247
-#: src/Core/Settings_Transfer.php:263
+#: src/Core/Settings_Transfer.php:254
+#: src/Core/Settings_Transfer.php:270
 msgid "The module reported an error and was turned off."
 msgstr "ماژول خطا گزارش کرد و خاموش شد."
 
-#. translators: %s: language names, e.g. "فارسی / Persian".
-#: src/Core/Settings_Transfer.php:285
+#. translators: %s: languages, countries or currencies, e.g. "فارسی / Persian".
+#: src/Core/Settings_Transfer.php:292
 #, php-format
-msgid "This module is only for sites in %s, and that language is not active here. Turn on \"Show modules for all languages\" on the Tools tab to use it anyway."
-msgstr "این ماژول فقط برای سایت‌هایی به %s است و آن زبان اینجا فعال نیست. برای استفاده در هر حال، «نمایش ماژول‌های همهٔ زبان‌ها» را در زبانهٔ ابزارها روشن کنید."
+msgid "This module is only for sites with %s, and that is not active here. Turn on \"Show all items\" on the Tools tab to use it anyway."
+msgstr "این ماژول فقط برای سایت‌هایی با %s است و این مورد اینجا فعال نیست. برای استفاده در هر حال، «نمایش همهٔ موارد» را در زبانهٔ ابزارها روشن کنید."
 
 #. translators: %s: plugin name, e.g. WooCommerce.
-#: src/Core/Settings_Transfer.php:318
+#: src/Core/Settings_Transfer.php:325
 #, php-format
 msgid "This module needs %s. Install and activate it first."
 msgstr "این ماژول به %s نیاز دارد. ابتدا آن را نصب و فعال کنید."
@@ -2754,46 +2777,170 @@ msgstr "بررسی دوباره با درگاه"
 msgid "Checking…"
 msgstr "در حال بررسی…"
 
-#: src/Payments/Gateways/Mellat.php:50
+#: src/Payments/Gateways/Mellat.php:53
 msgid "Bank Mellat (Behpardakht)"
 msgstr "بانک ملت (به‌پرداخت)"
 
-#: src/Payments/Gateways/Mellat.php:59
+#: src/Payments/Gateways/Mellat.php:62
 msgid "Bank gateway. Needs a terminal, user name and password from Behpardakht, and your server IP registered with the bank."
 msgstr "درگاه بانکی. به شمارهٔ پایانه، نام کاربری و رمز عبور از به‌پرداخت ملت و ثبت IP سرور شما نزد بانک نیاز دارد."
 
-#: src/Payments/Gateways/Mellat.php:71
+#: src/Payments/Gateways/Mellat.php:74
 #: src/Payments/Gateways/Saman.php:72
 msgid "Terminal ID"
 msgstr "شمارهٔ پایانه (ترمینال)"
 
-#: src/Payments/Gateways/Mellat.php:77
-#: src/Payments/Gateways/Pasargad.php:86
+#: src/Payments/Gateways/Mellat.php:80
+#: src/Payments/Gateways/Pasargad.php:88
 msgid "User name"
 msgstr "نام کاربری"
 
-#: src/Payments/Gateways/Mellat.php:83
-#: src/Payments/Gateways/Pasargad.php:92
+#: src/Payments/Gateways/Mellat.php:86
+#: src/Payments/Gateways/Pasargad.php:94
 msgid "Password"
 msgstr "رمز عبور"
 
-#: src/Payments/Gateways/Pasargad.php:51
+#: src/Payments/Gateways/Mellat.php:171
+msgid "Successful"
+msgstr "موفق"
+
+#: src/Payments/Gateways/Mellat.php:173
+msgid "Invalid card number"
+msgstr "شماره کارت نامعتبر است"
+
+#: src/Payments/Gateways/Mellat.php:175
+msgid "Insufficient balance"
+msgstr "موجودی کافی نیست"
+
+#: src/Payments/Gateways/Mellat.php:177
+msgid "Wrong PIN"
+msgstr "رمز نادرست است"
+
+#: src/Payments/Gateways/Mellat.php:179
+msgid "Too many PIN attempts"
+msgstr "تعداد دفعات وارد کردن رمز بیش از حد مجاز است"
+
+#: src/Payments/Gateways/Mellat.php:181
+msgid "Invalid card"
+msgstr "کارت نامعتبر است"
+
+#: src/Payments/Gateways/Mellat.php:183
+msgid "The payer cancelled the payment"
+msgstr "پرداخت‌کننده از پرداخت منصرف شد"
+
+#: src/Payments/Gateways/Mellat.php:185
+msgid "The card has expired"
+msgstr "تاریخ انقضای کارت گذشته است"
+
+#: src/Payments/Gateways/Mellat.php:187
+msgid "Invalid merchant"
+msgstr "پذیرنده نامعتبر است"
+
+#: src/Payments/Gateways/Mellat.php:189
+msgid "Security error"
+msgstr "خطای امنیتی رخ داده است"
+
+#: src/Payments/Gateways/Mellat.php:191
+msgid "Invalid merchant credentials (terminal, user name or password)"
+msgstr "اطلاعات کاربری پذیرنده نامعتبر است (ترمینال، نام کاربری یا رمز)"
+
+#: src/Payments/Gateways/Mellat.php:193
+msgid "Invalid amount"
+msgstr "مبلغ نامعتبر است"
+
+#: src/Payments/Gateways/Mellat.php:196
+msgid "Invalid request data"
+msgstr "اطلاعات درخواست نامعتبر است"
+
+#: src/Payments/Gateways/Mellat.php:198
+msgid "System error at the bank"
+msgstr "خطای سیستمی در بانک"
+
+#: src/Payments/Gateways/Mellat.php:200
+msgid "Invalid date"
+msgstr "تاریخ نامعتبر است"
+
+#: src/Payments/Gateways/Mellat.php:202
+msgid "Duplicate order number"
+msgstr "شماره درخواست تکراری است"
+
+#: src/Payments/Gateways/Mellat.php:204
+msgid "Sale transaction not found"
+msgstr "تراکنش خرید یافت نشد"
+
+#: src/Payments/Gateways/Mellat.php:206
+msgid "Already verified"
+msgstr "قبلاً تأیید (Verify) شده است"
+
+#: src/Payments/Gateways/Mellat.php:208
+msgid "Verify request not found"
+msgstr "درخواست تأیید (Verify) یافت نشد"
+
+#: src/Payments/Gateways/Mellat.php:210
+msgid "Already settled"
+msgstr "قبلاً تسویه (Settle) شده است"
+
+#: src/Payments/Gateways/Mellat.php:212
+msgid "Not settled"
+msgstr "تسویه (Settle) نشده است"
+
+#: src/Payments/Gateways/Mellat.php:214
+msgid "Settle transaction not found"
+msgstr "تراکنش تسویه یافت نشد"
+
+#: src/Payments/Gateways/Mellat.php:216
+msgid "Transaction reversed"
+msgstr "تراکنش برگشت خورده است"
+
+#: src/Payments/Gateways/Mellat.php:218
+msgid "Duplicate transaction"
+msgstr "تراکنش تکراری است"
+
+#: src/Payments/Gateways/Mellat.php:220
+msgid "Reference transaction not found"
+msgstr "تراکنش مرجع موجود نیست"
+
+#: src/Payments/Gateways/Mellat.php:222
+msgid "Invalid transaction"
+msgstr "تراکنش نامعتبر است"
+
+#: src/Payments/Gateways/Mellat.php:224
+msgid "Settlement to the merchant failed"
+msgstr "خطا در واریز به پذیرنده"
+
+#: src/Payments/Gateways/Mellat.php:226
+msgid "The callback address is not on the domain registered with the bank"
+msgstr "آدرس بازگشت در دامنهٔ ثبت‌شده برای پذیرنده نیست"
+
+#: src/Payments/Gateways/Mellat.php:231
+msgid "Card issuer error or not allowed for this card"
+msgstr "خطای صادرکنندهٔ کارت یا عدم مجوز این کارت"
+
+#: src/Payments/Gateways/Mellat.php:233
+msgid "The payment session expired"
+msgstr "زمان جلسهٔ پرداخت به پایان رسیده است"
+
+#: src/Payments/Gateways/Mellat.php:235
+msgid "Invalid IP: register this server's IP address with the bank"
+msgstr "IP نامعتبر است: آدرس IP این سرور را نزد بانک ثبت کنید"
+
+#: src/Payments/Gateways/Pasargad.php:53
 msgid "Bank Pasargad (PEP)"
 msgstr "بانک پاسارگاد (پپ)"
 
-#: src/Payments/Gateways/Pasargad.php:60
+#: src/Payments/Gateways/Pasargad.php:62
 msgid "Bank gateway of Pasargad Electronic Payment (new REST service). Needs the terminal number, user name, password and base address PEP gave you."
 msgstr "درگاه بانکی پرداخت الکترونیک پاسارگاد (سرویس REST جدید). به شمارهٔ پایانه، نام کاربری، رمز عبور و نشانی سرویسی که پپ به شما داده نیاز دارد."
 
-#: src/Payments/Gateways/Pasargad.php:72
+#: src/Payments/Gateways/Pasargad.php:74
 msgid "Service address"
 msgstr "نشانی سرویس"
 
-#: src/Payments/Gateways/Pasargad.php:73
+#: src/Payments/Gateways/Pasargad.php:75
 msgid "Given by PEP with your terminal data."
 msgstr "پپ آن را همراه اطلاعات پایانه به شما می‌دهد."
 
-#: src/Payments/Gateways/Pasargad.php:80
+#: src/Payments/Gateways/Pasargad.php:82
 msgid "Terminal number"
 msgstr "شمارهٔ پایانه (ترمینال)"
 

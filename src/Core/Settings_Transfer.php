@@ -18,15 +18,16 @@ if ( ! defined( 'ABSPATH' ) ) {
  *   "exported_at": "2026-12-26T10:00:00+00:00",
  *   "enabled": [ "disable-emojis" ],
  *   "modules": { "disable-xmlrpc": { "mode": "all" } },
- *   "general": { "keep_data": false, "all_languages": false }
+ *   "general": { "keep_data": false, "show_all": false }
  * }
  * Import validates everything through the module schemas: ids that are not
  * registered on this site are skipped (and reported), unknown setting keys are
  * dropped, values are sanitized. Modules turned on or off by an import run
  * on_enable()/on_disable() through the fail-safe, like a switch on the screen.
- * Language modules whose language is not active here (ADR-0021) are left
- * untouched and reported under `language`; the document's `all_languages`
- * value is applied first, so a file that turns it on imports them too.
+ * Modules whose language, country or currency is not active here (ADR-0021,
+ * ADR-0044) are left untouched and reported under `language`; the document's
+ * `show_all` value (`all_languages` in files from before 1.13.0) is applied
+ * first, so a file that turns it on imports them too.
  */
 final class Settings_Transfer {
 
@@ -88,8 +89,8 @@ final class Settings_Transfer {
 			'enabled'        => $this->settings->enabled_ids(),
 			'modules'        => (object) $modules,
 			'general'        => array(
-				'keep_data'     => (bool) $this->settings->general( 'keep_data' ),
-				'all_languages' => (bool) $this->settings->general( 'all_languages' ),
+				'keep_data' => (bool) $this->settings->general( 'keep_data' ),
+				'show_all'  => (bool) $this->settings->general( 'show_all' ),
 			),
 		);
 	}
@@ -121,13 +122,19 @@ final class Settings_Transfer {
 		);
 		$general = array();
 		if ( isset( $document['general'] ) && is_array( $document['general'] ) ) {
+			foreach ( Settings::GENERAL_ALIASES as $old => $new ) {
+				// Files exported before 1.13.0 (ADR-0044).
+				if ( array_key_exists( $old, $document['general'] ) && ! array_key_exists( $new, $document['general'] ) ) {
+					$general[ $new ] = (bool) $document['general'][ $old ];
+				}
+			}
 			foreach ( Settings::GENERAL_KEYS as $key ) {
 				if ( array_key_exists( $key, $document['general'] ) ) {
 					$general[ $key ] = (bool) $document['general'][ $key ];
 				}
 			}
 		}
-		$show_all = array_key_exists( 'all_languages', $general ) ? $general['all_languages'] : (bool) $this->settings->general( 'all_languages' );
+		$show_all = array_key_exists( 'show_all', $general ) ? $general['show_all'] : (bool) $this->settings->general( 'show_all' );
 		$wanted   = isset( $document['enabled'] ) && is_array( $document['enabled'] ) ? array_values( array_filter( $document['enabled'], 'is_string' ) ) : array();
 		$modules  = isset( $document['modules'] ) && is_array( $document['modules'] ) ? $document['modules'] : array();
 		$values   = array();
@@ -277,13 +284,13 @@ final class Settings_Transfer {
 	 * @return \WP_Error|null
 	 */
 	public function language_error( array $meta ): ?\WP_Error {
-		if ( $this->registry->language_available( $meta ) ) {
+		if ( $this->registry->scope_available( $meta ) ) {
 			return null;
 		}
 		$message = sprintf(
-			/* translators: %s: language names, e.g. "فارسی / Persian". */
-			__( 'This module is only for sites in %s, and that language is not active here. Turn on "Show modules for all languages" on the Tools tab to use it anyway.', 'optikit' ),
-			implode( ', ', Languages::labels( (array) $meta['languages'] ) )
+			/* translators: %s: languages, countries or currencies, e.g. "فارسی / Persian". */
+			__( 'This module is only for sites with %s, and that is not active here. Turn on "Show all items" on the Tools tab to use it anyway.', 'optikit' ),
+			implode( ', ', Scope::labels( $meta ) )
 		);
 		return new \WP_Error(
 			'optikit_language_inactive',
@@ -329,14 +336,13 @@ final class Settings_Transfer {
 	}
 
 	/**
-	 * Whether an import may touch a module, given the would-be "all languages" value.
+	 * Whether an import may touch a module, given the would-be "Show all items" value (ADR-0044).
 	 *
 	 * @param array<string, mixed> $meta     Module metadata.
-	 * @param bool                 $show_all "Show modules for all languages" after the import.
+	 * @param bool                 $show_all "Show all items" after the import.
 	 * @return bool
 	 */
 	private function language_ok( array $meta, bool $show_all ): bool {
-		$codes = isset( $meta['languages'] ) ? (array) $meta['languages'] : array();
-		return Languages::available( array_values( array_map( 'strval', $codes ) ), $show_all, true );
+		return Scope::available( $meta, $show_all, true );
 	}
 }

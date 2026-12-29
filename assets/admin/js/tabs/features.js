@@ -57,11 +57,19 @@
 					node.classList.remove( 'is-saving' );
 				} );
 		} );
+		// Scope badges (ADR-0044): languages, countries, currencies.
+		const badges = ( feature.badges || [] ).map( function ( text ) {
+			return el( 'span', { class: 'optikit-badge optikit-badge--language', text: text, attrs: { dir: 'auto', title: i18n.scope } } );
+		} );
 		node.appendChild( el( 'header', { class: 'optikit-card__header' }, [
 			el( 'h3', { class: 'optikit-card__title', text: feature.name } ),
+		].concat( badges, [
 			el( 'label', { class: 'optikit-switch' }, [ input, el( 'span', { class: 'optikit-switch__track', attrs: { 'aria-hidden': 'true' } } ) ] ),
-		] ) );
+		] ) ) );
 		node.appendChild( el( 'p', { class: 'optikit-card__description', text: feature.description } ) );
+		if ( feature.note ) {
+			node.appendChild( el( 'p', { class: 'optikit-card__note', text: feature.note } ) );
+		}
 		if ( blocked ) {
 			node.appendChild( el( 'div', { class: 'optikit-card__problems', attrs: { role: 'note' } }, [
 				el( 'p', { text: i18n.cannotOn } ),

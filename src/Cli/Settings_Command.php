@@ -98,7 +98,7 @@ final class Settings_Command {
 	 * ## OPTIONS
 	 *
 	 * [<key>]
-	 * : keep_data (keep data on uninstall) or all_languages (show modules for all languages).
+	 * : keep_data (keep data on uninstall) or show_all (show all items whatever their language, country or currency; all_languages is the old name).
 	 *
 	 * [<value>]
 	 * : on or off.
@@ -106,7 +106,7 @@ final class Settings_Command {
 	 * ## EXAMPLES
 	 *
 	 *     wp optikit settings general
-	 *     wp optikit settings general all_languages on
+	 *     wp optikit settings general show_all on
 	 *
 	 * @param array<int, string>    $args       Key and value.
 	 * @param array<string, string> $assoc_args Options.
@@ -120,7 +120,7 @@ final class Settings_Command {
 			}
 			return;
 		}
-		$key = $args[0];
+		$key = isset( \Optikit\Core\Settings::GENERAL_ALIASES[ $args[0] ] ) ? \Optikit\Core\Settings::GENERAL_ALIASES[ $args[0] ] : $args[0];
 		if ( ! in_array( $key, \Optikit\Core\Settings::GENERAL_KEYS, true ) ) {
 			\WP_CLI::error( sprintf( 'Unknown option "%1$s". Use one of: %2$s.', $key, implode( ', ', \Optikit\Core\Settings::GENERAL_KEYS ) ) );
 		}

@@ -20,8 +20,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * - modules: array<string, array<string, mixed>>, per-module settings.
  * - faults:  array<string, array{message, time, file, line, first, count, disabled}>, module errors;
  *            `disabled` true once the fail-safe turned the module off (ADR-0013).
- * - general: array{keep_data: bool, all_languages: bool}, plugin-wide options (keep data on
- *            uninstall, ADR-0014; show modules for all languages, ADR-0021).
+ * - general: array{keep_data: bool, show_all: bool}, plugin-wide options (keep data on
+ *            uninstall, ADR-0014; show all items whatever their language, country or
+ *            currency, ADR-0044; stored as `all_languages` before 1.13.0, ADR-0021).
  */
 final class Settings {
 
@@ -32,7 +33,12 @@ final class Settings {
 	/**
 	 * Plugin-wide boolean options (`general`), all default false.
 	 */
-	const GENERAL_KEYS = array( 'keep_data', 'all_languages' );
+	const GENERAL_KEYS = array( 'keep_data', 'show_all' );
+
+	/**
+	 * Former names of plugin-wide options (ADR-0044): read and written as the new key.
+	 */
+	const GENERAL_ALIASES = array( 'all_languages' => 'show_all' );
 
 	/**
 	 * Option holding the short write lock (not autoloaded).
@@ -57,7 +63,7 @@ final class Settings {
 	/**
 	 * Current settings.
 	 *
-	 * @var array{version: int, enabled: array<int, string>, modules: array<string, array<string, mixed>>, faults: array<string, array{message: string, time: int, file: string, line: int, first: int, count: int, disabled: bool}>, general: array{keep_data: bool, all_languages: bool}, features: array<string, bool>}
+	 * @var array{version: int, enabled: array<int, string>, modules: array<string, array<string, mixed>>, faults: array<string, array{message: string, time: int, file: string, line: int, first: int, count: int, disabled: bool}>, general: array{keep_data: bool, show_all: bool}, features: array<string, bool>}
 	 */
 	private $data;
 
@@ -348,21 +354,23 @@ final class Settings {
 	/**
 	 * A plugin-wide option.
 	 *
-	 * @param string $key Option key (keep_data, all_languages).
+	 * @param string $key Option key (keep_data, show_all; all_languages is an alias of show_all).
 	 * @return mixed Null when unknown.
 	 */
 	public function general( string $key ) {
+		$key = isset( self::GENERAL_ALIASES[ $key ] ) ? self::GENERAL_ALIASES[ $key ] : $key;
 		return array_key_exists( $key, $this->data['general'] ) ? $this->data['general'][ $key ] : null;
 	}
 
 	/**
 	 * Changes a plugin-wide option.
 	 *
-	 * @param string $key   Option key (keep_data, all_languages).
+	 * @param string $key   Option key (keep_data, show_all; all_languages is an alias of show_all).
 	 * @param mixed  $value New value.
 	 * @return bool
 	 */
 	public function set_general( string $key, $value ): bool {
+		$key = isset( self::GENERAL_ALIASES[ $key ] ) ? self::GENERAL_ALIASES[ $key ] : $key;
 		if ( ! in_array( $key, self::GENERAL_KEYS, true ) ) {
 			return false;
 		}
@@ -390,7 +398,7 @@ final class Settings {
 	 *
 	 * @param array<string, bool>                 $states  Module id => enabled.
 	 * @param array<string, array<string, mixed>> $modules Module id => validated settings.
-	 * @param array<string, mixed>                $general Plugin-wide options (keep_data, all_languages).
+	 * @param array<string, mixed>                $general Plugin-wide options (keep_data, show_all).
 	 * @return bool
 	 */
 	public function apply_import( array $states, array $modules, array $general ): bool {
@@ -599,7 +607,7 @@ final class Settings {
 	 * Brings a stored value into the expected structure.
 	 *
 	 * @param mixed $raw Stored option value.
-	 * @return array{version: int, enabled: array<int, string>, modules: array<string, array<string, mixed>>, faults: array<string, array{message: string, time: int, file: string, line: int, first: int, count: int, disabled: bool}>, general: array{keep_data: bool, all_languages: bool}, features: array<string, bool>}
+	 * @return array{version: int, enabled: array<int, string>, modules: array<string, array<string, mixed>>, faults: array<string, array{message: string, time: int, file: string, line: int, first: int, count: int, disabled: bool}>, general: array{keep_data: bool, show_all: bool}, features: array<string, bool>}
 	 */
 	private static function normalize( $raw ): array {
 		$raw  = is_array( $raw ) ? $raw : array();
@@ -609,8 +617,8 @@ final class Settings {
 			'modules'  => array(),
 			'faults'   => array(),
 			'general'  => array(
-				'keep_data'     => false,
-				'all_languages' => false,
+				'keep_data' => false,
+				'show_all'  => false,
 			),
 			'features' => array(),
 		);
@@ -654,6 +662,12 @@ final class Settings {
 			}
 		}
 		if ( isset( $raw['general'] ) && is_array( $raw['general'] ) ) {
+			foreach ( self::GENERAL_ALIASES as $old => $new ) {
+				// Stored before 1.13.0 (ADR-0044): the old value moves to the new key.
+				if ( isset( $raw['general'][ $old ] ) && ! isset( $raw['general'][ $new ] ) ) {
+					$raw['general'][ $new ] = $raw['general'][ $old ];
+				}
+			}
 			foreach ( self::GENERAL_KEYS as $key ) {
 				if ( isset( $raw['general'][ $key ] ) ) {
 					$data['general'][ $key ] = (bool) $raw['general'][ $key ];

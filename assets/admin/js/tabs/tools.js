@@ -136,7 +136,7 @@
 				run( false );
 			} );
 
-			// Plugin-wide switches: keep data on uninstall, show modules for all languages (ADR-0014, ADR-0021).
+			// Plugin-wide switches: keep data on uninstall, show all items (ADR-0014, ADR-0021, ADR-0044).
 			function generalSwitch( id, key, checked, label, savedText ) {
 				const status = el( 'span', { class: 'optikit-form__status', attrs: { 'aria-live': 'polite' } } );
 				const input = el( 'input', { class: 'optikit-switch__input', attrs: { type: 'checkbox', id: id, role: 'switch' } } );
@@ -178,7 +178,7 @@
 						result,
 					] ),
 					card( ctx, i18n.langTitle, i18n.langText, [
-						generalSwitch( 'optikit-all-languages', 'all_languages', data.allLanguages, i18n.allLanguages, i18n.reloadNote ),
+						generalSwitch( 'optikit-show-all', 'show_all', data.showAll, i18n.showAll, i18n.reloadNote ),
 					] ),
 					card( ctx, i18n.dataTitle, i18n.dataText, [
 						generalSwitch( 'optikit-keep-data', 'keep_data', data.keepData, i18n.keepData, ctx.l10n.saved ),
