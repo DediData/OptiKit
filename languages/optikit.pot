@@ -8,9 +8,9 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-29T10:14:09+00:00\n"
-"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.13.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/optikit\n"
+"POT-Creation-Date: 2026-12-29T20:03:52+00:00\n"
+"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.13.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/core\n"
 "X-Domain: optikit\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -199,7 +199,7 @@ msgstr ""
 
 #: modules/fonts/module.php:42
 #: src/Admin/Tabs/Fonts_Tab.php:39
-#: src/Admin/Tabs/Tab.php:284
+#: src/Admin/Tabs/Tab.php:290
 msgid "Fonts"
 msgstr ""
 
@@ -363,7 +363,7 @@ msgstr ""
 #: modules/jalali-calendar-widget/module.php:33
 #: modules/jalali-date-picker/module.php:45
 #: modules/persian-date/module.php:48
-#: src/Admin/Tabs/Tab.php:281
+#: src/Admin/Tabs/Tab.php:287
 msgid "Digits"
 msgstr ""
 
@@ -627,7 +627,7 @@ msgid "Visitors often type numbers with a Persian keyboard (۰۹۱۲…). This m
 msgstr ""
 
 #: modules/persian-digit-input/module.php:35
-#: src/Admin/Tabs/Tab.php:285
+#: src/Admin/Tabs/Tab.php:291
 msgid "Forms"
 msgstr ""
 
@@ -1030,8 +1030,8 @@ msgstr ""
 
 #: modules/refund-bank-details/module.php:95
 #: src/Admin/Site_Health.php:200
-#: src/Admin/Tabs/Modules_Tab.php:61
-#: src/Admin/Tabs/Pro_Tab.php:83
+#: src/Admin/Tabs/Modules_Tab.php:62
+#: src/Admin/Tabs/Pro_Tab.php:88
 #: src/Admin/Tabs/Settings_Tab.php:99
 #: src/Payments/Admin/Screens.php:61
 msgid "Off"
@@ -1348,96 +1348,87 @@ msgstr ""
 msgid "px (320–3840), % (30–100) or rem (20–240)."
 msgstr ""
 
-#: pro-modules.php:24
+#: pro-modules.php:30
 msgid "Regional Month Names (Dari, Kurdish, Pashto)"
 msgstr ""
 
-#: pro-modules.php:25
+#: pro-modules.php:31
 msgid "Uses the month names of Afghanistan (Dari and Pashto) or Kurdish for Jalali dates."
 msgstr ""
 
-#: pro-modules.php:35
+#: pro-modules.php:42
 msgid "Iran Official Holidays"
 msgstr ""
 
-#: pro-modules.php:36
+#: pro-modules.php:43
 msgid "Marks the official holidays of Iran in the Jalali calendar widget and the date pickers, with a list for developers."
 msgstr ""
 
-#: pro-modules.php:46
+#: pro-modules.php:54
 msgid "Normalize Existing Content"
 msgstr ""
 
-#: pro-modules.php:47
+#: pro-modules.php:55
 msgid "A tool that turns Arabic ي/ك into Persian ی/ک and fixes digits in existing posts, with a preview of every change before anything is saved."
 msgstr ""
 
-#: pro-modules.php:57
+#: pro-modules.php:66
 msgid "WooCommerce Persian Prices and E-mails"
 msgstr ""
 
-#: pro-modules.php:58
+#: pro-modules.php:67
 msgid "Persian digits and Toman/Rial labels in WooCommerce prices, the cart, invoices and customer e-mails."
 msgstr ""
 
-#: pro-modules.php:68
+#: pro-modules.php:78
 msgid "WooCommerce Jalali Date Pickers"
 msgstr ""
 
-#: pro-modules.php:69
+#: pro-modules.php:79
 msgid "Jalali date pickers for sale dates, coupons and order dates in WooCommerce, saving the same Gregorian dates."
 msgstr ""
 
-#: pro-modules.php:79
+#: pro-modules.php:90
 msgid "Iran Mobile and Postcode Validation"
 msgstr ""
 
-#: pro-modules.php:80
+#: pro-modules.php:91
 msgid "Checks Iranian mobile numbers and 10-digit postcodes at checkout, accepting Persian digits."
 msgstr ""
 
-#: pro-modules.php:90
+#: pro-modules.php:102
 msgid "Iran Provinces and Cities"
 msgstr ""
 
-#: pro-modules.php:91
+#: pro-modules.php:103
 msgid "Lists the provinces of Iran and their cities as drop-downs at checkout and in addresses."
 msgstr ""
 
-#: pro-modules.php:101
+#: pro-modules.php:114
 msgid "Easy Digital Downloads Toman"
 msgstr ""
 
-#: pro-modules.php:102
+#: pro-modules.php:115
 msgid "Adds the Toman and Rial currencies to Easy Digital Downloads."
 msgstr ""
 
-#: pro-modules.php:111
+#: pro-modules.php:125
 msgid "Rank Math Toman Schema Fix"
 msgstr ""
 
-#: pro-modules.php:112
+#: pro-modules.php:126
 msgid "Turns the unofficial IRT (Toman) currency into IRR in Rank Math product schema, so search engines accept it."
 msgstr ""
 
-#: pro-modules.php:122
+#: pro-modules.php:137
 msgid "Jalali Date Fields for Form and Field Plugins"
 msgstr ""
 
-#: pro-modules.php:123
+#: pro-modules.php:138
 msgid "Jalali date fields for ACF, Elementor Forms, JetEngine and Dokan, saving the same Gregorian values these plugins expect."
 msgstr ""
 
-#: src/Admin/Dashboard.php:90
-#: src/Admin/Dashboard.php:91
-#: src/Admin/Dashboard.php:203
-#: src/Admin/Site_Health.php:214
-#: src/Admin/Site_Health.php:245
-#: src/Admin/Tabs/About_Tab.php:45
-msgid "OptiKit"
-msgstr ""
-
-#: src/Admin/Dashboard.php:113
+#: src/Admin/Dashboard.php:114
 #: src/Admin/Tabs/Modules_Tab.php:55
 #: src/Admin/Tabs/Settings_Tab.php:37
 #: modules/jalali-archives/assets/block.js:35
@@ -1445,66 +1436,66 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Dashboard.php:177
+#: src/Admin/Dashboard.php:178
 msgid "Loading…"
 msgstr ""
 
-#: src/Admin/Dashboard.php:178
+#: src/Admin/Dashboard.php:179
 #: src/Admin/Tab_Registry.php:167
 #: src/Core/Feature_Registry.php:653
 msgid "This tab could not be loaded."
 msgstr ""
 
-#: src/Admin/Dashboard.php:179
+#: src/Admin/Dashboard.php:180
 msgid "The request took too long."
 msgstr ""
 
-#: src/Admin/Dashboard.php:180
+#: src/Admin/Dashboard.php:181
 msgid "Try again"
 msgstr ""
 
-#: src/Admin/Dashboard.php:181
+#: src/Admin/Dashboard.php:182
 msgid "Refresh"
 msgstr ""
 
-#: src/Admin/Dashboard.php:182
+#: src/Admin/Dashboard.php:183
 msgid "Saving…"
 msgstr ""
 
-#: src/Admin/Dashboard.php:183
+#: src/Admin/Dashboard.php:184
 #: src/Payments/Admin/Screens.php:69
 msgid "Saved."
 msgstr ""
 
-#: src/Admin/Dashboard.php:184
+#: src/Admin/Dashboard.php:185
 #: src/Core/Feature_Registry.php:468
 msgid "Could not save. Please try again."
 msgstr ""
 
-#: src/Admin/Dashboard.php:195
+#: src/Admin/Dashboard.php:196
 #: src/Admin/Feature_Screen.php:200
 msgid "Sorry, you are not allowed to access this page."
 msgstr ""
 
-#: src/Admin/Dashboard.php:208
+#: src/Admin/Dashboard.php:209
 #: src/Admin/Feature_Screen.php:213
 msgid "This screen needs JavaScript."
 msgstr ""
 
-#: src/Admin/Dashboard.php:210
+#: src/Admin/Dashboard.php:211
 msgid "OptiKit sections"
 msgstr ""
 
-#: src/Admin/Dashboard.php:231
+#: src/Admin/Dashboard.php:232
 msgid "Installed versions"
 msgstr ""
 
-#: src/Admin/Dashboard.php:257
-msgid "OptiKit Pro adds more modules, such as the Persian (Jalali) date."
+#: src/Admin/Dashboard.php:265
+msgid "OptiKit Pro adds more modules."
 msgstr ""
 
-#: src/Admin/Dashboard.php:258
-#: src/Admin/Tabs/Pro_Tab.php:77
+#: src/Admin/Dashboard.php:266
+#: src/Admin/Tabs/Pro_Tab.php:82
 msgid "Learn about OptiKit Pro"
 msgstr ""
 
@@ -1527,32 +1518,40 @@ msgid "Your site keeps working; you can turn the module on again from the OptiKi
 msgstr ""
 
 #: src/Admin/Rest_Controller.php:232
+msgid "This OptiKit Pro module is not available yet."
+msgstr ""
+
+#: src/Admin/Rest_Controller.php:235
+msgid "OptiKit Pro has not turned this module on. Check the OptiKit Pro license, or update OptiKit Pro."
+msgstr ""
+
+#: src/Admin/Rest_Controller.php:238
 msgid "This module needs OptiKit Pro."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:234
+#: src/Admin/Rest_Controller.php:240
 #: src/Core/Settings_Transfer.php:220
 msgid "Unknown module."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:252
+#: src/Admin/Rest_Controller.php:258
 msgid "Please correct the highlighted fields."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:314
+#: src/Admin/Rest_Controller.php:320
 msgid "Unknown tab."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:369
+#: src/Admin/Rest_Controller.php:375
 #: src/Core/Settings_Transfer.php:273
 msgid "The settings are being saved by another request. Please try again."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:373
+#: src/Admin/Rest_Controller.php:379
 msgid "No option was given."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:410
+#: src/Admin/Rest_Controller.php:416
 msgid "Unknown notice."
 msgstr ""
 
@@ -1644,8 +1643,8 @@ msgid "Safe mode"
 msgstr ""
 
 #: src/Admin/Site_Health.php:200
-#: src/Admin/Tabs/Modules_Tab.php:60
-#: src/Admin/Tabs/Pro_Tab.php:82
+#: src/Admin/Tabs/Modules_Tab.php:61
+#: src/Admin/Tabs/Pro_Tab.php:87
 #: src/Admin/Tabs/Settings_Tab.php:98
 #: src/Payments/Admin/Screens.php:60
 msgid "On"
@@ -1661,6 +1660,12 @@ msgstr ""
 
 #: src/Admin/Site_Health.php:209
 msgid "Modules turned off after errors"
+msgstr ""
+
+#: src/Admin/Site_Health.php:214
+#: src/Admin/Site_Health.php:245
+#: src/Admin/Tabs/About_Tab.php:45
+msgid "OptiKit"
 msgstr ""
 
 #: src/Admin/Tabs/About_Tab.php:34
@@ -1721,8 +1726,8 @@ msgstr ""
 
 #: src/Admin/Tabs/About_Tab.php:91
 #: src/Admin/Tabs/Features_Tab.php:90
-#: src/Admin/Tabs/Modules_Tab.php:59
-#: src/Admin/Tabs/Pro_Tab.php:78
+#: src/Admin/Tabs/Modules_Tab.php:60
+#: src/Admin/Tabs/Pro_Tab.php:83
 msgid "(opens in a new tab)"
 msgstr ""
 
@@ -1748,7 +1753,7 @@ msgid "Open"
 msgstr ""
 
 #: src/Admin/Tabs/Features_Tab.php:89
-#: src/Admin/Tabs/Modules_Tab.php:68
+#: src/Admin/Tabs/Modules_Tab.php:69
 msgid "Documentation"
 msgstr ""
 
@@ -1761,7 +1766,7 @@ msgid "Off. Its data is kept."
 msgstr ""
 
 #: src/Admin/Tabs/Features_Tab.php:93
-#: src/Admin/Tabs/Modules_Tab.php:63
+#: src/Admin/Tabs/Modules_Tab.php:64
 msgid "Cannot be turned on:"
 msgstr ""
 
@@ -1774,7 +1779,7 @@ msgid "Only for these languages, countries or currencies"
 msgstr ""
 
 #: src/Admin/Tabs/Features_Tab.php:112
-#: src/Admin/Tabs/Tab.php:241
+#: src/Admin/Tabs/Tab.php:247
 msgid "Not meant for this site's language, country or currency; shown because \"Show all items\" is on."
 msgstr ""
 
@@ -1819,7 +1824,7 @@ msgid "Downloaded from the OptiKit releases on GitHub (DediData/OptiKit)."
 msgstr ""
 
 #: src/Admin/Tabs/Fonts_Tab.php:77
-#: src/Admin/Tabs/Pro_Tab.php:81
+#: src/Admin/Tabs/Pro_Tab.php:86
 #: src/Payments/Admin/Screens.php:124
 msgid "Status"
 msgstr ""
@@ -1972,59 +1977,71 @@ msgid "Available in OptiKit Pro."
 msgstr ""
 
 #: src/Admin/Tabs/Modules_Tab.php:58
+msgid "Coming soon to OptiKit Pro. No OptiKit Pro version includes this module yet."
+msgstr ""
+
+#: src/Admin/Tabs/Modules_Tab.php:59
 msgid "Upgrade"
 msgstr ""
 
-#: src/Admin/Tabs/Modules_Tab.php:62
+#: src/Admin/Tabs/Modules_Tab.php:63
 msgid "On, but not running:"
 msgstr ""
 
 #. translators: %s: add-on name.
-#: src/Admin/Tabs/Modules_Tab.php:65
+#: src/Admin/Tabs/Modules_Tab.php:66
 #, php-format
 msgid "From %s"
 msgstr ""
 
-#: src/Admin/Tabs/Modules_Tab.php:66
+#: src/Admin/Tabs/Modules_Tab.php:67
 msgid "Language"
 msgstr ""
 
-#: src/Admin/Tabs/Modules_Tab.php:67
+#: src/Admin/Tabs/Modules_Tab.php:68
 #: src/Admin/Tabs/Settings_Tab.php:109
 msgid "Categories"
 msgstr ""
 
 #. translators: %s: OptiKit Pro version.
-#: src/Admin/Tabs/Pro_Tab.php:73
+#: src/Admin/Tabs/Pro_Tab.php:76
 #, php-format
 msgid "OptiKit Pro %s is active"
 msgstr ""
 
-#: src/Admin/Tabs/Pro_Tab.php:74
+#: src/Admin/Tabs/Pro_Tab.php:78
 msgid "Pro modules are listed below and appear on the Modules tab, where you turn them on."
 msgstr ""
 
-#: src/Admin/Tabs/Pro_Tab.php:75
-msgid "Get more with OptiKit Pro"
-msgstr ""
-
-#: src/Admin/Tabs/Pro_Tab.php:76
-msgid "OptiKit Pro is a separate add-on that adds the modules below to this screen."
-msgstr ""
-
 #: src/Admin/Tabs/Pro_Tab.php:79
-msgid "Module"
+msgid "This version of OptiKit Pro does not add any module yet. New Pro modules appear here and on the Modules tab when an OptiKit Pro update includes them."
 msgstr ""
 
 #: src/Admin/Tabs/Pro_Tab.php:80
-msgid "Category"
+msgid "Get more with OptiKit Pro"
+msgstr ""
+
+#: src/Admin/Tabs/Pro_Tab.php:81
+msgid "OptiKit Pro is a separate add-on that adds the modules below to this screen."
 msgstr ""
 
 #: src/Admin/Tabs/Pro_Tab.php:84
-msgid "Locked"
+msgid "Module"
 msgstr ""
 
 #: src/Admin/Tabs/Pro_Tab.php:85
+msgid "Category"
+msgstr ""
+
+#: src/Admin/Tabs/Pro_Tab.php:89
+msgid "Locked"
+msgstr ""
+
+#: src/Admin/Tabs/Pro_Tab.php:90
+msgid "Coming soon"
+msgstr ""
+
+#: src/Admin/Tabs/Pro_Tab.php:91
 msgid "No Pro modules yet."
 msgstr ""
 
@@ -2070,56 +2087,56 @@ msgstr ""
 msgid "Add-on"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:243
+#: src/Admin/Tabs/Tab.php:249
 msgid "The site language is different; this module runs only on admin screens of users whose admin language matches."
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:254
+#: src/Admin/Tabs/Tab.php:260
 msgid "Performance"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:255
+#: src/Admin/Tabs/Tab.php:261
 msgid "Security"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:256
+#: src/Admin/Tabs/Tab.php:262
 msgid "Cleanup"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:257
-#: src/Admin/Tabs/Tab.php:283
+#: src/Admin/Tabs/Tab.php:263
+#: src/Admin/Tabs/Tab.php:289
 msgid "Editor"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:258
+#: src/Admin/Tabs/Tab.php:264
 msgid "Fonts & Appearance"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:259
+#: src/Admin/Tabs/Tab.php:265
 msgid "WooCommerce"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:260
+#: src/Admin/Tabs/Tab.php:266
 msgid "Developer"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:261
+#: src/Admin/Tabs/Tab.php:267
 msgid "Utilities"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:262
+#: src/Admin/Tabs/Tab.php:268
 msgid "Language & Localization"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:280
+#: src/Admin/Tabs/Tab.php:286
 msgid "Dates"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:282
+#: src/Admin/Tabs/Tab.php:288
 msgid "Letters"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:286
+#: src/Admin/Tabs/Tab.php:292
 msgid "Store"
 msgstr ""
 

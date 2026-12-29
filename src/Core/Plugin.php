@@ -321,6 +321,32 @@ final class Plugin {
 	}
 
 	/**
+	 * Whether the OptiKit Pro add-on is active (ADR-0049): it defines
+	 * OPTIKIT_PRO_VERSION when its main file loads.
+	 *
+	 * @return bool
+	 */
+	public static function pro_active(): bool {
+		/**
+		 * Filters whether OptiKit Pro counts as active (branding, Pro cards, notices).
+		 *
+		 * @param bool $active Default: OPTIKIT_PRO_VERSION is defined.
+		 */
+		return (bool) apply_filters( 'optikit_pro_active', defined( 'OPTIKIT_PRO_VERSION' ) );
+	}
+
+	/**
+	 * Product name shown in the admin menu and screen titles (ADR-0049):
+	 * "OptiKit Pro" while the add-on is active, otherwise "OptiKit".
+	 * A brand name, not translated.
+	 *
+	 * @return string
+	 */
+	public static function brand_name(): string {
+		return self::pro_active() ? 'OptiKit Pro' : 'OptiKit';
+	}
+
+	/**
 	 * Capability needed to use the OptiKit screen and its REST routes.
 	 *
 	 * @return string

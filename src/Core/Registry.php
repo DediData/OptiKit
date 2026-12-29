@@ -190,8 +190,9 @@ final class Registry {
 
 	/**
 	 * Pro modules that are not registered (the Pro add-on is missing or
-	 * inactive). Metadata only, shown as locked cards; there is no Pro code
-	 * in the free plugin.
+	 * inactive, its license is not active, or no OptiKit Pro version ships the
+	 * module yet: catalogue status "planned", ADR-0048). Metadata only, shown
+	 * as locked cards; there is no Pro code in the free plugin.
 	 *
 	 * @return array<string, array<string, mixed>>
 	 */
@@ -213,9 +214,27 @@ final class Registry {
 			$meta['currencies'] = $scope['currencies'];
 			$meta['category']   = self::category_id( $meta );
 			$meta['subgroup']   = isset( $meta['subgroup'] ) && is_string( $meta['subgroup'] ) ? sanitize_key( $meta['subgroup'] ) : '';
-			$locked[ $id ]      = $meta;
+			// Why the card is locked (ADR-0048): planned (no OptiKit Pro version ships it yet),
+			// addon (OptiKit Pro is active but did not register it: license not active or Pro too old)
+			// or pro (OptiKit Pro is not active).
+			$meta['status'] = isset( $meta['status'] ) && 'planned' === $meta['status'] ? 'planned' : 'available';
+			$meta['lock']   = self::lock_reason( $meta );
+			$locked[ $id ]  = $meta;
 		}
 		return $locked;
+	}
+
+	/**
+	 * Why a Pro catalogue entry is locked (ADR-0048).
+	 *
+	 * @param array<string, mixed> $meta Catalogue entry.
+	 * @return string planned, addon or pro.
+	 */
+	public static function lock_reason( array $meta ): string {
+		if ( isset( $meta['status'] ) && 'planned' === $meta['status'] ) {
+			return 'planned';
+		}
+		return Plugin::pro_active() ? 'addon' : 'pro';
 	}
 
 	/**

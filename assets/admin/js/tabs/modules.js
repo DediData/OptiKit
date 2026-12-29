@@ -119,16 +119,19 @@
 			}, [ el( 'span', { class: 'screen-reader-text', text: ' ' + i18n.newTab } ) ] )
 			: null;
 		if ( module.locked ) {
+			// Locked cards exist only without OptiKit Pro (ADR-0049). Why (ADR-0048):
+			// planned (no OptiKit Pro version ships it yet) or pro (needs OptiKit Pro).
+			const lockText = 'planned' === module.lock ? i18n.planned : i18n.locked;
 			footer.appendChild(
 				el( 'p', { class: 'optikit-card__locked' }, [
-					el( 'span', { class: 'dashicons dashicons-lock', attrs: { 'aria-hidden': 'true' } } ),
-					el( 'span', { text: i18n.locked } ),
-					' ',
-					el( 'a', {
+					el( 'span', { class: 'dashicons ' + ( 'planned' === module.lock ? 'dashicons-clock' : 'dashicons-lock' ), attrs: { 'aria-hidden': 'true' } } ),
+					el( 'span', { text: lockText } ),
+					'pro' === module.lock ? ' ' : null,
+					'pro' === module.lock ? el( 'a', {
 						class: 'optikit-link',
 						text: i18n.upgrade,
 						attrs: { href: data.proUrl, target: '_blank', rel: 'noopener noreferrer' },
-					}, [ el( 'span', { class: 'screen-reader-text', text: ' ' + i18n.newTab } ) ] ),
+					}, [ el( 'span', { class: 'screen-reader-text', text: ' ' + i18n.newTab } ) ] ) : null,
 				] )
 			);
 			if ( docs ) {

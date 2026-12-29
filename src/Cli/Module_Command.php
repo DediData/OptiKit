@@ -74,6 +74,8 @@ final class Module_Command {
 			if ( ! $shown && ! $all ) {
 				continue;
 			}
+			// planned = no OptiKit Pro version ships it yet (ADR-0048).
+			$lock   = 'planned' === $meta['lock'] ? 'planned' : 'locked';
 			$rows[] = array(
 				'id'       => $id,
 				'name'     => Module::labels( $meta )['name'],
@@ -81,7 +83,7 @@ final class Module_Command {
 				'tier'     => 'pro',
 				'version'  => '',
 				'scope'    => self::scope( $meta ),
-				'status'   => $shown ? 'locked' : 'hidden (locked)',
+				'status'   => $shown ? $lock : 'hidden (' . $lock . ')',
 			);
 		}
 		$format = isset( $assoc_args['format'] ) ? $assoc_args['format'] : 'table';
@@ -279,6 +281,12 @@ final class Module_Command {
 		$meta = $registry->get( $id );
 		if ( null === $meta ) {
 			$locked = $registry->locked_pro_modules();
+			if ( isset( $locked[ $id ] ) && 'planned' === $locked[ $id ]['lock'] ) {
+				\WP_CLI::error( sprintf( 'Module "%s" is a planned OptiKit Pro module; no OptiKit Pro version includes it yet.', $id ) );
+			}
+			if ( isset( $locked[ $id ] ) && 'addon' === $locked[ $id ]['lock'] ) {
+				\WP_CLI::error( sprintf( 'OptiKit Pro has not turned module "%s" on. Check the OptiKit Pro license, or update OptiKit Pro.', $id ) );
+			}
 			\WP_CLI::error( isset( $locked[ $id ] ) ? sprintf( 'Module "%s" needs OptiKit Pro.', $id ) : sprintf( 'Unknown module "%s".', $id ) );
 			exit( 1 ); // WP_CLI::error() exits; this keeps static analysis aware of it.
 		}

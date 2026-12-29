@@ -228,6 +228,12 @@ final class Rest_Controller {
 
 		if ( null === $meta ) {
 			$locked = $this->registry->locked_pro_modules();
+			if ( isset( $locked[ $id ] ) && 'planned' === $locked[ $id ]['lock'] ) {
+				return new WP_Error( 'optikit_pro_planned', __( 'This OptiKit Pro module is not available yet.', 'optikit' ), array( 'status' => 403 ) );
+			}
+			if ( isset( $locked[ $id ] ) && 'addon' === $locked[ $id ]['lock'] ) {
+				return new WP_Error( 'optikit_pro_required', __( 'OptiKit Pro has not turned this module on. Check the OptiKit Pro license, or update OptiKit Pro.', 'optikit' ), array( 'status' => 403 ) );
+			}
 			if ( isset( $locked[ $id ] ) ) {
 				return new WP_Error( 'optikit_pro_required', __( 'This module needs OptiKit Pro.', 'optikit' ), array( 'status' => 403 ) );
 			}

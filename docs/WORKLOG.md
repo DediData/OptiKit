@@ -2,6 +2,13 @@
 
 One entry per PR (newest first): what, why, files, validation run locally, follow-ups.
 
+## fix: honest Pro catalogue cards and "OptiKit Pro" branding, version 1.13.2 (fix/planned-pro-modules)
+
+- **What:** docs first (R103, ADR-0048; R104, ADR-0049), then `Core\Plugin::pro_active()` / `brand_name()` (menu label, page title, header h1 in `Admin\Dashboard`; no locked cards, teasers or notice while Pro is active), `pro-modules.php` (`status: planned` on all ten entries), `Registry::locked_pro_modules()` (`status`, `lock`) + `Registry::lock_reason()`, `Admin/Tabs/Tab.php` (`lock` in entries), `Modules_Tab` + `assets/admin/js/tabs/modules.js` (card text per reason; Upgrade link only for `pro`), `Pro_Tab` (statuses `planned`/`addonOff`, text when this Pro adds no module), `assets/admin/css/admin.css` (state colours), `Rest_Controller` (403 `optikit_pro_planned`), `Cli/Module_Command` (status `planned`, error texts), `Dashboard` (notice only for available Pro modules, no Jalali claim), fa_IR strings; test fixture + `RestTest` assertion.
+- **Why:** owner bug reports 2026-12-29 23:13 (Pro installed, Pro modules still locked) and 23:28 (menu still "OptiKit" with Pro active). Reproduced from the release zips (core 1.13.1 + Pro 1.4.0, fa_IR): Pro registers no module (empty since Pro 1.2.0), so nothing can unlock; the UI claimed they were available in Pro.
+- **Validation (local; there is no CI):** tools/release.sh (PHPUnit, PHPStan, PHPCS, Plugin Check, fa_IR); test site with the released OptiKit Pro 1.4.0, en_US (LTR) and fa_IR (RTL): menu, title and header "OptiKit Pro" with the Pro version badge, no locked/"Coming soon" cards, Pro tab text without teasers, REST/WP-CLI refusals; without Pro: menu "OptiKit", "Coming soon" cards without Upgrade link, no Pro notice.
+- **Follow-ups:** owner chooses the first real Pro modules (Pro ROADMAP).
+
 ## fix: Payment Gateways scoped by currency only, version 1.13.1 (fix/currency-only-payment-scope)
 
 - **What:** docs first (R98, R99; ADR-0046 amends ADR-0044 §7), then `features/payments/feature.php` drops `countries`, `modules/refund-bank-details/module.php` drops `countries` (back to `languages: fa`), readme FAQ/changelog/upgrade notices, docs/PAYMENTS.md, AGENTS.md; version 1.13.1.

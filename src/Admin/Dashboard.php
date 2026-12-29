@@ -86,9 +86,10 @@ final class Dashboard {
 	 * @return void
 	 */
 	public function add_menu(): void {
+		// One menu; it reads "OptiKit Pro" while the add-on is active (ADR-0049).
 		$hook              = add_menu_page(
-			__( 'OptiKit', 'optikit' ),
-			__( 'OptiKit', 'optikit' ),
+			Plugin::brand_name(),
+			Plugin::brand_name(),
 			Plugin::capability(),
 			self::SLUG,
 			array( $this, 'render' ),
@@ -200,7 +201,7 @@ final class Dashboard {
 			<header class="optikit-header">
 				<div class="optikit-header__brand">
 					<img class="optikit-header__logo" src="<?php echo esc_url( OPTIKIT_URL . 'assets/images/logo.webp' ); ?>" alt="" width="32" height="32" />
-					<h1 class="optikit-header__title"><?php esc_html_e( 'OptiKit', 'optikit' ); ?></h1>
+					<h1 class="optikit-header__title"><?php echo esc_html( Plugin::brand_name() ); ?></h1>
 				</div>
 				<?php self::render_version(); ?>
 			</header>
@@ -230,7 +231,7 @@ final class Dashboard {
 		?>
 		<p class="optikit-version" title="<?php esc_attr_e( 'Installed versions', 'optikit' ); ?>">
 			<span class="optikit-version__item"><?php echo esc_html( 'OptiKit v' . OPTIKIT_VERSION ); ?></span>
-			<?php if ( defined( 'OPTIKIT_PRO_VERSION' ) ) : ?>
+			<?php if ( Plugin::pro_active() && defined( 'OPTIKIT_PRO_VERSION' ) ) : ?>
 				<span class="optikit-version__item optikit-version__item--pro"><?php echo esc_html( 'Pro v' . (string) constant( 'OPTIKIT_PRO_VERSION' ) ); ?></span>
 			<?php endif; ?>
 		</p>
@@ -244,17 +245,24 @@ final class Dashboard {
 	 * @return void
 	 */
 	private function render_upsell(): void {
-		if ( defined( 'OPTIKIT_PRO_VERSION' ) ) {
+		if ( Plugin::pro_active() ) {
 			return;
 		}
 		$this->registry->load_catalogue();
-		if ( array() === $this->registry->locked_pro_modules() || get_user_meta( get_current_user_id(), Rest_Controller::UPSELL_META, true ) ) {
+		// Only modules a released OptiKit Pro version includes are advertised (ADR-0048).
+		$available = array_filter(
+			$this->registry->locked_pro_modules(),
+			static function ( array $meta ): bool {
+				return 'pro' === $meta['lock'];
+			}
+		);
+		if ( array() === $available || get_user_meta( get_current_user_id(), Rest_Controller::UPSELL_META, true ) ) {
 			return;
 		}
 		?>
 		<div class="notice notice-info is-dismissible optikit-upsell" data-optikit-notice="upsell">
 			<p>
-				<?php esc_html_e( 'OptiKit Pro adds more modules, such as the Persian (Jalali) date.', 'optikit' ); ?>
+				<?php esc_html_e( 'OptiKit Pro adds more modules.', 'optikit' ); ?>
 				<a href="<?php echo esc_url( Tab_Registry::url( 'pro' ) ); ?>" data-optikit-tab="pro"><?php esc_html_e( 'Learn about OptiKit Pro', 'optikit' ); ?></a>
 			</p>
 		</div>

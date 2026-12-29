@@ -40,18 +40,21 @@ final class Pro_Tab extends Tab {
 	 * @return array<string, mixed>
 	 */
 	public function data(): array {
-		$active  = defined( 'OPTIKIT_PRO_VERSION' );
-		$modules = array();
+		$active    = \Optikit\Core\Plugin::pro_active() && defined( 'OPTIKIT_PRO_VERSION' );
+		$modules   = array();
+		$available = 0;
 		foreach ( $this->grouped_modules() as $category ) {
 			foreach ( $category['groups'] as $group ) {
 				foreach ( $group['modules'] as $module ) {
 					if ( 'pro' !== $module['tier'] ) {
 						continue;
 					}
-					if ( $module['locked'] ) {
-						$status = 'locked';
-					} else {
+					if ( ! $module['locked'] ) {
 						$status = $module['enabled'] ? 'on' : 'off';
+						++$available;
+					} else {
+						// Only without OptiKit Pro (ADR-0049); planned = no OptiKit Pro version ships it yet (ADR-0048).
+						$status = 'planned' === $module['lock'] ? 'planned' : 'locked';
 					}
 					$modules[] = array(
 						'id'          => $module['id'],
@@ -71,7 +74,9 @@ final class Pro_Tab extends Tab {
 			'i18n'    => array(
 				/* translators: %s: OptiKit Pro version. */
 				'activeTitle'   => __( 'OptiKit Pro %s is active', 'optikit' ),
-				'activeText'    => __( 'Pro modules are listed below and appear on the Modules tab, where you turn them on.', 'optikit' ),
+				'activeText'    => $available > 0
+					? __( 'Pro modules are listed below and appear on the Modules tab, where you turn them on.', 'optikit' )
+					: __( 'This version of OptiKit Pro does not add any module yet. New Pro modules appear here and on the Modules tab when an OptiKit Pro update includes them.', 'optikit' ),
 				'inactiveTitle' => __( 'Get more with OptiKit Pro', 'optikit' ),
 				'inactiveText'  => __( 'OptiKit Pro is a separate add-on that adds the modules below to this screen.', 'optikit' ),
 				'learnMore'     => __( 'Learn about OptiKit Pro', 'optikit' ),
@@ -82,6 +87,7 @@ final class Pro_Tab extends Tab {
 				'on'            => __( 'On', 'optikit' ),
 				'off'           => __( 'Off', 'optikit' ),
 				'locked'        => __( 'Locked', 'optikit' ),
+				'planned'       => __( 'Coming soon', 'optikit' ),
 				'none'          => __( 'No Pro modules yet.', 'optikit' ),
 			),
 		);

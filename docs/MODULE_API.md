@@ -87,7 +87,7 @@ The Modules and Settings tabs group modules by `category`, then by `subgroup`, w
 | `utilities` | Utilities | anything else (default) |
 | `localization` | Language & Localization | language-specific modules (dates, digits, letters); always shown last (ADR-0028) |
 
-`subgroup` ids: `dates`, `digits`, `letters`, `editor`, `fonts`, `forms`, `store` (add more with the `optikit_subgroups` filter; unknown ids are shown humanized). In `localization`, a module with exactly one language is shown under that language: `'languages' => array( 'fa' ), 'subgroup' => 'digits'` appears under Language & Localization › "فارسی / Persian" Digits. Add-ons can add categories with `optikit_categories` (id => translated label, in display order). The same keys work on entries of `pro-modules.php` (locked cards).
+`subgroup` ids: `dates`, `digits`, `letters`, `editor`, `fonts`, `forms`, `store` (add more with the `optikit_subgroups` filter; unknown ids are shown humanized). In `localization`, a module with exactly one language is shown under that language: `'languages' => array( 'fa' ), 'subgroup' => 'digits'` appears under Language & Localization › "فارسی / Persian" Digits. Add-ons can add categories with `optikit_categories` (id => translated label, in display order). The same keys work on entries of `pro-modules.php` (locked cards). Catalogue entries also take `'status' => 'planned'` while no OptiKit Pro release ships the module ("Coming soon" card, no upgrade offer; ADR-0048); drop it in the core release after the Pro release that ships it.
 
 ### 2.2 Language modules (ADR-0021)
 

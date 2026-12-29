@@ -93,6 +93,10 @@ final class RestTest extends Test_Case {
 		$locked = $this->request( 'POST', '/modules/test-locked', array( 'enabled' => true ) );
 		$this->assertSame( 403, $locked->get_status() );
 		$this->assertSame( 'optikit_pro_required', $locked->get_data()['code'] );
+		// A planned Pro module is refused as not available yet, not as "needs OptiKit Pro" (ADR-0048).
+		$planned = $this->request( 'POST', '/modules/test-planned', array( 'enabled' => true ) );
+		$this->assertSame( 403, $planned->get_status() );
+		$this->assertSame( 'optikit_pro_planned', $planned->get_data()['code'] );
 		$this->assertSame( 404, $this->request( 'GET', '/admin/tabs/no-such-tab' )->get_status() );
 	}
 

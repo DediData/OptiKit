@@ -4,7 +4,7 @@ Tags: performance, optimization, persian, jalali, fonts
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.13.1
+Stable tag: 1.13.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -72,7 +72,7 @@ Developers can use the Jalali calendar and Persian digit functions in their own 
 
 Modules and features made for one language, country or currency (for example Persian, Iran or the rial) are only shown when your site uses it: the site language (or your own admin language), the WooCommerce store country and the store currency. An English site never sees Persian tools, and a store selling in US dollars never sees the rial gateways. The Tools tab has an option to show all items anyway.
 
-More modules are planned. The OptiKit screen also lists the modules of the separate OptiKit Pro add-on, marked "Pro"; they need that add-on and are not part of this plugin.
+More modules are planned. The OptiKit screen also lists the modules planned for the separate OptiKit Pro add-on, marked "Pro" and "Coming soon" until an OptiKit Pro release includes them; they are not part of this plugin.
 
 = Features: Payment Gateways =
 
@@ -176,6 +176,11 @@ Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
 
+= 1.13.2 =
+* Pro module cards tell the truth: modules planned for OptiKit Pro but not released yet now say "Coming soon" instead of offering an upgrade.
+* With OptiKit Pro installed, the menu and screen are called "OptiKit Pro", the Pro version is shown, and no upgrade offers or locked cards appear.
+* The OptiKit Pro notice no longer mentions the Persian (Jalali) date, which has been free since 1.7.0.
+
 = 1.13.1 =
 * Payment Gateways now depends only on the store currency (rial or toman), not on the store country: a store selling in toman from any country sees it. A store selling in another currency still does not.
 * Refund Bank Details is shown again on every Persian WooCommerce site, whatever the store country, as before 1.13.0.
@@ -276,6 +281,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.13.2 =
+Pro module cards now show "Coming soon" for modules that no OptiKit Pro version includes yet. With OptiKit Pro installed, the menu reads "OptiKit Pro" and no upgrade offers appear.
 
 = 1.13.1 =
 Payment Gateways appears for every store selling in rial or toman and Refund Bank Details for every Persian store, whatever the store country. You no longer need to set the store country to Iran.

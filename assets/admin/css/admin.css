@@ -448,6 +448,12 @@
 	color: #8a4b00;
 }
 
+/* Planned Pro module (ADR-0048): neutral, not an upsell. */
+.optikit-state.is-planned {
+	background: #eef4fb;
+	color: #1d4f80;
+}
+
 /* Switch */
 
 .optikit-switch {

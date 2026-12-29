@@ -195,6 +195,14 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Refund Bank Details back to language-only scope (no store country) | R99 | Done (ADR-0046) |
 | Unique receipt index (SEP RefNum reuse at the same moment) in a later payments schema version | R96 | Planned (ADR-0045) |
 
+## 1.13.2: honest Pro catalogue cards, "OptiKit Pro" branding (fix/planned-pro-modules)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Catalogue `status: planned` ("Coming soon", no upgrade link); lock reason planned / license-or-update / no Pro on cards, Pro tab, REST, WP-CLI; notice only for available Pro modules | R103 | Done (ADR-0048) |
+| One menu branded "OptiKit Pro" (menu, title, header, Pro version badge) while Pro is active; no teasers or locked cards with Pro | R104 | Done (ADR-0049) |
+| First real OptiKit Pro modules (owner to choose); their catalogue entries drop `status: planned` in the next core release | R103 | Planned (owner) |
+
 ## Free WooCommerce modules (on hold since 2026-12-27; version to be decided)
 
 The owner first reviews a study of his own WooCommerce plugins, which overlap these modules; this list may change.
@@ -206,7 +214,7 @@ The owner first reviews a study of his own WooCommerce plugins, which overlap th
 | Iran Mobile and Postcode Validation | R80 | On hold |
 | Iran Provinces and Cities | R80 | On hold |
 
-## Pro (OptiKit Pro add-on, planned; locked cards in the core catalogue)
+## Pro (OptiKit Pro add-on, planned; "Coming soon" cards in the core catalogue, `status: planned`, ADR-0048)
 
 | Item | Requirement | Status |
 |---|---|---|

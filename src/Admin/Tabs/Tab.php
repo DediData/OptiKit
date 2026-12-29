@@ -94,6 +94,7 @@ abstract class Tab {
 					'addon'        => 'core' === $meta['source'] ? '' : ( '' !== (string) $meta['addon'] ? (string) $meta['addon'] : __( 'Add-on', 'optikit' ) ),
 					'enabled'      => $enabled,
 					'locked'       => false,
+					'lock'         => '',
 					'hasSettings'  => array() !== (array) $meta['settings'],
 					// Turning on is refused while these hold; an enabled module with problems does not run (ADR-0019).
 					'problems'     => \Optikit\Core\Dependencies::messages( $problems, $this->registry ),
@@ -104,7 +105,10 @@ abstract class Tab {
 				),
 			);
 		}
-		foreach ( $this->registry->locked_pro_modules() as $id => $meta ) {
+		// With OptiKit Pro active there are no locked cards or upgrade offers at all (ADR-0049);
+		// only the modules the add-on registered are listed.
+		$locked = \Optikit\Core\Plugin::pro_active() ? array() : $this->registry->locked_pro_modules();
+		foreach ( $locked as $id => $meta ) {
 			if ( ! $this->registry->available( $meta ) ) {
 				continue;
 			}
@@ -119,6 +123,8 @@ abstract class Tab {
 					'addon'        => '',
 					'enabled'      => false,
 					'locked'       => true,
+					// Why it is locked: planned, addon or pro (ADR-0048).
+					'lock'         => (string) $meta['lock'],
 					'hasSettings'  => false,
 					'problems'     => array(),
 					'languages'    => \Optikit\Core\Scope::labels( $meta ),

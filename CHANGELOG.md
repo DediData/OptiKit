@@ -4,6 +4,13 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.13.2] - 2026-12-29
+
+### Fixed
+- Pro module cards no longer look unlockable when they are not (R103, ADR-0048): every Pro catalogue entry is a planned module that no OptiKit Pro version includes yet, so installing OptiKit Pro could not unlock them while the cards said "Available in OptiKit Pro". Planned entries (`status: planned` in `pro-modules.php`) now say "Coming soon to OptiKit Pro" without an upgrade link, the Pro tab shows "Coming soon" and explains that this OptiKit Pro version adds no module yet, REST answers 403 `optikit_pro_planned` and WP-CLI shows `planned`.
+- With OptiKit Pro active there is still one menu, now labelled **"OptiKit Pro"** (menu, page title and screen header; the header shows the Pro version badge), and no upgrade teasers at all: no locked or "Coming soon" cards, no Pro notice, no "Learn about OptiKit Pro" button (R104, ADR-0049). `Optikit\Core\Plugin::pro_active()` (filter `optikit_pro_active`) and `Plugin::brand_name()` added. A Pro module the add-on did not register is refused by REST/WP-CLI with "check the OptiKit Pro license, or update OptiKit Pro".
+- The Pro notice on the OptiKit screen appears only when OptiKit Pro really adds a module, and no longer names the Persian (Jalali) date, which is free since 1.7.0.
+
 ## [1.13.1] - 2026-12-29
 
 ### Changed

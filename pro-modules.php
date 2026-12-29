@@ -7,6 +7,11 @@
  * When the add-on registers a module with the same id, the card unlocks.
  * Entries may declare `languages` like modules do (ADR-0021).
  *
+ * `status` (ADR-0048): 'planned' while no released OptiKit Pro version ships
+ * the module (the card says "Coming soon" and never offers an upgrade for it);
+ * remove the key (or set 'available') in the core release that follows the
+ * OptiKit Pro release shipping the module.
+ *
  * @package Optikit
  */
 
@@ -16,6 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 return array(
 	'jalali-regional-months'     => array(
+		'status'    => 'planned',
 		'category'  => 'localization',
 		'languages' => array( 'prs', 'fa_AF', 'ckb', 'ps' ),
 		'subgroup'  => 'dates',
@@ -27,6 +33,7 @@ return array(
 		},
 	),
 	'iran-holidays-calendar'     => array(
+		'status'    => 'planned',
 		'category'  => 'localization',
 		'languages' => array( 'fa' ),
 		'subgroup'  => 'dates',
@@ -38,6 +45,7 @@ return array(
 		},
 	),
 	'persian-normalize-tool'     => array(
+		'status'    => 'planned',
 		'category'  => 'localization',
 		'languages' => array( 'fa' ),
 		'subgroup'  => 'letters',
@@ -49,6 +57,7 @@ return array(
 		},
 	),
 	'woocommerce-persian-prices' => array(
+		'status'    => 'planned',
 		'category'  => 'woocommerce',
 		'languages' => array( 'fa' ),
 		'subgroup'  => 'store',
@@ -60,6 +69,7 @@ return array(
 		},
 	),
 	'woocommerce-jalali-pickers' => array(
+		'status'    => 'planned',
 		'category'  => 'woocommerce',
 		'languages' => array( 'fa' ),
 		'subgroup'  => 'store',
@@ -71,6 +81,7 @@ return array(
 		},
 	),
 	'iran-checkout-validation'   => array(
+		'status'    => 'planned',
 		'category'  => 'woocommerce',
 		'languages' => array( 'fa' ),
 		'subgroup'  => 'store',
@@ -82,6 +93,7 @@ return array(
 		},
 	),
 	'iran-provinces-cities'      => array(
+		'status'    => 'planned',
 		'category'  => 'woocommerce',
 		'languages' => array( 'fa' ),
 		'subgroup'  => 'store',
@@ -93,6 +105,7 @@ return array(
 		},
 	),
 	'edd-toman'                  => array(
+		'status'    => 'planned',
 		'category'  => 'woocommerce',
 		'languages' => array( 'fa' ),
 		'subgroup'  => 'store',
@@ -104,6 +117,7 @@ return array(
 		},
 	),
 	'rank-math-irt'              => array(
+		'status'    => 'planned',
 		'category'  => 'localization',
 		'languages' => array( 'fa' ),
 		'labels'    => static function (): array {
@@ -114,6 +128,7 @@ return array(
 		},
 	),
 	'jalali-form-fields'         => array(
+		'status'    => 'planned',
 		'category'  => 'localization',
 		'languages' => array( 'fa' ),
 		'subgroup'  => 'dates',
