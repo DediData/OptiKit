@@ -2,6 +2,13 @@
 
 One entry per PR (newest first): what, why, files, validation run locally, follow-ups.
 
+## fix: Payment Gateways scoped by currency only, version 1.13.1 (fix/currency-only-payment-scope)
+
+- **What:** docs first (R98, R99; ADR-0046 amends ADR-0044 §7), then `features/payments/feature.php` drops `countries`, `modules/refund-bank-details/module.php` drops `countries` (back to `languages: fa`), readme FAQ/changelog/upgrade notices, docs/PAYMENTS.md, AGENTS.md; version 1.13.1.
+- **Why:** owner decision 2026-12-29 13:38: "someone may sell in toman from another country"; existing Refund Bank Details users must not lose it.
+- **Validation (local; there is no CI):** tools/release.sh (PHPUnit incl. the Payments test now checking a toman consumer with country US is available and a USD store in Iran is not, PHPStan, PHPCS, Plugin Check, fa_IR 0 untranslated); browser check on the test site: WooCommerce IRT + store country US shows Payment Gateways, USD hides it.
+- **Follow-ups:** unchanged: live tests of Mellat, Saman and Pasargad; unique receipt index for SEP RefNum (ADR-0045).
+
 ## feat: scopes for languages, countries and currencies; bank driver review, version 1.13.0 (feat/scopes-and-bank-review-1-13-0)
 
 - **What:** docs first (R93–R97 Planned; ADR-0044 scopes, ADR-0045 bank review; AGENTS.md rule), then `Core\Scope` (metadata `languages`/`countries`/`currencies`, context resolver, AND/OR rule, badges), `Registry::scope_available()` (alias `language_available()`), Feature scope + `consumers` + `Feature_Registry::available()` (Features tab cards/tab, boot, capabilities, enabling), `general.show_all` replacing `all_languages` (aliases in Settings/REST/CLI/import, 1.13.0 migration step), Tools/Features tab texts and badges, CLI `scope` column; Payment Gateways scoped to IR + IRR/IRT/IRHR/IRHT with consumer `woocommerce`; Refund Bank Details `countries: IR`; Mellat reversal on failed verify + result-code messages, Saman "verified before" without details → pending and RefNum check, Pasargad inquiry states and amount-mismatch reversal; fa_IR strings.

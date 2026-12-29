@@ -49,3 +49,4 @@ Index of Architecture Decision Records. Full records live in `docs/adr/` (format
 | [0043](adr/0043-free-and-pro-gateways.md) | Free gateways (free plugins exist) vs Pro-only gateways | Accepted | 2026-12-29 |
 | [0044](adr/0044-scopes-for-languages-countries-and-currencies.md) | Scopes for languages, countries and currencies of modules and Features; consumers of a Feature; "Show all items" (extends 0021) | Accepted | 2026-12-29 |
 | [0045](adr/0045-bank-driver-review-reversal-and-undecided-states.md) | Bank driver review: reversal on failure, undecided states (amends 0042) | Accepted | 2026-12-29 |
+| [0046](adr/0046-payment-gateways-scoped-by-currency-only.md) | Payment Gateways scoped by currency only; Refund Bank Details back to language only (amends 0044) | Accepted | 2026-12-29 |

@@ -434,17 +434,25 @@ final class PaymentsTest extends Test_Case {
 		// English site without WooCommerce (ADR-0044): hidden, cannot be turned on.
 		$this->assertFalse( $features->available( $meta ) );
 		$this->assertTrue( is_wp_error( $features->set_enabled( 'payments', true ) ) );
-		// An Iranian rial consumer (e.g. a form plugin) makes it available.
+		// A toman consumer (e.g. a form plugin) makes it available, whatever the store country (ADR-0046).
 		$context   = static function ( array $context ): array {
-			$context['countries']  = array( 'IR' );
+			$context['countries']  = array( 'US' );
 			$context['currencies'] = array( 'IRT' );
 			return $context;
 		};
 		$consumers = static function ( array $list, string $id ): array {
 			return 'payments' === $id ? array_merge( $list, array( 'phpunit-forms' ) ) : $list;
 		};
-		add_filter( 'optikit_scope_context', $context );
+		$dollar    = static function ( array $context ): array {
+			$context['countries']  = array( 'IR' );
+			$context['currencies'] = array( 'USD' );
+			return $context;
+		};
 		add_filter( 'optikit_feature_consumers', $consumers, 10, 2 );
+		add_filter( 'optikit_scope_context', $dollar );
+		$this->assertFalse( $features->available( $meta ), 'a dollar store does not get the rial gateways, even in Iran' );
+		remove_filter( 'optikit_scope_context', $dollar );
+		add_filter( 'optikit_scope_context', $context );
 		$this->assertTrue( $features->available( $meta ) );
 		$this->assertTrue( true === $features->set_enabled( 'payments', true ) );
 		require_once ABSPATH . 'wp-admin/includes/user.php';

@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Persian (Iran)\n"
 "Last-Translator: DediData\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-29T09:51:04+00:00\n"
+"PO-Revision-Date: 2026-12-29T10:14:11+00:00\n"
 "POT-Creation-Date: 2026-12-27T21:53:26+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.9.0\n"
@@ -47,12 +47,12 @@ msgstr "درگاه‌ها"
 msgid "Transactions"
 msgstr "تراکنش‌ها"
 
+#: features/payments/feature.php:34
 #: features/payments/feature.php:35
-#: features/payments/feature.php:36
 msgid "Payment Gateways"
 msgstr "درگاه‌های پرداخت"
 
-#: features/payments/feature.php:37
+#: features/payments/feature.php:36
 msgid "Iranian online payment gateways (Zarinpal, Zibal, Bank Mellat, Saman, Pasargad) for WooCommerce, with a transaction log. One payment layer that other forms can use later."
 msgstr "درگاه‌های پرداخت اینترنتی ایرانی (زرین‌پال، زیبال، بانک ملت، سامان، پاسارگاد) برای ووکامرس، همراه با گزارش تراکنش‌ها. یک لایهٔ پرداخت که فرم‌های دیگر هم بعداً می‌توانند از آن استفاده کنند."
 
@@ -798,18 +798,18 @@ msgid "Enter a valid Sheba (IR + 24 digits) or a valid 16-digit card number as t
 msgstr "برای مقصد واریز یک شماره شبای معتبر (IR و ۲۴ رقم) یا یک شماره کارت ۱۶ رقمی معتبر وارد کنید."
 
 #: modules/refund-bank-details/class-refund-bank-details.php:276
-#: modules/refund-bank-details/module.php:107
-#: modules/refund-bank-details/module.php:132
+#: modules/refund-bank-details/module.php:106
+#: modules/refund-bank-details/module.php:131
 msgid "Account holder name"
 msgstr "نام صاحب حساب"
 
 #: modules/refund-bank-details/class-refund-bank-details.php:278
-#: modules/refund-bank-details/module.php:133
+#: modules/refund-bank-details/module.php:132
 msgid "Sheba number for refunds"
 msgstr "شماره شبا برای بازگشت وجه"
 
 #: modules/refund-bank-details/class-refund-bank-details.php:280
-#: modules/refund-bank-details/module.php:134
+#: modules/refund-bank-details/module.php:133
 msgid "Bank card number for refunds"
 msgstr "شماره کارت بانکی برای بازگشت وجه"
 
@@ -1007,7 +1007,7 @@ msgid "Refund transfer records were kept as accounting records; their bank numbe
 msgstr "سوابق واریز بازگشت وجه به‌عنوان سوابق حسابداری نگه داشته شدند؛ شماره‌های بانکی آن‌ها پوشانده و نام صاحب حساب حذف شد."
 
 #: modules/refund-bank-details/class-refund-bank-details.php:1938
-#: modules/refund-bank-details/module.php:99
+#: modules/refund-bank-details/module.php:98
 msgid "Refund Bank Details"
 msgstr "اطلاعات بانکی بازگشت وجه"
 
@@ -1015,20 +1015,20 @@ msgstr "اطلاعات بانکی بازگشت وجه"
 msgid "We ask for the bank account a refund would be paid to (account holder name and Sheba number, possibly a bank card number). If you have an account, these details are saved on your account, where you can change or remove them at any time; if you order as a guest, they are saved with that order. We use them only to pay refunds. They are shown in full only to our store managers. When we refund money by bank transfer we keep a record of the amount, date, destination account and bank reference with the order. The details are not erased automatically; you can ask us to erase your personal data at any time, in which case the bank details are removed and the account numbers in refund records are masked."
 msgstr "ما حساب بانکی‌ای را که بازگشت وجه به آن واریز می‌شود می‌پرسیم (نام صاحب حساب و شماره شبا، و شاید شماره کارت بانکی). اگر حساب کاربری دارید، این اطلاعات در حساب کاربری شما ذخیره می‌شود و هر زمان بخواهید می‌توانید آن را تغییر دهید یا حذف کنید؛ اگر به‌عنوان مهمان سفارش دهید، همراه همان سفارش ذخیره می‌شود. از این اطلاعات فقط برای بازگرداندن وجه استفاده می‌کنیم و کامل آن فقط به مدیران فروشگاه نشان داده می‌شود. وقتی وجهی را با انتقال بانکی بازمی‌گردانیم، سابقهٔ مبلغ، تاریخ، حساب مقصد و شمارهٔ پیگیری بانک را همراه سفارش نگه می‌داریم. این اطلاعات خودکار پاک نمی‌شود؛ هر زمان می‌توانید درخواست پاک کردن اطلاعات شخصی خود را بدهید؛ در آن صورت اطلاعات بانکی حذف و شماره حساب‌ها در سوابق بازگشت وجه پوشانده می‌شود."
 
-#: modules/refund-bank-details/module.php:44
+#: modules/refund-bank-details/module.php:43
 msgid "Collect at least the Sheba number or the card number."
 msgstr "دست‌کم شماره شبا یا شماره کارت را دریافت کنید."
 
-#: modules/refund-bank-details/module.php:94
+#: modules/refund-bank-details/module.php:93
 #: src/Payments/Admin/Screens.php:72
 msgid "Required"
 msgstr "الزامی"
 
-#: modules/refund-bank-details/module.php:95
+#: modules/refund-bank-details/module.php:94
 msgid "Optional"
 msgstr "اختیاری"
 
-#: modules/refund-bank-details/module.php:96
+#: modules/refund-bank-details/module.php:95
 #: src/Admin/Site_Health.php:200
 #: src/Admin/Tabs/Modules_Tab.php:61
 #: src/Admin/Tabs/Pro_Tab.php:83
@@ -1037,95 +1037,95 @@ msgstr "اختیاری"
 msgid "Off"
 msgstr "خاموش"
 
-#: modules/refund-bank-details/module.php:100
+#: modules/refund-bank-details/module.php:99
 msgid "Customers save the bank account a refund is paid to (Sheba number and account holder, optionally a bank card number) in My Account or at checkout; guests give it with their order. Shop managers see the details on the order and record each refund transfer (amount, date, destination, bank reference, note). Checks the numbers, accepts Persian digits, shows customers and e-mails only the last 4 digits."
 msgstr "مشتریان حساب بانکی بازگشت وجه (شماره شبا و صاحب حساب، و در صورت نیاز شماره کارت) را در «حساب کاربری من» یا هنگام تسویه حساب ذخیره می‌کنند؛ مهمانان آن را همراه سفارش وارد می‌کنند. مدیران فروشگاه اطلاعات را در صفحهٔ سفارش می‌بینند و هر واریز بازگشت وجه را ثبت می‌کنند (مبلغ، تاریخ، مقصد، شمارهٔ پیگیری بانک، یادداشت). شماره‌ها بررسی می‌شوند، ارقام فارسی پذیرفته می‌شوند و به مشتریان و در ایمیل‌ها فقط ۴ رقم آخر نشان داده می‌شود."
 
-#: modules/refund-bank-details/module.php:102
+#: modules/refund-bank-details/module.php:101
 msgid "Fields"
 msgstr "فیلدها"
 
-#: modules/refund-bank-details/module.php:103
+#: modules/refund-bank-details/module.php:102
 msgid "Field labels"
 msgstr "برچسب فیلدها"
 
-#: modules/refund-bank-details/module.php:104
+#: modules/refund-bank-details/module.php:103
 msgid "Display"
 msgstr "نمایش"
 
-#: modules/refund-bank-details/module.php:108
+#: modules/refund-bank-details/module.php:107
 msgid "Sheba number (IBAN)"
 msgstr "شماره شبا (IBAN)"
 
-#: modules/refund-bank-details/module.php:109
+#: modules/refund-bank-details/module.php:108
 msgid "Bank card number"
 msgstr "شماره کارت بانکی"
 
-#: modules/refund-bank-details/module.php:110
+#: modules/refund-bank-details/module.php:109
 msgid "At checkout"
 msgstr "در صفحهٔ تسویه حساب"
 
-#: modules/refund-bank-details/module.php:111
+#: modules/refund-bank-details/module.php:110
 msgid "Label of the account holder field"
 msgstr "برچسب فیلد صاحب حساب"
 
-#: modules/refund-bank-details/module.php:112
+#: modules/refund-bank-details/module.php:111
 msgid "Label of the Sheba field"
 msgstr "برچسب فیلد شبا"
 
-#: modules/refund-bank-details/module.php:113
+#: modules/refund-bank-details/module.php:112
 msgid "Label of the card number field"
 msgstr "برچسب فیلد شماره کارت"
 
-#: modules/refund-bank-details/module.php:114
+#: modules/refund-bank-details/module.php:113
 msgid "In order e-mails"
 msgstr "در ایمیل‌های سفارش"
 
-#: modules/refund-bank-details/module.php:115
+#: modules/refund-bank-details/module.php:114
 msgid "Show refund transfers to the customer"
 msgstr "نمایش واریزهای بازگشت وجه به مشتری"
 
-#: modules/refund-bank-details/module.php:122
+#: modules/refund-bank-details/module.php:121
 msgid "Show them with only the last 4 digits"
 msgstr "فقط با ۴ رقم آخر نمایش داده شود"
 
-#: modules/refund-bank-details/module.php:123
+#: modules/refund-bank-details/module.php:122
 msgid "Do not show them"
 msgstr "نمایش داده نشود"
 
-#: modules/refund-bank-details/module.php:126
+#: modules/refund-bank-details/module.php:125
 msgid "Ask for the details; required fields are required"
 msgstr "پرسیده شود؛ فیلدهای الزامی، الزامی باشند"
 
-#: modules/refund-bank-details/module.php:127
+#: modules/refund-bank-details/module.php:126
 msgid "Ask for the details; nothing is required"
 msgstr "پرسیده شود؛ هیچ فیلدی الزامی نباشد"
 
-#: modules/refund-bank-details/module.php:128
+#: modules/refund-bank-details/module.php:127
 msgid "Do not ask; customers use My Account"
 msgstr "پرسیده نشود؛ مشتریان از «حساب کاربری من» استفاده کنند"
 
-#: modules/refund-bank-details/module.php:137
+#: modules/refund-bank-details/module.php:136
 msgid "IR followed by 24 digits; the check digits are verified."
 msgstr "IR و پس از آن ۲۴ رقم؛ رقم‌های کنترلی بررسی می‌شوند."
 
-#: modules/refund-bank-details/module.php:138
+#: modules/refund-bank-details/module.php:137
 msgid "16 digits, checked with the Luhn algorithm. A card number is more sensitive than a Sheba number; collect it only if you really refund to cards."
 msgstr "۱۶ رقم، بررسی‌شده با الگوریتم لون (Luhn). شماره کارت از شماره شبا حساس‌تر است؛ فقط اگر واقعاً به کارت بازپرداخت می‌کنید آن را دریافت کنید."
 
-#: modules/refund-bank-details/module.php:139
+#: modules/refund-bank-details/module.php:138
 msgid "Leave empty to use the default label."
 msgstr "برای برچسب پیش‌فرض خالی بگذارید."
 
-#: modules/refund-bank-details/module.php:140
+#: modules/refund-bank-details/module.php:139
 msgid "Customers on the order page see only the last 4 digits too. The full numbers are shown only in the admin (order screen and user profile), to users who manage WooCommerce."
 msgstr "مشتریان در صفحهٔ سفارش هم فقط ۴ رقم آخر را می‌بینند. شماره‌های کامل فقط در پیشخوان (صفحهٔ سفارش و نمایه کاربر) و به کاربرانی نشان داده می‌شود که ووکامرس را مدیریت می‌کنند."
 
-#: modules/refund-bank-details/module.php:141
+#: modules/refund-bank-details/module.php:140
 msgid "Registered customers keep the details on their account (My Account › Refund bank details) and enter them once; a customer with saved details sees them masked at checkout and can change them there. Guests enter them with each order. The details are never erased automatically: only by the customer, a shop manager or a personal data erasure request."
 msgstr "مشتریان ثبت‌نام‌کرده اطلاعات را یک بار در حساب کاربری خود (حساب کاربری من › اطلاعات بانکی بازگشت وجه) ذخیره می‌کنند؛ مشتری‌ای که اطلاعات ذخیره‌شده دارد، آن را هنگام تسویه حساب به‌صورت پوشانده می‌بیند و می‌تواند همان‌جا تغییرش دهد. مهمانان آن را با هر سفارش وارد می‌کنند. اطلاعات هرگز خودکار پاک نمی‌شود: فقط توسط خود مشتری، مدیر فروشگاه یا درخواست پاک کردن اطلاعات شخصی."
 
-#: modules/refund-bank-details/module.php:142
+#: modules/refund-bank-details/module.php:141
 msgid "On the order page and in order e-mails, one line per transfer you recorded, with only the last 4 digits of the destination."
 msgstr "در صفحهٔ سفارش و ایمیل‌های سفارش، برای هر واریزی که ثبت کرده‌اید یک خط، با فقط ۴ رقم آخر حساب مقصد."
 

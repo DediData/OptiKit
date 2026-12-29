@@ -4,7 +4,7 @@ Online payments through Iranian gateways for WooCommerce today and, through the 
 
 ## For site owners
 
-0. Where it appears (ADR-0044): only for Iranian stores, i.e. WooCommerce active with store country **Iran** (WooCommerce → Settings → General → Store address; WooCommerce starts with United States) and currency rial or toman (`IRR`, `IRT`, `IRHR`, `IRHT`). Otherwise the Feature card, the Features tab entry and the menu are hidden and nothing of it runs. Without WooCommerce it appears only when another plugin registers itself as a consumer (below), or when "Show all items" (OptiKit → Tools) is on.
+0. Where it appears (ADR-0044, ADR-0046): only for stores that sell in rial or toman, i.e. WooCommerce active with the store currency `IRR`, `IRT`, `IRHR` or `IRHT` (WooCommerce → Settings → General → Currency), whatever the store country. Otherwise the Feature card, the Features tab entry and the menu are hidden and nothing of it runs. Without WooCommerce it appears only when another plugin registers itself as a consumer (below), or when "Show all items" (OptiKit → Tools) is on.
 1. OptiKit → Features → turn on **Payment Gateways**. A new menu item **OptiKit → Payment Gateways** appears.
 2. **Gateways** tab: turn a gateway on, fill in the details from your bank or payment facilitator, Save. Optional title and description shown at checkout. Zarinpal and Zibal have a test mode (sandbox / test merchant `zibal`, no real money).
 3. The store currency must be Iranian rial or toman (`IRR`, `IRT`, or the thousand units `IRHR`, `IRHT`); amounts are always sent to the gateways in rials.
@@ -43,7 +43,7 @@ Statuses: `pending`, `redirected` (waiting for payment), `verifying`, `paid`, `f
 
 ## Consumer API (for developers; forms will use it)
 
-First make the Feature appear without WooCommerce (ADR-0044): when your plugin file loads (before `plugins_loaded`), register as a consumer and say which currency you charge in, so the scope (Iran, rial/toman) matches:
+First make the Feature appear without WooCommerce (ADR-0044): when your plugin file loads (before `plugins_loaded`), register as a consumer and say which currency you charge in, so the scope (rial/toman; the country does not matter, ADR-0046) matches:
 
 ```php
 add_filter( 'optikit_feature_consumers', function ( array $list, string $feature ) {
@@ -51,7 +51,6 @@ add_filter( 'optikit_feature_consumers', function ( array $list, string $feature
 }, 10, 2 );
 add_filter( 'optikit_scope_context', function ( array $context ) {
 	$context['currencies'][] = 'IRT';   // the currency your form charges in
-	$context['countries'][]  = 'IR';    // when the site language is not fa_IR
 	return $context;
 } );
 ```

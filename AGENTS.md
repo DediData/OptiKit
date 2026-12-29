@@ -100,6 +100,7 @@ In the owner's words: "Anything tied to a specific language, country or currency
 - Every module and Feature tied to a language, country or currency declares `languages`, `countries` and/or `currencies` in its metadata (`Optikit\Core\Scope`). Inside a dimension any value matches; every declared dimension must match; unknown context does not match.
 - Context: site language (+ the user's admin language on admin screens/AJAX), WooCommerce store country and currency (country falls back to the site language's region without WooCommerce), filter `optikit_scope_context`.
 - A Feature that only makes sense with a consumer declares `consumers` (filter `optikit_feature_consumers`); without one it is hidden and boots nothing.
+- Applied (ADR-0046, owner 2026-12-29 13:38): Payment Gateways is scoped by currency only (rial/toman, any store country: "someone may sell in toman from another country"); Refund Bank Details by language only (`fa`). Do not add a country to an item unless the owner asks.
 - The only exception is the global "Show all items" option (`general.show_all`, default off; formerly `all_languages`).
 
 ## Standing owner rules (2026-12-25; ADR-0006, ADR-0007)

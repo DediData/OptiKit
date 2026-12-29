@@ -187,6 +187,14 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Review of the Mellat, Saman and Pasargad drivers against the official docs; fixes and tests | R96 | Done (ADR-0045); live test by the owner pending |
 | Documentation notes for the owner's 1.12.0 answers | R97 | Done |
 
+## 1.13.1: currency-only scope for Payment Gateways (fix/currency-only-payment-scope)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Payment Gateways scoped by currency only (rial/toman), no store country | R98 | Done (ADR-0046) |
+| Refund Bank Details back to language-only scope (no store country) | R99 | Done (ADR-0046) |
+| Unique receipt index (SEP RefNum reuse at the same moment) in a later payments schema version | R96 | Planned (ADR-0045) |
+
 ## Free WooCommerce modules (on hold since 2026-12-27; version to be decided)
 
 The owner first reviews a study of his own WooCommerce plugins, which overlap these modules; this list may change.

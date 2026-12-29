@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-29T09:51:03+00:00\n"
-"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.13.0\n"
+"POT-Creation-Date: 2026-12-29T10:14:09+00:00\n"
+"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.13.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/optikit\n"
 "X-Domain: optikit\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -47,12 +47,12 @@ msgstr ""
 msgid "Transactions"
 msgstr ""
 
+#: features/payments/feature.php:34
 #: features/payments/feature.php:35
-#: features/payments/feature.php:36
 msgid "Payment Gateways"
 msgstr ""
 
-#: features/payments/feature.php:37
+#: features/payments/feature.php:36
 msgid "Iranian online payment gateways (Zarinpal, Zibal, Bank Mellat, Saman, Pasargad) for WooCommerce, with a transaction log. One payment layer that other forms can use later."
 msgstr ""
 
@@ -798,18 +798,18 @@ msgid "Enter a valid Sheba (IR + 24 digits) or a valid 16-digit card number as t
 msgstr ""
 
 #: modules/refund-bank-details/class-refund-bank-details.php:276
-#: modules/refund-bank-details/module.php:107
-#: modules/refund-bank-details/module.php:132
+#: modules/refund-bank-details/module.php:106
+#: modules/refund-bank-details/module.php:131
 msgid "Account holder name"
 msgstr ""
 
 #: modules/refund-bank-details/class-refund-bank-details.php:278
-#: modules/refund-bank-details/module.php:133
+#: modules/refund-bank-details/module.php:132
 msgid "Sheba number for refunds"
 msgstr ""
 
 #: modules/refund-bank-details/class-refund-bank-details.php:280
-#: modules/refund-bank-details/module.php:134
+#: modules/refund-bank-details/module.php:133
 msgid "Bank card number for refunds"
 msgstr ""
 
@@ -1007,7 +1007,7 @@ msgid "Refund transfer records were kept as accounting records; their bank numbe
 msgstr ""
 
 #: modules/refund-bank-details/class-refund-bank-details.php:1938
-#: modules/refund-bank-details/module.php:99
+#: modules/refund-bank-details/module.php:98
 msgid "Refund Bank Details"
 msgstr ""
 
@@ -1015,20 +1015,20 @@ msgstr ""
 msgid "We ask for the bank account a refund would be paid to (account holder name and Sheba number, possibly a bank card number). If you have an account, these details are saved on your account, where you can change or remove them at any time; if you order as a guest, they are saved with that order. We use them only to pay refunds. They are shown in full only to our store managers. When we refund money by bank transfer we keep a record of the amount, date, destination account and bank reference with the order. The details are not erased automatically; you can ask us to erase your personal data at any time, in which case the bank details are removed and the account numbers in refund records are masked."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:44
+#: modules/refund-bank-details/module.php:43
 msgid "Collect at least the Sheba number or the card number."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:94
+#: modules/refund-bank-details/module.php:93
 #: src/Payments/Admin/Screens.php:72
 msgid "Required"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:95
+#: modules/refund-bank-details/module.php:94
 msgid "Optional"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:96
+#: modules/refund-bank-details/module.php:95
 #: src/Admin/Site_Health.php:200
 #: src/Admin/Tabs/Modules_Tab.php:61
 #: src/Admin/Tabs/Pro_Tab.php:83
@@ -1037,95 +1037,95 @@ msgstr ""
 msgid "Off"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:100
+#: modules/refund-bank-details/module.php:99
 msgid "Customers save the bank account a refund is paid to (Sheba number and account holder, optionally a bank card number) in My Account or at checkout; guests give it with their order. Shop managers see the details on the order and record each refund transfer (amount, date, destination, bank reference, note). Checks the numbers, accepts Persian digits, shows customers and e-mails only the last 4 digits."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:102
+#: modules/refund-bank-details/module.php:101
 msgid "Fields"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:103
+#: modules/refund-bank-details/module.php:102
 msgid "Field labels"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:104
+#: modules/refund-bank-details/module.php:103
 msgid "Display"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:108
+#: modules/refund-bank-details/module.php:107
 msgid "Sheba number (IBAN)"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:109
+#: modules/refund-bank-details/module.php:108
 msgid "Bank card number"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:110
+#: modules/refund-bank-details/module.php:109
 msgid "At checkout"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:111
+#: modules/refund-bank-details/module.php:110
 msgid "Label of the account holder field"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:112
+#: modules/refund-bank-details/module.php:111
 msgid "Label of the Sheba field"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:113
+#: modules/refund-bank-details/module.php:112
 msgid "Label of the card number field"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:114
+#: modules/refund-bank-details/module.php:113
 msgid "In order e-mails"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:115
+#: modules/refund-bank-details/module.php:114
 msgid "Show refund transfers to the customer"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:122
+#: modules/refund-bank-details/module.php:121
 msgid "Show them with only the last 4 digits"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:123
+#: modules/refund-bank-details/module.php:122
 msgid "Do not show them"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:126
+#: modules/refund-bank-details/module.php:125
 msgid "Ask for the details; required fields are required"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:127
+#: modules/refund-bank-details/module.php:126
 msgid "Ask for the details; nothing is required"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:128
+#: modules/refund-bank-details/module.php:127
 msgid "Do not ask; customers use My Account"
 msgstr ""
 
-#: modules/refund-bank-details/module.php:137
+#: modules/refund-bank-details/module.php:136
 msgid "IR followed by 24 digits; the check digits are verified."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:138
+#: modules/refund-bank-details/module.php:137
 msgid "16 digits, checked with the Luhn algorithm. A card number is more sensitive than a Sheba number; collect it only if you really refund to cards."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:139
+#: modules/refund-bank-details/module.php:138
 msgid "Leave empty to use the default label."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:140
+#: modules/refund-bank-details/module.php:139
 msgid "Customers on the order page see only the last 4 digits too. The full numbers are shown only in the admin (order screen and user profile), to users who manage WooCommerce."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:141
+#: modules/refund-bank-details/module.php:140
 msgid "Registered customers keep the details on their account (My Account › Refund bank details) and enter them once; a customer with saved details sees them masked at checkout and can change them there. Guests enter them with each order. The details are never erased automatically: only by the customer, a shop manager or a personal data erasure request."
 msgstr ""
 
-#: modules/refund-bank-details/module.php:142
+#: modules/refund-bank-details/module.php:141
 msgid "On the order page and in order e-mails, one line per transfer you recorded, with only the last 4 digits of the destination."
 msgstr ""
 

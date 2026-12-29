@@ -4,6 +4,13 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.13.1] - 2026-12-29
+
+### Changed
+- Payment Gateways depends on the store currency only (`IRR`, `IRT`, `IRHR`, `IRHT`), no longer on the store country (R98, ADR-0046): a store selling in toman from any country sees it; a store in another currency does not. It still needs a consumer.
+- Refund Bank Details is back to its pre-1.13.0 scope: Persian sites only, whatever the store country (R99, ADR-0046).
+- Readme: the FAQ and the 1.13.0 upgrade notice no longer tell Iranian stores to set the store country to Iran.
+
 ## [1.13.0] - 2026-12-29
 
 ### Added

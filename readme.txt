@@ -4,7 +4,7 @@ Tags: performance, optimization, persian, jalali, fonts
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.13.0
+Stable tag: 1.13.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -81,7 +81,7 @@ Bigger tools are **Features** with their own page in the OptiKit menu (OptiKit �
 * Gateways: Zarinpal, Zibal, Bank Mellat (Behpardakht), Saman (SEP) and Pasargad (PEP). Turn each one on and enter the details your bank or payment facilitator gave you. Zarinpal and Zibal have a test mode.
 * Zarinpal and Zibal were tested end to end with their test services. **Bank Mellat, Saman and Pasargad are not live-tested yet** (they need a real terminal and an Iranian server IP): they follow the official documentation and are covered by automated tests; make a small real payment first.
 * Every payment is recorded on the Transactions tab with its log. A payment is confirmed with the gateway once, from your server, with the stored amount: values sent back in the browser are never trusted.
-* Shown only for Iranian stores: WooCommerce active, store country Iran and currency rial or toman (or when a form plugin that uses it is installed). Refunds are not sent to the gateways.
+* Shown only for stores that sell in rial or toman: WooCommerce active with the store currency rial or toman, whatever the store country (or when a form plugin that uses it is installed). Refunds are not sent to the gateways.
 * Developers can use the same payment layer for their own forms: https://github.com/DediData/OptiKit/blob/main/docs/PAYMENTS.md
 
 = Built to be safe =
@@ -164,7 +164,7 @@ They were removed in 1.1.0. OptiKit no longer loads front-end libraries, and it 
 
 = I cannot find Payment Gateways or a Persian module. Why? =
 
-They are shown only where they make sense: Persian modules when the site language (or your admin language) is Persian; Payment Gateways when WooCommerce is active, the store country is Iran (WooCommerce › Settings › General › Store address; a new WooCommerce store starts with United States) and the store currency is rial or toman. Turn on "Show all items" on OptiKit › Tools to see everything anyway.
+They are shown only where they make sense: Persian modules when the site language (or your admin language) is Persian; Payment Gateways when WooCommerce is active and the store currency is rial or toman (WooCommerce › Settings › General › Currency), whatever the store country. Turn on "Show all items" on OptiKit › Tools to see everything anyway.
 
 = A module broke my site. What can I do? =
 
@@ -175,6 +175,10 @@ OptiKit turns a module off when it causes errors. If you cannot reach the admin 
 Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
+
+= 1.13.1 =
+* Payment Gateways now depends only on the store currency (rial or toman), not on the store country: a store selling in toman from any country sees it. A store selling in another currency still does not.
+* Refund Bank Details is shown again on every Persian WooCommerce site, whatever the store country, as before 1.13.0.
 
 = 1.13.0 =
 * Modules and features made for a language, country or currency are shown and run only where that language, country or currency is active. Payment Gateways now appears only for Iranian WooCommerce stores (store country Iran, currency rial or toman); Refund Bank Details also needs the store country Iran.
@@ -273,8 +277,11 @@ Use the support forum of this plugin on WordPress.org.
 
 == Upgrade Notice ==
 
+= 1.13.1 =
+Payment Gateways appears for every store selling in rial or toman and Refund Bank Details for every Persian store, whatever the store country. You no longer need to set the store country to Iran.
+
 = 1.13.0 =
-Persian tools and Payment Gateways are now hidden where their language, country or currency is not active. Iranian stores: set the store country to Iran in WooCommerce › Settings › General.
+Persian tools and Payment Gateways are now hidden where their language, country or currency is not active. (Since 1.13.1 the store country no longer matters for them.)
 
 = 1.12.0 =
 New Payment Gateways feature (Iranian gateways for WooCommerce). Nothing changes until you turn it on under OptiKit › Features.
