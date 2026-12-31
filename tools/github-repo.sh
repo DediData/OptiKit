@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
-# Prints the GitHub repository (owner/name) the development tools publish to (ADR-0055).
+# Prints the GitHub repository (owner/name) the development tools publish to (ADR-0017).
 #
 # Order: the GITHUB_REPO environment variable, otherwise the git remote "origin"
 # (https://github.com/<owner>/<name>(.git) or git@github.com:<owner>/<name>(.git)).
-# No repository name is hard-coded here: after the repository moves, updating the
-# remote (git remote set-url origin <new url>) is enough.
+# No repository name is hard-coded here.
 #
 # Usage: tools/github-repo.sh            -> owner/name, exit 1 when it cannot be found
 set -euo pipefail

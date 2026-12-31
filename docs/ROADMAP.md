@@ -1,6 +1,6 @@
 # Roadmap
 
-Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) with status `Planned` before implementation and marked `Done` afterwards.
+Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) with status `Planned` before implementation and marked `Done` afterwards. PR numbers refer to the archived pull requests in `docs/history/GITHUB_ARCHIVE.md`.
 
 ## 1.1.0: modular core (feat/core-architecture)
 
@@ -138,7 +138,7 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 |---|---|---|
 | Wide Editor: block editor (and optional classic editor) content width, editor only | R81 | Done (ADR-0032) |
 | Feature layer for components bigger than a module: ADR, AGENTS.md and ARCHITECTURE.md rules (docs only) | R82 | Done (ADR-0033) |
-| Implement the Feature layer (core classes, Features tab, submenu shell, capabilities, migrations) with the first Feature | R82 | Planned (with the first Feature) |
+| Implement the Feature layer (core classes, Features tab, submenu shell, capabilities, migrations) with the first Feature | R82 | Done in 1.12.0 (ADR-0040) |
 
 ## 1.9.0: font library (feat/font-library-1-9-0)
 
@@ -193,7 +193,7 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 |---|---|---|
 | Payment Gateways scoped by currency only (rial/toman), no store country | R98 | Done (ADR-0046) |
 | Refund Bank Details back to language-only scope (no store country) | R99 | Done (ADR-0046) |
-| Unique receipt index (SEP RefNum reuse at the same moment) in a later payments schema version | R96 | Planned (ADR-0045) |
+| Unique receipt index (SEP RefNum reuse at the same moment) in a later payments schema version | R96 | Done in 1.15.0 (R112, ADR-0052) |
 
 ## 1.13.2: honest Pro catalogue cards, "OptiKit Pro" branding (fix/planned-pro-modules)
 
@@ -254,72 +254,45 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Payer-details retention setting (default 11 years), privacy text | R124 | Done (ADR-0054) |
 | ADR-0047 open question answered (forms keep Payment Gateways on an English site) | R125 | Done (docs) |
 
-## Repository move preparation, no release (docs/repository-move-archive)
+## Repository cleanup, no release (docs/repository-cleanup)
 
 | Item | Requirement | Status |
 |---|---|---|
-| GitHub archive (PRs, comments, issues, releases + asset SHA-256, settings) in `docs/history/GITHUB_ARCHIVE.md` | R126 | Done (ADR-0055) |
-| Audit of everything that depends on the repository name, move checklist `docs/REPOSITORY_MOVE.md` | R126 | Done (ADR-0055) |
-| `tools/github-repo.sh`; `tools/release.sh` without a default repository; one font repository value in `tools/build-font-catalogue.php` | R126 | Done (ADR-0055) |
-| The move itself: content moved onto the starred repository, names swapped (old one is `DediData/OptiKit-legacy`, archived), releases re-created with identical assets | R127 | Done (2026-12-31, note in ADR-0055) |
-| Follow-up PR + release with a new name (links, readme.txt, font address) | R126 | Dropped: the name stayed `DediData/OptiKit` |
+| Remove duplicated, outdated and agent-internal text from the docs; keep the archived PR and release history | R126 | Done |
 
 ## Planned free modules ("Coming soon" cards, `planned-modules.php`, ADR-0050)
 
 | Item | Requirement | Status |
 |---|---|---|
 | Normalize Existing Content (`persian-normalize-tool`) | R106 | Planned (free) |
-| WooCommerce Persian Prices and E-mails (`woocommerce-persian-prices`) | R106, R80 | Planned (free) |
-| WooCommerce Jalali Date Pickers (`woocommerce-jalali-pickers`) | R106, R80 | Planned (free) |
-| Iran Mobile and Postcode Validation (`iran-checkout-validation`) | R106, R80 | Planned (free) |
-| Iran Provinces and Cities (`iran-provinces-cities`) | R106, R80 | Planned (free) |
+| WooCommerce Persian Prices and E-mails (`woocommerce-persian-prices`) | R106, R80 | Planned (free); on hold (R80) |
+| WooCommerce Jalali Date Pickers (`woocommerce-jalali-pickers`) | R106, R80 | Planned (free); on hold (R80) |
+| Iran Mobile and Postcode Validation (`iran-checkout-validation`) | R106, R80 | Planned (free); on hold (R80) |
+| Iran Provinces and Cities (`iran-provinces-cities`) | R106, R80 | Planned (free); on hold (R80) |
 | Rank Math Toman Schema Fix (`rank-math-irt`) | R106 | Planned (free) |
 
-## Free WooCommerce modules (on hold since 2026-12-27; version to be decided)
-
-The owner first reviews a study of his own WooCommerce plugins, which overlap these modules; this list may change.
-
-| Item | Requirement | Status |
-|---|---|---|
-| WooCommerce Persian Prices and E-mails | R80 | On hold |
-| WooCommerce Jalali Date Pickers | R80 | On hold |
-| Iran Mobile and Postcode Validation | R80 | On hold |
-| Iran Provinces and Cities | R80 | On hold |
+The four WooCommerce items are on hold since 2026-12-27: the owner first reviews a study of his own WooCommerce plugins, which overlap them.
 
 ## Pro (OptiKit Pro add-on, planned; "Coming soon" cards in the core catalogue, `status: planned`, ADR-0048)
+
+The other R69 catalogue items moved to the free core in 1.7.0 (R74–R79) or to the planned free modules above (R106, ADR-0050).
 
 | Item | Requirement | Status |
 |---|---|---|
 | Regional Jalali month names (Dari, Kurdish, Pashto) | R69, R106 | Planned (Pro) |
-| Dual date (Jalali + Gregorian) | R69 | Moved to the free core (R75, 1.7.0) |
-| Jalali URL archives (`/1405/10/`) | R69 | Moved to the free core (R76, 1.7.0) |
-| Jalali calendar widget | R69 | Moved to the free core (R77, 1.7.0) |
-| Persian digits in `number_format_i18n` | R69 | Moved to the free core (R78, 1.7.0) |
-| WooCommerce Persian prices and e-mails | R69 | Moved to planned free modules (R106, ADR-0050; R80) |
-| WooCommerce Jalali date pickers (display/input layer only, round-trip tested) | R69 | Moved to planned free modules (R106, ADR-0050; R80) |
-| Iran mobile and postcode validation | R69 | Moved to planned free modules (R106, ADR-0050; R80) |
-| Iran provinces and cities | R69 | Moved to planned free modules (R106, ADR-0050; R80) |
 | Easy Digital Downloads Toman | R69, R106 | Planned (Pro) |
-| Rank Math schema IRT → IRR | R69 | Moved to planned free modules (R106, ADR-0050) |
 | Jalali date fields for ACF, Elementor Forms, JetEngine, Dokan | R69, R106 | Planned (Pro) |
-| Persian half-space (ZWNJ) fixer | R69 | Moved to the free core (R79, 1.7.0; display-only) |
 | Iran official holidays calendar | R69, R106 | Planned (Pro) |
-| Normalize-on-save tool with preview | R69 | Moved to planned free modules (R106, ADR-0050) |
-| Persian Date reuses the core's Jalali engine | R59 | Done: Persian Date moved to the free core on the engine (R74, 1.7.0) |
 
 ## Next (proposed, not yet requested)
 
 | Item | Status | Notes |
 |---|---|---|
-| More free modules beyond 1.4.0 | Proposed | Owner to choose the list. |
+| More free modules | Proposed | Owner to choose the list. |
 | Screenshots and banner/icon assets for WordPress.org | Proposed | |
 
 ## Open questions for the owner
 
-Not in scope of the audit releases (2026-12-26); they need owner decisions.
-
-- (Answered 2026-12-25: no GitHub Actions; local checks only, ADR-0006.)
 - Upgrade/"Learn about OptiKit Pro" link: stays `https://dedidata.com/` (filter `optikit_pro_url`) until the owner names the final page.
 - Default state of modules on a fresh install: all off (current). Should some modules be on by default?
-- OptiKit Pro licensing server and the Pro updater (`Update URI` endpoint) are designed in `DediData/OptiKit-Pro`; the core needs no change for them unless the owner wants a license field on a core tab.
-- WordPress.org SVN deployment is a manual step outside this repository (the former Rust tool in `DediData/tools` was removed on 2026-12-30, ADR-0053), not done by this repository's scripts.
+- A license field on a core tab for OptiKit Pro: only if the owner wants it (licensing and the Pro updater are designed in `DediData/OptiKit-Pro`).

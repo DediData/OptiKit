@@ -4,7 +4,7 @@ Rules for every change. A PR that breaks one of them is not ready.
 
 ## Public repository
 
-`DediData/OptiKit` is public. Never commit secrets (keys, tokens, passwords, license data, private URLs) or OptiKit Pro code. Run a quick search for keys/tokens in the diff before opening a PR. Vulnerabilities: report privately to DediData (GitHub private vulnerability reporting, or the contact on https://dedidata.com/), not in a public issue.
+`DediData/OptiKit` is public. Never commit secrets (keys, tokens, passwords, license data, private URLs) or OptiKit Pro code. Run a quick search for keys/tokens in the diff before opening a PR. Vulnerabilities: report privately to DediData through the contact on https://dedidata.com/, not in a public issue.
 
 ## PHP
 

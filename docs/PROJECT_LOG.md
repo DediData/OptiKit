@@ -1,13 +1,15 @@
 # Project log
 
-Chronological project-level events (newest first).
+Chronological project-level events (newest first). PR numbers refer to the archived pull requests in `docs/history/GITHUB_ARCHIVE.md`.
 
 ## 2026-12-31
 
-- The owner deleted `DediData/OptiKit-legacy` (note in ADR-0055); its PRs #1–#24 and releases remain in `docs/history/GITHUB_ARCHIVE.md`. Font downloads re-checked: unaffected.
-- Repository moved (R127, note in ADR-0055), no release: the content of `DediData/OptiKit` (all branches, 24 tags, settings, all 24 releases with the same 98 files, checksums verified) was moved onto the older starred repository `DediData/newplaceforoptikit`; the old repository became `DediData/OptiKit-legacy` (archived, keeps PRs #1–#24) and the starred one was renamed to `DediData/OptiKit`. The name did not change, so links, readme.txt and the font download address stay as they are; all 74 font files were checked through the old URLs. The starred repository's previous SoftEther VPN installer history is not on `main` (backed up outside the repository); its closed PR #1 stays.
-- Repository move prepared (R126, ADR-0055), no release: the owner plans to move this repository's content to another GitHub repository. Everything GitHub holds outside git (23 PRs with descriptions, 24 releases with the SHA-256 of all 98 assets, settings; there are no issues) is archived in `docs/history/GITHUB_ARCHIVE.md`; the dependencies on the name are listed in `docs/REPOSITORY_MOVE.md`. The only run-time one is the font library's download address (`fonts-1` release); GitHub's Transfer/Rename keeps it working through redirects, a new repository filled by `git push --mirror` does not.
 - Version 1.16.0 (R121–R125, ADR-0054): owner's answers to the items left open by the 1.15.0 review. Gateways in test mode are now shown only to administrators and shop managers (an option shows them to everyone), Mellat/Pasargad get an optional order number prefix for shared terminals, gateway secrets are encrypted at rest (or set as wp-config.php constants), and payment-form payer details are erased after 11 years by default (configurable). ADR-0047's open question answered: saved toman/rial forms keep Payment Gateways on an English site.
+
+## 2026-12-30
+
+- Version 1.15.0 (R112–R119, ADR-0052): payment layer hardening after an independent code review of 1.14.0 (one bank receipt pays one payment, test mode stored per payment, background re-check, gateway settings for administrators only, single-use form tokens, privacy tools). WordPress.org SVN deployment is a manual step by the owner (R120, ADR-0053).
+- Version 1.14.1 (R107–R111, ADR-0051): display conversion fixes from the same review (HTML attributes never converted, ZWNJ false positives, machine date formats), unit tests without WordPress.
 
 ## 2026-12-29
 
@@ -46,5 +48,5 @@ Chronological project-level events (newest first).
 - PR #1 (1.1.0) squash-merged into `main` and released as `v1.1.0` with `optikit-1.1.0.zip`; the first release of the modular core.
 - Owner defined the OptiKit product vision: a modular toolkit, free core on WordPress.org plus a separate Pro add-on with all features (REQUIREMENTS R1–R13).
 - New repository `DediData/OptiKit` created for the free core and made **public** by the owner (public development repo of the free plugin); `DediData/OptiKit-Pro` becomes the add-on.
-- Version 1.1.0 core architecture built on branch `feat/core-architecture` (draft PR, not merged): module system, admin screen, two free modules, Pro catalogue, tooling, documentation system. ADR-0001 to ADR-0005 accepted.
+- Version 1.1.0 core architecture built on branch `feat/core-architecture`: module system, admin screen, two free modules, Pro catalogue, tooling, documentation system. ADR-0001 to ADR-0005 accepted.
 - Placeholder Bootstrap, Font Awesome and Meta Booster code dropped (ADR-0004).
