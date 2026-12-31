@@ -1,0 +1,426 @@
+/* OptiKit Invoices: printable invoice page (ADR-0057). Direction-aware: logical properties only. */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body.okinv-page {
+	margin: 0;
+	padding: 24px 12px 48px;
+	background: #eef0f2;
+	color: #1d2327;
+	font-family: var(--okinv-font, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
+	font-size: 12px;
+	line-height: 1.55;
+}
+
+.okinv-toolbar {
+	display: flex;
+	justify-content: flex-end;
+	max-width: var(--okinv-width, 210mm);
+	margin: 0 auto 12px;
+}
+
+.okinv-toolbar__print {
+	padding: 8px 16px;
+	border: 0;
+	border-radius: 6px;
+	background: #1d2327;
+	color: #fff;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.okinv-toolbar__print:hover,
+.okinv-toolbar__print:focus-visible {
+	background: #3c434a;
+}
+
+.okinv {
+	width: 100%;
+	max-width: var(--okinv-width, 210mm);
+	margin: 0 auto 24px;
+	padding: 14mm 12mm;
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.okinv bdi {
+	unicode-bidi: isolate;
+}
+
+/* Header: logo, title, number and dates. */
+.okinv__header {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	align-items: center;
+	gap: 12px;
+	padding-block-end: 10px;
+	border-block-end: 1px solid #50575e;
+}
+
+.okinv__brand {
+	min-width: 0;
+}
+
+.okinv__logo {
+	display: block;
+	max-width: 120px;
+	max-height: 56px;
+	object-fit: contain;
+}
+
+.okinv__heading h1 {
+	margin: 0;
+	font-size: 19px;
+	font-weight: 700;
+	text-align: center;
+}
+
+.okinv__meta {
+	display: grid;
+	gap: 2px;
+	justify-self: end;
+	margin: 0;
+}
+
+.okinv__meta div {
+	display: flex;
+	gap: 6px;
+	justify-content: flex-end;
+	align-items: baseline;
+}
+
+.okinv__meta dt {
+	color: #50575e;
+	white-space: nowrap;
+}
+
+.okinv__meta dt::after {
+	content: ":";
+}
+
+.okinv__meta dd {
+	margin: 0;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+/* Seller and buyer. */
+.okinv__party {
+	padding-block: 8px;
+	border-block-end: 1px solid #a7aaad;
+}
+
+.okinv__party h2 {
+	margin: 0 0 6px;
+	padding-block-end: 4px;
+	border-block-end: 1px solid #e2e4e7;
+	font-size: 13px;
+	font-weight: 700;
+	text-align: center;
+}
+
+.okinv__fields {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 3px 14px;
+	margin: 0;
+}
+
+.okinv__field {
+	display: flex;
+	gap: 5px;
+	align-items: baseline;
+	min-width: 0;
+}
+
+.okinv__field--wide,
+.okinv__field--name {
+	grid-column: 1 / -1;
+}
+
+.okinv__field dt {
+	flex: 0 0 auto;
+	color: #50575e;
+}
+
+.okinv__field dt::after {
+	content: ":";
+}
+
+.okinv__field dd {
+	min-width: 0;
+	margin: 0;
+	font-weight: 500;
+	overflow-wrap: anywhere;
+}
+
+/* Items. */
+.okinv__items,
+.okinv__totals {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.okinv__items {
+	margin-block-start: 10px;
+}
+
+.okinv__items th,
+.okinv__items td {
+	padding: 5px 6px;
+	border: 1px solid #c3c4c7;
+	vertical-align: middle;
+}
+
+.okinv__items thead th {
+	background: #f0f0f1;
+	font-weight: 700;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.okinv__items td {
+	text-align: center;
+	white-space: nowrap;
+}
+
+.okinv__items td.okinv__desc {
+	width: 100%;
+	text-align: start;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.okinv__desc strong {
+	display: block;
+	font-weight: 600;
+}
+
+.okinv__desc small {
+	display: block;
+	color: #50575e;
+	font-size: 10px;
+}
+
+.okinv__desc small p {
+	display: inline;
+	margin: 0;
+}
+
+.okinv__items .okinv__num {
+	text-align: end;
+}
+
+.okinv__items td.okinv__no {
+	color: #50575e;
+}
+
+/* Totals. */
+.okinv__bottom {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(230px, 40%);
+	align-items: start;
+	gap: 14px;
+	margin-block-start: 10px;
+}
+
+.okinv__info p {
+	margin: 0 0 4px;
+}
+
+.okinv__words {
+	padding: 6px 8px;
+	border: 1px dashed #a7aaad;
+	border-radius: 4px;
+}
+
+.okinv__totals th,
+.okinv__totals td {
+	padding: 3px 6px;
+	border-block-end: 1px solid #e2e4e7;
+}
+
+.okinv__totals th {
+	font-weight: 600;
+	text-align: start;
+}
+
+.okinv__totals td {
+	text-align: end;
+	white-space: nowrap;
+}
+
+.okinv__total--total th,
+.okinv__total--total td,
+.okinv__total--net th,
+.okinv__total--net td {
+	border-block-start: 1px solid #50575e;
+	font-size: 13px;
+	font-weight: 700;
+}
+
+.okinv__total--refund th,
+.okinv__total--refund td {
+	color: #8a2424;
+	font-weight: 500;
+}
+
+/* Signatures, footer. */
+.okinv__signatures {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 14px;
+	margin-block-start: 14px;
+}
+
+.okinv__signatures--single {
+	grid-template-columns: minmax(0, 40%);
+	justify-content: end;
+}
+
+.okinv__signature {
+	min-height: 80px;
+	padding: 6px 8px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	text-align: center;
+}
+
+.okinv__signature span {
+	display: block;
+	color: #50575e;
+	font-size: 11px;
+}
+
+.okinv__signature img {
+	display: block;
+	max-width: 150px;
+	max-height: 70px;
+	margin: 4px auto 0;
+	object-fit: contain;
+}
+
+.okinv__footer {
+	margin-block-start: 12px;
+	padding-block-start: 6px;
+	border-block-start: 1px solid #e2e4e7;
+	color: #50575e;
+}
+
+.okinv__footer p {
+	margin: 2px 0;
+}
+
+.okinv__legal {
+	color: #8c8f94;
+	font-size: 9.5px;
+}
+
+/* Smaller paper. */
+.okinv-paper-a5 {
+	font-size: 10px;
+}
+
+.okinv-paper-a5 .okinv {
+	padding: 9mm 8mm;
+}
+
+.okinv-paper-a5 .okinv__fields {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.okinv-paper-a5 .okinv__heading h1 {
+	font-size: 16px;
+}
+
+.okinv-paper-a5 .okinv__items th,
+.okinv-paper-a5 .okinv__items td {
+	padding: 3px 4px;
+}
+
+@media (max-width: 640px) {
+	body.okinv-page {
+		padding: 8px 0 24px;
+	}
+
+	.okinv {
+		padding: 14px 10px;
+		border-radius: 0;
+	}
+
+	.okinv__header {
+		grid-template-columns: 1fr;
+		justify-items: center;
+	}
+
+	.okinv__meta {
+		justify-self: center;
+	}
+
+	.okinv__fields {
+		grid-template-columns: 1fr;
+	}
+
+	.okinv__bottom {
+		grid-template-columns: 1fr;
+	}
+
+	.okinv__items {
+		display: block;
+		overflow-x: auto;
+	}
+}
+
+@media print {
+	body.okinv-page {
+		padding: 0;
+		background: #fff;
+		font-size: 10pt;
+	}
+
+	body.okinv-paper-a5 {
+		font-size: 8.5pt;
+	}
+
+	.okinv-toolbar {
+		display: none;
+	}
+
+	.okinv {
+		max-width: none;
+		margin: 0;
+		padding: 0;
+		border-radius: 0;
+		box-shadow: none;
+		break-after: page;
+	}
+
+	.okinv:last-of-type {
+		break-after: auto;
+	}
+
+	.okinv__items thead {
+		display: table-header-group;
+	}
+
+	.okinv__items tr,
+	.okinv__party,
+	.okinv__bottom,
+	.okinv__signatures {
+		break-inside: avoid;
+	}
+
+	.okinv__items thead th {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+}
