@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-31T12:09:42+00:00\n"
+"POT-Creation-Date: 2026-12-31T19:17:22+00:00\n"
 "Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.16.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/optikit\n"
 "X-Domain: optikit\n"
@@ -331,6 +331,305 @@ msgstr ""
 
 #: modules/hide-wp-version/module.php:33
 msgid "Version numbers of plugins and themes stay, so their files still refresh after an update. WordPress core files may come from the browser cache for a while after a WordPress update."
+msgstr ""
+
+#: modules/invoices/class-invoices.php:188
+#: modules/invoices/class-invoices.php:206
+#: modules/invoices/class-invoices.php:238
+#: src/Invoices/Document.php:165
+#: src/Invoices/Page.php:138
+msgid "Invoice"
+msgstr ""
+
+#. translators: 1: invoice number, 2: date.
+#: modules/invoices/class-invoices.php:256
+#, php-format
+msgid "Invoice %1$s, issued %2$s"
+msgstr ""
+
+#: modules/invoices/class-invoices.php:258
+msgid "The number is assigned when the invoice is opened."
+msgstr ""
+
+#: modules/invoices/class-invoices.php:260
+msgid "An invoice is issued once the order is paid (Processing or Completed)."
+msgstr ""
+
+#: modules/invoices/class-invoices.php:263
+#: modules/invoices/class-invoices.php:277
+msgid "Print invoice"
+msgstr ""
+
+#: modules/invoices/class-invoices.php:311
+msgid "Print invoices"
+msgstr ""
+
+#: modules/invoices/class-invoices.php:369
+msgid "OptiKit Invoices"
+msgstr ""
+
+#: modules/invoices/class-invoices.php:370
+msgid "When you buy from Iran, you may give your national code, the national ID of your company, an economic code and a registration number at checkout. We print them on your invoice and keep them with your order. They are included when you ask for an export or erasure of your personal data."
+msgstr ""
+
+#: modules/invoices/module.php:82
+msgid "Use letters, digits, spaces and . _ / # - only."
+msgstr ""
+
+#: modules/invoices/module.php:137
+#: src/Invoices/Page.php:208
+msgid "Invoices"
+msgstr ""
+
+#: modules/invoices/module.php:138
+msgid "Printable invoices for paid WooCommerce orders. Customers get an \"Invoice\" button in My Account and on the thank-you page; shop managers print from the order screen or the orders list (several at once). Numbers are assigned automatically and never reused. Prints from the browser or saves as PDF, on A4, A5 or Letter. Persian sites get an Iranian layout with Jalali dates, Persian digits and the amount in words."
+msgstr ""
+
+#: modules/invoices/module.php:140
+#: modules/invoices/views/invoice.php:65
+msgid "Seller"
+msgstr ""
+
+#: modules/invoices/module.php:141
+msgid "Numbering"
+msgstr ""
+
+#: modules/invoices/module.php:142
+msgid "Document"
+msgstr ""
+
+#: modules/invoices/module.php:143
+msgid "Buyer details at checkout"
+msgstr ""
+
+#: modules/invoices/module.php:146
+msgid "Seller name"
+msgstr ""
+
+#: modules/invoices/module.php:147
+#: src/Invoices/Document.php:378
+#: src/Invoices/Document.php:408
+msgid "Address"
+msgstr ""
+
+#: modules/invoices/module.php:148
+#: src/Invoices/Document.php:382
+#: src/Invoices/Document.php:412
+msgid "Phone"
+msgstr ""
+
+#: modules/invoices/module.php:149
+#: src/Invoices/Document.php:383
+#: src/Invoices/Document.php:413
+#: src/Payment_Forms/Admin.php:230
+#: src/Payment_Forms/Consumer.php:131
+#: src/Payment_Forms/Consumer.php:196
+#: src/Payment_Forms/Front.php:314
+msgid "E-mail"
+msgstr ""
+
+#: modules/invoices/module.php:150
+msgid "Tax ID / economic code"
+msgstr ""
+
+#: modules/invoices/module.php:151
+msgid "Company registration number"
+msgstr ""
+
+#: modules/invoices/module.php:152
+msgid "National ID (شناسه ملی)"
+msgstr ""
+
+#: modules/invoices/module.php:153
+msgid "Logo image URL"
+msgstr ""
+
+#: modules/invoices/module.php:154
+msgid "Stamp or signature image URL"
+msgstr ""
+
+#: modules/invoices/module.php:155
+msgid "Invoice number prefix"
+msgstr ""
+
+#: modules/invoices/module.php:156
+msgid "Start number"
+msgstr ""
+
+#: modules/invoices/module.php:157
+msgid "Start again from the start number every Jalali year"
+msgstr ""
+
+#: modules/invoices/module.php:158
+msgid "Show the product SKU"
+msgstr ""
+
+#: modules/invoices/module.php:159
+msgid "Paper size"
+msgstr ""
+
+#: modules/invoices/module.php:160
+msgid "Footer note"
+msgstr ""
+
+#: modules/invoices/module.php:161
+msgid "Say that the invoice is not an official Moadian e-invoice"
+msgstr ""
+
+#: modules/invoices/module.php:162
+msgid "Ask Iranian buyers for their national code, national ID, economic code and registration number (optional fields)"
+msgstr ""
+
+#: modules/invoices/module.php:163
+msgid "Require the national ID when a company name is given"
+msgstr ""
+
+#: modules/invoices/module.php:167
+msgid "A4"
+msgstr ""
+
+#: modules/invoices/module.php:168
+msgid "A5"
+msgstr ""
+
+#: modules/invoices/module.php:169
+msgid "Letter"
+msgstr ""
+
+#: modules/invoices/module.php:179
+msgid "Leave empty to use the site title."
+msgstr ""
+
+#: modules/invoices/module.php:180
+msgid "Leave empty to use the store address from WooCommerce settings."
+msgstr ""
+
+#: modules/invoices/module.php:181
+msgid "Printed when filled, for example a VAT number or, in Iran, the economic code."
+msgstr ""
+
+#: modules/invoices/module.php:182
+msgid "Copy the address of an image from the Media Library (Media › Library › the image › Copy URL)."
+msgstr ""
+
+#: modules/invoices/module.php:183
+msgid "Optional. Printed in the seller signature box."
+msgstr ""
+
+#: modules/invoices/module.php:184
+msgid "Stored with each number: changing it later does not change invoices already issued."
+msgstr ""
+
+#: modules/invoices/module.php:185
+msgid "The next invoice gets this number, or the last number + 1 if that is higher. Numbers are never reused."
+msgstr ""
+
+#: modules/invoices/module.php:186
+msgid "Numbers then include the Jalali year, for example INV-1405-1."
+msgstr ""
+
+#: modules/invoices/module.php:187
+msgid "The browser's print dialog can still change it."
+msgstr ""
+
+#: modules/invoices/module.php:188
+msgid "For example return policy, bank details or a thank-you line."
+msgstr ""
+
+#: modules/invoices/module.php:189
+msgid "A small line at the bottom of the invoice. Official e-invoices are issued in the tax authority's system, not by the store."
+msgstr ""
+
+#: modules/invoices/module.php:190
+msgid "Shown at checkout (classic and block) only while the billing country is Iran. The numbers are checked and printed on the invoice; included in personal data export and erasure."
+msgstr ""
+
+#: modules/invoices/views/invoice.php:58
+msgid "Invoice number"
+msgstr ""
+
+#: modules/invoices/views/invoice.php:59
+msgid "Invoice date"
+msgstr ""
+
+#: modules/invoices/views/invoice.php:60
+#: modules/refund-bank-details/class-refund-bank-details.php:1824
+#: src/Invoices/Buyer_Fields.php:546
+msgid "Order number"
+msgstr ""
+
+#: modules/invoices/views/invoice.php:67
+#: modules/invoices/views/invoice.php:76
+msgid "Name"
+msgstr ""
+
+#: modules/invoices/views/invoice.php:73
+msgid "Buyer"
+msgstr ""
+
+#: modules/invoices/views/invoice.php:85
+msgid "No."
+msgstr ""
+
+#: modules/invoices/views/invoice.php:86
+#: src/Payment_Forms/Admin.php:231
+#: src/Payment_Forms/Consumer.php:135
+#: src/Payment_Forms/Consumer.php:197
+#: src/Payment_Forms/Front.php:315
+msgid "Description"
+msgstr ""
+
+#: modules/invoices/views/invoice.php:88
+msgid "SKU"
+msgstr ""
+
+#: modules/invoices/views/invoice.php:90
+msgid "Qty"
+msgstr ""
+
+#: modules/invoices/views/invoice.php:91
+msgid "Unit price"
+msgstr ""
+
+#: modules/invoices/views/invoice.php:93
+msgid "Discount"
+msgstr ""
+
+#: modules/invoices/views/invoice.php:95
+#: src/Invoices/Document.php:283
+msgid "Total"
+msgstr ""
+
+#: modules/invoices/views/invoice.php:125
+msgid "Payment method:"
+msgstr ""
+
+#: modules/invoices/views/invoice.php:128
+msgid "Order date:"
+msgstr ""
+
+#: modules/invoices/views/invoice.php:131
+msgid "Customer note:"
+msgstr ""
+
+#: modules/invoices/views/invoice.php:134
+msgid "Amount in words:"
+msgstr ""
+
+#: modules/invoices/views/invoice.php:152
+msgid "Seller stamp and signature"
+msgstr ""
+
+#: modules/invoices/views/invoice.php:158
+msgid "Buyer signature"
+msgstr ""
+
+#: modules/invoices/views/invoice.php:164
+msgid "Authorised signature"
+msgstr ""
+
+#: modules/invoices/views/invoice.php:176
+msgid "This invoice is issued by the store and is not an official e-invoice of the tax authority's Moadian system."
 msgstr ""
 
 #: modules/jalali-admin-filters/class-jalali-admin-filters.php:62
@@ -929,6 +1228,7 @@ msgstr ""
 
 #. translators: %s: field label.
 #: modules/refund-bank-details/class-refund-bank-details.php:855
+#: src/Invoices/Buyer_Fields.php:345
 #, php-format
 msgid "%s (optional)"
 msgstr ""
@@ -1039,10 +1339,6 @@ msgstr ""
 msgid "Refund transfer"
 msgstr ""
 
-#: modules/refund-bank-details/class-refund-bank-details.php:1824
-msgid "Order number"
-msgstr ""
-
 #: modules/refund-bank-details/class-refund-bank-details.php:1894
 msgid "Refund transfer records were kept as accounting records; their bank numbers were masked and the account holder removed."
 msgstr ""
@@ -1075,7 +1371,7 @@ msgstr ""
 #: src/Admin/Site_Health.php:200
 #: src/Admin/Tabs/Modules_Tab.php:64
 #: src/Admin/Tabs/Pro_Tab.php:89
-#: src/Admin/Tabs/Settings_Tab.php:99
+#: src/Admin/Tabs/Settings_Tab.php:104
 #: src/Payments/Admin/Screens.php:69
 msgid "Off"
 msgstr ""
@@ -1710,7 +2006,7 @@ msgstr ""
 #: src/Admin/Site_Health.php:200
 #: src/Admin/Tabs/Modules_Tab.php:63
 #: src/Admin/Tabs/Pro_Tab.php:88
-#: src/Admin/Tabs/Settings_Tab.php:98
+#: src/Admin/Tabs/Settings_Tab.php:103
 #: src/Payments/Admin/Screens.php:68
 msgid "On"
 msgstr ""
@@ -2023,7 +2319,7 @@ msgid "Search modules"
 msgstr ""
 
 #: src/Admin/Tabs/Modules_Tab.php:52
-#: src/Admin/Tabs/Settings_Tab.php:108
+#: src/Admin/Tabs/Settings_Tab.php:113
 msgid "No module matches your search."
 msgstr ""
 
@@ -2035,7 +2331,7 @@ msgstr ""
 
 #: src/Admin/Tabs/Modules_Tab.php:56
 #: src/Admin/Tabs/Pro_Tab.php:34
-#: src/Admin/Tabs/Settings_Tab.php:100
+#: src/Admin/Tabs/Settings_Tab.php:105
 msgid "Pro"
 msgstr ""
 
@@ -2067,7 +2363,7 @@ msgid "Language"
 msgstr ""
 
 #: src/Admin/Tabs/Modules_Tab.php:70
-#: src/Admin/Tabs/Settings_Tab.php:109
+#: src/Admin/Tabs/Settings_Tab.php:114
 msgid "Categories"
 msgstr ""
 
@@ -2109,41 +2405,41 @@ msgstr ""
 msgid "No Pro modules yet."
 msgstr ""
 
-#: src/Admin/Tabs/Settings_Tab.php:95
+#: src/Admin/Tabs/Settings_Tab.php:100
 msgid "Settings of each module. A module keeps its settings while it is off."
 msgstr ""
 
-#: src/Admin/Tabs/Settings_Tab.php:96
+#: src/Admin/Tabs/Settings_Tab.php:101
 msgid "No module has settings yet."
 msgstr ""
 
-#: src/Admin/Tabs/Settings_Tab.php:97
+#: src/Admin/Tabs/Settings_Tab.php:102
 msgid "Save settings"
 msgstr ""
 
-#: src/Admin/Tabs/Settings_Tab.php:101
+#: src/Admin/Tabs/Settings_Tab.php:106
 msgid "Please check the highlighted field."
 msgstr ""
 
-#: src/Admin/Tabs/Settings_Tab.php:102
+#: src/Admin/Tabs/Settings_Tab.php:107
 msgid "Add item"
 msgstr ""
 
 #. translators: %s: item number in a list of settings.
-#: src/Admin/Tabs/Settings_Tab.php:104
+#: src/Admin/Tabs/Settings_Tab.php:109
 #, php-format
 msgid "Item %s"
 msgstr ""
 
-#: src/Admin/Tabs/Settings_Tab.php:105
+#: src/Admin/Tabs/Settings_Tab.php:110
 msgid "Remove"
 msgstr ""
 
-#: src/Admin/Tabs/Settings_Tab.php:106
+#: src/Admin/Tabs/Settings_Tab.php:111
 msgid "The list is full."
 msgstr ""
 
-#: src/Admin/Tabs/Settings_Tab.php:107
+#: src/Admin/Tabs/Settings_Tab.php:112
 msgid "Search settings"
 msgstr ""
 
@@ -2696,6 +2992,155 @@ msgstr ""
 #: src/Fonts/Library.php:399
 #, php-format
 msgid "%1$s – downloads %2$s"
+msgstr ""
+
+#: src/Invoices/Buyer_Fields.php:85
+#: src/Invoices/Document.php:403
+msgid "National code"
+msgstr ""
+
+#: src/Invoices/Buyer_Fields.php:87
+msgid "National ID (companies)"
+msgstr ""
+
+#: src/Invoices/Buyer_Fields.php:89
+#: src/Invoices/Document.php:375
+#: src/Invoices/Document.php:405
+msgid "Economic code"
+msgstr ""
+
+#: src/Invoices/Buyer_Fields.php:91
+#: src/Invoices/Document.php:377
+#: src/Invoices/Document.php:406
+msgid "Registration number"
+msgstr ""
+
+#: src/Invoices/Buyer_Fields.php:124
+msgid "The national code is not valid. Enter the 10 digits of your national card."
+msgstr ""
+
+#: src/Invoices/Buyer_Fields.php:126
+msgid "The national ID is not valid. Enter the 11-digit national ID of the company."
+msgstr ""
+
+#: src/Invoices/Buyer_Fields.php:128
+msgid "The economic code must have 10 to 14 digits."
+msgstr ""
+
+#: src/Invoices/Buyer_Fields.php:130
+msgid "The registration number may contain letters, digits, spaces, dashes and slashes only."
+msgstr ""
+
+#: src/Invoices/Buyer_Fields.php:155
+msgid "Enter the national ID of the company."
+msgstr ""
+
+#: src/Invoices/Buyer_Fields.php:215
+msgid "Invoice details"
+msgstr ""
+
+#: src/Invoices/Buyer_Fields.php:506
+#: src/Invoices/Buyer_Fields.php:522
+#: src/Invoices/Buyer_Fields.php:558
+msgid "Invoice buyer details"
+msgstr ""
+
+#: src/Invoices/Document.php:260
+msgid "Subtotal"
+msgstr ""
+
+#. translators: %s: shipping method names.
+#: src/Invoices/Document.php:268
+#, php-format
+msgid "Shipping (%s)"
+msgstr ""
+
+#: src/Invoices/Document.php:274
+msgid "Tax"
+msgstr ""
+
+#: src/Invoices/Document.php:289
+msgid "Refund"
+msgstr ""
+
+#. translators: %s: refund date.
+#: src/Invoices/Document.php:291
+#, php-format
+msgid "Refund on %s"
+msgstr ""
+
+#: src/Invoices/Document.php:299
+msgid "Net total"
+msgstr ""
+
+#: src/Invoices/Document.php:375
+msgid "Tax ID"
+msgstr ""
+
+#: src/Invoices/Document.php:376
+#: src/Invoices/Document.php:404
+msgid "National ID"
+msgstr ""
+
+#: src/Invoices/Document.php:380
+#: src/Invoices/Document.php:410
+msgid "Postcode"
+msgstr ""
+
+#: src/Invoices/Document.php:417
+msgid "Shipping address"
+msgstr ""
+
+#. translators: 1: imported invoice numbers, 2: orders that already had a number, 3: numbers already used by other orders, 4: orders with buyer details.
+#: src/Invoices/Legacy_Import.php:450
+#, php-format
+msgid "Invoices: imported %1$d invoice numbers from the old invoice plugin (%2$d orders already had a number, %3$d numbers were already used by other orders) and the buyer details of %4$d orders. New invoices continue the old numbering."
+msgstr ""
+
+#: src/Invoices/Legacy_Import.php:463
+msgid "Invoices: data of the old \"OptiKit WooCommerce Invoice\" plugin was found."
+msgstr ""
+
+#: src/Invoices/Legacy_Import.php:465
+msgid "Deactivate the old invoice plugin first, then come back here to import its invoice numbers, so that both do not number orders at the same time."
+msgstr ""
+
+#: src/Invoices/Legacy_Import.php:468
+msgid "Import its invoice numbers, prefix, start number, seller details and buyer details once, so that the numbering continues. The old data is not changed."
+msgstr ""
+
+#: src/Invoices/Legacy_Import.php:471
+msgid "Import from the old invoice plugin"
+msgstr ""
+
+#: src/Invoices/Legacy_Import.php:482
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: src/Invoices/Legacy_Import.php:486
+msgid "Deactivate the old invoice plugin first."
+msgstr ""
+
+#: src/Invoices/Page.php:112
+msgid "This order does not exist."
+msgstr ""
+
+#: src/Invoices/Page.php:121
+msgid "Sorry, you are not allowed to view this invoice."
+msgstr ""
+
+#: src/Invoices/Page.php:157
+msgid "There is no invoice for this order yet. An invoice is issued once the order is paid."
+msgstr ""
+
+#. translators: %s: invoice number.
+#: src/Invoices/Page.php:206
+#, php-format
+msgid "Invoice %s"
+msgstr ""
+
+#: src/Invoices/Page.php:215
+msgid "Print / Save as PDF"
 msgstr ""
 
 #: src/Payments/Admin/Screens.php:62
@@ -3480,20 +3925,6 @@ msgstr ""
 #: src/Payment_Forms/Consumer.php:195
 #: src/Payment_Forms/Front.php:313
 msgid "Mobile"
-msgstr ""
-
-#: src/Payment_Forms/Admin.php:230
-#: src/Payment_Forms/Consumer.php:131
-#: src/Payment_Forms/Consumer.php:196
-#: src/Payment_Forms/Front.php:314
-msgid "E-mail"
-msgstr ""
-
-#: src/Payment_Forms/Admin.php:231
-#: src/Payment_Forms/Consumer.php:135
-#: src/Payment_Forms/Consumer.php:197
-#: src/Payment_Forms/Front.php:315
-msgid "Description"
 msgstr ""
 
 #: src/Payment_Forms/Admin.php:232

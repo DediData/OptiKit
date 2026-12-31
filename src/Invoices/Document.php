@@ -122,7 +122,7 @@ final class Document {
 	 */
 	public function money( float $amount ): string {
 		$html = (string) wc_price( $amount, array( 'currency' => $this->currency ) );
-		return self::IRAN === $this->layout ? Digits::html( $html, array( Digits::class, 'to_persian' ) ) : $html;
+		return self::IRAN === $this->layout ? Digits::html( $html, array( Digits::class, 'to_persian_number' ) ) : $html;
 	}
 
 	/**
@@ -236,7 +236,7 @@ final class Document {
 				'discount'      => $discount,
 				'total'         => $total,
 				'unit_html'     => $this->money( $unit ),
-				'discount_html' => abs( $discount ) >= 0.005 ? $this->money( -$discount ) : '',
+				'discount_html' => abs( $discount ) >= 0.005 ? $this->money( $discount ) : '',
 				'total_html'    => $this->money( $total ),
 			);
 		}
