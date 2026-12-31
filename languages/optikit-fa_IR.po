@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Persian (Iran)\n"
 "Last-Translator: DediData\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-31T19:18:30+00:00\n"
+"PO-Revision-Date: 2026-12-31T22:41:04+00:00\n"
 "POT-Creation-Date: 2026-12-27T21:53:26+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.9.0\n"
@@ -336,7 +336,7 @@ msgstr "شمارهٔ نسخهٔ افزونه‌ها و پوسته‌ها می‌
 #: modules/invoices/class-invoices.php:188
 #: modules/invoices/class-invoices.php:206
 #: modules/invoices/class-invoices.php:238
-#: src/Invoices/Document.php:165
+#: src/Invoices/Document.php:176
 #: src/Invoices/Page.php:138
 msgid "Invoice"
 msgstr "فاکتور فروش"
@@ -407,20 +407,20 @@ msgid "Seller name"
 msgstr "نام فروشنده"
 
 #: modules/invoices/module.php:147
-#: src/Invoices/Document.php:378
-#: src/Invoices/Document.php:408
+#: src/Invoices/Document.php:390
+#: src/Invoices/Document.php:420
 msgid "Address"
 msgstr "نشانی"
 
 #: modules/invoices/module.php:148
-#: src/Invoices/Document.php:382
-#: src/Invoices/Document.php:412
+#: src/Invoices/Document.php:394
+#: src/Invoices/Document.php:424
 msgid "Phone"
 msgstr "تلفن"
 
 #: modules/invoices/module.php:149
-#: src/Invoices/Document.php:383
-#: src/Invoices/Document.php:413
+#: src/Invoices/Document.php:395
+#: src/Invoices/Document.php:425
 #: src/Payment_Forms/Admin.php:230
 #: src/Payment_Forms/Consumer.php:131
 #: src/Payment_Forms/Consumer.php:196
@@ -596,7 +596,7 @@ msgid "Discount"
 msgstr "تخفیف"
 
 #: modules/invoices/views/invoice.php:95
-#: src/Invoices/Document.php:283
+#: src/Invoices/Document.php:295
 msgid "Total"
 msgstr "مبلغ کل"
 
@@ -2995,7 +2995,7 @@ msgid "%1$s – downloads %2$s"
 msgstr "%1$s – دانلود %2$s"
 
 #: src/Invoices/Buyer_Fields.php:85
-#: src/Invoices/Document.php:403
+#: src/Invoices/Document.php:415
 msgid "National code"
 msgstr "کد ملی"
 
@@ -3004,14 +3004,14 @@ msgid "National ID (companies)"
 msgstr "شناسهٔ ملی (اشخاص حقوقی)"
 
 #: src/Invoices/Buyer_Fields.php:89
-#: src/Invoices/Document.php:375
-#: src/Invoices/Document.php:405
+#: src/Invoices/Document.php:387
+#: src/Invoices/Document.php:417
 msgid "Economic code"
 msgstr "کد اقتصادی"
 
 #: src/Invoices/Buyer_Fields.php:91
-#: src/Invoices/Document.php:377
-#: src/Invoices/Document.php:406
+#: src/Invoices/Document.php:389
+#: src/Invoices/Document.php:418
 msgid "Registration number"
 msgstr "شماره ثبت"
 
@@ -3045,79 +3045,79 @@ msgstr "مشخصات فاکتور"
 msgid "Invoice buyer details"
 msgstr "مشخصات خریدار در فاکتور"
 
-#: src/Invoices/Document.php:260
+#: src/Invoices/Document.php:271
 msgid "Subtotal"
 msgstr "جمع اقلام"
 
 #. translators: %s: shipping method names.
-#: src/Invoices/Document.php:268
+#: src/Invoices/Document.php:279
 #, php-format
 msgid "Shipping (%s)"
 msgstr "هزینهٔ ارسال (%s)"
 
-#: src/Invoices/Document.php:274
+#: src/Invoices/Document.php:285
 msgid "Tax"
 msgstr "مالیات"
 
-#: src/Invoices/Document.php:289
+#: src/Invoices/Document.php:301
 msgid "Refund"
 msgstr "بازپرداخت"
 
 #. translators: %s: refund date.
-#: src/Invoices/Document.php:291
+#: src/Invoices/Document.php:303
 #, php-format
 msgid "Refund on %s"
 msgstr "بازپرداخت در %s"
 
-#: src/Invoices/Document.php:299
+#: src/Invoices/Document.php:311
 msgid "Net total"
 msgstr "مبلغ نهایی پس از بازپرداخت"
 
-#: src/Invoices/Document.php:375
+#: src/Invoices/Document.php:387
 msgid "Tax ID"
 msgstr "شناسهٔ مالیاتی"
 
-#: src/Invoices/Document.php:376
-#: src/Invoices/Document.php:404
+#: src/Invoices/Document.php:388
+#: src/Invoices/Document.php:416
 msgid "National ID"
 msgstr "شناسه ملی"
 
-#: src/Invoices/Document.php:380
-#: src/Invoices/Document.php:410
+#: src/Invoices/Document.php:392
+#: src/Invoices/Document.php:422
 msgid "Postcode"
 msgstr "کد پستی"
 
-#: src/Invoices/Document.php:417
+#: src/Invoices/Document.php:429
 msgid "Shipping address"
 msgstr "نشانی ارسال"
 
 #. translators: 1: imported invoice numbers, 2: orders that already had a number, 3: numbers already used by other orders, 4: orders with buyer details.
-#: src/Invoices/Legacy_Import.php:450
+#: src/Invoices/Legacy_Import.php:448
 #, php-format
 msgid "Invoices: imported %1$d invoice numbers from the old invoice plugin (%2$d orders already had a number, %3$d numbers were already used by other orders) and the buyer details of %4$d orders. New invoices continue the old numbering."
 msgstr "فاکتورها: %1$d شمارهٔ فاکتور از افزونهٔ قدیمی فاکتور درون‌ریزی شد (%2$d سفارش از قبل شماره داشت و %3$d شماره پیش‌تر به سفارش‌های دیگری داده شده بود) و مشخصات خریدار %4$d سفارش هم منتقل شد. فاکتورهای جدید شماره‌گذاری قدیمی را ادامه می‌دهند."
 
-#: src/Invoices/Legacy_Import.php:463
+#: src/Invoices/Legacy_Import.php:461
 msgid "Invoices: data of the old \"OptiKit WooCommerce Invoice\" plugin was found."
 msgstr "فاکتورها: اطلاعات افزونهٔ قدیمی «OptiKit WooCommerce Invoice» پیدا شد."
 
-#: src/Invoices/Legacy_Import.php:465
+#: src/Invoices/Legacy_Import.php:463
 msgid "Deactivate the old invoice plugin first, then come back here to import its invoice numbers, so that both do not number orders at the same time."
 msgstr "ابتدا افزونهٔ قدیمی فاکتور را غیرفعال کنید و سپس برای درون‌ریزی شماره‌های فاکتور به اینجا برگردید تا هر دو هم‌زمان سفارش‌ها را شماره‌گذاری نکنند."
 
-#: src/Invoices/Legacy_Import.php:468
+#: src/Invoices/Legacy_Import.php:466
 msgid "Import its invoice numbers, prefix, start number, seller details and buyer details once, so that the numbering continues. The old data is not changed."
 msgstr "شماره‌های فاکتور، پیشوند، شمارهٔ شروع، مشخصات فروشنده و مشخصات خریداران را یک بار درون‌ریزی کنید تا شماره‌گذاری ادامه پیدا کند. اطلاعات قدیمی تغییر نمی‌کند."
 
-#: src/Invoices/Legacy_Import.php:471
+#: src/Invoices/Legacy_Import.php:469
 msgid "Import from the old invoice plugin"
 msgstr "درون‌ریزی از افزونهٔ قدیمی فاکتور"
 
-#: src/Invoices/Legacy_Import.php:482
+#: src/Invoices/Legacy_Import.php:480
 msgid "Sorry, you are not allowed to do that."
 msgstr "متأسفیم، شما اجازهٔ این کار را ندارید."
 
-#: src/Invoices/Legacy_Import.php:486
+#: src/Invoices/Legacy_Import.php:484
 msgid "Deactivate the old invoice plugin first."
 msgstr "ابتدا افزونهٔ قدیمی فاکتور را غیرفعال کنید."
 

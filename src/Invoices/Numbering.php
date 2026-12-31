@@ -86,7 +86,7 @@ UNIQUE KEY period_seq (period,seq)
 	public static function drop(): void {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- Uninstall of our own table; the name is not user input.
-		$wpdb->query( 'DROP TABLE IF EXISTS ' . self::table() );
+		$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}optikit_invoices" );
 	}
 
 	/**
@@ -100,10 +100,9 @@ UNIQUE KEY period_seq (period,seq)
 		if ( $order_id <= 0 ) {
 			return null;
 		}
-		$table  = self::table();
 		$errors = $wpdb->suppress_errors( true );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Own table; numbers are never cached.
-		$row = $wpdb->get_row( $wpdb->prepare( "SELECT order_id, period, seq, prefix, source, created_at FROM {$table} WHERE order_id = %d", $order_id ), ARRAY_A );
+		$row = $wpdb->get_row( $wpdb->prepare( "SELECT order_id, period, seq, prefix, source, created_at FROM {$wpdb->prefix}optikit_invoices WHERE order_id = %d", $order_id ), ARRAY_A );
 		$wpdb->suppress_errors( $errors );
 		return is_array( $row ) ? self::row( $row ) : null;
 	}
@@ -128,7 +127,6 @@ UNIQUE KEY period_seq (period,seq)
 		if ( null !== $existing ) {
 			return $existing;
 		}
-		$table   = self::table();
 		$start   = max( 1, $start );
 		$period  = max( 0, $period );
 		$created = gmdate( 'Y-m-d H:i:s', null === $time ? time() : $time );
@@ -136,7 +134,7 @@ UNIQUE KEY period_seq (period,seq)
 		for ( $attempt = 0; $attempt < self::ATTEMPTS; $attempt++ ) {
 			$errors = $wpdb->suppress_errors( true );
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Own table; the unique keys make this statement the lock.
-			$rows = $wpdb->query( $wpdb->prepare( "INSERT INTO {$table} (order_id, period, seq, prefix, source, created_at) SELECT %d, %d, CASE WHEN COALESCE(MAX(seq), 0) + 1 < %d THEN %d ELSE COALESCE(MAX(seq), 0) + 1 END, %s, '', %s FROM {$table} WHERE period = %d", $order_id, $period, $start, $start, $prefix, $created, $period ) );
+			$rows = $wpdb->query( $wpdb->prepare( "INSERT INTO {$wpdb->prefix}optikit_invoices (order_id, period, seq, prefix, source, created_at) SELECT %d, %d, CASE WHEN COALESCE(MAX(seq), 0) + 1 < %d THEN %d ELSE COALESCE(MAX(seq), 0) + 1 END, %s, '', %s FROM {$wpdb->prefix}optikit_invoices WHERE period = %d", $order_id, $period, $start, $start, $prefix, $created, $period ) );
 			$wpdb->suppress_errors( $errors );
 			if ( 1 === $rows ) {
 				return self::find( $order_id );
@@ -198,10 +196,9 @@ UNIQUE KEY period_seq (period,seq)
 	 */
 	public static function last( int $period = 0 ): int {
 		global $wpdb;
-		$table  = self::table();
 		$errors = $wpdb->suppress_errors( true );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Own table.
-		$last = $wpdb->get_var( $wpdb->prepare( "SELECT MAX(seq) FROM {$table} WHERE period = %d", $period ) );
+		$last = $wpdb->get_var( $wpdb->prepare( "SELECT MAX(seq) FROM {$wpdb->prefix}optikit_invoices WHERE period = %d", $period ) );
 		$wpdb->suppress_errors( $errors );
 		return (int) $last;
 	}

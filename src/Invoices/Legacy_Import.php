@@ -282,7 +282,7 @@ final class Legacy_Import {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-time import from the old plugin's table.
 		if ( $table === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) ) ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- One-time import; the table name is ours.
-			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT invoice_number, order_id, created_at FROM {$table} WHERE invoice_number > %d ORDER BY invoice_number ASC LIMIT %d", $state['cursor'], self::BATCH ), ARRAY_A );
+			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT invoice_number, order_id, created_at FROM {$wpdb->prefix}optikit_wc_invoices WHERE invoice_number > %d ORDER BY invoice_number ASC LIMIT %d", $state['cursor'], self::BATCH ), ARRAY_A );
 		}
 		$rows = is_array( $rows ) ? $rows : array();
 		foreach ( $rows as $row ) {
@@ -310,18 +310,16 @@ final class Legacy_Import {
 	 */
 	private static function orders_with( array $keys, int $after ): array {
 		global $wpdb;
-		$hpos = class_exists( '\\Automattic\\WooCommerce\\Utilities\\OrderUtil' ) && \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
-		if ( $hpos ) {
-			$table  = $wpdb->prefix . 'wc_orders_meta';
-			$column = 'order_id';
-		} else {
-			$table  = $wpdb->postmeta;
-			$column = 'post_id';
-		}
+		$hpos         = class_exists( '\\Automattic\\WooCommerce\\Utilities\\OrderUtil' ) && \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
 		$placeholders = implode( ', ', array_fill( 0, count( $keys ), '%s' ) );
 		$args         = array_merge( $keys, array( $after, self::BATCH ) );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- One-time import; table and column come from $wpdb, placeholders from a fixed list.
-		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT {$column} FROM {$table} WHERE meta_key IN ({$placeholders}) AND {$column} > %d ORDER BY {$column} ASC LIMIT %d", $args ) );
+		if ( $hpos ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- One-time import; placeholders from a fixed list.
+			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT order_id FROM {$wpdb->prefix}wc_orders_meta WHERE meta_key IN ({$placeholders}) AND order_id > %d ORDER BY order_id ASC LIMIT %d", $args ) );
+		} else {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- One-time import; placeholders from a fixed list.
+			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT post_id FROM {$wpdb->postmeta} WHERE meta_key IN ({$placeholders}) AND post_id > %d ORDER BY post_id ASC LIMIT %d", $args ) );
+		}
 		return array_map( 'intval', is_array( $ids ) ? $ids : array() );
 	}
 
