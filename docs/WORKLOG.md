@@ -2,6 +2,13 @@
 
 One entry per PR (newest first): what, why, files, validation, follow-ups. All validation runs locally (there is no CI, ADR-0006). PR numbers #1–#23 refer to the archived pull requests in `docs/history/GITHUB_ARCHIVE.md`.
 
+## docs: record the international-audience decision (docs/international-audience)
+
+- **What:** ADR-0056 (public-facing text leads with universal features; Persian/Iran-specific detail brief; compliance sections complete; new modules international-first), DECISIONS index, R128.
+- **Why:** owner asked that the readme preference be recorded as a project decision.
+- **Validation:** docs only.
+- **Follow-ups:** none.
+
 ## docs: shorten the readme Description, no release (docs/readme-description-length)
 
 - **What:** `readme.txt` `== Description ==` from 2,547 to 1,987 words. Universally useful modules first (Performance, Security, Cleanup, Editor, Fonts & Appearance), then Built to be safe and Tools and WP-CLI; Persian and Iran-specific items condensed to brief mentions (the 13 Persian modules in two bullets, Refund Bank Details in one line, Payment Gateways and Payment Forms in one "Features: Iranian payments" subsection without per-bank minutiae). External services (every service, what is sent, when, terms/privacy links), Source code of minified files and Fonts and licenses unchanged in substance. ADR-0006 note and AGENTS.md: a readme.txt-only change needs no release. CHANGELOG `[Unreleased]` line. R127.
