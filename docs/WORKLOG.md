@@ -2,6 +2,14 @@
 
 One entry per PR (newest first): what, why, files, validation run locally, follow-ups.
 
+## docs: repository move done, name kept, no release (docs/repository-move-done)
+
+- **What:** recorded the move (R127): note in ADR-0055, status section in `docs/REPOSITORY_MOVE.md`, REQUIREMENTS R127, ROADMAP, DECISIONS, AGENTS.md, PROJECT_LOG, CHANGELOG. On GitHub (by API, before this PR): backups; all branches and tags of `DediData/OptiKit` pushed to `DediData/newplaceforoptikit`; default branch `main`, old `master` deleted; settings copied, Actions disabled; 24 releases re-created with the same 98 files; `DediData/OptiKit` → `DediData/OptiKit-legacy` (archived), `DediData/newplaceforoptikit` → `DediData/OptiKit`.
+- **Why:** owner request of 2026-12-31: keep the name and get the stars of the older repository.
+- **Numbering:** this is the first PR of the moved repository and is numbered after the old VPN installer's PR #1; PR numbers #1–#24 elsewhere in these docs belong to `DediData/OptiKit-legacy`.
+- **Validation (local; there is no CI):** each uploaded asset's GitHub digest equal to the archived SHA-256 (98/98; names, sizes, content types, notes, tags and flags compared with the old releases); after the rename all 74 catalogue font files fetched through `https://github.com/DediData/OptiKit/releases/download/fonts-1/` (302 → 200) with the catalogue's SHA-256, plus `fonts-1/SHA256SUMS` and `optikit-1.16.0.zip`; `git ls-remote` refs identical to the old repository (`main` = `28da20e`, 24 tags); `newplaceforoptikit` redirects 301 to `DediData/OptiKit`; `tools/github-repo.sh` prints `DediData/OptiKit`. Docs only, so no release (ADR-0055 §6).
+- **Follow-ups:** none in this repository. OptiKit-Pro's docs links still point to `DediData/OptiKit`, which is correct.
+
 ## docs: GitHub archive and repository move checklist, no release (docs/repository-move-archive)
 
 - **What:** `docs/history/GITHUB_ARCHIVE.md` (GitHub REST API export at `387b3a9`: 23 PRs with branch, dates, merge commit, branch commits, full descriptions, comments/reviews (none besides the descriptions); 0 issues; 24 releases with notes and name/size/SHA-256 of 98 assets, all equal to GitHub's digests; repository settings), `docs/REPOSITORY_MOVE.md` (audit and checklist), ADR-0055, `tools/github-repo.sh` (repository from `GITHUB_REPO` or the `origin` remote), `tools/release.sh` (no default repository), `tools/build-font-catalogue.php` (`$font_repo` / `OPTIKIT_FONT_REPO`, output unchanged), AGENTS.md, REQUIREMENTS R126, ROADMAP, DECISIONS, PROJECT_LOG, CHANGELOG.
