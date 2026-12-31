@@ -242,7 +242,17 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Form token per form and single use, rate limits, CAPTCHA hook, cleanup | R117 | Done (ADR-0052) |
 | Privacy exporter/eraser, retention filter, no payer name to the gateway | R118 | Done (ADR-0052) |
 | Work in flight independent of the scope; small per-request costs | R119 | Done (ADR-0052) |
-| Hide test gateways from customers; Mellat order prefix; secrets in wp-config | — | Proposed (owner decision) |
+| Hide test gateways from customers; Mellat order prefix; secrets in wp-config | R121–R123 | Done in 1.16.0 (ADR-0054) |
+
+## 1.16.0: test gateways hidden from customers, shared-terminal prefix, encrypted secrets, payer retention (feat/payments-test-visibility-secrets-retention)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Gateways in test mode offered only to administrators and shop managers; "show to everyone" option | R121 | Done (ADR-0054) |
+| Optional order number prefix for Mellat and Pasargad terminals shared by several sites | R122 | Done (ADR-0054) |
+| Secrets encrypted at rest, wp-config.php constants, migration (schema 3), unreadable-secret handling | R123 | Done (ADR-0054) |
+| Payer-details retention setting (default 11 years), privacy text | R124 | Done (ADR-0054) |
+| ADR-0047 open question answered (forms keep Payment Gateways on an English site) | R125 | Done (docs) |
 
 ## Planned free modules ("Coming soon" cards, `planned-modules.php`, ADR-0050)
 

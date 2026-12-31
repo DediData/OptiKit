@@ -21,7 +21,11 @@
 		if ( ! /^optikit_[a-z0-9_]+$/.test( name ) ) {
 			return;
 		}
-		const data = settings.getSetting( name + '_data', {} );
+		const data = settings.getSetting( name + '_data', null );
+		if ( ! data ) {
+			// Not active for this visitor (e.g. a gateway in test mode hidden from customers).
+			return;
+		}
 		const title = String( data.title || '' );
 		const description = String( data.description || '' );
 		const content = h( 'p', { className: 'optikit-payment-method__description' }, description );

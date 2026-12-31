@@ -44,16 +44,25 @@ final class Blocks_Method extends AbstractPaymentMethodType {
 	private $description;
 
 	/**
+	 * Whether the current visitor is offered the method (test mode, ADR-0054).
+	 *
+	 * @var callable
+	 */
+	private $visible;
+
+	/**
 	 * Creates the method.
 	 *
-	 * @param string $name        Method id (optikit_<gateway>).
-	 * @param string $title       Title.
-	 * @param string $description Description.
+	 * @param string   $name        Method id (optikit_<gateway>).
+	 * @param string   $title       Title.
+	 * @param string   $description Description.
+	 * @param callable $visible     Returns whether the current visitor is offered it.
 	 */
-	public function __construct( string $name, string $title, string $description ) {
+	public function __construct( string $name, string $title, string $description, callable $visible ) {
 		$this->name        = $name;
 		$this->title       = $title;
 		$this->description = $description;
+		$this->visible     = $visible;
 		self::$names[]     = $name;
 	}
 
@@ -66,12 +75,14 @@ final class Blocks_Method extends AbstractPaymentMethodType {
 	}
 
 	/**
-	 * Always active when registered (only enabled, configured gateways are).
+	 * Active when offered to the current visitor (only enabled, configured
+	 * gateways are registered; a gateway in test mode is hidden from customers
+	 * unless the owner shows it to everyone, ADR-0054).
 	 *
 	 * @return bool
 	 */
 	public function is_active() {
-		return true;
+		return (bool) call_user_func( $this->visible );
 	}
 
 	/**

@@ -8,6 +8,7 @@
 
 namespace Optikit\Payment_Forms;
 
+use Optikit\Payments\Options;
 use Optikit\Payments\Payment;
 use Optikit\Payments\Payments;
 use Optikit\Payments\Repository;
@@ -199,8 +200,9 @@ final class Privacy {
 	}
 
 	/**
-	 * Erases payer details of form payments older than the retention period
-	 * (filter `optikit_payment_forms_payer_retention_days`, default 0 = keep).
+	 * Erases payer details of form payments older than the retention period:
+	 * the "erase payer details after" setting (default 11 years, ADR-0054),
+	 * then the filter `optikit_payment_forms_payer_retention_days`.
 	 *
 	 * @param Repository $repository Storage.
 	 * @return int Payments erased.
@@ -209,9 +211,9 @@ final class Privacy {
 		/**
 		 * Filters after how many days the payer details of payment form payments are erased; 0 keeps them.
 		 *
-		 * @param int $days Default 0.
+		 * @param int $days Default: the setting on Payment Gateways → Gateways, in days (366 per year; 0 = keep).
 		 */
-		$days = max( 0, (int) apply_filters( 'optikit_payment_forms_payer_retention_days', 0 ) );
+		$days = max( 0, (int) apply_filters( 'optikit_payment_forms_payer_retention_days', Options::payer_retention_days() ) );
 		if ( 0 === $days ) {
 			return 0;
 		}
@@ -231,7 +233,14 @@ final class Privacy {
 		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
 			return;
 		}
-		$text = '<p>' . esc_html__( 'When you pay through a payment form, we store the details you enter (name, mobile number, e-mail address and description, as the form asks), the amount and the result of the payment, with the bank\'s tracking code. The payment is processed by the payment gateway you choose, which receives the amount, an order number, the address to return to and, when you enter them, your mobile number and e-mail address. Payment records are kept as accounting records; you can ask us to export or erase your details.', 'optikit' ) . '</p>';
+		$years = Options::all()['payer_retention_years'];
+		$text  = '<p>' . esc_html__( 'When you pay through a payment form, we store the details you enter (name, mobile number, e-mail address and description, as the form asks), the amount and the result of the payment, with the bank\'s tracking code. The payment is processed by the payment gateway you choose, which receives the amount, an order number, the address to return to and, when you enter them, your mobile number and e-mail address.', 'optikit' ) . '</p>';
+		$text .= '<p>' . esc_html(
+			$years > 0
+				/* translators: %d: number of years. */
+				? sprintf( _n( 'Payment records (amount, date, status and the bank\'s tracking code) are kept as accounting records. Your name, mobile number, e-mail address and description are erased from them %d year after the payment.', 'Payment records (amount, date, status and the bank\'s tracking code) are kept as accounting records. Your name, mobile number, e-mail address and description are erased from them %d years after the payment.', $years, 'optikit' ), $years )
+				: __( 'Payment records, with the details you entered, are kept as accounting records.', 'optikit' )
+		) . ' ' . esc_html__( 'You can ask us to export or erase your details at any time; amounts, dates and tracking codes are kept as accounting records.', 'optikit' ) . '</p>';
 		wp_add_privacy_policy_content( 'OptiKit', wp_kses_post( $text ) );
 	}
 }

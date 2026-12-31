@@ -171,10 +171,17 @@
 				const age = Date.now() - tokenAt;
 				return age < 2500 ? wait( 2500 - age ) : null;
 			} ).then( function () {
+				// Visitors post anonymously. An administrator testing a gateway in test mode posts signed in
+				// (REST nonce printed only for them), so the server offers that gateway to them alone.
+				const nonce = form.getAttribute( 'data-nonce' );
+				const headers = { 'Content-Type': 'application/json' };
+				if ( nonce ) {
+					headers[ 'X-WP-Nonce' ] = nonce;
+				}
 				return fetch( form.getAttribute( 'data-submit' ), {
 					method: 'POST',
-					credentials: 'omit',
-					headers: { 'Content-Type': 'application/json' },
+					credentials: nonce ? 'same-origin' : 'omit',
+					headers: headers,
 					body: JSON.stringify( data ),
 				} );
 			} ).then( function ( response ) {

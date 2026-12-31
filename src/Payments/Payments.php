@@ -164,6 +164,65 @@ final class Payments {
 	}
 
 	/**
+	 * Whether the current visitor may see a gateway that is in test mode
+	 * (ADR-0054). By default only site administrators and shop managers do,
+	 * so the owner can test on the live site while customers never pay into
+	 * a test system; the "show to everyone" option offers it to all.
+	 *
+	 * @return bool
+	 */
+	public static function can_see_test_gateways(): bool {
+		return Options::test_for_everyone() || current_user_can( 'manage_options' ) || current_user_can( 'manage_woocommerce' );
+	}
+
+	/**
+	 * Whether a gateway is offered to the current visitor: live gateways always,
+	 * gateways in test mode as can_see_test_gateways() says (filter
+	 * `optikit_payments_test_gateway_visible`).
+	 *
+	 * @param Gateway                   $gateway  Gateway.
+	 * @param array<string, mixed>|null $settings Its settings (read when null).
+	 * @return bool
+	 */
+	public function offered( Gateway $gateway, ?array $settings = null ): bool {
+		if ( ! $gateway->is_test( null === $settings ? Gateway_Settings::get( $gateway ) : $settings ) ) {
+			return true;
+		}
+		/**
+		 * Filters whether a gateway in test mode is offered to the current visitor.
+		 *
+		 * @param bool   $visible    Default: the "show to everyone" option, or the user is an administrator or shop manager.
+		 * @param string $gateway_id Gateway id.
+		 */
+		return (bool) apply_filters( 'optikit_payments_test_gateway_visible', self::can_see_test_gateways(), $gateway->id() );
+	}
+
+	/**
+	 * Gateways that are on, configured and offered to the current visitor
+	 * (checkout, payment forms, create()).
+	 *
+	 * @return array<string, Gateway>
+	 */
+	public function available_gateways(): array {
+		$out = array();
+		foreach ( $this->enabled_gateways() as $id => $gateway ) {
+			if ( $this->offered( $gateway ) ) {
+				$out[ $id ] = $gateway;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Whether a gateway in test mode is on but hidden from the current visitor.
+	 *
+	 * @return bool
+	 */
+	public function has_hidden_test_gateways(): bool {
+		return count( $this->available_gateways() ) < count( $this->enabled_gateways() );
+	}
+
+	/**
 	 * Registers a consumer (WooCommerce, a form…).
 	 *
 	 * @param string               $id   Consumer id ([a-z0-9-]).
@@ -232,7 +291,8 @@ final class Payments {
 	public function create( array $args ) {
 		$gateway_id = isset( $args['gateway'] ) ? (string) $args['gateway'] : '';
 		$gateway    = $this->gateway( $gateway_id );
-		$enabled    = $this->enabled_gateways();
+		// Only gateways offered to this visitor: a test gateway hidden from customers cannot be used by them (ADR-0054).
+		$enabled = $this->available_gateways();
 		if ( null === $gateway || ! isset( $enabled[ $gateway_id ] ) ) {
 			return new WP_Error( 'optikit_payment_gateway', __( 'This payment method is not available.', 'optikit' ) );
 		}
@@ -430,6 +490,11 @@ final class Payments {
 		if ( null === $gateway ) {
 			$this->finish( $payment, 'failed', 'gateway_missing' );
 			return 'failed';
+		}
+		if ( array() !== Gateway_Settings::unreadable( $gateway ) ) {
+			// A saved secret can no longer be decrypted (the site's keys changed): verifying with an
+			// empty secret could turn a real payment into a failure. Wait until it is typed again (ADR-0054).
+			return $this->undecided( $payment, 'settings_unreadable' );
 		}
 		try {
 			// Verified in the mode (test or live) the payment was created in (ADR-0052).

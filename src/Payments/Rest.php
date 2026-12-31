@@ -109,6 +109,26 @@ final class Rest {
 		);
 		register_rest_route(
 			$ns,
+			'/payments/options',
+			array(
+				'methods'             => WP_REST_Server::EDITABLE,
+				'callback'            => array( $this, 'save_options' ),
+				'permission_callback' => array( self::class, 'can_manage' ),
+				'args'                => array(
+					'test_visibility'       => array(
+						'type' => 'string',
+						'enum' => array( 'admins', 'everyone' ),
+					),
+					'payer_retention_years' => array(
+						'type'    => 'integer',
+						'minimum' => 0,
+						'maximum' => Options::MAX_RETENTION_YEARS,
+					),
+				),
+			)
+		);
+		register_rest_route(
+			$ns,
 			'/payments/transactions',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -232,21 +252,27 @@ final class Rest {
 	 * @return array<string, mixed>
 	 */
 	public function gateway_data( Gateway $gateway ): array {
-		$values = Gateway_Settings::masked( $gateway );
-		$raw    = Gateway_Settings::get( $gateway );
-		$fields = array();
+		$values     = Gateway_Settings::masked( $gateway );
+		$raw        = Gateway_Settings::get( $gateway );
+		$locked     = Gateway_Settings::locked( $gateway );
+		$unreadable = Gateway_Settings::unreadable( $gateway );
+		$fields     = array();
 		foreach ( $gateway->fields() as $key => $field ) {
 			$is_secret = 'secret' === $field['type'];
 			$fields[]  = array(
-				'key'      => $key,
-				'type'     => (string) $field['type'],
-				'label'    => isset( $field['label'] ) ? (string) $field['label'] : $key,
-				'help'     => isset( $field['help'] ) ? (string) $field['help'] : '',
-				'required' => ! empty( $field['required'] ),
-				'pattern'  => isset( $field['pattern'] ) ? (string) $field['pattern'] : '',
-				'value'    => $is_secret ? '' : $values[ $key ],
-				'mask'     => $is_secret ? (string) $values[ $key ] : '',
-				'hasValue' => $is_secret && '' !== (string) $raw[ $key ],
+				'key'        => $key,
+				'type'       => (string) $field['type'],
+				'label'      => isset( $field['label'] ) ? (string) $field['label'] : $key,
+				'help'       => isset( $field['help'] ) ? (string) $field['help'] : '',
+				'required'   => ! empty( $field['required'] ),
+				'pattern'    => isset( $field['pattern'] ) ? (string) $field['pattern'] : '',
+				'value'      => $is_secret ? '' : $values[ $key ],
+				'mask'       => $is_secret ? (string) $values[ $key ] : '',
+				'hasValue'   => $is_secret && '' !== (string) $raw[ $key ],
+				// Set in wp-config.php (ADR-0054): shown read-only with the constant's name.
+				'constant'   => isset( $locked[ $key ] ) ? Gateway_Settings::constant_name( $gateway, (string) $key ) : '',
+				// The saved secret cannot be decrypted any more (the site's keys changed): type it again.
+				'unreadable' => in_array( $key, $unreadable, true ),
 			);
 		}
 		return array(
@@ -260,6 +286,7 @@ final class Rest {
 			'liveTested'  => $gateway->live_tested(),
 			'endpoints'   => $gateway->endpoints(),
 			'fields'      => $fields,
+			'test'        => $gateway->is_test( $raw ),
 		);
 	}
 
@@ -311,6 +338,39 @@ final class Rest {
 			$this->payments->repository()->log( 0, 'info', 'settings', sprintf( '%s settings changed by user #%d', $gateway->id(), get_current_user_id() ), array( 'fields' => $changed ) );
 		}
 		return $this->gateway_data( $gateway );
+	}
+
+	/**
+	 * POST payments/options: general settings (ADR-0054).
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return array<string, mixed>|WP_Error
+	 */
+	public function save_options( WP_REST_Request $request ) {
+		$input = array();
+		foreach ( array( 'test_visibility', 'payer_retention_years' ) as $key ) {
+			if ( null !== $request[ $key ] ) {
+				$input[ $key ] = $request[ $key ];
+			}
+		}
+		$before = Options::all();
+		$errors = Options::save( $input );
+		if ( array() !== $errors ) {
+			return new WP_Error(
+				'optikit_payments_options_invalid',
+				__( 'Some values are not valid.', 'optikit' ),
+				array(
+					'status' => 400,
+					'fields' => $errors,
+				)
+			);
+		}
+		$after   = Options::all();
+		$changed = array_keys( array_diff_assoc( array_map( 'strval', $after ), array_map( 'strval', $before ) ) );
+		if ( array() !== $changed ) {
+			$this->payments->repository()->log( 0, 'info', 'settings', sprintf( 'Payment options changed by user #%d', get_current_user_id() ), array( 'fields' => $changed ) );
+		}
+		return $after;
 	}
 
 	/**

@@ -123,6 +123,27 @@ final class Front {
 	}
 
 	/**
+	 * Whether this signed-in user is offered a gateway in test mode that
+	 * visitors are not (ADR-0054).
+	 *
+	 * @param array<string, string> $offered Gateways offered to this user: id => label.
+	 * @return bool
+	 */
+	private static function tests_hidden_from_public( array $offered ): bool {
+		$payments = optikit_payments();
+		if ( null === $payments || \Optikit\Payments\Options::test_for_everyone() || ! is_user_logged_in() ) {
+			return false;
+		}
+		foreach ( array_keys( $offered ) as $id ) {
+			$gateway = $payments->gateway( (string) $id );
+			if ( null !== $gateway && $gateway->is_test( \Optikit\Payments\Gateway_Settings::get( $gateway ) ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * A message for site managers only (visitors see nothing).
 	 *
 	 * @param string $text Message.
@@ -267,11 +288,17 @@ final class Front {
 				'data-error'     => __( 'The form could not be sent. Please check your connection and try again.', 'optikit' ),
 				'data-redirect'  => __( 'Redirecting to the payment gateway…', 'optikit' ),
 				'data-separator' => ',',
+				// An administrator testing a gateway in test mode that customers do not see: the submission is
+				// sent signed in (REST nonce) so the server offers the test gateway to this user only (ADR-0054).
+				'data-nonce'     => self::tests_hidden_from_public( $offered ) ? wp_create_nonce( 'wp_rest' ) : false,
 			)
 		) . '>';
 		$html    .= '<h3 class="optikit-pf__title">' . esc_html( (string) $form['title'] ) . '</h3>';
 		if ( '' !== (string) $form['intro'] ) {
 			$html .= '<p class="optikit-pf__intro">' . nl2br( esc_html( (string) $form['intro'] ) ) . '</p>';
+		}
+		if ( self::tests_hidden_from_public( $offered ) ) {
+			$html .= '<p class="optikit-pf__note">' . esc_html__( 'Test mode: a payment method here is in test mode and only administrators and shop managers see it. Visitors do not.', 'optikit' ) . '</p>';
 		}
 		if ( array() === $offered ) {
 			$html .= '<p class="optikit-pf__unavailable" role="status">' . esc_html__( 'Online payment is not available at the moment.', 'optikit' ) . '</p>';

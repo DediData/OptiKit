@@ -7,7 +7,9 @@
 
 namespace Optikit\Payments\Admin;
 
+use Optikit\Payments\Options;
 use Optikit\Payments\Payment;
+use Optikit\Payments\Secrets;
 use Optikit\Payments\Payments;
 use Optikit\Payments\Rest;
 
@@ -52,6 +54,10 @@ final class Screens {
 			'others'     => array() !== $others,
 			'currency'   => $currency,
 			'currencyOk' => '' === $currency || isset( Payments::CURRENCIES[ strtoupper( $currency ) ] ),
+			'options'    => Options::all(),
+			'maxYears'   => Options::MAX_RETENTION_YEARS,
+			'encryption' => Secrets::method(),
+			'ownKey'     => Secrets::own_key(),
 			'i18n'       => array(
 				'intro'         => __( 'Turn on a gateway, fill in the details your bank or payment facilitator gave you, and save. Enabled gateways appear as payment methods at checkout and on payment forms.', 'optikit' ),
 				'noWoo'         => __( 'WooCommerce is not active: the gateways are saved but no checkout uses them yet.', 'optikit' ),
@@ -73,6 +79,24 @@ final class Screens {
 				'clear'         => __( 'Remove saved value', 'optikit' ),
 				'required'      => __( 'Required', 'optikit' ),
 				'endpoints'     => __( 'Connects to', 'optikit' ),
+				'test'          => __( 'Test mode', 'optikit' ),
+				'locked'        => __( 'Set in wp-config.php', 'optikit' ),
+				/* translators: %s: PHP constant name, e.g. OPTIKIT_GATEWAY_MELLAT_PASSWORD. */
+				'lockedHelp'    => __( 'This value comes from the constant %s in wp-config.php and cannot be changed here.', 'optikit' ),
+				'unreadable'    => __( 'The saved value can no longer be read because the site\'s security keys (wp-config.php salts) changed. Type it again.', 'optikit' ),
+				'general'       => __( 'Payment settings', 'optikit' ),
+				'testWho'       => __( 'Gateways in test mode are shown to', 'optikit' ),
+				'testAdmins'    => __( 'Administrators and shop managers only (recommended)', 'optikit' ),
+				'testEveryone'  => __( 'Everyone (customers can pay into the test system; no real money is received)', 'optikit' ),
+				'testHelp'      => __( 'Test mode lets you try a gateway on the live site. By default only you and your shop managers see a gateway while it is in test mode.', 'optikit' ),
+				'retention'     => __( 'Erase payer details of payment form payments after (years)', 'optikit' ),
+				'retentionHelp' => __( 'Name, mobile, e-mail and description are erased; amount, date, status and bank reference are kept as accounting records. Iranian law keeps commercial books at least ten years from the end of each year, hence the default of 11. 0 keeps the details.', 'optikit' ),
+				/* translators: %s: cipher name, e.g. libsodium. */
+				'encrypted'     => __( 'Passwords and merchant codes are stored encrypted (%s), with a key derived from the security keys in wp-config.php.', 'optikit' ),
+				/* translators: %s: cipher name, e.g. libsodium. */
+				'encryptedOwn'  => __( 'Passwords and merchant codes are stored encrypted (%s), with the key OPTIKIT_SECRETS_KEY from wp-config.php.', 'optikit' ),
+				'notEncrypted'  => __( 'This server has neither sodium nor OpenSSL: passwords and merchant codes are stored as typed. Consider setting them as constants in wp-config.php.', 'optikit' ),
+				'constantsHelp' => __( 'Any gateway field can also be set in wp-config.php, e.g. define( \'OPTIKIT_GATEWAY_MELLAT_PASSWORD\', \'…\' ); such fields are shown locked here and are never stored in the database.', 'optikit' ),
 			),
 		);
 	}

@@ -22,6 +22,23 @@
 		const id = 'optikit-gw-' + gateway.id + '-' + def.key;
 		const help = el( 'p', { class: 'description optikit-field__help', text: def.help || '', attrs: { id: id + '-help', hidden: ! def.help } } );
 		const error = el( 'p', { class: 'optikit-field__error', attrs: { id: id + '-error', role: 'alert', hidden: true } } );
+		if ( def.constant ) {
+			// Set in wp-config.php: read-only, never sent back (ADR-0054).
+			const shown = 'checkbox' === def.type ? '' : ( 'secret' === def.type ? def.mask : String( def.value || '' ) );
+			return el( 'div', { class: 'optikit-field is-locked' }, [
+				el( 'label', { class: 'optikit-field__label', attrs: { for: id } }, [
+					def.label,
+					' ',
+					el( 'span', { class: 'optikit-state is-locked', text: state.i18n.locked } ),
+				] ),
+				el( 'input', { class: 'regular-text', attrs: { id: id, type: 'text', dir: 'ltr', readonly: true, value: shown, 'aria-describedby': id + '-locked' } } ),
+				el( 'p', { class: 'description optikit-field__help', attrs: { id: id + '-locked' } }, [
+					String( state.i18n.lockedHelp || '' ).split( '%s' )[ 0 ],
+					el( 'code', { text: def.constant, attrs: { dir: 'ltr' } } ),
+					String( state.i18n.lockedHelp || '' ).split( '%s' )[ 1 ] || '',
+				] ),
+			] );
+		}
 		if ( 'checkbox' === def.type ) {
 			const box = el( 'input', { attrs: { type: 'checkbox', id: id } } );
 			box.checked = !! def.value;
@@ -60,6 +77,9 @@
 			] ),
 			input,
 		];
+		if ( 'secret' === def.type && def.unreadable ) {
+			parts.push( el( 'p', { class: 'optikit-field__error', text: state.i18n.unreadable, attrs: { role: 'alert' } } ) );
+		}
 		if ( 'secret' === def.type && def.hasValue ) {
 			const clear = el( 'input', { attrs: { type: 'checkbox', id: id + '-clear' } } );
 			state.clear[ def.key ] = clear;
@@ -111,6 +131,7 @@
 		node.appendChild( el( 'p', { class: 'optikit-gateway__badges' }, [
 			badge,
 			gateway.liveTested ? null : el( 'span', { class: 'optikit-state is-locked', text: i18n.notLive } ),
+			gateway.test ? el( 'span', { class: 'optikit-state is-planned', text: i18n.test } ) : null,
 		] ) );
 		node.appendChild( el( 'p', { class: 'optikit-card__description', text: gateway.description } ) );
 		if ( ! gateway.liveTested ) {
@@ -190,6 +211,75 @@
 		return node;
 	}
 
+	function optionsCard( ctx, data, i18n ) {
+		const el = ctx.el;
+		const options = data.options || {};
+		const node = el( 'article', { class: 'optikit-card optikit-gateway optikit-payment-options', attrs: { id: 'optikit-payment-options' } } );
+		node.appendChild( el( 'header', { class: 'optikit-card__header' }, [ el( 'h3', { class: 'optikit-card__title', text: i18n.general } ) ] ) );
+		const form = el( 'form', { class: 'optikit-form', attrs: { novalidate: true } } );
+		const radios = [ [ 'admins', i18n.testAdmins ], [ 'everyone', i18n.testEveryone ] ].map( function ( pair ) {
+			const input = el( 'input', { attrs: { type: 'radio', name: 'optikit-test-visibility', id: 'optikit-test-visibility-' + pair[ 0 ], value: pair[ 0 ] } } );
+			input.checked = pair[ 0 ] === ( options.test_visibility || 'admins' );
+			return { input: input, row: el( 'div', { class: 'optikit-field__row' }, [ input, el( 'label', { text: pair[ 1 ], attrs: { for: input.id } } ) ] ) };
+		} );
+		form.appendChild( el( 'fieldset', { class: 'optikit-field' }, [ el( 'legend', { class: 'optikit-field__label', text: i18n.testWho } ) ].concat( radios.map( function ( r ) {
+			return r.row;
+		} ) ).concat( [ el( 'p', { class: 'description optikit-field__help', text: i18n.testHelp } ) ] ) ) );
+		const years = el( 'input', {
+			class: 'small-text',
+			attrs: { id: 'optikit-payer-retention', type: 'number', min: 0, max: data.maxYears || 30, step: 1, dir: 'ltr', inputmode: 'numeric', 'aria-describedby': 'optikit-payer-retention-help optikit-payer-retention-error' },
+		} );
+		years.value = String( undefined === options.payer_retention_years ? 11 : options.payer_retention_years );
+		const yearsError = el( 'p', { class: 'optikit-field__error', attrs: { id: 'optikit-payer-retention-error', role: 'alert', hidden: true } } );
+		form.appendChild( el( 'div', { class: 'optikit-field' }, [
+			el( 'label', { class: 'optikit-field__label', text: i18n.retention, attrs: { for: 'optikit-payer-retention' } } ),
+			years,
+			el( 'p', { class: 'description optikit-field__help', text: i18n.retentionHelp, attrs: { id: 'optikit-payer-retention-help' } } ),
+			yearsError,
+		] ) );
+		let secrets = i18n.notEncrypted;
+		if ( 'none' !== data.encryption ) {
+			secrets = ctx.sprintf( data.ownKey ? i18n.encryptedOwn : i18n.encrypted, 'sodium' === data.encryption ? 'libsodium' : 'OpenSSL AES-256-GCM' );
+		}
+		form.appendChild( el( 'p', { class: 'optikit-muted', text: secrets } ) );
+		form.appendChild( el( 'p', { class: 'optikit-muted', text: i18n.constantsHelp } ) );
+		const status = el( 'p', { class: 'optikit-form__status', attrs: { 'aria-live': 'polite' } } );
+		const save = el( 'button', { class: 'button button-primary', text: i18n.save, attrs: { type: 'submit' } } );
+		form.appendChild( el( 'div', { class: 'optikit-form__actions' }, [ save, status ] ) );
+		node.appendChild( form );
+		form.addEventListener( 'submit', function ( event ) {
+			event.preventDefault();
+			let visibility = 'admins';
+			radios.forEach( function ( r ) {
+				if ( r.input.checked ) {
+					visibility = r.input.value;
+				}
+			} );
+			yearsError.hidden = true;
+			save.disabled = true;
+			status.classList.remove( 'is-error' );
+			status.textContent = ctx.l10n.saving;
+			ctx.api( 'optikit/v1/payments/options', 'POST', {
+				test_visibility: visibility,
+				payer_retention_years: parseInt( years.value, 10 ),
+			} ).then( function ( saved ) {
+				years.value = String( saved.payer_retention_years );
+				status.textContent = i18n.saved;
+			} ).catch( function ( error ) {
+				status.textContent = ( error && error.message ) || ctx.l10n.failed;
+				status.classList.add( 'is-error' );
+				const fields = error && error.data && error.data.fields ? error.data.fields : {};
+				if ( fields.payer_retention_years ) {
+					yearsError.textContent = fields.payer_retention_years;
+					yearsError.hidden = false;
+				}
+			} ).finally( function () {
+				save.disabled = false;
+			} );
+		} );
+		return node;
+	}
+
 	admin.registerTab( 'gateways', {
 		mount: function ( root, data, ctx ) {
 			const el = ctx.el;
@@ -200,9 +290,9 @@
 			} else if ( ! data.currencyOk ) {
 				root.appendChild( el( 'div', { class: 'notice notice-warning inline' }, [ el( 'p', { text: ctx.sprintf( i18n.badCurrency, data.currency ) } ) ] ) );
 			}
-			root.appendChild( el( 'div', { class: 'optikit-cards optikit-cards--wide' }, ( data.gateways || [] ).map( function ( gateway ) {
+			root.appendChild( el( 'div', { class: 'optikit-cards optikit-cards--wide' }, [ optionsCard( ctx, data, i18n ) ].concat( ( data.gateways || [] ).map( function ( gateway ) {
 				return card( ctx, gateway, i18n );
-			} ) ) );
+			} ) ) ) );
 		},
 	} );
 }() );

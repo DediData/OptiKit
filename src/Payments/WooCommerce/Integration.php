@@ -111,7 +111,11 @@ final class Integration {
 		}
 		foreach ( $this->payments->enabled_gateways() as $gateway ) {
 			$settings = Gateway_Settings::get( $gateway );
-			$registry->register( new Blocks_Method( self::method_id( $gateway->id() ), '' !== $settings['title'] ? (string) $settings['title'] : $gateway->label(), (string) $settings['description'] ) );
+			$payments = $this->payments;
+			$visible  = static function () use ( $payments, $gateway ): bool {
+				return $payments->offered( $gateway );
+			};
+			$registry->register( new Blocks_Method( self::method_id( $gateway->id() ), '' !== $settings['title'] ? (string) $settings['title'] : $gateway->label(), (string) $settings['description'], $visible ) );
 		}
 	}
 

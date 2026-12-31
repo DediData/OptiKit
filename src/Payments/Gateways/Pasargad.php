@@ -98,6 +98,7 @@ final class Pasargad extends Gateway {
 				'label'    => __( 'Password', 'optikit' ),
 				'required' => true,
 			),
+			'order_prefix'    => Mellat::prefix_field(),
 		);
 	}
 
@@ -184,7 +185,7 @@ final class Pasargad extends Gateway {
 	 * @return array{ok: bool, authority: string, gateway_order: string, redirect: array{url: string, method: string, fields: array<string, string>}, code: string, message: string}
 	 */
 	public function request( Payment $payment, array $settings, array $context ): array {
-		$invoice = Mellat::order_id( $payment );
+		$invoice = Mellat::order_id( $payment, self::setting( $settings, 'order_prefix' ) );
 		$body    = array(
 			'invoice'        => $invoice,
 			'invoiceDate'    => (string) wp_date( 'Y/m/d', null, new \DateTimeZone( 'Asia/Tehran' ) ),

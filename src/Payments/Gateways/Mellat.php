@@ -69,23 +69,38 @@ final class Mellat extends Gateway {
 	 */
 	public function fields(): array {
 		return array(
-			'terminal_id' => array(
+			'terminal_id'  => array(
 				'type'     => 'digits',
 				'label'    => __( 'Terminal ID', 'optikit' ),
 				'required' => true,
 				'pattern'  => '^\d{1,12}$',
 			),
-			'username'    => array(
+			'username'     => array(
 				'type'     => 'text',
 				'label'    => __( 'User name', 'optikit' ),
 				'required' => true,
 				'pattern'  => '^[^\s]{1,64}$',
 			),
-			'password'    => array(
+			'password'     => array(
 				'type'     => 'secret',
 				'label'    => __( 'Password', 'optikit' ),
 				'required' => true,
 			),
+			'order_prefix' => self::prefix_field(),
+		);
+	}
+
+	/**
+	 * The optional order number prefix field, shared with Pasargad (ADR-0054).
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function prefix_field(): array {
+		return array(
+			'type'    => 'digits',
+			'label'   => __( 'Order number prefix (optional)', 'optikit' ),
+			'help'    => __( 'Only when this terminal is shared by more than one site: give each site a different prefix of 1 to 3 digits (not starting with 0), so their order numbers can never be the same at the bank. Leave empty on a terminal used by this site only.', 'optikit' ),
+			'pattern' => '^[1-9]\d{0,2}$',
 		);
 	}
 
@@ -113,13 +128,22 @@ final class Mellat extends Gateway {
 	}
 
 	/**
-	 * A unique numeric order id (Mellat needs a long): UTC yymmddHHMMSS + 3 digits of the payment id.
+	 * A unique numeric order id (Mellat needs a long): the site's optional
+	 * prefix, then UTC yymmddHHMMSS + 3 digits of the payment id.
+	 *
+	 * The part after the prefix always has 15 digits, so two sites sharing a
+	 * terminal with different prefixes (one of them may have none) can never
+	 * produce the same number; with the 3-digit maximum the id has at most 18
+	 * digits and stays within a signed 64-bit long. The prefix never starts
+	 * with 0, which the bank would drop when it parses the number (ADR-0054).
 	 *
 	 * @param Payment $payment Payment.
+	 * @param string  $prefix  Order number prefix ('' = none).
 	 * @return string
 	 */
-	public static function order_id( Payment $payment ): string {
-		return gmdate( 'ymdHis' ) . str_pad( (string) ( $payment->id() % 1000 ), 3, '0', STR_PAD_LEFT );
+	public static function order_id( Payment $payment, string $prefix = '' ): string {
+		$prefix = preg_match( '/^[1-9]\d{0,2}$/', $prefix ) ? $prefix : '';
+		return $prefix . gmdate( 'ymdHis' ) . str_pad( (string) ( $payment->id() % 1000 ), 3, '0', STR_PAD_LEFT );
 	}
 
 	/**
@@ -131,7 +155,7 @@ final class Mellat extends Gateway {
 	 * @return array{ok: bool, authority: string, gateway_order: string, redirect: array{url: string, method: string, fields: array<string, string>}, code: string, message: string}
 	 */
 	public function request( Payment $payment, array $settings, array $context ): array {
-		$order    = self::order_id( $payment );
+		$order    = self::order_id( $payment, self::setting( $settings, 'order_prefix' ) );
 		$tehran   = new \DateTimeZone( 'Asia/Tehran' );
 		$params   = self::credentials( $settings ) + array(
 			'orderId'        => $order,

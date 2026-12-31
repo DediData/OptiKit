@@ -22,9 +22,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Admin {
 
 	/**
-	 * Gateways by id => label: all known ones, or only those enabled and configured.
+	 * Gateways by id => label: all known ones, or only those enabled,
+	 * configured and offered to the current visitor (a gateway in test mode
+	 * is hidden from customers unless the owner shows it to everyone, ADR-0054).
 	 *
-	 * @param bool $enabled_only Only enabled gateways.
+	 * @param bool $enabled_only Only enabled gateways offered to this visitor.
 	 * @return array<string, string>
 	 */
 	public static function gateway_labels( bool $enabled_only ): array {
@@ -33,7 +35,7 @@ final class Admin {
 			return array();
 		}
 		$out = array();
-		foreach ( $enabled_only ? $payments->enabled_gateways() : $payments->gateways() as $id => $gateway ) {
+		foreach ( $enabled_only ? $payments->available_gateways() : $payments->gateways() as $id => $gateway ) {
 			$title      = $enabled_only ? (string) Gateway_Settings::get( $gateway )['title'] : '';
 			$out[ $id ] = '' !== $title ? $title : $gateway->label();
 		}

@@ -31,3 +31,7 @@ Owner request (2026-12-29 16:10, translated): a **free** online payment form, wh
 - The rate limit counts by `REMOTE_ADDR`; sites behind a proxy/CDN should set the IP with `optikit_payment_forms_client_ip`.
 - Block editor strings are translated by WordPress.org language packs (the bundled fa_IR file covers the PHP strings, including the form, receipt, e-mails and admin screens).
 - Open question for the owner: should a saved form's currency keep Payment Forms/Payment Gateways available on a site whose language is later switched to English (current behaviour, §8), or should they hide there too unless "Show all items" is on?
+
+## Note (2026-12-30): open question answered
+
+The owner answered the open question above: **yes**. Once a site has saved toman/rial payment forms, those forms and Payment Gateways stay available even if the site language is later switched to English; the behaviour of §8 is kept as it is (R125). No code change. This note records the answer; the decision text above is unchanged.

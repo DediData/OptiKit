@@ -13,8 +13,9 @@ return array(
 	'id'                => 'payments',
 	'class'             => 'Optikit\\Features\\Payments',
 	'file'              => __DIR__ . '/class-payments.php',
-	// Data schema version: tables optikit_payments and optikit_payment_logs (1, ADR-0041), optikit_payment_receipts (2, ADR-0052).
-	'version'           => 2,
+	// Data schema version: tables optikit_payments and optikit_payment_logs (1, ADR-0041), optikit_payment_receipts (2, ADR-0052),
+	// gateway secrets encrypted at rest (3, ADR-0054).
+	'version'           => 3,
 	'requires'          => array(
 		'php_extensions' => array( 'json' ),
 	),

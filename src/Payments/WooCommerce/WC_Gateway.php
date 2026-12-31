@@ -60,12 +60,14 @@ final class WC_Gateway extends \WC_Payment_Gateway {
 	}
 
 	/**
-	 * Available only for orders priced in a currency the gateways understand.
+	 * Available only for orders priced in a currency the gateways understand,
+	 * and, while the gateway is in test mode, only to the visitors allowed to
+	 * test it (ADR-0054).
 	 *
 	 * @return bool
 	 */
 	public function is_available() {
-		return isset( Payments::CURRENCIES[ strtoupper( get_woocommerce_currency() ) ] ) && parent::is_available();
+		return isset( Payments::CURRENCIES[ strtoupper( get_woocommerce_currency() ) ] ) && $this->payments->offered( $this->driver ) && parent::is_available();
 	}
 
 	/**

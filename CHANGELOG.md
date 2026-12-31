@@ -4,6 +4,24 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-12-31
+
+### Changed
+- **Behaviour change: gateways in test mode are hidden from customers** (R121, ADR-0054). While Zarinpal's or Zibal's test mode is on, the gateway is offered only to administrators and shop managers (WooCommerce classic and block checkout, payment forms; `Payments::create()` refuses it for anyone else), so the owner can test on the live site. New setting on Payment Gateways → Gateways (*Payment settings*): *Gateways in test mode are shown to: Administrators and shop managers / Everyone*; *Everyone* restores the 1.15.0 behaviour. Filter `optikit_payments_test_gateway_visible( $visible, $gateway_id )`. A signed-in tester sees a "Test mode" note above a payment form; visitors' form markup is unchanged.
+- **Payment form payer details are erased after 11 years by default** (R124): new setting *Erase payer details of payment form payments after (years)* (0–30, 0 = keep). The daily maintenance erases name, mobile, e-mail, description and page and keeps amount, status, date and bank reference. The default of the filter `optikit_payment_forms_payer_retention_days` is now this setting in days (was 0 = keep); the filter still decides last. The suggested privacy-policy text states the period.
+
+### Security
+- **Gateway secrets are encrypted at rest** (R123, ADR-0054): merchant codes and passwords are stored encrypted (libsodium, or OpenSSL AES-256-GCM when sodium is missing) with a key from the wp-config.php salts, or from `OPTIKIT_SECRETS_KEY` when defined. Existing values are encrypted on the first admin request after the update (Payment Gateways schema 3), only when they read back correctly. If the salts change, the gateway is no longer offered and an admin notice asks for the secret again; payments in progress stay undecided instead of being verified with an empty secret. Never fatal.
+- Gateway fields can be set in wp-config.php with `OPTIKIT_GATEWAY_<GATEWAY>_<FIELD>` constants (for example `OPTIKIT_GATEWAY_MELLAT_PASSWORD`); a constant takes precedence, is never stored in the database and the field is shown read-only.
+
+### Added
+- Bank Mellat and Pasargad: optional *Order number prefix* (1–3 digits, not starting with 0) for a terminal shared by several sites; empty keeps the order numbers unchanged (R122).
+- REST `POST optikit/v1/payments/options` (`optikit_payments_manage`) and option `optikit_payments_options` (deleted on uninstall).
+- Persian (fa_IR) translation of the new strings.
+
+### Docs
+- ADR-0047's open question answered by the owner: saved toman/rial payment forms keep Payment Forms and Payment Gateways available on a site switched to English (R125, no code change).
+
 ## [1.15.0] - 2026-12-29
 
 ### Security

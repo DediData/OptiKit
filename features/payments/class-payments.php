@@ -11,6 +11,7 @@ use Optikit\Core\Feature;
 use Optikit\Payment_Forms\Privacy;
 use Optikit\Payments\Admin\Screens;
 use Optikit\Payments\Gateway_Settings;
+use Optikit\Payments\Options;
 use Optikit\Payments\Payments as Layer;
 use Optikit\Payments\Repository;
 use Optikit\Payments\Rest;
@@ -51,6 +52,7 @@ final class Payments extends Feature {
 		add_action( Layer::MAINTENANCE_HOOK, array( $layer, 'maintenance' ) );
 		add_action( 'admin_init', array( self::class, 'schedule_maintenance' ) );
 		add_action( 'admin_notices', array( $this, 'test_mode_notice' ) );
+		add_action( 'admin_notices', array( $this, 'unreadable_secrets_notice' ) );
 		Privacy::register( $layer );
 	}
 
@@ -106,8 +108,43 @@ final class Payments extends Feature {
 		printf(
 			'<div class="notice notice-warning"><p><strong>%1$s</strong> %2$s <a href="%3$s">%4$s</a></p></div>',
 			esc_html__( 'OptiKit Payment Gateways:', 'optikit' ),
-			/* translators: %s: gateway names, e.g. Zarinpal, Zibal. */
-			esc_html( sprintf( __( 'test mode is on for %s. Payments made now are not real money; WooCommerce orders paid this way are put on hold and marked as test payments.', 'optikit' ), implode( ', ', $names ) ) ),
+			esc_html(
+				Options::test_for_everyone()
+					/* translators: %s: gateway names, e.g. Zarinpal, Zibal. */
+					? sprintf( __( 'test mode is on for %s and these gateways are shown to every visitor. Payments made now are not real money; WooCommerce orders paid this way are put on hold and marked as test payments.', 'optikit' ), implode( ', ', $names ) )
+					/* translators: %s: gateway names, e.g. Zarinpal, Zibal. */
+					: sprintf( __( 'test mode is on for %s. Only administrators and shop managers see these gateways at checkout and on payment forms; customers do not. Test payments are not real money.', 'optikit' ), implode( ', ', $names ) )
+			),
+			esc_url( $this->url( 'gateways' ) ),
+			esc_html__( 'Gateway settings', 'optikit' )
+		);
+	}
+
+	/**
+	 * Admin notice when a saved secret can no longer be decrypted (the site's
+	 * security keys changed, ADR-0054): the gateway is off at checkout until
+	 * the secret is typed again.
+	 *
+	 * @return void
+	 */
+	public function unreadable_secrets_notice(): void {
+		if ( ! current_user_can( $this->cap( 'manage' ) ) ) {
+			return;
+		}
+		$names = array();
+		foreach ( optikit_payments_layer()->gateways() as $gateway ) {
+			if ( Gateway_Settings::get( $gateway )['enabled'] && array() !== Gateway_Settings::unreadable( $gateway ) ) {
+				$names[] = $gateway->label();
+			}
+		}
+		if ( array() === $names ) {
+			return;
+		}
+		printf(
+			'<div class="notice notice-error"><p><strong>%1$s</strong> %2$s <a href="%3$s">%4$s</a></p></div>',
+			esc_html__( 'OptiKit Payment Gateways:', 'optikit' ),
+			/* translators: %s: gateway names, e.g. Bank Mellat, Zibal. */
+			esc_html( sprintf( __( 'the saved password or merchant code of %s can no longer be read, because the site\'s security keys (wp-config.php salts) changed. These gateways are not offered until you type the value again.', 'optikit' ), implode( ', ', $names ) ) ),
 			esc_url( $this->url( 'gateways' ) ),
 			esc_html__( 'Gateway settings', 'optikit' )
 		);
@@ -165,6 +202,11 @@ final class Payments extends Feature {
 			// Receipts of payments paid before 1.15.0 (ADR-0052).
 			( new Repository() )->backfill_receipts();
 		}
+		if ( $from < 3 ) {
+			// Schema 3: gateway secrets encrypted at rest (ADR-0054). A value is only replaced by
+			// a ciphertext that reads back to it; values that cannot be encrypted stay as they are.
+			Gateway_Settings::encrypt_stored( array_values( optikit_payments_layer()->gateways() ) );
+		}
 	}
 
 	/**
@@ -186,5 +228,6 @@ final class Payments extends Feature {
 		$this->on_disable();
 		Repository::drop();
 		Gateway_Settings::delete();
+		Options::delete();
 	}
 }

@@ -15,9 +15,12 @@
 namespace Optikit\Tests;
 
 use Optikit\Payments\Gateway_Settings;
+use Optikit\Payments\Gateways\Mellat;
+use Optikit\Payments\Options;
 use Optikit\Payments\Payment;
 use Optikit\Payments\Payments;
 use Optikit\Payments\Repository;
+use Optikit\Payments\Secrets;
 
 final class PaymentsTest extends Test_Case {
 
@@ -122,6 +125,9 @@ final class PaymentsTest extends Test_Case {
 		$wpdb->query( "DELETE FROM {$table} WHERE consumer = 'phpunit'" );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Test cleanup of our own tables.
 		$wpdb->query( 'DELETE FROM ' . Repository::receipts_table() . " WHERE gateway LIKE 'phpunit%' OR reference LIKE 'phpunit-%'" );
+		wp_set_current_user( 0 );
+		Options::delete();
+		Secrets::reset();
 		if ( null === $this->gateway_option ) {
 			delete_option( Gateway_Settings::OPTION );
 		} else {
@@ -495,6 +501,7 @@ final class PaymentsTest extends Test_Case {
 	}
 
 	public function test_test_mode_is_stored_and_verified_in_its_mode(): void {
+		wp_set_current_user( self::admin() );
 		$all                        = get_option( Gateway_Settings::OPTION );
 		$all['zarinpal']['sandbox'] = true;
 		update_option( Gateway_Settings::OPTION, $all, false );
@@ -526,6 +533,7 @@ final class PaymentsTest extends Test_Case {
 		$all                     = get_option( Gateway_Settings::OPTION );
 		$all['zibal']['sandbox'] = true;
 		update_option( Gateway_Settings::OPTION, $all, false );
+		wp_set_current_user( self::admin() );
 		try {
 			$this->answer( 'v1/request', array( 'result' => 100, 'trackId' => 3714061671 ) );
 			$result = $this->payments->create(
@@ -716,5 +724,139 @@ final class PaymentsTest extends Test_Case {
 			wp_delete_user( $manager );
 			wp_delete_user( $subscriber );
 		}
+	}
+
+	/**
+	 * An administrator's user id.
+	 *
+	 * @return int
+	 */
+	private static function admin(): int {
+		$admins = get_users(
+			array(
+				'role'   => 'administrator',
+				'number' => 1,
+				'fields' => 'ID',
+			)
+		);
+		return (int) reset( $admins );
+	}
+
+	public function test_test_gateways_are_hidden_from_customers_by_default(): void {
+		$all                     = get_option( Gateway_Settings::OPTION );
+		$all['zibal']['sandbox'] = true;
+		update_option( Gateway_Settings::OPTION, $all, false );
+		$zibal = $this->payments->gateway( 'zibal' );
+		$this->assertNotNull( $zibal );
+
+		// A visitor is never offered a gateway in test mode, and cannot use it by posting its id (ADR-0054).
+		$this->assertFalse( $this->payments->offered( $zibal ) );
+		$this->assertArrayNotHasKey( 'zibal', $this->payments->available_gateways() );
+		$this->assertArrayHasKey( 'zarinpal', $this->payments->available_gateways(), 'live gateways stay' );
+		$this->assertTrue( $this->payments->has_hidden_test_gateways() );
+		$refused = $this->payments->create(
+			array(
+				'gateway'  => 'zibal',
+				'consumer' => 'phpunit',
+				'amount'   => 15000,
+				'currency' => 'IRT',
+			)
+		);
+		$this->assertInstanceOf( \WP_Error::class, $refused );
+		$this->assertSame( array(), $this->requests, 'nothing was sent to the gateway' );
+
+		// The owner sees and can test it.
+		wp_set_current_user( self::admin() );
+		$this->assertTrue( $this->payments->offered( $zibal ) );
+		$this->assertArrayHasKey( 'zibal', $this->payments->available_gateways() );
+
+		// "Show to everyone": every visitor is offered it.
+		wp_set_current_user( 0 );
+		$this->assertSame( array(), Options::save( array( 'test_visibility' => 'everyone' ) ) );
+		$this->assertTrue( $this->payments->offered( $zibal ) );
+		$this->assertNotEmpty( Options::save( array( 'test_visibility' => 'nobody' ) ) );
+	}
+
+	public function test_mellat_order_prefix_keeps_shared_terminals_apart(): void {
+		$all                           = get_option( Gateway_Settings::OPTION );
+		$all['mellat']['order_prefix'] = '27';
+		update_option( Gateway_Settings::OPTION, $all, false );
+		$this->answer( 'bpPayRequest', self::soap( 'bpPayRequest', '0,AF82041a2Bf6989c7fB1' ) );
+		$payment = $this->start( 'mellat' )['payment'];
+		$this->assertMatchesRegularExpression( '/^27\d{15}$/', $payment->gateway_order() );
+		$this->assertStringContainsString( '<orderId>' . $payment->gateway_order() . '</orderId>', $this->requests[0][1] );
+		// The id always fits a signed 64-bit long; a leading zero (dropped by the bank) is never used.
+		$this->assertLessThanOrEqual( 18, strlen( Mellat::order_id( $payment, '999' ) ) );
+		$this->assertMatchesRegularExpression( '/^\d{15}$/', Mellat::order_id( $payment, '07' ) );
+		$gateway = $this->payments->gateway( 'mellat' );
+		$this->assertNotNull( $gateway );
+		$this->assertArrayHasKey( 'order_prefix', Gateway_Settings::save( $gateway, array( 'order_prefix' => '0123' ) ) );
+	}
+
+	public function test_secrets_are_encrypted_at_rest_and_migrated(): void {
+		if ( 'none' === Secrets::method() ) {
+			$this->markTestSkipped( 'Neither sodium nor OpenSSL is available.' );
+		}
+		$mellat = $this->payments->gateway( 'mellat' );
+		$this->assertNotNull( $mellat );
+		// Plain values saved before 1.16.0 keep working, and the migration encrypts them in place (ADR-0054).
+		$this->assertSame( 'pass', Gateway_Settings::get( $mellat )['password'] );
+		$this->assertSame( 4, Gateway_Settings::encrypt_stored( array_values( $this->payments->gateways() ) ) );
+		$this->assertSame( 0, Gateway_Settings::encrypt_stored( array_values( $this->payments->gateways() ) ), 'runs once' );
+		$raw = get_option( Gateway_Settings::OPTION );
+		$this->assertStringStartsWith( Secrets::PREFIX, $raw['mellat']['password'] );
+		$this->assertStringNotContainsString( 'zibal-merchant', (string) wp_json_encode( $raw ) );
+		$this->assertSame( '1234', $raw['mellat']['terminal_id'], 'only secrets are encrypted' );
+		Secrets::reset();
+		$this->assertSame( 'pass', Gateway_Settings::get( $mellat )['password'] );
+		$this->assertSame( 'zibal-merchant', Gateway_Settings::get( $this->payments->gateway( 'zibal' ) )['merchant'] );
+		// Saving keeps the secret encrypted.
+		$this->assertSame( array(), Gateway_Settings::save( $mellat, array( 'username' => 'user2' ) ) );
+		$raw = get_option( Gateway_Settings::OPTION );
+		$this->assertStringStartsWith( Secrets::PREFIX, $raw['mellat']['password'] );
+		$this->assertSame( 'pass', Gateway_Settings::get( $mellat )['password'] );
+
+		// A payment in flight, then the site's keys change: nothing fatal, nothing decided with an empty password.
+		$this->answer( 'bpPayRequest', self::soap( 'bpPayRequest', '0,AF82041a2Bf6989c7fC1' ) );
+		$payment = $this->start( 'mellat' )['payment'];
+		$salt    = static function ( $value ) {
+			return 'phpunit-changed-' . $value;
+		};
+		add_filter( 'salt', $salt );
+		Secrets::reset();
+		try {
+			$this->assertSame( array( 'password' ), Gateway_Settings::unreadable( $mellat ) );
+			$this->assertSame( '', Gateway_Settings::get( $mellat )['password'] );
+			$this->assertArrayNotHasKey( 'mellat', $this->payments->enabled_gateways() );
+			$sent = count( $this->requests );
+			$this->assertSame( 'pending', $this->payments->process( $payment, array( 'RefId' => 'AF82041a2Bf6989c7fC1', 'ResCode' => '0', 'SaleReferenceId' => '1' ) ) );
+			$this->assertSame( 'settings_unreadable', $this->fresh( $payment )->error_code() );
+			$this->assertCount( $sent, $this->requests, 'nothing was sent to the bank' );
+			// Saving other fields keeps the unreadable ciphertext (it reads again if the old keys come back)...
+			$this->assertArrayHasKey( '', Gateway_Settings::save( $mellat, array( 'username' => 'user3' ) ) );
+			$this->assertSame( array(), Gateway_Settings::save( $mellat, array( 'enabled' => false, 'username' => 'user3' ) ) );
+			$this->assertSame( array( 'password' ), Gateway_Settings::unreadable( $mellat ) );
+			// ...and typing it again with the new keys fixes it.
+			$this->assertSame( array(), Gateway_Settings::save( $mellat, array( 'enabled' => true, 'password' => 'new-pass' ) ) );
+			$this->assertSame( array(), Gateway_Settings::unreadable( $mellat ) );
+			$this->assertSame( 'new-pass', Gateway_Settings::get( $mellat )['password'] );
+		} finally {
+			remove_filter( 'salt', $salt );
+			Secrets::reset();
+		}
+	}
+
+	public function test_wp_config_constant_locks_a_field(): void {
+		$saman = $this->payments->gateway( 'saman' );
+		$this->assertNotNull( $saman );
+		if ( ! defined( 'OPTIKIT_GATEWAY_SAMAN_TERMINAL_ID' ) ) {
+			define( 'OPTIKIT_GATEWAY_SAMAN_TERMINAL_ID', '3016' );
+		}
+		$this->assertSame( array( 'terminal_id' => '3016' ), Gateway_Settings::locked( $saman ) );
+		$this->assertSame( '3016', Gateway_Settings::get( $saman )['terminal_id'] );
+		// The screen cannot change it and the constant is never written to the database.
+		$this->assertSame( array(), Gateway_Settings::save( $saman, array( 'terminal_id' => '9999' ) ) );
+		$this->assertSame( '3016', Gateway_Settings::get( $saman )['terminal_id'] );
+		$this->assertSame( '2015', get_option( Gateway_Settings::OPTION )['saman']['terminal_id'] );
 	}
 }

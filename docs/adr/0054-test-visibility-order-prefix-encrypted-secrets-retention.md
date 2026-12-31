@@ -1,0 +1,37 @@
+# ADR-0054: Test gateways hidden from customers, shared-terminal order prefix, encrypted secrets, payer retention
+
+- Status: Accepted
+- Date: 2026-12-30
+- Amends: ADR-0041 (gateway settings storage), ADR-0047 (payer data), ADR-0052 (§2 test mode, §5 secrets, §7 retention)
+- Requirements: R121–R124
+
+## Context
+
+ADR-0052 left four items for the owner: hiding gateways in test mode from customers, a Mellat order-number prefix for terminals shared between sites, secrets in `wp-config.php` / encrypted at rest, and a default for the retention of payment-form payer data. The owner approved all four (2026-12-30), asked explicitly for an option that shows everything to everyone, and left the design to us with one hard rule: existing working gateways must not break on upgrade.
+
+## Decision
+
+1. **Test gateways are hidden from customers by default.** `Payments::offered( $gateway )`: a gateway that is not in test mode is always offered; one in test mode only to users with `manage_options` or `manage_woocommerce` (the owner and shop managers can test on the live site), or to everyone when the new option *Gateways in test mode are shown to: Everyone* is chosen (`optikit_payments_options.test_visibility = everyone`). Filter `optikit_payments_test_gateway_visible( $visible, $gateway_id )`. `Payments::available_gateways()` (enabled, configured, offered) is used by:
+   - WooCommerce classic checkout (`WC_Gateway::is_available()`) and the Cart/Checkout blocks (`Blocks_Method::is_active()`; the block script skips methods without data);
+   - Payment Forms (`Admin::gateway_labels( true )`: the form markup and the submission check);
+   - `Payments::create()` itself, so a hidden gateway cannot be used by posting its id.
+   Payment form submissions are anonymous (`credentials: 'omit'`, cache-safe). When a signed-in user is offered a test gateway that visitors are not, the form carries a `wp_rest` nonce (`data-nonce`) and the script then posts with the cookie and `X-WP-Nonce`, so the server knows the tester; visitors' markup is unchanged. Such a user also sees a "Test mode: only administrators and shop managers see it" note above the form. The admin test-mode notice says who sees the gateways.
+2. **Order number prefix for shared terminals.** Mellat and Pasargad (which reuses Mellat's order id) get an optional field `order_prefix` (`^[1-9]\d{0,2}$`). The order id becomes `<prefix><UTC yymmddHHMMSS><3 digits of the payment id>`. The part after the prefix always has 15 digits, so two sites with different prefixes (one may have none) can never produce the same number; at most 18 digits keep it within a signed 64-bit `long`; no leading 0 (the bank would drop it and the callback's `SaleOrderId` would no longer match). The id is stored on the payment (`gateway_order`), so changing the prefix never affects a payment in flight. Default empty: unchanged behaviour.
+3. **Secrets encrypted at rest** (`Payments\Secrets`, Payment Gateways schema 3):
+   - Format `okenc:1<cipher>:<key id>:<base64(nonce + ciphertext)>`; cipher `s` = libsodium `crypto_secretbox` (always present in WordPress through PHP's extension or the bundled sodium_compat), `o` = OpenSSL AES-256-GCM only when sodium is missing; with neither, values stay as typed and the Gateways tab says so.
+   - Key: HMAC-SHA256 of a fixed label with `OPTIKIT_SECRETS_KEY` (wp-config.php, at least 16 characters) when defined, otherwise with `wp_salt( 'secure_auth' )`. The key id (8 hex characters of a keyed hash of the key) tells a changed key from a damaged value.
+   - Only `secret` fields are encrypted (Zarinpal/Zibal merchant codes, Mellat/Pasargad passwords); terminal ids and user names stay readable for support.
+   - Migration (Payment Gateways schema 2 → 3, on `admin_init` as every Feature migration): every plain secret is replaced by a ciphertext **only if it decrypts back to the same value**; unknown gateways and keys are left alone. Until the migration runs, and on servers without a cipher, plain values keep working (a value without the prefix is read as it is).
+   - Salts changed (or the key constant removed): the secret cannot be read, so it reads as empty, the gateway counts as not configured and is not offered at checkout, an error notice asks the owner to type it again, and the field shows the same message. The old ciphertext is kept until a new value is typed (it reads again if the old keys come back). A payment in flight with such a gateway is **not verified** (verifying with an empty password could mark a real payment failed): it stays undecided (`settings_unreadable`) and the background re-check / "Check again" decide it once the secret is typed again. Never fatal.
+   - Constants: any non-checkbox field can be set with `OPTIKIT_GATEWAY_<GATEWAY>_<FIELD>` (e.g. `OPTIKIT_GATEWAY_MELLAT_PASSWORD`, `OPTIKIT_GATEWAY_ZARINPAL_MERCHANT_ID`). A constant takes precedence, is never written to the database, and the field is shown read-only with the constant's name; saves ignore it.
+   - Scope of the protection (documented): a database dump, a backup or a read-only SQL injection no longer reveals the secrets; code running on the site can still read wp-config.php.
+4. **Payer data retention: 11 years by default, configurable.** Option `payer_retention_years` (0–30, 0 = keep) on the Gateways tab ("Payment settings" card, next to the test-mode option); the daily maintenance erases the payer's name, mobile, e-mail, description and page from payment-form payments older than that (counted as 366 days per year), keeping amount, status, date and bank reference. The filter `optikit_payment_forms_payer_retention_days` still decides last; its default is now the setting in days. Why 11: Iran's Commercial Code art. 13 requires merchants to keep their books "from the end of each year at least ten years" (a payment early in a year therefore needs about 11 years), and the Direct Taxation Act art. 157 limitation (5 years) is shorter; the bank reference and amount stay anyway. The suggested privacy-policy text states the period.
+5. **Options storage.** `optikit_payments_options` (small, autoloaded: read on checkout requests) holds `test_visibility` and `payer_retention_years`; REST `POST optikit/v1/payments/options` (`optikit_payments_manage`); changes are logged (field names only); deleted on uninstall.
+
+## Consequences
+
+- **Behaviour change for existing sites:** a site that left Zarinpal's or Zibal's test mode on now shows those gateways only to administrators and shop managers; customers no longer see them (choose *Everyone* to restore the old behaviour). Sites without test mode see no change.
+- On the first admin request after the update, stored secrets are encrypted (tested on WordPress 7.2 + WooCommerce + MariaDB from a 1.15.0 database: all four secrets encrypted, gateways still configured and readable in a new request). Rotating the wp-config.php salts now requires re-typing gateway secrets unless `OPTIKIT_SECRETS_KEY` is set; the admin notice says so.
+- Payment-form payer details of payments older than 11 years are erased by the daily maintenance (no 1.x site has such payments yet).
+- Mellat/Pasargad order ids are unchanged unless a prefix is set.
+- A page cache that serves an administrator's form page (with the nonce and the test-mode note) to visitors would not let them pay with the hidden gateway: `create()` refuses it on the server. Caches normally skip signed-in users.

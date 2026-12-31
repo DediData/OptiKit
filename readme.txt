@@ -4,7 +4,7 @@ Tags: performance, optimization, persian, jalali, fonts
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.15.0
+Stable tag: 1.16.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -78,7 +78,8 @@ More modules are planned. The OptiKit screen lists upcoming free modules with a 
 
 Bigger tools are **Features** with their own page in the OptiKit menu (OptiKit › Features turns them on). The first one is **Payment Gateways**: Iranian online payment for WooCommerce (classic and block checkout).
 
-* Gateways: Zarinpal, Zibal, Bank Mellat (Behpardakht), Saman (SEP) and Pasargad (PEP). Turn each one on and enter the details your bank or payment facilitator gave you (site administrators only; store managers see the transactions). Zarinpal and Zibal have a test mode: while it is on, the admin shows a warning, test payments are marked "Test", and WooCommerce orders paid in test mode are put on hold instead of becoming paid.
+* Gateways: Zarinpal, Zibal, Bank Mellat (Behpardakht), Saman (SEP) and Pasargad (PEP). Turn each one on and enter the details your bank or payment facilitator gave you (site administrators only; store managers see the transactions). Zarinpal and Zibal have a test mode: while it is on, the admin shows a warning, test payments are marked "Test", and WooCommerce orders paid in test mode are put on hold instead of becoming paid. A gateway in test mode is shown only to administrators and shop managers, so you can test on the live site (an option shows it to everyone).
+* Passwords and merchant codes are stored encrypted with a key from wp-config.php, or can be set there as constants. Bank Mellat and Pasargad accept an order number prefix for a terminal shared by several sites.
 * Zarinpal and Zibal were tested end to end with their test services. **Bank Mellat, Saman and Pasargad are not live-tested yet** (they need a real terminal and an Iranian server IP): they follow the official documentation and are covered by automated tests; make a small real payment first.
 * Every payment is recorded on the Transactions tab with its log. A payment is confirmed with the gateway once, from your server, with the stored amount: values sent back in the browser are never trusted, and one bank receipt can pay only one payment. Payments left undecided (no answer from the bank) are checked again automatically for an hour.
 * Shown only for stores that sell in rial or toman: WooCommerce active with the store currency rial or toman, whatever the store country (or when a form plugin that uses it is installed). Refunds are not sent to the gateways.
@@ -91,6 +92,7 @@ Bigger tools are **Features** with their own page in the OptiKit menu (OptiKit �
 * The amount is fixed, entered by the payer (with an optional minimum and maximum) or chosen from preset amounts (optionally "another amount"), in toman or rial. The server decides the amount; changing it in the browser has no effect.
 * Choose which payer details to ask for (full name, mobile, e-mail, description) and which gateways each form offers.
 * Put a form on any page with the "Payment Form" block or its shortcode. After paying, the payer sees a receipt with the tracking code on the same page; you get an e-mail, and the payer can get a receipt by e-mail.
+* Payer details (name, mobile, e-mail, description) are erased 11 years after the payment by default (adjustable; amount, date, status and bank reference are kept as accounting records), and WordPress's privacy export and erase tools cover them.
 * Spam protection that works with page caches (a signed token, a hidden trap field and a limit of 10 payments per visitor IP per 10 minutes).
 * Shown on Persian sites and on stores selling in rial or toman. Guide: https://github.com/DediData/OptiKit/blob/main/docs/PAYMENT_FORMS.md
 
@@ -189,6 +191,12 @@ Turn on Payment Forms and then Payment Gateways under OptiKit › Features, enab
 Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
+
+= 1.16.0 =
+* Behaviour change: while a gateway is in test mode, only administrators and shop managers see it at checkout and on payment forms, so you can test on the live site without customers paying into the test system. To show it to everyone as before, choose "Everyone" under Payment Gateways › Gateways › Payment settings.
+* Gateway passwords and merchant codes are now stored encrypted, with a key from your wp-config.php security keys (or OPTIKIT_SECRETS_KEY). Existing values are encrypted automatically. If you change the security keys, type the secrets again (an admin notice tells you). Gateway fields can also be set as constants in wp-config.php.
+* Bank Mellat and Pasargad: optional order number prefix for a terminal shared by several sites.
+* Payment forms: the payer's name, mobile, e-mail and description are erased 11 years after the payment by default (adjustable, 0 keeps them); amount, date, status and bank reference are kept. The suggested privacy-policy text states the period.
 
 = 1.15.0 =
 * Payments security review: one bank receipt can now pay only one payment, even with simultaneous requests (Saman); the redirect page to Bank Mellat and Saman has its own key; payments left undecided are checked again automatically for an hour; a verification that stopped midway is released after two minutes.
@@ -317,6 +325,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.16.0 =
+Gateways in test mode are now hidden from customers (only administrators and shop managers see them); choose "Everyone" in Payment settings to keep showing them. Gateway secrets are encrypted; payer details of payment forms are erased after 11 years by default.
 
 = 1.15.0 =
 Security update for Payment Gateways and Payment Forms (double-spending of a bank receipt, test mode, undecided payments). Store managers can no longer change gateway settings; administrators can.
