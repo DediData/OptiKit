@@ -254,6 +254,15 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Payer-details retention setting (default 11 years), privacy text | R124 | Done (ADR-0054) |
 | ADR-0047 open question answered (forms keep Payment Gateways on an English site) | R125 | Done (docs) |
 
+## Repository move preparation, no release (docs/repository-move-archive)
+
+| Item | Requirement | Status |
+|---|---|---|
+| GitHub archive (PRs, comments, issues, releases + asset SHA-256, settings) in `docs/history/GITHUB_ARCHIVE.md` | R126 | Done (ADR-0055) |
+| Audit of everything that depends on the repository name, move checklist `docs/REPOSITORY_MOVE.md` | R126 | Done (ADR-0055) |
+| `tools/github-repo.sh`; `tools/release.sh` without a default repository; one font repository value in `tools/build-font-catalogue.php` | R126 | Done (ADR-0055) |
+| The move itself and the follow-up PR + release with the new name (links, readme.txt, font address) | R126 | Planned (owner chooses the new name and the way to move) |
+
 ## Planned free modules ("Coming soon" cards, `planned-modules.php`, ADR-0050)
 
 | Item | Requirement | Status |

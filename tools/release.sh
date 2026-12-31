@@ -18,7 +18,7 @@
 # Usage: tools/release.sh X.Y.Z [--publish] [--target=<sha>] [--skip-plugin-check]
 # Env:   OPTIKIT_WP_PATH  WordPress install (wp-cli, Plugin Check active) for tests and Plugin Check
 #        GITHUB_TOKEN     token for --publish (not needed when an authenticating proxy adds it)
-#        GITHUB_REPO      owner/repo (default below)
+#        GITHUB_REPO      owner/repo for --publish (default: the git remote "origin", tools/github-repo.sh, ADR-0055)
 #        RELEASE_DATE     date for the CHANGELOG heading (default: today, UTC)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -28,7 +28,7 @@ SLUG="optikit"
 MAIN="optikit.php"
 CONSTANT="OPTIKIT_VERSION"
 DOMAIN="optikit"
-REPO="${GITHUB_REPO:-DediData/OptiKit}"
+# GitHub repository: GITHUB_REPO or the "origin" remote (tools/github-repo.sh); never hard-coded (ADR-0055).
 # ----------------------------------------------------------------------------
 
 VERSION="${1:-}"
@@ -120,6 +120,7 @@ if [ "$PUBLISH" = 0 ]; then
 	exit 0
 fi
 
+REPO="$(tools/github-repo.sh)" || fail "unknown GitHub repository (set GITHUB_REPO=owner/name)"
 step "6. GitHub release v${VERSION} on ${REPO}"
 [ -n "$TARGET" ] || TARGET="$(git rev-parse HEAD 2>/dev/null || true)"
 [ -n "$TARGET" ] || fail "no target commit (pass --target=<sha>)"

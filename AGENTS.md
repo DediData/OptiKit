@@ -74,7 +74,8 @@ Also maintained: `docs/REQUIREMENTS.md` (owner requests and their status), `docs
 | `pro-modules.php` | Metadata-only catalogue of Pro modules, shown as locked or "Coming soon" cards. |
 | `planned-modules.php` | Metadata-only catalogue of planned free modules, shown as "Coming soon" cards (ADR-0050). |
 | `assets/admin/` | Admin CSS (one file, LTR + RTL via logical properties), shell JS `js/admin.js`, one script per tab `js/tabs/<id>.js`, `js/notices.js`; each with a committed `.min` file and `.map`. `assets/images/logo.webp` is the menu icon. |
-| `tools/` | Local scripts: `build-assets.sh` (minify + source maps), `build-zip.sh` (release zip), `release.sh` (whole release, ADR-0017), `smoke.sh` (runtime smoke test), `build-manifest.php` (module manifest). |
+| `tools/` | Local scripts: `build-assets.sh` (minify + source maps), `build-zip.sh` (release zip), `release.sh` (whole release, ADR-0017), `github-repo.sh` (the GitHub repository: `GITHUB_REPO` or the `origin` remote, ADR-0055), `smoke.sh` (runtime smoke test), `build-manifest.php` (module manifest). |
+| `docs/history/GITHUB_ARCHIVE.md`, `docs/REPOSITORY_MOVE.md` | Archive of the GitHub-only data (PRs, releases with asset checksums, settings) and the checklist of everything that depends on the repository name (ADR-0055). Never hard-code a repository name in tooling; read it with `tools/github-repo.sh`. |
 | `languages/optikit.pot` | Translation template (`wp i18n make-pot`). |
 | `languages/optikit-fa_IR.po`, `.mo` | Bundled Persian translation, used only when WordPress.org has no language pack installed (ADR-0038). Update the `.po` in the same PR when strings change (`tools/release.sh` merges the POT and rebuilds the `.mo`; untranslated strings stay English). |
 | `uninstall.php` | Uninstall policy (ADR-0014): keeps data when "keep data" is on, otherwise runs free modules' `on_uninstall()` and deletes OptiKit's options and user meta. |
@@ -150,4 +151,4 @@ Do not add throwaway tests. Temporary local checks are deleted afterwards; keep 
 
 1. Write the CHANGELOG entries under `[Unreleased]` and the `= X.Y.Z =` entry in readme.txt.
 2. `OPTIKIT_WP_PATH=… tools/release.sh X.Y.Z` (bump, checks, tests, assets, POT, zip, Plugin Check), commit on the branch, PR, squash-merge.
-3. `tools/release.sh X.Y.Z --publish --target=<merge sha>` creates the GitHub release with the zip. WordPress.org SVN is deployed manually by the owner, outside this repository (no tool; ADR-0053).
+3. `tools/release.sh X.Y.Z --publish --target=<merge sha>` creates the GitHub release with the zip, on the repository of the `origin` remote (or `GITHUB_REPO`). WordPress.org SVN is deployed manually by the owner, outside this repository (no tool; ADR-0053).

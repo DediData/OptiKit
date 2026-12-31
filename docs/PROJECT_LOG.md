@@ -4,6 +4,7 @@ Chronological project-level events (newest first).
 
 ## 2026-12-31
 
+- Repository move prepared (R126, ADR-0055), no release: the owner plans to move this repository's content to another GitHub repository. Everything GitHub holds outside git (23 PRs with descriptions, 24 releases with the SHA-256 of all 98 assets, settings; there are no issues) is archived in `docs/history/GITHUB_ARCHIVE.md`; the dependencies on the name are listed in `docs/REPOSITORY_MOVE.md`. The only run-time one is the font library's download address (`fonts-1` release); GitHub's Transfer/Rename keeps it working through redirects, a new repository filled by `git push --mirror` does not.
 - Version 1.16.0 (R121–R125, ADR-0054): owner's answers to the items left open by the 1.15.0 review. Gateways in test mode are now shown only to administrators and shop managers (an option shows them to everyone), Mellat/Pasargad get an optional order number prefix for shared terminals, gateway secrets are encrypted at rest (or set as wp-config.php constants), and payment-form payer details are erased after 11 years by default (configurable). ADR-0047's open question answered: saved toman/rial forms keep Payment Gateways on an English site.
 
 ## 2026-12-29
