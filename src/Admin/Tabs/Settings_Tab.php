@@ -55,7 +55,12 @@ final class Settings_Tab extends Tab {
 			$labels   = Module::labels( $meta );
 			$values   = $this->settings->module_settings( $id, $schema );
 			$sections = array();
+			$show_all = true === $this->settings->general( 'show_all' );
 			foreach ( $schema as $key => $field ) {
+				if ( ! self::field_available( (array) $field, $show_all ) ) {
+					// A field for other site languages (R131, ADR-0057): hidden, its value is kept.
+					continue;
+				}
 				$section = isset( $field['section'] ) ? (string) $field['section'] : '';
 				if ( ! isset( $sections[ $section ] ) ) {
 					$sections[ $section ] = array(
@@ -109,6 +114,20 @@ final class Settings_Tab extends Tab {
 				'nav'     => __( 'Categories', 'optikit' ),
 			),
 		);
+	}
+
+	/**
+	 * Whether a field is shown on this site: a field that declares
+	 * `languages` only when the site language is one of them, or with
+	 * "Show all items" (R131, ADR-0057).
+	 *
+	 * @param array<string, mixed> $field    Schema field.
+	 * @param bool                 $show_all The "Show all items" option.
+	 * @return bool
+	 */
+	public static function field_available( array $field, bool $show_all ): bool {
+		$codes = isset( $field['languages'] ) ? \Optikit\Core\Languages::normalize( $field['languages'] ) : array();
+		return \Optikit\Core\Languages::available( $codes, $show_all, false );
 	}
 
 	/**

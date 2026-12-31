@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Persian (Iran)\n"
 "Last-Translator: DediData\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-31T12:09:44+00:00\n"
+"PO-Revision-Date: 2026-12-31T22:41:04+00:00\n"
 "POT-Creation-Date: 2026-12-27T21:53:26+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.9.0\n"
@@ -332,6 +332,305 @@ msgstr "?ver= را هم از استایل‌ها و اسکریپت‌ها حذف
 #: modules/hide-wp-version/module.php:33
 msgid "Version numbers of plugins and themes stay, so their files still refresh after an update. WordPress core files may come from the browser cache for a while after a WordPress update."
 msgstr "شمارهٔ نسخهٔ افزونه‌ها و پوسته‌ها می‌ماند تا پرونده‌هایشان پس از به‌روزرسانی تازه شوند. پرونده‌های هستهٔ وردپرس ممکن است تا مدتی پس از به‌روزرسانی وردپرس از حافظهٔ پنهان مرورگر بیایند."
+
+#: modules/invoices/class-invoices.php:188
+#: modules/invoices/class-invoices.php:206
+#: modules/invoices/class-invoices.php:238
+#: src/Invoices/Document.php:176
+#: src/Invoices/Page.php:138
+msgid "Invoice"
+msgstr "فاکتور فروش"
+
+#. translators: 1: invoice number, 2: date.
+#: modules/invoices/class-invoices.php:256
+#, php-format
+msgid "Invoice %1$s, issued %2$s"
+msgstr "فاکتور %1$s، صادرشده در %2$s"
+
+#: modules/invoices/class-invoices.php:258
+msgid "The number is assigned when the invoice is opened."
+msgstr "شماره هنگام باز کردن فاکتور داده می‌شود."
+
+#: modules/invoices/class-invoices.php:260
+msgid "An invoice is issued once the order is paid (Processing or Completed)."
+msgstr "فاکتور پس از پرداخت سفارش (در حال انجام یا تکمیل‌شده) صادر می‌شود."
+
+#: modules/invoices/class-invoices.php:263
+#: modules/invoices/class-invoices.php:277
+msgid "Print invoice"
+msgstr "چاپ فاکتور"
+
+#: modules/invoices/class-invoices.php:311
+msgid "Print invoices"
+msgstr "چاپ فاکتورها"
+
+#: modules/invoices/class-invoices.php:369
+msgid "OptiKit Invoices"
+msgstr "فاکتورهای اپتی‌کیت"
+
+#: modules/invoices/class-invoices.php:370
+msgid "When you buy from Iran, you may give your national code, the national ID of your company, an economic code and a registration number at checkout. We print them on your invoice and keep them with your order. They are included when you ask for an export or erasure of your personal data."
+msgstr "هنگام خرید از ایران می‌توانید در صفحهٔ پرداخت کد ملی، شناسهٔ ملی شرکت، کد اقتصادی و شمارهٔ ثبت را وارد کنید. این اطلاعات روی فاکتور شما چاپ و همراه سفارش نگهداری می‌شود و در درخواست برون‌بری یا پاک‌کردن اطلاعات شخصی شما گنجانده می‌شود."
+
+#: modules/invoices/module.php:82
+msgid "Use letters, digits, spaces and . _ / # - only."
+msgstr "فقط از حروف، ارقام، فاصله و . _ / # - استفاده کنید."
+
+#: modules/invoices/module.php:137
+#: src/Invoices/Page.php:208
+msgid "Invoices"
+msgstr "فاکتورها"
+
+#: modules/invoices/module.php:138
+msgid "Printable invoices for paid WooCommerce orders. Customers get an \"Invoice\" button in My Account and on the thank-you page; shop managers print from the order screen or the orders list (several at once). Numbers are assigned automatically and never reused. Prints from the browser or saves as PDF, on A4, A5 or Letter. Persian sites get an Iranian layout with Jalali dates, Persian digits and the amount in words."
+msgstr "فاکتور قابل چاپ برای سفارش‌های پرداخت‌شدهٔ ووکامرس. مشتریان در حساب کاربری و صفحهٔ تشکر دکمهٔ «فاکتور» دارند؛ مدیران فروشگاه از صفحهٔ سفارش یا فهرست سفارش‌ها (چند فاکتور با هم) چاپ می‌کنند. شماره‌ها خودکار داده می‌شوند و هرگز تکرار نمی‌شوند. چاپ از مرورگر یا ذخیره به‌صورت PDF، در اندازهٔ A4، A5 یا Letter. سایت‌های فارسی قالب ایرانی با تاریخ شمسی، ارقام فارسی و مبلغ به حروف دارند."
+
+#: modules/invoices/module.php:140
+#: modules/invoices/views/invoice.php:65
+msgid "Seller"
+msgstr "فروشنده"
+
+#: modules/invoices/module.php:141
+msgid "Numbering"
+msgstr "شماره‌گذاری"
+
+#: modules/invoices/module.php:142
+msgid "Document"
+msgstr "سند"
+
+#: modules/invoices/module.php:143
+msgid "Buyer details at checkout"
+msgstr "مشخصات خریدار در صفحهٔ پرداخت"
+
+#: modules/invoices/module.php:146
+msgid "Seller name"
+msgstr "نام فروشنده"
+
+#: modules/invoices/module.php:147
+#: src/Invoices/Document.php:390
+#: src/Invoices/Document.php:420
+msgid "Address"
+msgstr "نشانی"
+
+#: modules/invoices/module.php:148
+#: src/Invoices/Document.php:394
+#: src/Invoices/Document.php:424
+msgid "Phone"
+msgstr "تلفن"
+
+#: modules/invoices/module.php:149
+#: src/Invoices/Document.php:395
+#: src/Invoices/Document.php:425
+#: src/Payment_Forms/Admin.php:230
+#: src/Payment_Forms/Consumer.php:131
+#: src/Payment_Forms/Consumer.php:196
+#: src/Payment_Forms/Front.php:314
+msgid "E-mail"
+msgstr "ایمیل"
+
+#: modules/invoices/module.php:150
+msgid "Tax ID / economic code"
+msgstr "کد اقتصادی / شناسهٔ مالیاتی"
+
+#: modules/invoices/module.php:151
+msgid "Company registration number"
+msgstr "شمارهٔ ثبت شرکت"
+
+#: modules/invoices/module.php:152
+msgid "National ID (شناسه ملی)"
+msgstr "شناسهٔ ملی"
+
+#: modules/invoices/module.php:153
+msgid "Logo image URL"
+msgstr "نشانی تصویر لوگو"
+
+#: modules/invoices/module.php:154
+msgid "Stamp or signature image URL"
+msgstr "نشانی تصویر مهر یا امضا"
+
+#: modules/invoices/module.php:155
+msgid "Invoice number prefix"
+msgstr "پیشوند شمارهٔ فاکتور"
+
+#: modules/invoices/module.php:156
+msgid "Start number"
+msgstr "شمارهٔ شروع"
+
+#: modules/invoices/module.php:157
+msgid "Start again from the start number every Jalali year"
+msgstr "شروع دوباره از شمارهٔ شروع در هر سال شمسی"
+
+#: modules/invoices/module.php:158
+msgid "Show the product SKU"
+msgstr "نمایش شناسهٔ محصول (SKU)"
+
+#: modules/invoices/module.php:159
+msgid "Paper size"
+msgstr "اندازهٔ کاغذ"
+
+#: modules/invoices/module.php:160
+msgid "Footer note"
+msgstr "یادداشت پایین فاکتور"
+
+#: modules/invoices/module.php:161
+msgid "Say that the invoice is not an official Moadian e-invoice"
+msgstr "توضیح اینکه فاکتور، صورتحساب الکترونیکی رسمی سامانهٔ مودیان نیست"
+
+#: modules/invoices/module.php:162
+msgid "Ask Iranian buyers for their national code, national ID, economic code and registration number (optional fields)"
+msgstr "دریافت کد ملی، شناسهٔ ملی، کد اقتصادی و شمارهٔ ثبت از خریداران ایرانی (فیلدهای اختیاری)"
+
+#: modules/invoices/module.php:163
+msgid "Require the national ID when a company name is given"
+msgstr "الزامی بودن شناسهٔ ملی وقتی نام شرکت وارد شده است"
+
+#: modules/invoices/module.php:167
+msgid "A4"
+msgstr "A4"
+
+#: modules/invoices/module.php:168
+msgid "A5"
+msgstr "A5"
+
+#: modules/invoices/module.php:169
+msgid "Letter"
+msgstr "Letter"
+
+#: modules/invoices/module.php:179
+msgid "Leave empty to use the site title."
+msgstr "برای استفاده از عنوان سایت خالی بگذارید."
+
+#: modules/invoices/module.php:180
+msgid "Leave empty to use the store address from WooCommerce settings."
+msgstr "برای استفاده از نشانی فروشگاه در تنظیمات ووکامرس خالی بگذارید."
+
+#: modules/invoices/module.php:181
+msgid "Printed when filled, for example a VAT number or, in Iran, the economic code."
+msgstr "اگر پر شود چاپ می‌شود؛ مثلاً کد اقتصادی (در کشورهای دیگر شمارهٔ مالیات بر ارزش افزوده)."
+
+#: modules/invoices/module.php:182
+msgid "Copy the address of an image from the Media Library (Media › Library › the image › Copy URL)."
+msgstr "نشانی یک تصویر را از کتابخانهٔ رسانه کپی کنید (رسانه › کتابخانه › تصویر › کپی نشانی)."
+
+#: modules/invoices/module.php:183
+msgid "Optional. Printed in the seller signature box."
+msgstr "اختیاری. در کادر مهر و امضای فروشنده چاپ می‌شود."
+
+#: modules/invoices/module.php:184
+msgid "Stored with each number: changing it later does not change invoices already issued."
+msgstr "همراه هر شماره ذخیره می‌شود: تغییر آن فاکتورهای صادرشده را تغییر نمی‌دهد."
+
+#: modules/invoices/module.php:185
+msgid "The next invoice gets this number, or the last number + 1 if that is higher. Numbers are never reused."
+msgstr "فاکتور بعدی این شماره را می‌گیرد، یا آخرین شماره + ۱ اگر بزرگ‌تر باشد. شماره‌ها هرگز دوباره استفاده نمی‌شوند."
+
+#: modules/invoices/module.php:186
+msgid "Numbers then include the Jalali year, for example INV-1405-1."
+msgstr "در این حالت سال شمسی در شماره می‌آید، مثلاً INV-1405-1."
+
+#: modules/invoices/module.php:187
+msgid "The browser's print dialog can still change it."
+msgstr "در پنجرهٔ چاپ مرورگر هم می‌توان آن را تغییر داد."
+
+#: modules/invoices/module.php:188
+msgid "For example return policy, bank details or a thank-you line."
+msgstr "مثلاً شرایط مرجوعی، اطلاعات حساب بانکی یا یک جملهٔ تشکر."
+
+#: modules/invoices/module.php:189
+msgid "A small line at the bottom of the invoice. Official e-invoices are issued in the tax authority's system, not by the store."
+msgstr "یک خط کوچک در پایین فاکتور. صورتحساب الکترونیکی رسمی در سامانهٔ سازمان امور مالیاتی صادر می‌شود، نه در فروشگاه."
+
+#: modules/invoices/module.php:190
+msgid "Shown at checkout (classic and block) only while the billing country is Iran. The numbers are checked and printed on the invoice; included in personal data export and erasure."
+msgstr "در صفحهٔ پرداخت (کلاسیک و بلوکی) فقط وقتی کشور صورتحساب ایران است نمایش داده می‌شود. شماره‌ها بررسی و روی فاکتور چاپ می‌شوند و در برون‌بری و پاک‌کردن اطلاعات شخصی گنجانده می‌شوند."
+
+#: modules/invoices/views/invoice.php:58
+msgid "Invoice number"
+msgstr "شماره فاکتور"
+
+#: modules/invoices/views/invoice.php:59
+msgid "Invoice date"
+msgstr "تاریخ صدور"
+
+#: modules/invoices/views/invoice.php:60
+#: modules/refund-bank-details/class-refund-bank-details.php:1824
+#: src/Invoices/Buyer_Fields.php:546
+msgid "Order number"
+msgstr "شماره سفارش"
+
+#: modules/invoices/views/invoice.php:67
+#: modules/invoices/views/invoice.php:76
+msgid "Name"
+msgstr "نام"
+
+#: modules/invoices/views/invoice.php:73
+msgid "Buyer"
+msgstr "خریدار"
+
+#: modules/invoices/views/invoice.php:85
+msgid "No."
+msgstr "ردیف"
+
+#: modules/invoices/views/invoice.php:86
+#: src/Payment_Forms/Admin.php:231
+#: src/Payment_Forms/Consumer.php:135
+#: src/Payment_Forms/Consumer.php:197
+#: src/Payment_Forms/Front.php:315
+msgid "Description"
+msgstr "توضیحات"
+
+#: modules/invoices/views/invoice.php:88
+msgid "SKU"
+msgstr "کد کالا"
+
+#: modules/invoices/views/invoice.php:90
+msgid "Qty"
+msgstr "تعداد"
+
+#: modules/invoices/views/invoice.php:91
+msgid "Unit price"
+msgstr "مبلغ واحد"
+
+#: modules/invoices/views/invoice.php:93
+msgid "Discount"
+msgstr "تخفیف"
+
+#: modules/invoices/views/invoice.php:95
+#: src/Invoices/Document.php:295
+msgid "Total"
+msgstr "مبلغ کل"
+
+#: modules/invoices/views/invoice.php:125
+msgid "Payment method:"
+msgstr "روش پرداخت:"
+
+#: modules/invoices/views/invoice.php:128
+msgid "Order date:"
+msgstr "تاریخ سفارش:"
+
+#: modules/invoices/views/invoice.php:131
+msgid "Customer note:"
+msgstr "یادداشت خریدار:"
+
+#: modules/invoices/views/invoice.php:134
+msgid "Amount in words:"
+msgstr "مبلغ به حروف:"
+
+#: modules/invoices/views/invoice.php:152
+msgid "Seller stamp and signature"
+msgstr "مهر و امضای فروشنده"
+
+#: modules/invoices/views/invoice.php:158
+msgid "Buyer signature"
+msgstr "امضای خریدار"
+
+#: modules/invoices/views/invoice.php:164
+msgid "Authorised signature"
+msgstr "امضای مجاز"
+
+#: modules/invoices/views/invoice.php:176
+msgid "This invoice is issued by the store and is not an official e-invoice of the tax authority's Moadian system."
+msgstr "این فاکتور توسط فروشگاه صادر شده و صورتحساب الکترونیکی رسمی سامانهٔ مودیان سازمان امور مالیاتی نیست."
 
 #: modules/jalali-admin-filters/class-jalali-admin-filters.php:62
 msgid "Filter by Jalali month"
@@ -929,6 +1228,7 @@ msgstr "%s (برای نگه داشتن مقدار ذخیره‌شده خالی �
 
 #. translators: %s: field label.
 #: modules/refund-bank-details/class-refund-bank-details.php:855
+#: src/Invoices/Buyer_Fields.php:345
 #, php-format
 msgid "%s (optional)"
 msgstr "%s (اختیاری)"
@@ -1039,10 +1339,6 @@ msgstr "حساب کاربری شما"
 msgid "Refund transfer"
 msgstr "واریز بازگشت وجه"
 
-#: modules/refund-bank-details/class-refund-bank-details.php:1824
-msgid "Order number"
-msgstr "شماره سفارش"
-
 #: modules/refund-bank-details/class-refund-bank-details.php:1894
 msgid "Refund transfer records were kept as accounting records; their bank numbers were masked and the account holder removed."
 msgstr "سوابق واریز بازگشت وجه به‌عنوان سوابق حسابداری نگه داشته شدند؛ شماره‌های بانکی آن‌ها پوشانده و نام صاحب حساب حذف شد."
@@ -1075,7 +1371,7 @@ msgstr "اختیاری"
 #: src/Admin/Site_Health.php:200
 #: src/Admin/Tabs/Modules_Tab.php:64
 #: src/Admin/Tabs/Pro_Tab.php:89
-#: src/Admin/Tabs/Settings_Tab.php:99
+#: src/Admin/Tabs/Settings_Tab.php:104
 #: src/Payments/Admin/Screens.php:69
 msgid "Off"
 msgstr "خاموش"
@@ -1710,7 +2006,7 @@ msgstr "حالت امن"
 #: src/Admin/Site_Health.php:200
 #: src/Admin/Tabs/Modules_Tab.php:63
 #: src/Admin/Tabs/Pro_Tab.php:88
-#: src/Admin/Tabs/Settings_Tab.php:98
+#: src/Admin/Tabs/Settings_Tab.php:103
 #: src/Payments/Admin/Screens.php:68
 msgid "On"
 msgstr "روشن"
@@ -2023,7 +2319,7 @@ msgid "Search modules"
 msgstr "جست‌وجوی ماژول‌ها"
 
 #: src/Admin/Tabs/Modules_Tab.php:52
-#: src/Admin/Tabs/Settings_Tab.php:108
+#: src/Admin/Tabs/Settings_Tab.php:113
 msgid "No module matches your search."
 msgstr "هیچ ماژولی با جست‌وجوی شما جور نیست."
 
@@ -2035,7 +2331,7 @@ msgstr "روشن کردن %s"
 
 #: src/Admin/Tabs/Modules_Tab.php:56
 #: src/Admin/Tabs/Pro_Tab.php:34
-#: src/Admin/Tabs/Settings_Tab.php:100
+#: src/Admin/Tabs/Settings_Tab.php:105
 msgid "Pro"
 msgstr "Pro"
 
@@ -2067,7 +2363,7 @@ msgid "Language"
 msgstr "زبان"
 
 #: src/Admin/Tabs/Modules_Tab.php:70
-#: src/Admin/Tabs/Settings_Tab.php:109
+#: src/Admin/Tabs/Settings_Tab.php:114
 msgid "Categories"
 msgstr "دسته‌ها"
 
@@ -2109,41 +2405,41 @@ msgstr "قفل"
 msgid "No Pro modules yet."
 msgstr "هنوز ماژول Pro وجود ندارد."
 
-#: src/Admin/Tabs/Settings_Tab.php:95
+#: src/Admin/Tabs/Settings_Tab.php:100
 msgid "Settings of each module. A module keeps its settings while it is off."
 msgstr "تنظیمات هر ماژول. ماژول تنظیماتش را وقتی خاموش است هم نگه می‌دارد."
 
-#: src/Admin/Tabs/Settings_Tab.php:96
+#: src/Admin/Tabs/Settings_Tab.php:101
 msgid "No module has settings yet."
 msgstr "هنوز هیچ ماژولی تنظیمات ندارد."
 
-#: src/Admin/Tabs/Settings_Tab.php:97
+#: src/Admin/Tabs/Settings_Tab.php:102
 msgid "Save settings"
 msgstr "ذخیرهٔ تنظیمات"
 
-#: src/Admin/Tabs/Settings_Tab.php:101
+#: src/Admin/Tabs/Settings_Tab.php:106
 msgid "Please check the highlighted field."
 msgstr "لطفاً فیلد مشخص‌شده را بررسی کنید."
 
-#: src/Admin/Tabs/Settings_Tab.php:102
+#: src/Admin/Tabs/Settings_Tab.php:107
 msgid "Add item"
 msgstr "افزودن مورد"
 
 #. translators: %s: item number in a list of settings.
-#: src/Admin/Tabs/Settings_Tab.php:104
+#: src/Admin/Tabs/Settings_Tab.php:109
 #, php-format
 msgid "Item %s"
 msgstr "مورد %s"
 
-#: src/Admin/Tabs/Settings_Tab.php:105
+#: src/Admin/Tabs/Settings_Tab.php:110
 msgid "Remove"
 msgstr "حذف"
 
-#: src/Admin/Tabs/Settings_Tab.php:106
+#: src/Admin/Tabs/Settings_Tab.php:111
 msgid "The list is full."
 msgstr "فهرست پر است."
 
-#: src/Admin/Tabs/Settings_Tab.php:107
+#: src/Admin/Tabs/Settings_Tab.php:112
 msgid "Search settings"
 msgstr "جست‌وجوی تنظیمات"
 
@@ -2697,6 +2993,155 @@ msgstr "گرد"
 #, php-format
 msgid "%1$s – downloads %2$s"
 msgstr "%1$s – دانلود %2$s"
+
+#: src/Invoices/Buyer_Fields.php:85
+#: src/Invoices/Document.php:415
+msgid "National code"
+msgstr "کد ملی"
+
+#: src/Invoices/Buyer_Fields.php:87
+msgid "National ID (companies)"
+msgstr "شناسهٔ ملی (اشخاص حقوقی)"
+
+#: src/Invoices/Buyer_Fields.php:89
+#: src/Invoices/Document.php:387
+#: src/Invoices/Document.php:417
+msgid "Economic code"
+msgstr "کد اقتصادی"
+
+#: src/Invoices/Buyer_Fields.php:91
+#: src/Invoices/Document.php:389
+#: src/Invoices/Document.php:418
+msgid "Registration number"
+msgstr "شماره ثبت"
+
+#: src/Invoices/Buyer_Fields.php:124
+msgid "The national code is not valid. Enter the 10 digits of your national card."
+msgstr "کد ملی معتبر نیست. ۱۰ رقم کارت ملی را وارد کنید."
+
+#: src/Invoices/Buyer_Fields.php:126
+msgid "The national ID is not valid. Enter the 11-digit national ID of the company."
+msgstr "شناسهٔ ملی معتبر نیست. شناسهٔ ملی ۱۱ رقمی شرکت را وارد کنید."
+
+#: src/Invoices/Buyer_Fields.php:128
+msgid "The economic code must have 10 to 14 digits."
+msgstr "کد اقتصادی باید ۱۰ تا ۱۴ رقم باشد."
+
+#: src/Invoices/Buyer_Fields.php:130
+msgid "The registration number may contain letters, digits, spaces, dashes and slashes only."
+msgstr "شمارهٔ ثبت فقط می‌تواند حروف، ارقام، فاصله، خط تیره و ممیز داشته باشد."
+
+#: src/Invoices/Buyer_Fields.php:155
+msgid "Enter the national ID of the company."
+msgstr "شناسهٔ ملی شرکت را وارد کنید."
+
+#: src/Invoices/Buyer_Fields.php:215
+msgid "Invoice details"
+msgstr "مشخصات فاکتور"
+
+#: src/Invoices/Buyer_Fields.php:506
+#: src/Invoices/Buyer_Fields.php:522
+#: src/Invoices/Buyer_Fields.php:558
+msgid "Invoice buyer details"
+msgstr "مشخصات خریدار در فاکتور"
+
+#: src/Invoices/Document.php:271
+msgid "Subtotal"
+msgstr "جمع اقلام"
+
+#. translators: %s: shipping method names.
+#: src/Invoices/Document.php:279
+#, php-format
+msgid "Shipping (%s)"
+msgstr "هزینهٔ ارسال (%s)"
+
+#: src/Invoices/Document.php:285
+msgid "Tax"
+msgstr "مالیات"
+
+#: src/Invoices/Document.php:301
+msgid "Refund"
+msgstr "بازپرداخت"
+
+#. translators: %s: refund date.
+#: src/Invoices/Document.php:303
+#, php-format
+msgid "Refund on %s"
+msgstr "بازپرداخت در %s"
+
+#: src/Invoices/Document.php:311
+msgid "Net total"
+msgstr "مبلغ نهایی پس از بازپرداخت"
+
+#: src/Invoices/Document.php:387
+msgid "Tax ID"
+msgstr "شناسهٔ مالیاتی"
+
+#: src/Invoices/Document.php:388
+#: src/Invoices/Document.php:416
+msgid "National ID"
+msgstr "شناسه ملی"
+
+#: src/Invoices/Document.php:392
+#: src/Invoices/Document.php:422
+msgid "Postcode"
+msgstr "کد پستی"
+
+#: src/Invoices/Document.php:429
+msgid "Shipping address"
+msgstr "نشانی ارسال"
+
+#. translators: 1: imported invoice numbers, 2: orders that already had a number, 3: numbers already used by other orders, 4: orders with buyer details.
+#: src/Invoices/Legacy_Import.php:448
+#, php-format
+msgid "Invoices: imported %1$d invoice numbers from the old invoice plugin (%2$d orders already had a number, %3$d numbers were already used by other orders) and the buyer details of %4$d orders. New invoices continue the old numbering."
+msgstr "فاکتورها: %1$d شمارهٔ فاکتور از افزونهٔ قدیمی فاکتور درون‌ریزی شد (%2$d سفارش از قبل شماره داشت و %3$d شماره پیش‌تر به سفارش‌های دیگری داده شده بود) و مشخصات خریدار %4$d سفارش هم منتقل شد. فاکتورهای جدید شماره‌گذاری قدیمی را ادامه می‌دهند."
+
+#: src/Invoices/Legacy_Import.php:461
+msgid "Invoices: data of the old \"OptiKit WooCommerce Invoice\" plugin was found."
+msgstr "فاکتورها: اطلاعات افزونهٔ قدیمی «OptiKit WooCommerce Invoice» پیدا شد."
+
+#: src/Invoices/Legacy_Import.php:463
+msgid "Deactivate the old invoice plugin first, then come back here to import its invoice numbers, so that both do not number orders at the same time."
+msgstr "ابتدا افزونهٔ قدیمی فاکتور را غیرفعال کنید و سپس برای درون‌ریزی شماره‌های فاکتور به اینجا برگردید تا هر دو هم‌زمان سفارش‌ها را شماره‌گذاری نکنند."
+
+#: src/Invoices/Legacy_Import.php:466
+msgid "Import its invoice numbers, prefix, start number, seller details and buyer details once, so that the numbering continues. The old data is not changed."
+msgstr "شماره‌های فاکتور، پیشوند، شمارهٔ شروع، مشخصات فروشنده و مشخصات خریداران را یک بار درون‌ریزی کنید تا شماره‌گذاری ادامه پیدا کند. اطلاعات قدیمی تغییر نمی‌کند."
+
+#: src/Invoices/Legacy_Import.php:469
+msgid "Import from the old invoice plugin"
+msgstr "درون‌ریزی از افزونهٔ قدیمی فاکتور"
+
+#: src/Invoices/Legacy_Import.php:480
+msgid "Sorry, you are not allowed to do that."
+msgstr "متأسفیم، شما اجازهٔ این کار را ندارید."
+
+#: src/Invoices/Legacy_Import.php:484
+msgid "Deactivate the old invoice plugin first."
+msgstr "ابتدا افزونهٔ قدیمی فاکتور را غیرفعال کنید."
+
+#: src/Invoices/Page.php:112
+msgid "This order does not exist."
+msgstr "این سفارش وجود ندارد."
+
+#: src/Invoices/Page.php:121
+msgid "Sorry, you are not allowed to view this invoice."
+msgstr "متأسفیم، شما اجازهٔ دیدن این فاکتور را ندارید."
+
+#: src/Invoices/Page.php:157
+msgid "There is no invoice for this order yet. An invoice is issued once the order is paid."
+msgstr "این سفارش هنوز فاکتور ندارد. فاکتور پس از پرداخت سفارش صادر می‌شود."
+
+#. translators: %s: invoice number.
+#: src/Invoices/Page.php:206
+#, php-format
+msgid "Invoice %s"
+msgstr "فاکتور %s"
+
+#: src/Invoices/Page.php:215
+msgid "Print / Save as PDF"
+msgstr "چاپ / ذخیره به‌صورت PDF"
 
 #: src/Payments/Admin/Screens.php:62
 msgid "Turn on a gateway, fill in the details your bank or payment facilitator gave you, and save. Enabled gateways appear as payment methods at checkout and on payment forms."
@@ -3481,20 +3926,6 @@ msgstr "نام و نام خانوادگی"
 #: src/Payment_Forms/Front.php:313
 msgid "Mobile"
 msgstr "شماره موبایل"
-
-#: src/Payment_Forms/Admin.php:230
-#: src/Payment_Forms/Consumer.php:131
-#: src/Payment_Forms/Consumer.php:196
-#: src/Payment_Forms/Front.php:314
-msgid "E-mail"
-msgstr "ایمیل"
-
-#: src/Payment_Forms/Admin.php:231
-#: src/Payment_Forms/Consumer.php:135
-#: src/Payment_Forms/Consumer.php:197
-#: src/Payment_Forms/Front.php:315
-msgid "Description"
-msgstr "توضیحات"
 
 #: src/Payment_Forms/Admin.php:232
 msgid "Hidden"

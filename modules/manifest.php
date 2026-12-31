@@ -81,6 +81,13 @@ return array(
 			'subgroup'  => '',
 			'languages' => array(),
 		),
+		'invoices'               => array(
+			'meta'      => 'invoices/module.php',
+			'version'   => '1.0.0',
+			'category'  => 'woocommerce',
+			'subgroup'  => 'store',
+			'languages' => array(),
+		),
 		'jalali-admin-filters'   => array(
 			'meta'      => 'jalali-admin-filters/module.php',
 			'version'   => '',

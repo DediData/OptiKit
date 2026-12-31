@@ -2,6 +2,13 @@
 
 One entry per PR (newest first): what, why, files, validation, follow-ups. All validation runs locally (there is no CI, ADR-0006). PR numbers #1–#23 refer to the archived pull requests in `docs/history/GITHUB_ARCHIVE.md`.
 
+## feat: WooCommerce invoices module, version 1.17.0 (feat/woocommerce-invoices)
+
+- **What:** docs first (R129–R131, ADR-0057), then the `invoices` module (`modules/invoices/`: metadata with field-level `languages`, class, printable view, print CSS/JS with `.min` + maps), `src/Invoices/` (`Numbering`: table `{prefix}optikit_invoices`, atomic `INSERT … SELECT` with retries, self-healing; `Document`: lines, totals, seller/buyer blocks, Iran/Standard layouts, Persian digits for money with Persian separators, codes with Latin letters keep Latin digits, `٪` in tax labels; `Page`: `/?optikit-invoice=`, access, `switch_to_locale`; `Access`; `Buyer_Fields`: classic + block checkout, admin billing fields, privacy exporter/eraser, anonymisation; `Legacy_Import`, temporary), `src/I18n/Iran_Id.php`, `src/I18n/Persian_Words.php`, `Settings_Tab::field_available()` (R131), `Registry::CORE_MODULES` + manifest, tests (`tests/InvoicesTest.php`: access, numbering incl. parallel assignment, totals with coupon/fee/shipping/taxes/refund, page rendering, buyer fields, import; isolated from the test site's own taxes, decimals, language and settings; `tests/unit/IranIdWordsTest.php`), POT + fa_IR, docs (FEATURES, MODULE_API, readme, CHANGELOG); version 1.17.0.
+- **Why:** owner request to replace the standalone invoice plugin with a small, international-first module (ADR-0056, ADR-0057).
+- **Validation:** rendered invoices of dummy orders (two lines, coupon, shipping, fee, taxes) on a Persian (IRT) and an English (USD) test site and checked them visually; block-checkout orders read back their stored buyer fields on the invoice; `composer check`; unit and integration tests; Plugin Check (see the PR).
+- **Follow-ups:** remove `Legacy_Import` once the owner's site has imported its numbers; Moadian, PDF files and credit notes stay out of scope unless the owner asks.
+
 ## docs: record the international-audience decision (docs/international-audience)
 
 - **What:** ADR-0056 (public-facing text leads with universal features; Persian/Iran-specific detail brief; compliance sections complete; new modules international-first), DECISIONS index, R128.

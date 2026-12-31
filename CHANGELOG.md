@@ -4,6 +4,16 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.17.0] - 2026-12-31
+
+### Added
+- **New WooCommerce module: Invoices** (R129, ADR-0057), off by default. A printable invoice page for paid orders, printed or saved as PDF from the browser (A4, A5 or Letter). Customers get an "Invoice" button in My Account (orders list and view order) and on the thank-you page; shop managers print from the order screen, the orders list or several at once with a bulk action. Numbers are assigned automatically when an order is paid (prefix, start number), never reused, and stored with their prefix; the invoice date is the date the number was assigned. Lines show quantity, unit price, a discount column when a coupon applies and the line total; totals list the subtotal, shipping, each fee, tax per rate, the total, refunds and the net total. Persian sites get an Iranian layout (right-to-left, Jalali dates, Persian digits, amount in words, seller and buyer identifiers, signature boxes with an optional stamp image, an optional note that the invoice is not an official Moadian e-invoice, optional yearly numbering by Jalali year); other sites get a standard international layout. Filter `optikit_invoice_layout`.
+- Optional Iranian buyer fields at checkout (Persian sites, billing country Iran; classic and block checkout): national code and company national ID (checksums), economic code and registration number, printed on the invoice, editable on the order screen and included in personal-data export, erasure and order anonymisation.
+- One-time import from the standalone "OptiKit WooCommerce Invoice" plugin (R130): numbers, prefix and next number, issue dates and stored buyer fields, from a button on the orders screen while the old plugin is inactive. Temporary; it will be removed in a later release.
+- Module API: a settings field may declare `languages`; it is shown only when the site language matches (or with "Show all items") and keeps its value when hidden (R131).
+- `Optikit\I18n\Iran_Id` (Iranian national code and national ID validation) and `Optikit\I18n\Persian_Words` (amount in Persian words).
+- Persian (fa_IR) translation of the new strings.
+
 ### Changed
 - Shortened the readme Description to fit WordPress.org's 2,500-word limit.
 
