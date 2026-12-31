@@ -37,6 +37,13 @@ final class InvoicesTest extends Test_Case {
 	 */
 	private $created = array();
 
+	/**
+	 * WooCommerce options a test changed, restored afterwards (the test site may have its own).
+	 *
+	 * @var array<string, mixed>
+	 */
+	private $wc_options = array();
+
 	protected function setUp(): void {
 		parent::setUp();
 		if ( ! function_exists( 'wc_create_order' ) ) {
@@ -47,6 +54,9 @@ final class InvoicesTest extends Test_Case {
 
 	protected function tearDown(): void {
 		global $wpdb;
+		foreach ( $this->wc_options as $option => $value ) {
+			update_option( $option, $value );
+		}
 		foreach ( array_reverse( $this->created ) as $item ) {
 			list( $type, $id ) = $item;
 			if ( 'order' === $type ) {
@@ -171,13 +181,17 @@ final class InvoicesTest extends Test_Case {
 	 */
 
 	public function test_lines_and_totals_add_up_with_coupon_fee_shipping_taxes_and_refund(): void {
+		foreach ( array( 'woocommerce_calc_taxes', 'woocommerce_prices_include_tax', 'woocommerce_tax_based_on', 'woocommerce_shipping_tax_class', 'woocommerce_price_num_decimals' ) as $option ) {
+			$this->wc_options[ $option ] = get_option( $option );
+		}
+		update_option( 'woocommerce_price_num_decimals', 2 );
 		update_option( 'woocommerce_calc_taxes', 'yes' );
 		update_option( 'woocommerce_prices_include_tax', 'no' );
 		update_option( 'woocommerce_tax_based_on', 'billing' );
 		update_option( 'woocommerce_shipping_tax_class', 'inherit' );
 		$vat  = \WC_Tax::_insert_tax_rate(
 			array(
-				'tax_rate_country'  => 'US',
+				'tax_rate_country'  => 'NZ',
 				'tax_rate'          => '10.0000',
 				'tax_rate_name'     => 'VAT',
 				'tax_rate_priority' => 1,
@@ -188,7 +202,7 @@ final class InvoicesTest extends Test_Case {
 		);
 		$city = \WC_Tax::_insert_tax_rate(
 			array(
-				'tax_rate_country'  => 'US',
+				'tax_rate_country'  => 'NZ',
 				'tax_rate'          => '2.0000',
 				'tax_rate_name'     => 'City tax',
 				'tax_rate_priority' => 2,
@@ -201,6 +215,8 @@ final class InvoicesTest extends Test_Case {
 		$this->created[] = array( 'rate', $city );
 
 		$order = $this->order();
+		$order->set_billing_country( 'NZ' );
+		$order->set_billing_state( '' );
 		$order->add_product( $this->product( 'Sunglasses', '85.00', 'SG' ), 2 );
 		$order->add_product( $this->product( 'Lens cleaner', '9.99', 'LC' ), 3 );
 		$fee = new \WC_Order_Item_Fee();
@@ -262,7 +278,6 @@ final class InvoicesTest extends Test_Case {
 		$this->assertStringContainsString( 'VAT', $taxes[0]['label'] );
 		$this->assertStringContainsString( '10%', $taxes[0]['label'], 'tax by rate with its percentage' );
 		$this->assertStringContainsString( 'City tax', $taxes[1]['label'] );
-		update_option( 'woocommerce_calc_taxes', 'no' );
 	}
 
 	/*
@@ -332,6 +347,9 @@ final class InvoicesTest extends Test_Case {
 	 */
 
 	public function test_standard_page_renders_once_with_latin_digits(): void {
+		if ( Document::STANDARD !== Document::site_layout() ) {
+			$this->markTestSkipped( 'The test site uses the Iran layout (Persian site language).' );
+		}
 		$order = $this->order();
 		$order->add_product( $this->product( 'Frame', '120.00', 'FR' ), 1 );
 		$order->calculate_totals( false );
@@ -422,6 +440,8 @@ final class InvoicesTest extends Test_Case {
 		update_option( 'optikit_wc_invoice_prefix', 'OLD-' );
 		update_option( 'optikit_wc_invoice_start_number', 1001 );
 		update_option( 'optikit_wc_invoice_seller_economic_id', '411111111111' );
+		// Settings already filled are kept by the import; start from empty ones.
+		optikit()->settings()->update_module_settings( 'invoices', (array) optikit()->registry()->get( 'invoices' )['settings'], array( 'seller_tax_id' => '' ) );
 
 		$a = $this->order();
 		$b = $this->order();
