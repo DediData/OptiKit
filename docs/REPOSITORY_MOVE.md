@@ -16,7 +16,7 @@ The move was made onto the existing repository `DediData/newplaceforoptikit` (th
 
 Because the name did not change, the "After the move" steps 3–6 below are not needed: no link, readme.txt text, `DOWNLOAD_BASE` or OptiKit-Pro doc has to change, and no release is needed. The rest of this file is kept as the audit of 2026-12-31.
 
-Things that differ from the old repository: pull requests opened here start at #4 (the old VPN installer's closed PR "Erdincsk firewall" is #1 and stays; #2 and #3 were issues deleted there earlier); PR numbers #1–#24 in the docs refer to `DediData/OptiKit-legacy`; the 10 forks are forks of the old VPN installer; stars and watchers are those of the starred repository. Never delete `DediData/OptiKit-legacy`, and never rename `DediData/OptiKit` again without re-checking the font URLs.
+Things that differ from the old repository: pull requests opened here start at #4 (the old VPN installer's closed PR "Erdincsk firewall" is #1 and stays; #2 and #3 were issues deleted there earlier); PR numbers #1–#24 in the docs refer to `DediData/OptiKit-legacy`; the 10 forks are forks of the old VPN installer; stars and watchers are those of the starred repository. Update 2026-12-31: the owner deleted `DediData/OptiKit-legacy` after the move; its PRs and releases are preserved in `docs/history/GITHUB_ARCHIVE.md` (and a git mirror plus the release files are kept outside the repository). Never rename `DediData/OptiKit` again without re-checking the font URLs.
 
 ## Choose how to move
 
