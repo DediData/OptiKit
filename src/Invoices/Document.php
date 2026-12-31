@@ -115,6 +115,17 @@ final class Document {
 	}
 
 	/**
+	 * Digits of a code (invoice number, SKU): a code with Latin letters keeps
+	 * its Latin digits, so it reads the same as on labels and in other systems.
+	 *
+	 * @param string $code Code.
+	 * @return string
+	 */
+	public function code( string $code ): string {
+		return 1 === preg_match( '/[A-Za-z]/', $code ) ? $code : $this->digits( $code );
+	}
+
+	/**
 	 * A formatted amount (HTML from wc_price, digits localized).
 	 *
 	 * @param float $amount Amount.
@@ -163,7 +174,7 @@ final class Document {
 		$doc     = array(
 			'layout'       => $this->layout,
 			'title'        => __( 'Invoice', 'optikit' ),
-			'number'       => $this->digits( (string) $invoice['number'] ),
+			'number'       => $this->code( (string) $invoice['number'] ),
 			'date'         => $this->date( (int) $invoice['issued'] ),
 			'order_number' => $this->digits( (string) $order->get_order_number() ),
 			'order_date'   => null === $created ? '' : $this->date( $created->getTimestamp() ),
@@ -229,7 +240,7 @@ final class Document {
 				'no'            => $this->digits( (string) $no ),
 				'name'          => (string) $item->get_name(),
 				'meta'          => self::IRAN === $this->layout ? Digits::html( $meta, array( Digits::class, 'to_persian' ) ) : $meta,
-				'sku'           => $this->digits( $sku ),
+				'sku'           => $this->code( $sku ),
 				'qty'           => $this->digits( (string) wc_stock_amount( $quantity ) ),
 				'quantity'      => $quantity,
 				'unit'          => $unit,
@@ -277,7 +288,8 @@ final class Document {
 			if ( '' !== $percent && false === strpos( $label, $percent ) ) {
 				$label .= ' (' . $percent . ')';
 			}
-			$rows[] = $this->row( $this->digits( $label ), isset( $tax->amount ) ? (float) $tax->amount : 0.0, 'tax' );
+			$label  = self::IRAN === $this->layout ? str_replace( '%', '٪', $this->digits( $label ) ) : $label;
+			$rows[] = $this->row( $label, isset( $tax->amount ) ? (float) $tax->amount : 0.0, 'tax' );
 		}
 		$total   = (float) $order->get_total();
 		$rows[]  = $this->row( __( 'Total', 'optikit' ), $total, 'total' );
