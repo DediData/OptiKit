@@ -74,8 +74,8 @@ Also maintained: `docs/REQUIREMENTS.md` (owner requests and their status), `docs
 | `pro-modules.php` | Metadata-only catalogue of Pro modules, shown as locked or "Coming soon" cards. |
 | `planned-modules.php` | Metadata-only catalogue of planned free modules, shown as "Coming soon" cards (ADR-0050). |
 | `assets/admin/` | Admin CSS (one file, LTR + RTL via logical properties), shell JS `js/admin.js`, one script per tab `js/tabs/<id>.js`, `js/notices.js`; each with a committed `.min` file and `.map`. `assets/images/logo.webp` is the menu icon. |
-| `tools/` | Local scripts: `build-assets.sh` (minify + source maps), `build-zip.sh` (release zip), `release.sh` (whole release, ADR-0017), `github-repo.sh` (the GitHub repository: `GITHUB_REPO` or the `origin` remote, ADR-0055), `smoke.sh` (runtime smoke test), `build-manifest.php` (module manifest). |
-| `docs/history/GITHUB_ARCHIVE.md`, `docs/REPOSITORY_MOVE.md` | Archive of the GitHub-only data (PRs, releases with asset checksums, settings) and the checklist of everything that depends on the repository name (ADR-0055). Never hard-code a repository name in tooling; read it with `tools/github-repo.sh`. Since 2026-12-31 this repository is the former starred `DediData/newplaceforoptikit` renamed; PRs #1–#24 and the original releases are in the archived `DediData/OptiKit-legacy`. |
+| `tools/` | Local scripts: `build-assets.sh` (minify + source maps), `build-zip.sh` (release zip), `release.sh` (whole release, ADR-0017), `github-repo.sh` (the GitHub repository `release.sh` publishes to: `GITHUB_REPO` or the `origin` remote, ADR-0017), `smoke.sh` (runtime smoke test), `build-manifest.php` (module manifest). |
+| `docs/history/GITHUB_ARCHIVE.md` | Pull request and release history (archived): pull requests #1–#23 with their descriptions, the release notes and the SHA-256 of every release asset. PR numbers #1–#23 in the other docs refer to it. |
 | `languages/optikit.pot` | Translation template (`wp i18n make-pot`). |
 | `languages/optikit-fa_IR.po`, `.mo` | Bundled Persian translation, used only when WordPress.org has no language pack installed (ADR-0038). Update the `.po` in the same PR when strings change (`tools/release.sh` merges the POT and rebuilds the `.mo`; untranslated strings stay English). |
 | `uninstall.php` | Uninstall policy (ADR-0014): keeps data when "keep data" is on, otherwise runs free modules' `on_uninstall()` and deletes OptiKit's options and user meta. |
@@ -92,7 +92,7 @@ These rules are recorded in ADR-0005. Follow them for every change, however smal
 2. **Mark it done.** After implementation, set the request to `Done` in both files (with the PR number or branch), and add entries to `CHANGELOG.md`, `docs/WORKLOG.md` and, for project-level events, `docs/PROJECT_LOG.md`.
 3. **Record decisions.** Every project decision (architecture, policy, dependency, process) gets an ADR in `docs/adr/NNNN-title.md` (Status, Context, Decision, Consequences, Date) and a line in `docs/DECISIONS.md`. Never rewrite an accepted ADR; supersede it with a new one.
 4. **Docs in the same PR as code.** A PR that changes behavior also updates the docs above. A PR without its doc updates is not ready.
-5. **Branches and PRs.** Every change on a new English-named branch, pull request to `main`, squash-merged immediately after local checks pass, branch deleted, then a new release (ADR-0006). Never commit or push directly to `main`. English only for branch names, commit messages, PR titles and descriptions, code comments and docs.
+5. **Branches and PRs.** Every change on a new English-named branch, pull request to `main`, squash-merged immediately after local checks pass, branch deleted, then a new release (ADR-0006). A change that leaves the release zip unchanged (only `docs/`, `tools/`, `tests/` or other files `.distignore` excludes) needs no release; a `readme.txt` change does. Never commit or push directly to `main`. English only for branch names, commit messages, PR titles and descriptions, code comments and docs.
 6. **Versioning.** Bump `OPTIKIT_VERSION` and the `Version:` header in `optikit.php`, `Stable tag` and the changelog in `readme.txt`, and `CHANGELOG.md` together. Patch for fixes, minor for new modules/features, major for breaking changes to the module API.
 7. Check the current `main` and open PRs before starting; do not assume earlier work has merged.
 
@@ -110,7 +110,7 @@ In the owner's words: "Anything tied to a specific language, country or currency
 
 1. **Minified assets.** CSS and JS ship as `.min.css`/`.min.js` with `.map` source maps, built locally by `tools/build-assets.sh` (esbuild via `npx`, development only) and committed. PHP enqueues the `.min` files; `SCRIPT_DEBUG` loads the sources. Sources stay in the repository and the zip (WordPress.org guideline 4).
 2. **No GitHub Actions.** Never add `.github/workflows/`. All builds and checks run locally (`composer check`, Plugin Check, `node --check`, runtime smoke test).
-3. **Git flow.** New English-named branch per change → PR to `main` → squash-merge immediately after local checks → delete the branch → new release. Never push directly to `main`.
+3. **Git flow.** As in the change workflow above (step 5).
 4. **SemVer releases.** MAJOR.MINOR.PATCH; header, constant, `readme.txt` Stable tag and CHANGELOG agree; GitHub release `vX.Y.Z` with English notes from CHANGELOG and the zip from `tools/build-zip.sh` (honours `.distignore`, top folder = slug).
 5. **Latin inputs** (email, URL, numbers, codes, patterns) get `dir="ltr"` in every form, also in RTL.
 6. **Table column headers are centered.**
@@ -142,8 +142,9 @@ In the owner's words: "Anything tied to a specific language, country or currency
 
 ## Tests
 
-Do not add throwaway tests. Temporary local checks are deleted afterwards; keep a test in the repository only when it protects real, non-obvious behavior, and say why in the test file's header (ADR-0017).
+Standing rule 9 applies; a committed test says why it exists in its file header (ADR-0017).
 
+- `composer test:unit`: unit tests of pure classes, no WordPress needed.
 - `OPTIKIT_WP_PATH=/path/to/wp composer test`: PHPUnit against a disposable local WordPress with OptiKit active.
 - `OPTIKIT_WP_PATH=… OPTIKIT_URL=http://… tools/smoke.sh`: wp-cli + curl smoke test.
 

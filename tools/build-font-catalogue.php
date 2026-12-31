@@ -15,7 +15,7 @@
  * - assets/fonts/<slug>/ for the bundled fonts (OFL.txt next to the files);
  * - build/fonts/<release>/: every file of every font plus <slug>-OFL.txt,
  *   flat, to upload to the GitHub release <release> of the font repository
- *   ($font_repo below, OPTIKIT_FONT_REPO to override; ADR-0055). The
+ *   ($font_repo below, OPTIKIT_FONT_REPO to override). The
  *   plugin downloads a font from there on an admin action and checks every
  *   file against the catalogue's SHA-256 before it uses it.
  *
@@ -102,8 +102,8 @@ if ( is_readable( $pins ) ) {
 
 $cdn   = 'https://cdn.jsdelivr.net/npm/'; // Build time only; the plugin never contacts it.
 // Repository whose releases serve the font files at run time (written into Catalogue::DOWNLOAD_BASE).
-// Deliberately explicit, not taken from the git remote: sites download from this address, and
-// installed versions keep the old address for ever (ADR-0055). Change it only with a new fonts release there.
+// Deliberately explicit, not taken from the git remote: installed sites download from this address
+// for as long as they run that version (ADR-0034). Change it only together with a fonts release there.
 $font_repo = getenv( 'OPTIKIT_FONT_REPO' ) ?: 'DediData/OptiKit';
 if ( ! preg_match( '#^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$#', $font_repo ) ) {
 	fwrite( STDERR, "OPTIKIT_FONT_REPO must be owner/name\n" );

@@ -1,58 +1,22 @@
-# GitHub archive of DediData/OptiKit
+# Pull request and release history (archived)
 
-Everything about the repository that lives on GitHub and not in git: pull requests (with their full descriptions and comments), issues, releases (with the name, size and SHA-256 of every asset) and repository settings. Written before the repository content was moved to another repository (ADR-0055), because a plain `git push --mirror` to a new repository keeps commits, branches and tags but not these.
+The pull requests #1–#23 of OptiKit (descriptions, branch commits, merge commits) and the releases up to v1.16.0 (notes, and the name, size and SHA-256 of every asset). PR numbers #1–#23 in the other documents of this repository refer to this file.
 
-- Exported: 2026-12-31T12:46:10Z, through the GitHub REST API (`api.github.com`, authenticated as a repository admin), by `export_repo.py` / `render_archive.py` (kept outside the repository).
-- `main` at export: `387b3a9ec3593395f9cab21310df7740feeae3e3` (v1.16.0).
-- Times are GitHub's own timestamps, ISO 8601 in UTC (`Z`).
-- Text of PR descriptions and comments is kept as written (headings inside a description are moved down four levels so they stay under their PR).
+- Exported on 2026-12-31 through the GitHub REST API, at `main` = `387b3a9` (v1.16.0).
+- Times are in UTC+03:30 (Asia/Tehran).
+- PR descriptions and comments are kept as written (headings inside a description are moved down four levels so they stay under their PR).
 
 ## Contents
 
-1. [Repository settings](#repository-settings)
-2. [Pull requests](#pull-requests)
-3. [Issues](#issues)
-4. [Releases](#releases)
-5. [Release asset checksums](#release-asset-checksums)
-
-## Repository settings
-
-| Setting | Value |
-|---|---|
-| Full name | DediData/OptiKit |
-| Visibility | public |
-| Created | 2026-12-25T17:47:05Z |
-| Last push | 2026-12-31T12:13:04Z |
-| Description | OptiKit - modular WordPress toolkit (free core, wordpress.org edition) |
-| Homepage | (none) |
-| Topics | (none) |
-| Default branch | main |
-| License detected by GitHub | Other (NOASSERTION); the plugin is GPLv3 (`license.txt`) |
-| Features | issues on, projects on, wiki off, discussions off, Pages off |
-| Merge buttons | squash on (title: COMMIT_OR_PR_TITLE, message: COMMIT_MESSAGES), merge commit on, rebase on, auto-merge off, delete branch on merge off |
-| Branches on GitHub | `main` |
-| Branch protection / rulesets | none (`main` is not protected; no rulesets) |
-| GitHub Actions | disabled for the repository (`actions/permissions` enabled: false, REQUIREMENTS R35); registered workflows: CI (`.github/workflows/ci.yml`, removed from the tree by ADR-0006, GitHub still lists it as active) |
-| Actions secrets / variables | 0 secrets, 0 variables |
-| Dependabot secrets | 0 |
-| Environments | 0 |
-| Webhooks | none |
-| Deploy keys | none |
-| GitHub Pages | not configured |
-| Deployments | 0 |
-| Autolinks | 0 |
-| Security | private vulnerability reporting off; Dependabot alerts off; secret scanning disabled, push protection disabled; security advisories: 0 |
-| Collaborators | farhadsakhaei (admin) |
-| Labels | bug, documentation, duplicate, enhancement, good first issue, help wanted, invalid, question, wontfix (GitHub defaults) |
-| Milestones | 0 |
-| Stars / forks / watchers | 0 / 0 / 0 |
-| Tags | 24: v1.16.0, v1.15.0, v1.14.1, v1.14.0, v1.13.3, v1.13.2, v1.13.1, v1.13.0, v1.12.0, v1.11.0, v1.10.0, v1.9.0, v1.8.0, v1.7.0, v1.6.1, v1.6.0, v1.5.0, v1.4.0, v1.3.0, v1.2.0, v1.1.2, v1.1.1, v1.1.0, fonts-1 |
+1. [Pull requests](#pull-requests)
+2. [Releases](#releases)
+3. [Release asset checksums](#release-asset-checksums)
 
 ## Pull requests
 
-23 pull requests, all merged with "Squash and merge" into `main`; their branches were deleted after the merge. The squash commit on `main` is the commit listed as "Merged as". The individual commits of a PR branch exist on GitHub only as `refs/pull/<n>/head` (not copied by a mirror push); they are listed under each PR.
+23 pull requests, all merged with "Squash and merge" into `main`; their branches were deleted after the merge. The squash commit on `main` is the commit listed as "Merged as". The individual commits of each PR branch are not on `main`; they are listed under each PR.
 
-| # | Title | Branch | Merged (UTC) | Merged as | Release |
+| # | Title | Branch | Merged | Merged as | Release |
 |---|---|---|---|---|---|
 | [#1](#pr-1) | feat: OptiKit 1.1.0 modular core with lazy-loading admin tabs | `feat/core-architecture` | 2026-12-25T18:55:10Z | `25880fda3e` | v1.1.0 |
 | [#2](#pr-2) | chore: raise "Tested up to" to WordPress 7.2, version 1.1.1 | `chore/tested-up-to-7-2` | 2026-12-25T19:04:57Z | `6c01c06dea` | v1.1.1 |
@@ -87,7 +51,6 @@ Everything about the repository that lives on GitHub and not in git: pull reques
 - Opened 2026-12-25T18:10:10Z; merged 2026-12-25T18:55:10Z; closed 2026-12-25T18:55:10Z
 - Merged as `25880fda3e6e464e04335407b5a2a86218900c6b` (released as v1.1.0)
 - Size: 4 commit(s), 74 files, +7284 / -1
-- Original URL: https://github.com/DediData/OptiKit/pull/1
 - Commits on the PR branch:
   - `e3d7f1d002` feat: modular core architecture (OptiKit 1.1.0)
   - `fd83ec90f4` docs: record PR number and CI result in WORKLOG
@@ -127,7 +90,6 @@ _No comments, reviews or review comments._
 - Opened 2026-12-25T19:04:54Z; merged 2026-12-25T19:04:57Z; closed 2026-12-25T19:04:57Z
 - Merged as `6c01c06dea93418c89f9af6a232e9e9bdff79483` (released as v1.1.1)
 - Size: 2 commit(s), 9 files, +29 / -7
-- Original URL: https://github.com/DediData/OptiKit/pull/2
 - Commits on the PR branch:
   - `4d433c4eb3` docs: record request to raise "Tested up to" to 7.2 (R26, Planned)
   - `917fead404` chore: raise "Tested up to" to WordPress 7.2, version 1.1.1 (R26)
@@ -159,7 +121,6 @@ _No comments, reviews or review comments._
 - Opened 2026-12-25T20:50:58Z; merged 2026-12-25T20:56:35Z; closed 2026-12-25T20:56:35Z
 - Merged as `89106321926223a2dc82d729a763512e562c4eae` (released as v1.1.2)
 - Size: 2 commit(s), 36 files, +791 / -180
-- Original URL: https://github.com/DediData/OptiKit/pull/3
 - Commits on the PR branch:
   - `c6b55e524a` docs: record audit release A items as Planned (R27-R35)
   - `8666ba0f8c` fix: audit release A (settings race, tab script versions, el() hardening), version 1.1.2
@@ -195,7 +156,6 @@ _No comments, reviews or review comments._
 - Opened 2026-12-25T21:13:41Z; merged 2026-12-25T21:21:06Z; closed 2026-12-25T21:21:06Z
 - Merged as `a76f14350728ee75de721ae478e4a93521447d18` (released as v1.2.0)
 - Size: 2 commit(s), 58 files, +5043 / -188
-- Original URL: https://github.com/DediData/OptiKit/pull/4
 - Commits on the PR branch:
   - `f78d256da0` docs: record release B infrastructure items as Planned (R36-R43)
   - `74707137ad` feat: release tooling, migrations, fail-safe v2, WP-CLI, import/export, Site Health, version 1.2.0
@@ -229,7 +189,6 @@ _No comments, reviews or review comments._
 - Opened 2026-12-25T21:40:36Z; merged 2026-12-25T21:40:47Z; closed 2026-12-25T21:40:47Z
 - Merged as `a82b72535914b7625815164f434ad8fe0689506d` (released as v1.3.0)
 - Size: 2 commit(s), 46 files, +2302 / -267
-- Original URL: https://github.com/DediData/OptiKit/pull/5
 - Commits on the PR branch:
   - `77c7b0a1fa` docs: record Module API v2 as Planned (R44-R50)
   - `78ca0a7a17` feat: Module API v2 (fields, requirements, contexts, assets, manifest), version 1.3.0
@@ -263,7 +222,6 @@ _No comments, reviews or review comments._
 - Opened 2026-12-26T20:39:33Z; merged 2026-12-26T20:39:47Z; closed 2026-12-26T20:39:47Z
 - Merged as `04ef59a7b24b7bb0f548e5e4c02b868a8a6fcafd` (released as v1.4.0)
 - Size: 3 commit(s), 59 files, +2536 / -338
-- Original URL: https://github.com/DediData/OptiKit/pull/6
 - Commits on the PR branch:
   - `ddcb8a46cb` docs: record language-scoped modules and optimization modules as Planned (R51-R57)
   - `0272ff8295` docs: record category-grouped Modules and Settings tabs as Planned (R58)
@@ -295,7 +253,6 @@ _No comments, reviews or review comments._
 - Opened 2026-12-26T21:14:27Z; merged 2026-12-26T21:14:37Z; closed 2026-12-26T21:14:37Z
 - Merged as `c228f31898246e413365e1424ae05a1dfa5b8b32` (released as v1.5.0)
 - Size: 2 commit(s), 70 files, +4493 / -67
-- Original URL: https://github.com/DediData/OptiKit/pull/7
 - Commits on the PR branch:
   - `33892282d9` docs: record the Persian toolkit as Planned (R59-R69)
   - `b1407ae0e7` feat: Persian toolkit modules, Jalali engine and developer API (1.5.0)
@@ -326,7 +283,6 @@ _No comments, reviews or review comments._
 - Opened 2026-12-26T21:47:26Z; merged 2026-12-26T21:47:38Z; closed 2026-12-26T21:47:38Z
 - Merged as `93b8dc3e9bd31c8ec2aa0367a17ddcdd9397367b` (released as v1.6.0)
 - Size: 2 commit(s), 79 files, +2632 / -37
-- Original URL: https://github.com/DediData/OptiKit/pull/8
 - Commits on the PR branch:
   - `85b2abe493` docs: record font manager requirements R70-R71 (planned)
   - `13c2649b5a` feat: language-aware font manager with bundled OFL fonts (1.6.0)
@@ -355,7 +311,6 @@ _No comments, reviews or review comments._
 - Opened 2026-12-26T22:34:42Z; merged 2026-12-26T22:34:51Z; closed 2026-12-26T22:34:51Z
 - Merged as `bcd2e70873121bc2caadef2ff57f6e16ad2d05ff` (released as v1.6.1)
 - Size: 2 commit(s), 18 files, +122 / -43
-- Original URL: https://github.com/DediData/OptiKit/pull/9
 - Commits on the PR branch:
   - `41099ce55a` docs: plan full-width admin screen and category order (R72, R73, ADR-0028)
   - `ff93388d7e` fix: full-width admin screen and category order, version 1.6.1
@@ -385,7 +340,6 @@ _No comments, reviews or review comments._
 - Opened 2026-12-26T22:54:35Z; merged 2026-12-26T22:54:45Z; closed 2026-12-26T22:54:45Z
 - Merged as `187f7aee7d5aadf9e8465f50aa3fab52f75d2794` (released as v1.7.0)
 - Size: 2 commit(s), 45 files, +2519 / -238
-- Original URL: https://github.com/DediData/OptiKit/pull/10
 - Commits on the PR branch:
   - `56e179f626` docs: plan former Pro Persian modules in the free core (R74-R80, ADR-0029-0031)
   - `1c81a41b55` feat: former Pro Persian modules in the free core, version 1.7.0
@@ -419,7 +373,6 @@ _No comments, reviews or review comments._
 - Opened 2026-12-27T20:19:07Z; merged 2026-12-27T20:19:19Z; closed 2026-12-27T20:19:19Z
 - Merged as `43c4df6478aa540ea1f999088e0f6400c4e7b274` (released as v1.8.0)
 - Size: 2 commit(s), 21 files, +555 / -17
-- Original URL: https://github.com/DediData/OptiKit/pull/11
 - Commits on the PR branch:
   - `7263b57fc9` docs: plan Wide Editor module (R81) and the Feature layer (R82); put WooCommerce modules (R80) on hold
   - `f6eee2e083` feat: Wide Editor module and Feature layer decision (1.8.0)
@@ -446,7 +399,6 @@ _No comments, reviews or review comments._
 - Opened 2026-12-27T21:33:09Z; merged 2026-12-27T21:33:20Z; closed 2026-12-27T21:33:20Z
 - Merged as `33b8883046cee405bf37e8adf387db4ed79c8972` (released as v1.9.0)
 - Size: 3 commit(s), 97 files, +3411 / -1388
-- Original URL: https://github.com/DediData/OptiKit/pull/12
 - Commits on the PR branch:
   - `8f97e81a3a` docs: record font library requests (R83-R86) as planned
   - `97779deb91` feat: on-demand font library, more Arabic-script fonts, letter-spacing reset (1.9.0)
@@ -478,7 +430,6 @@ _No comments, reviews or review comments._
 - Opened 2026-12-27T22:16:01Z; merged 2026-12-27T22:16:10Z; closed 2026-12-27T22:16:10Z
 - Merged as `8fc84bd28ba3103516fd5437970a5b9c6ec1f279` (released as v1.10.0)
 - Size: 2 commit(s), 44 files, +4580 / -139
-- Original URL: https://github.com/DediData/OptiKit/pull/13
 - Commits on the PR branch:
   - `a8acafb009` docs: record Refund Bank Details and Persian translation requests (R87-R88) as planned
   - `24c963b9d0` feat: Refund Bank Details module, plugin requirements for modules, Persian translation (1.10.0)
@@ -510,7 +461,6 @@ _No comments, reviews or review comments._
 - Opened 2026-12-28T21:31:06Z; merged 2026-12-28T21:31:15Z; closed 2026-12-28T21:31:15Z
 - Merged as `5ebb09c57b9196e279beb484be60faa4c7fb8472` (released as v1.11.0)
 - Size: 1 commit(s), 30 files, +2807 / -742
-- Original URL: https://github.com/DediData/OptiKit/pull/14
 - Commits on the PR branch:
   - `c6d5e12668` feat: Refund Bank Details on the customer's account and refund transfer records, version 1.11.0
 
@@ -545,7 +495,6 @@ _No comments, reviews or review comments._
 - Opened 2026-12-29T09:12:00Z; merged 2026-12-29T09:12:10Z; closed 2026-12-29T09:12:10Z
 - Merged as `73b84be4f6f1b6346a50916c07e56679470eb628` (released as v1.12.0)
 - Size: 1 commit(s), 72 files, +7455 / -93
-- Original URL: https://github.com/DediData/OptiKit/pull/15
 - Commits on the PR branch:
   - `f209dbe788` Payment Gateways, the first Feature (1.12.0)
 
@@ -584,7 +533,6 @@ _No comments, reviews or review comments._
 - Opened 2026-12-29T09:53:36Z; merged 2026-12-29T09:53:46Z; closed 2026-12-29T09:53:46Z
 - Merged as `150aa27930d0a1a4f8afa6590682c81a1c60d2ac` (released as v1.13.0)
 - Size: 1 commit(s), 51 files, +1564 / -436
-- Original URL: https://github.com/DediData/OptiKit/pull/16
 - Commits on the PR branch:
   - `b11e7727da` Scopes for languages, countries and currencies; bank driver review (1.13.0)
 
@@ -624,7 +572,6 @@ _No comments, reviews or review comments._
 - Opened 2026-12-29T10:17:49Z; merged 2026-12-29T10:17:59Z; closed 2026-12-29T10:17:59Z
 - Merged as `0afd3450f7f228089659b1166aeb27665eae4a37` (released as v1.13.1)
 - Size: 1 commit(s), 20 files, +157 / -92
-- Original URL: https://github.com/DediData/OptiKit/pull/17
 - Commits on the PR branch:
   - `8c84d40dd0` fix: scope Payment Gateways by currency only, version 1.13.1
 
@@ -659,7 +606,6 @@ _No comments, reviews or review comments._
 - Opened 2026-12-29T20:06:10Z; merged 2026-12-29T20:06:20Z; closed 2026-12-29T20:06:20Z
 - Merged as `0b1d424c361126f11ae5be8234344697ca244370` (released as v1.13.2)
 - Size: 2 commit(s), 34 files, +471 / -227
-- Original URL: https://github.com/DediData/OptiKit/pull/18
 - Commits on the PR branch:
   - `8ae02d32cb` fix: honest Pro catalogue cards ("Coming soon"), version 1.13.2
   - `a6a195c067` feat: one menu branded "OptiKit Pro" while the add-on is active (ADR-0049)
@@ -695,7 +641,6 @@ _No comments, reviews or review comments._
 - Opened 2026-12-29T20:30:21Z; merged 2026-12-29T20:30:31Z; closed 2026-12-29T20:30:31Z
 - Merged as `949fb7df65b318fb968804c050da94d8947cc11a` (released as v1.13.3)
 - Size: 1 commit(s), 38 files, +545 / -320
-- Original URL: https://github.com/DediData/OptiKit/pull/19
 - Commits on the PR branch:
   - `8eb4d16a77` Reclassify the planned catalogue and show a compact "Coming soon" badge (1.13.3)
 
@@ -728,7 +673,6 @@ _No comments, reviews or review comments._
 - Opened 2026-12-29T20:44:32Z; merged 2026-12-29T20:44:41Z; closed 2026-12-29T20:44:41Z
 - Merged as `b84b62506526e91bed68226a8161ce0f92feb48d` (released as v1.14.0)
 - Size: 1 commit(s), 60 files, +4665 / -220
-- Original URL: https://github.com/DediData/OptiKit/pull/20
 - Commits on the PR branch:
   - `be1fcac9a1` Payment Forms, the first non-WooCommerce payment consumer (1.14.0)
 
@@ -763,7 +707,6 @@ _No comments, reviews or review comments._
 - Opened 2026-12-29T23:05:18Z; merged 2026-12-29T23:05:25Z; closed 2026-12-29T23:05:25Z
 - Merged as `1ad7c21147448d474a0e069845a5f66ae5e146f2` (released as v1.14.1)
 - Size: 1 commit(s), 32 files, +635 / -205
-- Original URL: https://github.com/DediData/OptiKit/pull/21
 - Commits on the PR branch:
   - `140c0818f3` fix: display conversions keep HTML attributes, ZWNJ and Jalali fixes, safer uninstall (1.14.1)
 
@@ -807,7 +750,6 @@ _No comments, reviews or review comments._
 - Opened 2026-12-29T23:34:33Z; merged 2026-12-29T23:34:40Z; closed 2026-12-29T23:34:40Z
 - Merged as `a1d92694c35b2e7f3a8b616cd794e609af6eb41b` (released as v1.15.0)
 - Size: 1 commit(s), 49 files, +2158 / -422
-- Original URL: https://github.com/DediData/OptiKit/pull/22
 - Commits on the PR branch:
   - `0ddb04626f` fix: payment layer hardening after the code review (1.15.0)
 
@@ -855,7 +797,6 @@ _No comments, reviews or review comments._
 - Opened 2026-12-31T12:11:27Z; merged 2026-12-31T12:11:38Z; closed 2026-12-31T12:11:38Z
 - Merged as `387b3a9ec3593395f9cab21310df7740feeae3e3` (released as v1.16.0)
 - Size: 1 commit(s), 43 files, +1896 / -596
-- Original URL: https://github.com/DediData/OptiKit/pull/23
 - Commits on the PR branch:
   - `a63dff730f` Test gateways hidden from customers, shared-terminal order prefix, encrypted gateway secrets, payer retention (1.16.0)
 
@@ -896,15 +837,11 @@ Owner-approved follow-up of the 1.15.0 review: R121–R125, ADR-0054 (amends 004
 
 _No comments, reviews or review comments._
 
-## Issues
-
-The repository has no issues (open or closed). No milestones, no discussions.
-
 ## Releases
 
 24 releases, none draft or pre-release. Each `vX.Y.Z` release carries the zip built by `tools/build-zip.sh`; `fonts-1` carries the font files the font library downloads at run time (ADR-0034, `src/Fonts/Catalogue.php`). Every downloaded asset matched the SHA-256 digest GitHub reports for it.
 
-| Tag | Name | Commit | Published (UTC) | Assets |
+| Tag | Name | Commit | Published | Assets |
 |---|---|---|---|---|
 | [v1.16.0](#release-v1160) | v1.16.0 | `387b3a9ec3` | 2026-12-31T12:13:04Z | 1 |
 | [v1.15.0](#release-v1150) | v1.15.0 | `a1d92694c3` | 2026-12-29T23:35:55Z | 1 |
@@ -1453,7 +1390,7 @@ Install: download `optikit-1.1.0.zip` below and upload it under Plugins > Add Ne
 
 ## Release asset checksums
 
-Every asset of every release, as downloaded on the export date (`sha256sum` format: hash, two spaces, `<tag>/<file>`), followed by its size in bytes. The files themselves are not in git; a copy was kept outside the repository.
+Every asset of every release (`sha256sum` format: hash, two spaces, `<tag>/<file>`), followed by its size in bytes. The files themselves are not in git; they are attached to the GitHub releases.
 
 ```text
 b8a9e5e1a6b1fc5deeb5539d6302c53d62bdf5b7777a94b451913859da4a4a6b  v1.16.0/optikit-1.16.0.zip  715376

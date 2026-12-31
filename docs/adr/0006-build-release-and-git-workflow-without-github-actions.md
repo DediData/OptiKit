@@ -20,3 +20,7 @@ The 1.1.0 skeleton added `.github/workflows/ci.yml`. GitHub Actions runs are bil
 - No hosted CI signal on PRs; the PR description and `docs/WORKLOG.md` record the local checks that were run, and they are the validation of record.
 - Asset changes need `tools/build-assets.sh` before committing; a PR whose `.min` files are stale is not ready.
 - Every merged change is installable from a GitHub release zip; WordPress.org SVN deployment remains a separate, manual step.
+
+## Note (2026-12-31, owner)
+
+A release is needed only when the release zip changes. A change that touches only files `.distignore` leaves out of the zip (`docs/`, `tools/`, `tests/`, AGENTS.md, CHANGELOG.md, README.md, development configuration) is merged without a release; its CHANGELOG entry, if any, waits under `[Unreleased]` for the next release. A change to `readme.txt` changes the zip and is released.
