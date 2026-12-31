@@ -23,4 +23,4 @@ The 1.1.0 skeleton added `.github/workflows/ci.yml`. GitHub Actions runs are bil
 
 ## Note (2026-12-31, owner)
 
-A release is needed only when the release zip changes. A change that touches only files `.distignore` leaves out of the zip (`docs/`, `tools/`, `tests/`, AGENTS.md, CHANGELOG.md, README.md, development configuration) is merged without a release; its CHANGELOG entry, if any, waits under `[Unreleased]` for the next release. A change to `readme.txt` changes the zip and is released.
+A release is needed only when the release zip changes. A change that touches only files `.distignore` leaves out of the zip (`docs/`, `tools/`, `tests/`, AGENTS.md, CHANGELOG.md, README.md, development configuration) is merged without a release; its CHANGELOG entry, if any, waits under `[Unreleased]` for the next release. A change to `readme.txt` alone (no code change, no version change) also needs no release: the owner copies `readme.txt` into WordPress.org SVN `trunk` and `tags/<stable tag>` manually, which WordPress.org allows without a version bump, and it ships in the zip with the next release. Any other change to a shipped file is released.

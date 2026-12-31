@@ -2,6 +2,13 @@
 
 One entry per PR (newest first): what, why, files, validation, follow-ups. All validation runs locally (there is no CI, ADR-0006). PR numbers #1–#23 refer to the archived pull requests in `docs/history/GITHUB_ARCHIVE.md`.
 
+## docs: shorten the readme Description, no release (docs/readme-description-length)
+
+- **What:** `readme.txt` `== Description ==` from 2,547 to 1,987 words. Universally useful modules first (Performance, Security, Cleanup, Editor, Fonts & Appearance), then Built to be safe and Tools and WP-CLI; Persian and Iran-specific items condensed to brief mentions (the 13 Persian modules in two bullets, Refund Bank Details in one line, Payment Gateways and Payment Forms in one "Features: Iranian payments" subsection without per-bank minutiae). External services (every service, what is sent, when, terms/privacy links), Source code of minified files and Fonts and licenses unchanged in substance. ADR-0006 note and AGENTS.md: a readme.txt-only change needs no release. CHANGELOG `[Unreleased]` line. R127.
+- **Why:** WordPress.org import warning: the Description was truncated at 2,500 words.
+- **Validation:** `composer check`; word count with `awk '/^== Description ==/{f=1;next} /^== /{f=0} f' readme.txt | wc -w`. No version change, no release; the owner copies readme.txt into SVN trunk and tags/1.16.0.
+- **Follow-ups:** none.
+
 ## docs: repository cleanup, no release (docs/repository-cleanup)
 
 - **What:** removed text that does not need to be in the repository: duplicated or outdated statements (stale ROADMAP statuses and Pro rows, the duplicated on-hold WooCommerce table, answered or non-question "open questions", the Pro catalogue line in FEATURES.md, private vulnerability reporting in SECURITY.md), agent and test-machine details (condensed WORKLOG validation notes), references to the removed SVN deploy tool outside ADR-0053, and duplicated rules in AGENTS.md. `docs/history/GITHUB_ARCHIVE.md` keeps the archived pull requests and releases. The rule that a change leaving the release zip unchanged needs no release is a note in ADR-0006 and in AGENTS.md; the release tooling's repository setting (`GITHUB_REPO` / `origin`, `OPTIKIT_FONT_REPO`) is a note in ADR-0017. R126.

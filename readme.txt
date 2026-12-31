@@ -35,66 +35,33 @@ Cleanup:
 * **Clean Head**: removes rarely used links from the page head (RSD, Windows Live Writer, shortlink, previous/next post links; optionally the REST API link).
 * **Disable Self Pingbacks**: no more pingbacks from your own posts to your own posts.
 
-Language & Localization (Persian; shown only on Persian sites or for Persian admin users):
-
-* **Jalali Dates**: dates of posts, pages and comments in the Persian (Jalali / Solar Hijri) calendar, Persian month names, Persian date-archive titles and today's Jalali date in the admin bar. Saved dates, feeds, the REST API and machine-readable dates stay Gregorian.
-* **Jalali Month Filters**: the month filter of the post, page and media lists shows Jalali months.
-* **Jalali Archives**: a monthly archive block and widget in Jalali months.
-* **Jalali Date Picker**: pick the publish date in the Jalali calendar in the block editor, the classic editor and Quick Edit.
-* **Persian Digits**: Persian digits in content, titles, excerpts, comments, categories and tags, without touching links, code or your saved content.
-* **Latin Digits in Forms**: numbers typed with a Persian keyboard work in logins, searches and WooCommerce checkout phone numbers and postcodes.
-* **Persian Letters**: Arabic ي and ك shown as Persian ی and ک, and searches find both spellings.
-* **Persian Date (Jalali) Shortcode**: `[optikit_jalali_date]` shows today, the post date or any date in the Jalali calendar, anywhere shortcodes work.
-* **Dual Dates**: the Gregorian date next to the Jalali date, for example "۴ دی ۱۴۰۵ (۲۵ دسامبر ۲۰۲۶)".
-* **Jalali Archive Addresses**: real Jalali archive pages such as /1405/10/ (month), /1405/ (year) and /1405/10/04/ (day), with Jalali titles.
-* **Jalali Calendar Widget**: a Jalali month calendar block and widget linking the days that have posts.
-* **Persian Digits in Formatted Numbers**: Persian digits in counts and other numbers WordPress and plugins format, on your site's pages.
-* **Persian Half-Space Fixer**: shows common words with a half-space (می‌شود, کتاب‌ها, بزرگ‌تر) without changing your saved content.
-
-WooCommerce (shown only when WooCommerce is active):
-
-* **Refund Bank Details** (Persian stores): asks customers at checkout for the bank account a refund should go to: Sheba number and account holder (card number optional, off by default). Works on the classic and the block checkout, accepts Persian digits, checks the Sheba (mod-97) and card (Luhn) numbers, shows customers and e-mails only the last 4 digits (full numbers only to store managers in the admin), registered customers keep the details on their account (My Account section) and guests on their order, refund transfers are recorded on the order (amount, date in the Jalali calendar for Persian admins, destination, bank reference, note), privacy export/erase included; nothing is erased automatically.
-
-Fonts & Appearance:
-
-* **Fonts**: a modern font (Inter, Noto Sans, Open Sans or Source Sans 3) for Latin, Greek and Cyrillic text in the admin screens, the block and classic editors and, if you want, on your site.
-* **Arabic-Script Fonts** (shown for Persian, Arabic, Urdu and other Arabic-script languages): Vazirmatn, Estedad, Sahel, Samim, Shabnam, Mikhak, IBM Plex Sans Arabic, Noto Sans Arabic, Noto Kufi Arabic, Noto Naskh Arabic, Markazi Text or Parastoo. Also resets letter-spacing for Persian/Arabic text, which otherwise breaks the joined letters.
-* **Hebrew Fonts** (shown for Hebrew and Yiddish): Heebo, Rubik, Assistant or Noto Sans Hebrew.
-
-All fonts are open-source (SIL Open Font License). Vazirmatn comes with OptiKit; any other font is downloaded once, when you choose it or install it on the Fonts tab, checked against its published checksum and stored in `wp-content/uploads/optikit-fonts/` with its license. Your pages always load fonts from your own site, never from another server. The Fonts tab lists the installed fonts with their size and use and deletes the ones you no longer need. Dashicons and code areas keep their fonts.
-
 Editor:
 
 * **Wide Editor**: a wider writing area in the post editor: a custom width (px, % or rem) or the full width, for the block editor and optionally the classic editor. Only the editor changes; your site looks the same.
 * **Left-to-Right Text Tab**: in right-to-left admin languages, the classic editor's Text (HTML) tab is written left to right.
+
+Fonts & Appearance:
+
+* **Fonts**: a modern font (Inter, Noto Sans, Open Sans or Source Sans 3) for Latin, Greek and Cyrillic text in the admin screens, the block and classic editors and, if you want, on your site.
+* **Arabic-Script Fonts** (shown for Arabic, Persian, Urdu and other Arabic-script languages): Noto Sans Arabic, Noto Kufi Arabic, Noto Naskh Arabic, IBM Plex Sans Arabic, Markazi Text, Vazirmatn, Estedad, Sahel, Samim, Shabnam, Mikhak or Parastoo. Also resets letter-spacing for Arabic-script text, which otherwise breaks the joined letters.
+* **Hebrew Fonts** (shown for Hebrew and Yiddish): Heebo, Rubik, Assistant or Noto Sans Hebrew.
+
+All fonts are open source (SIL Open Font License). Vazirmatn comes with OptiKit; any other font is downloaded once, when you choose or install it, checked against its published checksum and stored in `wp-content/uploads/optikit-fonts/` with its license. Your pages always load fonts from your own site, never from another server. The Fonts tab lists the installed fonts with their size and use and deletes the ones you no longer need. Dashicons and code areas keep their fonts.
+
+Language & Localization (Persian; shown only on Persian sites or for Persian admin users):
+
+* Jalali (Solar Hijri) calendar tools: Jalali dates, a Jalali date picker in the editors, month filters, archive addresses (/1405/10/), an archive and a calendar block/widget, dual Jalali/Gregorian dates and a `[optikit_jalali_date]` shortcode. Saved dates, feeds and the REST API stay Gregorian.
+* Persian text tools: Persian digits in content and formatted numbers, Latin digits in forms, Persian letters (ی and ک) with search for both spellings, and a half-space fixer, all without changing your saved content.
+
+WooCommerce (shown only when WooCommerce is active):
+
+* **Refund Bank Details** (Persian stores): collects the customer's Iranian bank account (Sheba) for refunds at checkout, validates it, shows customers only the last 4 digits and records refund transfers on the order, with privacy export/erase support.
 
 Developers can use the Jalali calendar and Persian digit functions in their own code (`optikit_jalali_date()` and more): see https://github.com/DediData/OptiKit/blob/main/docs/DEVELOPER_API.md
 
 Modules and features made for one language, country or currency (for example Persian, Iran or the rial) are only shown when your site uses it: the site language (or your own admin language), the WooCommerce store country and the store currency. An English site never sees Persian tools, and a store selling in US dollars never sees the rial gateways. The Tools tab has an option to show all items anyway.
 
 More modules are planned. The OptiKit screen lists upcoming free modules with a "Coming soon" badge until a release includes them. It also lists the modules planned for the separate OptiKit Pro add-on, marked "Pro" and "Coming soon"; they are not part of this plugin.
-
-= Features: Payment Gateways =
-
-Bigger tools are **Features** with their own page in the OptiKit menu (OptiKit › Features turns them on). The first one is **Payment Gateways**: Iranian online payment for WooCommerce (classic and block checkout).
-
-* Gateways: Zarinpal, Zibal, Bank Mellat (Behpardakht), Saman (SEP) and Pasargad (PEP). Turn each one on and enter the details your bank or payment facilitator gave you (site administrators only; store managers see the transactions). Zarinpal and Zibal have a test mode: while it is on, the admin shows a warning, test payments are marked "Test", and WooCommerce orders paid in test mode are put on hold instead of becoming paid. A gateway in test mode is shown only to administrators and shop managers, so you can test on the live site (an option shows it to everyone).
-* Passwords and merchant codes are stored encrypted with a key from wp-config.php, or can be set there as constants. Bank Mellat and Pasargad accept an order number prefix for a terminal shared by several sites.
-* Zarinpal and Zibal were tested end to end with their test services. **Bank Mellat, Saman and Pasargad are not live-tested yet** (they need a real terminal and an Iranian server IP): they follow the official documentation and are covered by automated tests; make a small real payment first.
-* Every payment is recorded on the Transactions tab with its log. A payment is confirmed with the gateway once, from your server, with the stored amount: values sent back in the browser are never trusted, and one bank receipt can pay only one payment. Payments left undecided (no answer from the bank) are checked again automatically for an hour.
-* Shown only for stores that sell in rial or toman: WooCommerce active with the store currency rial or toman, whatever the store country (or when a form plugin that uses it is installed). Refunds are not sent to the gateways.
-* Developers can use the same payment layer for their own forms: https://github.com/DediData/OptiKit/blob/main/docs/PAYMENTS.md
-
-= Features: Payment Forms =
-
-**Payment Forms** takes online payments without WooCommerce, through the same gateways: donations, fees, tickets, invoices.
-
-* The amount is fixed, entered by the payer (with an optional minimum and maximum) or chosen from preset amounts (optionally "another amount"), in toman or rial. The server decides the amount; changing it in the browser has no effect.
-* Choose which payer details to ask for (full name, mobile, e-mail, description) and which gateways each form offers.
-* Put a form on any page with the "Payment Form" block or its shortcode. After paying, the payer sees a receipt with the tracking code on the same page; you get an e-mail, and the payer can get a receipt by e-mail.
-* Payer details (name, mobile, e-mail, description) are erased 11 years after the payment by default (adjustable; amount, date, status and bank reference are kept as accounting records), and WordPress's privacy export and erase tools cover them.
-* Spam protection that works with page caches (a signed token, a hidden trap field and a limit of 10 payments per visitor IP per 10 minutes).
-* Shown on Persian sites and on stores selling in rial or toman. Guide: https://github.com/DediData/OptiKit/blob/main/docs/PAYMENT_FORMS.md
 
 = Built to be safe =
 
@@ -104,6 +71,17 @@ Bigger tools are **Features** with their own page in the OptiKit menu (OptiKit �
 * Safe mode: add `define( 'OPTIKIT_SAFE_MODE', true );` to wp-config.php and no module runs.
 * Site Health shows whether OptiKit had to turn modules off and whether XML-RPC is really blocked.
 * No tracking, no ads outside the OptiKit screen. External requests happen only for the font download and for payment gateways you turn on, as described below (External services).
+
+= Tools and WP-CLI =
+
+The Tools tab exports all OptiKit settings to a JSON file and imports such a file (every value is checked first). The same works on the command line: `wp optikit module list|enable|disable|get|set`, `wp optikit faults`, `wp optikit settings export|import`, `wp optikit font list|install|delete`.
+
+= Features: Iranian payments =
+
+Bigger tools are **Features** with their own page in the OptiKit menu (OptiKit › Features turns them on). They are shown only for stores that sell in rial or toman and on Persian sites.
+
+* **Payment Gateways**: Iranian online payment for WooCommerce (classic and block checkout) through Zarinpal, Zibal, Bank Mellat, Saman (SEP) or Pasargad (PEP). Zarinpal and Zibal have a test mode (test payments are marked "Test", their orders are put on hold, and the gateway is shown only to administrators and shop managers unless you choose otherwise). Credentials are stored encrypted or set as wp-config.php constants. Each payment is confirmed once, from your server, with the stored amount: values sent back by the browser are never trusted, one bank receipt pays only one payment, and undecided payments are rechecked automatically for an hour. Every payment is logged on the Transactions tab; refunds are not sent to the gateways. Zarinpal and Zibal were tested end to end with their test services; **Bank Mellat, Saman and Pasargad are not live-tested yet** (they follow the official documentation and are covered by automated tests), so make a small real payment first. Developer guide: https://github.com/DediData/OptiKit/blob/main/docs/PAYMENTS.md
+* **Payment Forms**: take payments without WooCommerce (donations, fees, tickets, invoices) through the same gateways, with a "Payment Form" block or shortcode, fixed, preset or payer-entered amounts, e-mail receipts, cache-friendly spam protection and privacy export/erase (payer details are erased after 11 years by default). Guide: https://github.com/DediData/OptiKit/blob/main/docs/PAYMENT_FORMS.md
 
 = Open development =
 
@@ -115,7 +93,7 @@ All fonts are under the SIL Open Font License 1.1; the license text is saved nex
 
 = External services =
 
-OptiKit's font library downloads font files from GitHub, from the releases of the plugin's own repository: `https://github.com/DediData/OptiKit/releases/download/fonts-1/` (GitHub redirects the download to its file host `release-assets.githubusercontent.com`). This happens only when an administrator chooses a font that is not installed yet (and saves), installs or repairs a font on the Fonts tab or with WP-CLI, or after an update or settings import when a selected font is missing (then through WP-Cron). The request contains only the file name and a generic user agent (`OptiKit/<version> (WordPress)`); no data about your site or its visitors is sent. Each file is checked against a SHA-256 checksum built into the plugin before it is used. Visitors never contact GitHub: fonts are served from your own site. GitHub terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service — privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+**Font downloads (GitHub).** OptiKit's font library downloads font files from GitHub, from the releases of the plugin's own repository: `https://github.com/DediData/OptiKit/releases/download/fonts-1/` (GitHub redirects the download to its file host `release-assets.githubusercontent.com`). This happens only when an administrator chooses a font that is not installed yet (and saves), installs or repairs a font on the Fonts tab or with WP-CLI, or after an update or settings import when a selected font is missing (then through WP-Cron). The request contains only the file name and a generic user agent (`OptiKit/<version> (WordPress)`); no data about your site or its visitors is sent. Each file is checked against a SHA-256 checksum built into the plugin before it is used. Visitors never contact GitHub: fonts are served from your own site. GitHub terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service — privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
 **Payment gateways (Payment Gateways feature).** Nothing is sent to a gateway until an administrator turns on the Payment Gateways feature, turns that gateway on and enters its details. Then, when a customer chooses that gateway at checkout (or an administrator presses "Check again" on the Transactions tab), OptiKit sends from your server: the amount in rials, the order number OptiKit generated for the payment (not the WooCommerce order number), a short description ("Order #…"), the return (callback) address on your site, your merchant/terminal credentials, and, where the gateway accepts it, the customer's mobile number and e-mail address from the order (used by the gateway to list the payer's saved cards). For a payment form (Payment Forms feature) the same is sent, with the form title as the description (the payer's name only if a developer turns it on with the `optikit_payment_forms_description_with_name` filter) and the mobile number and e-mail address the payer entered. Every request carries the user agent `OptiKit/<version>; <your site address>`. When a payment stays undecided, the confirmation request is repeated in the background (WP-Cron) for up to an hour. After payment the customer's browser is sent to the gateway's payment page and back to your site, and OptiKit asks the gateway to confirm the payment. Card details are entered only on the gateway's page and never reach your site.
 
@@ -128,10 +106,6 @@ OptiKit's font library downloads font files from GitHub, from the releases of th
 = Source code of minified files =
 
 The admin CSS and JavaScript ship minified (`*.min.css`, `*.min.js`) with source maps. The readable source of every minified file is included in the plugin next to it (for example `assets/admin/js/admin.js` for `admin.min.js`). They are built with `tools/build-assets.sh` (esbuild) in the GitHub repository.
-
-= Tools and WP-CLI =
-
-The Tools tab exports all OptiKit settings to a JSON file and imports such a file (every value is checked first). The same works on the command line: `wp optikit module list|enable|disable|get|set`, `wp optikit faults`, `wp optikit settings export|import`, `wp optikit font list|install|delete`.
 
 = Translations =
 

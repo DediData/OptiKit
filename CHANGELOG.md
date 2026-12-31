@@ -4,6 +4,9 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+### Changed
+- Shortened the readme Description to fit WordPress.org's 2,500-word limit.
+
 ## [1.16.0] - 2026-12-31
 
 ### Changed
