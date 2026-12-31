@@ -258,10 +258,10 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 
 | Item | Requirement | Status |
 |---|---|---|
-| `invoices` module: printable invoice page (Standard and Iran layouts by site language), numbering, customer and admin buttons, bulk print | R129 | Planned |
-| Optional Iranian buyer identity fields with checksum validation (classic and block checkout), privacy export/erase | R129 | Planned |
-| One-time import from the standalone OptiKit WooCommerce Invoice plugin (temporary) | R130 | Planned |
-| Field-level `languages` in the Module API settings schema | R131 | Planned |
+| `invoices` module: printable invoice page (Standard and Iran layouts by site language), numbering, customer and admin buttons, bulk print | R129 | Done (1.17.0) |
+| Optional Iranian buyer identity fields with checksum validation (classic and block checkout), privacy export/erase | R129 | Done (1.17.0) |
+| One-time import from the standalone OptiKit WooCommerce Invoice plugin (temporary) | R130 | Done (1.17.0) |
+| Field-level `languages` in the Module API settings schema | R131 | Done (1.17.0) |
 
 ## Repository cleanup, no release (docs/repository-cleanup)
 

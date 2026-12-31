@@ -4,6 +4,7 @@ Chronological project-level events (newest first). PR numbers refer to the archi
 
 ## 2026-12-31
 
+- Version 1.17.0 (R129–R131, ADR-0057): new free WooCommerce module Invoices (printable invoices, Iran and Standard layouts by site language, numbering, optional Iranian buyer fields, temporary import from the standalone invoice plugin) and field-level `languages` in the Module API. Replaces the owner's standalone "OptiKit WooCommerce Invoice" plugin.
 - Version 1.16.0 (R121–R125, ADR-0054): owner's answers to the items left open by the 1.15.0 review. Gateways in test mode are now shown only to administrators and shop managers (an option shows them to everyone), Mellat/Pasargad get an optional order number prefix for shared terminals, gateway secrets are encrypted at rest (or set as wp-config.php constants), and payment-form payer details are erased after 11 years by default (configurable). ADR-0047's open question answered: saved toman/rial forms keep Payment Gateways on an English site.
 
 ## 2026-12-30

@@ -1,4 +1,4 @@
-# Writing an OptiKit module (Module API v2, OptiKit ≥ 1.3.0; `languages`, `subgroup` ≥ 1.4.0; `docs_url`, `rtl` ≥ 1.5.0; `requires.plugins` ≥ 1.10.0)
+# Writing an OptiKit module (Module API v2, OptiKit ≥ 1.3.0; `languages`, `subgroup` ≥ 1.4.0; `docs_url`, `rtl` ≥ 1.5.0; `requires.plugins` ≥ 1.10.0; field `languages` ≥ 1.17.0)
 
 A practical guide for AI agents and humans who write OptiKit modules, free (in this repository) or in an add-on. Read `AGENTS.md` first for the workflow rules; this file is the contract of the module API. Decisions behind it: ADR-0001, ADR-0012, ADR-0013, ADR-0018, ADR-0019, ADR-0020, ADR-0021, ADR-0022.
 
@@ -138,6 +138,7 @@ Keys every field may have:
 
 - `section` — section id; fields are shown grouped under `labels['sections'][ id ]`, in order of first use. Fields without a section come first.
 - `show_if` — `array( 'other_key' => value or list of values )`; the field is shown only when every condition matches. `true`/`false` match bool fields. Hidden fields keep their value and are not validated.
+- `languages` (≥ 1.17.0, ADR-0057) — list of languages, same values as the module key (§2.2: prefixes such as `fa`, exact locales, `rtl`, `arab`, `hebr`). The field is shown on the Settings tab only when the **site** language matches (the admin's own language is not used here), or when "Show all items" is on. A hidden field keeps its saved value and its default, is still sanitized on save and is still read by the module, so the module itself must decide whether to print or use it. Use it for a few locale-specific fields of an otherwise universal module (for example the Iranian national ID of the seller in `invoices`); a module that is language-specific as a whole declares `languages` in its metadata instead.
 - `validate` — `callable( $value, array $values ): true|string|WP_Error`. Runs after sanitizing, on save only (screen, WP-CLI, import), with all would-be values of the module. Return `true` when valid or a translated message; nothing is saved while any visible field fails, and the message appears under the field.
 
 Example:

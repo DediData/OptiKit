@@ -55,6 +55,7 @@ Language & Localization (Persian; shown only on Persian sites or for Persian adm
 
 WooCommerce (shown only when WooCommerce is active):
 
+* **Invoices**: a printable invoice for every paid order, printed or saved as PDF from the browser (A4, A5 or Letter), with automatic numbers that are never reused, discounts, fees, tax per rate and refunds. Customers print it from My Account and the thank-you page; shop managers from the order screen or several at once. Persian stores get an Iranian layout (Jalali dates, amount in words, optional buyer national code fields).
 * **Refund Bank Details** (Persian stores): collects the customer's Iranian bank account (Sheba) for refunds at checkout, validates it, shows customers only the last 4 digits and records refund transfers on the order, with privacy export/erase support.
 
 Developers can use the Jalali calendar and Persian digit functions in their own code (`optikit_jalali_date()` and more): see https://github.com/DediData/OptiKit/blob/main/docs/DEVELOPER_API.md
@@ -165,6 +166,10 @@ Turn on Payment Forms and then Payment Gateways under OptiKit › Features, enab
 Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
+
+= 1.17.0 =
+* New WooCommerce module: Invoices (off by default). Printable invoices for paid orders, printed or saved as PDF from the browser, with automatic numbering, discounts, fees, tax per rate and refunds. Customers get an "Invoice" button in My Account and on the thank-you page; shop managers print from the order screen, the orders list or in bulk. Persian sites get an Iranian layout with Jalali dates, Persian digits, the amount in words, signature boxes and optional buyer national code fields at checkout.
+* Sites that used the standalone "OptiKit WooCommerce Invoice" plugin can import its invoice numbers once, so the sequence continues.
 
 = 1.16.0 =
 * Behaviour change: while a gateway is in test mode, only administrators and shop managers see it at checkout and on payment forms, so you can test on the live site without customers paying into the test system. To show it to everyone as before, choose "Everyone" under Payment Gateways › Gateways › Payment settings.
@@ -299,6 +304,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.17.0 =
+New Invoices module for WooCommerce: printable invoices for paid orders. Nothing changes until you turn it on under OptiKit › Modules.
 
 = 1.16.0 =
 Gateways in test mode are now hidden from customers (only administrators and shop managers see them); choose "Everyone" in Payment settings to keep showing them. Gateway secrets are encrypted; payer details of payment forms are erased after 11 years by default.
