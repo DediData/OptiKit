@@ -261,7 +261,8 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | GitHub archive (PRs, comments, issues, releases + asset SHA-256, settings) in `docs/history/GITHUB_ARCHIVE.md` | R126 | Done (ADR-0055) |
 | Audit of everything that depends on the repository name, move checklist `docs/REPOSITORY_MOVE.md` | R126 | Done (ADR-0055) |
 | `tools/github-repo.sh`; `tools/release.sh` without a default repository; one font repository value in `tools/build-font-catalogue.php` | R126 | Done (ADR-0055) |
-| The move itself and the follow-up PR + release with the new name (links, readme.txt, font address) | R126 | Planned (owner chooses the new name and the way to move) |
+| The move itself: content moved onto the starred repository, names swapped (old one is `DediData/OptiKit-legacy`, archived), releases re-created with identical assets | R127 | Done (2026-12-31, note in ADR-0055) |
+| Follow-up PR + release with a new name (links, readme.txt, font address) | R126 | Dropped: the name stayed `DediData/OptiKit` |
 
 ## Planned free modules ("Coming soon" cards, `planned-modules.php`, ADR-0050)
 

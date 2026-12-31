@@ -4,6 +4,20 @@ Checklist for moving this repository away from `DediData/OptiKit` (ADR-0055). Au
 
 The GitHub-only data (pull requests, issues, releases, settings) is archived in [history/GITHUB_ARCHIVE.md](history/GITHUB_ARCHIVE.md).
 
+## Status (2026-12-31): done, the name stayed `DediData/OptiKit`
+
+The move was made onto the existing repository `DediData/newplaceforoptikit` (the starred one), then the names were swapped (R127, note in ADR-0055):
+
+1. Backups (outside this repository): mirror clones of both repositories, and an export of the old repository's GitHub data.
+2. All branches and tags of `DediData/OptiKit` pushed to `DediData/newplaceforoptikit` (`main` = `28da20e`, 24 tags); default branch `main`; its old `master` (SoftEther VPN installer) deleted; description, merge buttons, issues/projects/wiki and "Actions disabled" set as on the old repository.
+3. All 24 releases re-created (`fonts-1` first, then `v1.1.0`–`v1.16.0`): same tag, name, notes, commit, flags and the same 98 files; every upload's SHA-256 matched the archive; `v1.16.0` marked latest.
+4. `DediData/OptiKit` → **`DediData/OptiKit-legacy`** (archived, read-only; keeps PRs #1–#24 and the original releases), then `DediData/newplaceforoptikit` → **`DediData/OptiKit`** (about 3 seconds apart).
+5. Checked after the rename: `https://github.com/DediData/OptiKit/releases/download/fonts-1/<file>` answers 302 → 200 for all 74 catalogue files, each with the catalogue's SHA-256; `fonts-1/SHA256SUMS` and `v1.16.0/optikit-1.16.0.zip` match the archive; `git ls-remote` shows `main` and the 24 tags identical to the old repository; `DediData/newplaceforoptikit` redirects (301) to `DediData/OptiKit`; `tools/github-repo.sh` prints `DediData/OptiKit`.
+
+Because the name did not change, the "After the move" steps 3–6 below are not needed: no link, readme.txt text, `DOWNLOAD_BASE` or OptiKit-Pro doc has to change, and no release is needed. The rest of this file is kept as the audit of 2026-12-31.
+
+Things that differ from the old repository: pull requests opened here start at #4 (the old VPN installer's closed PR "Erdincsk firewall" is #1 and stays; #2 and #3 were issues deleted there earlier); PR numbers #1–#24 in the docs refer to `DediData/OptiKit-legacy`; the 10 forks are forks of the old VPN installer; stars and watchers are those of the starred repository. Never delete `DediData/OptiKit-legacy`, and never rename `DediData/OptiKit` again without re-checking the font URLs.
+
 ## Choose how to move
 
 | | Transfer or Rename on GitHub (recommended) | New repository + `git push --mirror` |
