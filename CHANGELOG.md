@@ -5,7 +5,7 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 ## [Unreleased]
 
 ### Documentation
-- Repository moved (R127, ADR-0055 note): the repository is still `DediData/OptiKit` (the former starred repository renamed); the old one is archived as `DediData/OptiKit-legacy`. Font downloads, links and the plugin are unchanged.
+- Repository moved (R127, ADR-0055 note): the repository is still `DediData/OptiKit` (the former starred repository renamed); the old one (`DediData/OptiKit-legacy`) was later deleted; its PRs and releases are kept in `docs/history/GITHUB_ARCHIVE.md`. Font downloads, links and the plugin are unchanged.
 - Repository move preparation (R126, ADR-0055): GitHub archive of the pull requests, releases (with asset checksums) and settings in `docs/history/GITHUB_ARCHIVE.md`, the list of everything that depends on the repository name in `docs/REPOSITORY_MOVE.md`. Development tools: `tools/release.sh` takes the repository from `GITHUB_REPO` or the git remote (`tools/github-repo.sh`). The plugin itself is unchanged.
 
 ## [1.16.0] - 2026-12-31
