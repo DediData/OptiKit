@@ -254,6 +254,15 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Payer-details retention setting (default 11 years), privacy text | R124 | Done (ADR-0054) |
 | ADR-0047 open question answered (forms keep Payment Gateways on an English site) | R125 | Done (docs) |
 
+## 1.17.0: WooCommerce invoice printing module (feat/woocommerce-invoices)
+
+| Item | Requirement | Status |
+|---|---|---|
+| `invoices` module: printable invoice page (Standard and Iran layouts by site language), numbering, customer and admin buttons, bulk print | R129 | Planned |
+| Optional Iranian buyer identity fields with checksum validation (classic and block checkout), privacy export/erase | R129 | Planned |
+| One-time import from the standalone OptiKit WooCommerce Invoice plugin (temporary) | R130 | Planned |
+| Field-level `languages` in the Module API settings schema | R131 | Planned |
+
 ## Repository cleanup, no release (docs/repository-cleanup)
 
 | Item | Requirement | Status |
