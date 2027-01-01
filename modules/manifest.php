@@ -11,6 +11,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 return array(
 	'modules' => array(
+		'cart-quantity-limits'   => array(
+			'meta'      => 'cart-quantity-limits/module.php',
+			'version'   => '1.0.0',
+			'category'  => 'woocommerce',
+			'subgroup'  => 'store',
+			'languages' => array(),
+		),
 		'clean-head'             => array(
 			'meta'      => 'clean-head/module.php',
 			'version'   => '',
@@ -83,7 +90,7 @@ return array(
 		),
 		'invoices'               => array(
 			'meta'      => 'invoices/module.php',
-			'version'   => '1.0.1',
+			'version'   => '1.1.0',
 			'category'  => 'woocommerce',
 			'subgroup'  => 'store',
 			'languages' => array(),
@@ -179,6 +186,13 @@ return array(
 			'subgroup'  => 'letters',
 			'languages' => array( 'fa' ),
 		),
+		'price-label'            => array(
+			'meta'      => 'price-label/module.php',
+			'version'   => '',
+			'category'  => 'woocommerce',
+			'subgroup'  => 'store',
+			'languages' => array(),
+		),
 		'refund-bank-details'    => array(
 			'meta'      => 'refund-bank-details/module.php',
 			'version'   => '2.0.0',
@@ -199,6 +213,13 @@ return array(
 			'category'  => 'editor',
 			'subgroup'  => '',
 			'languages' => array( 'rtl' ),
+		),
+		'show-empty-categories'  => array(
+			'meta'      => 'show-empty-categories/module.php',
+			'version'   => '',
+			'category'  => 'woocommerce',
+			'subgroup'  => 'store',
+			'languages' => array(),
 		),
 		'wide-editor'            => array(
 			'meta'      => 'wide-editor/module.php',

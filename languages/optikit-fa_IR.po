@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Persian (Iran)\n"
 "Last-Translator: DediData\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2027-01-01T00:35:10+00:00\n"
+"PO-Revision-Date: 2027-01-01T10:20:11+00:00\n"
 "POT-Creation-Date: 2026-12-27T21:53:26+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.9.0\n"
@@ -100,6 +100,70 @@ msgstr "درگاه‌های پرداخت"
 #: features/payments/feature.php:41
 msgid "Iranian online payment gateways (Zarinpal, Zibal, Bank Mellat, Saman, Pasargad) for WooCommerce, with a transaction log. One payment layer that other forms can use later."
 msgstr "درگاه‌های پرداخت اینترنتی ایرانی (زرین‌پال، زیبال، بانک ملت، سامان، پاسارگاد) برای ووکامرس، همراه با گزارش تراکنش‌ها. یک لایهٔ پرداخت که فرم‌های دیگر هم بعداً می‌توانند از آن استفاده کنند."
+
+#. translators: 1: maximum quantity, 2: product name, 3: quantity already in the cart.
+#: modules/cart-quantity-limits/class-cart-quantity-limits.php:204
+#, php-format
+msgid "You can buy at most %1$d of \"%2$s\" per order. Your cart already has %3$d."
+msgstr "از «%2$s» حداکثر %1$d عدد در هر سفارش می‌توانید بخرید. سبد خرید شما اکنون %3$d عدد دارد."
+
+#. translators: 1: maximum quantity, 2: product name.
+#: modules/cart-quantity-limits/class-cart-quantity-limits.php:207
+#, php-format
+msgid "You can buy at most %1$d of \"%2$s\" per order."
+msgstr "از «%2$s» حداکثر %1$d عدد در هر سفارش می‌توانید بخرید."
+
+#. translators: 1: maximum quantity, 2: product name, 3: quantity in the cart.
+#: modules/cart-quantity-limits/class-cart-quantity-limits.php:390
+#, php-format
+msgid "You can buy at most %1$d of \"%2$s\" per order, and your cart has %3$d. Please lower the quantity."
+msgstr "از «%2$s» حداکثر %1$d عدد در هر سفارش می‌توانید بخرید، اما سبد خرید شما %3$d عدد دارد. لطفاً تعداد را کم کنید."
+
+#: modules/cart-quantity-limits/class-cart-quantity-limits.php:412
+msgid "Maximum quantity per order"
+msgstr "حداکثر تعداد در هر سفارش"
+
+#. translators: %d: store-wide maximum quantity.
+#: modules/cart-quantity-limits/class-cart-quantity-limits.php:417
+#, php-format
+msgid "Leave empty to use the store-wide limit (%d). Enter 0 for no limit on this product."
+msgstr "برای استفاده از محدودیت کلی فروشگاه (%d) خالی بگذارید. برای نداشتن محدودیت در این محصول ۰ وارد کنید."
+
+#: modules/cart-quantity-limits/module.php:44
+msgid "Cart Quantity Limits"
+msgstr "محدودیت تعداد در سبد خرید"
+
+#: modules/cart-quantity-limits/module.php:45
+msgid "Limits how many of each product a customer can buy in one order (12 by default). Checked when adding to the cart, when changing quantities and again at checkout, on the classic and the block cart and checkout. Products can have their own limit."
+msgstr "تعداد قابل خرید از هر محصول در یک سفارش را محدود می‌کند (به‌طور پیش‌فرض ۱۲). هنگام افزودن به سبد، هنگام تغییر تعداد و دوباره هنگام تسویه حساب بررسی می‌شود؛ در سبد خرید و تسویه حساب کلاسیک و بلوکی. هر محصول می‌تواند محدودیت خودش را داشته باشد."
+
+#: modules/cart-quantity-limits/module.php:47
+msgid "Maximum quantity of each product per order"
+msgstr "حداکثر تعداد هر محصول در هر سفارش"
+
+#: modules/cart-quantity-limits/module.php:48
+msgid "Variations of a variable product"
+msgstr "متغیرهای یک محصول متغیر"
+
+#: modules/cart-quantity-limits/module.php:49
+msgid "Allow a different limit on each product"
+msgstr "اجازهٔ محدودیت جداگانه برای هر محصول"
+
+#: modules/cart-quantity-limits/module.php:53
+msgid "Count all variations of a product together"
+msgstr "همهٔ متغیرهای یک محصول با هم شمرده شوند"
+
+#: modules/cart-quantity-limits/module.php:54
+msgid "Count each variation separately"
+msgstr "هر متغیر جداگانه شمرده شود"
+
+#: modules/cart-quantity-limits/module.php:58
+msgid "Together: a limit of 12 allows, for example, 8 red and 4 blue shirts. Separately: 12 red and 12 blue."
+msgstr "با هم: محدودیت ۱۲ مثلاً ۸ پیراهن قرمز و ۴ آبی را اجازه می‌دهد. جداگانه: ۱۲ قرمز و ۱۲ آبی."
+
+#: modules/cart-quantity-limits/module.php:59
+msgid "Adds a \"Maximum quantity per order\" field to the Inventory tab of the product editor. Empty uses the limit above; 0 means no limit for that product."
+msgstr "فیلد «حداکثر تعداد در هر سفارش» را به زبانهٔ فهرست موجودی ویرایشگر محصول می‌افزاید. خالی یعنی همان محدودیت بالا؛ ۰ یعنی بدون محدودیت برای آن محصول."
 
 #: modules/clean-head/module.php:26
 msgid "Clean Head"
@@ -333,92 +397,100 @@ msgstr "?ver= را هم از استایل‌ها و اسکریپت‌ها حذف
 msgid "Version numbers of plugins and themes stay, so their files still refresh after an update. WordPress core files may come from the browser cache for a while after a WordPress update."
 msgstr "شمارهٔ نسخهٔ افزونه‌ها و پوسته‌ها می‌ماند تا پرونده‌هایشان پس از به‌روزرسانی تازه شوند. پرونده‌های هستهٔ وردپرس ممکن است تا مدتی پس از به‌روزرسانی وردپرس از حافظهٔ پنهان مرورگر بیایند."
 
-#: modules/invoices/class-invoices.php:193
-#: modules/invoices/class-invoices.php:211
-#: modules/invoices/class-invoices.php:243
+#: modules/invoices/class-invoices.php:207
+#: modules/invoices/class-invoices.php:225
+#: modules/invoices/class-invoices.php:257
 #: src/Invoices/Document.php:176
 #: src/Invoices/Page.php:138
 msgid "Invoice"
 msgstr "فاکتور فروش"
 
 #. translators: 1: invoice number, 2: date.
-#: modules/invoices/class-invoices.php:261
+#: modules/invoices/class-invoices.php:275
 #, php-format
 msgid "Invoice %1$s, issued %2$s"
 msgstr "فاکتور %1$s، صادرشده در %2$s"
 
-#: modules/invoices/class-invoices.php:263
+#: modules/invoices/class-invoices.php:277
 msgid "The number is assigned when the invoice is opened."
 msgstr "شماره هنگام باز کردن فاکتور داده می‌شود."
 
-#: modules/invoices/class-invoices.php:265
+#: modules/invoices/class-invoices.php:279
 msgid "An invoice is issued once the order is paid (Processing or Completed)."
 msgstr "فاکتور پس از پرداخت سفارش (در حال انجام یا تکمیل‌شده) صادر می‌شود."
 
-#: modules/invoices/class-invoices.php:268
 #: modules/invoices/class-invoices.php:282
+#: modules/invoices/class-invoices.php:296
 msgid "Print invoice"
 msgstr "چاپ فاکتور"
 
-#: modules/invoices/class-invoices.php:316
+#: modules/invoices/class-invoices.php:330
 msgid "Print invoices"
 msgstr "چاپ فاکتورها"
 
-#: modules/invoices/class-invoices.php:374
-msgid "OptiKit Invoices"
-msgstr "فاکتورهای اپتی‌کیت"
-
-#: modules/invoices/class-invoices.php:375
+#: modules/invoices/class-invoices.php:391
 msgid "When you buy from Iran, you may give your national code, the national ID of your company, an economic code and a registration number at checkout. We print them on your invoice and keep them with your order. They are included when you ask for an export or erasure of your personal data."
 msgstr "هنگام خرید از ایران می‌توانید در صفحهٔ پرداخت کد ملی، شناسهٔ ملی شرکت، کد اقتصادی و شمارهٔ ثبت را وارد کنید. این اطلاعات روی فاکتور شما چاپ و همراه سفارش نگهداری می‌شود و در درخواست برون‌بری یا پاک‌کردن اطلاعات شخصی شما گنجانده می‌شود."
+
+#: modules/invoices/class-invoices.php:394
+msgid "When you ask for a paper invoice at checkout, we keep that request with your order. It is included when you ask for an export or erasure of your personal data."
+msgstr "اگر هنگام تسویه حساب فاکتور کاغذی درخواست کنید، این درخواست همراه سفارش شما نگه داشته می‌شود. هنگام درخواست برون‌بری یا پاک‌سازی داده‌های شخصی، این مورد هم شامل می‌شود."
+
+#: modules/invoices/class-invoices.php:396
+msgid "OptiKit Invoices"
+msgstr "فاکتورهای اپتی‌کیت"
 
 #: modules/invoices/module.php:82
 msgid "Use letters, digits, spaces and . _ / # - only."
 msgstr "فقط از حروف، ارقام، فاصله و . _ / # - استفاده کنید."
 
-#: modules/invoices/module.php:137
+#: modules/invoices/module.php:162
 #: src/Invoices/Page.php:208
 msgid "Invoices"
 msgstr "فاکتورها"
 
-#: modules/invoices/module.php:138
+#: modules/invoices/module.php:163
 msgid "Printable invoices for paid WooCommerce orders. Customers get an \"Invoice\" button in My Account and on the thank-you page; shop managers print from the order screen or the orders list (several at once). Numbers are assigned automatically and never reused. Prints from the browser or saves as PDF, on A4, A5 or Letter. Persian sites get an Iranian layout with Jalali dates, Persian digits and the amount in words."
 msgstr "فاکتور قابل چاپ برای سفارش‌های پرداخت‌شدهٔ ووکامرس. مشتریان در حساب کاربری و صفحهٔ تشکر دکمهٔ «فاکتور» دارند؛ مدیران فروشگاه از صفحهٔ سفارش یا فهرست سفارش‌ها (چند فاکتور با هم) چاپ می‌کنند. شماره‌ها خودکار داده می‌شوند و هرگز تکرار نمی‌شوند. چاپ از مرورگر یا ذخیره به‌صورت PDF، در اندازهٔ A4، A5 یا Letter. سایت‌های فارسی قالب ایرانی با تاریخ شمسی، ارقام فارسی و مبلغ به حروف دارند."
 
-#: modules/invoices/module.php:140
+#: modules/invoices/module.php:165
 #: modules/invoices/views/invoice.php:65
 msgid "Seller"
 msgstr "فروشنده"
 
-#: modules/invoices/module.php:141
+#: modules/invoices/module.php:166
 msgid "Numbering"
 msgstr "شماره‌گذاری"
 
-#: modules/invoices/module.php:142
+#: modules/invoices/module.php:167
 msgid "Document"
 msgstr "سند"
 
-#: modules/invoices/module.php:143
+#: modules/invoices/module.php:168
+msgid "Paper invoice request"
+msgstr "درخواست فاکتور کاغذی"
+
+#: modules/invoices/module.php:169
 msgid "Buyer details at checkout"
 msgstr "مشخصات خریدار در صفحهٔ پرداخت"
 
-#: modules/invoices/module.php:146
+#: modules/invoices/module.php:172
 msgid "Seller name"
 msgstr "نام فروشنده"
 
-#: modules/invoices/module.php:147
+#: modules/invoices/module.php:173
 #: src/Invoices/Document.php:390
 #: src/Invoices/Document.php:420
 msgid "Address"
 msgstr "نشانی"
 
-#: modules/invoices/module.php:148
+#: modules/invoices/module.php:174
 #: src/Invoices/Document.php:394
 #: src/Invoices/Document.php:424
 msgid "Phone"
 msgstr "تلفن"
 
-#: modules/invoices/module.php:149
+#: modules/invoices/module.php:175
 #: src/Invoices/Document.php:395
 #: src/Invoices/Document.php:425
 #: src/Payment_Forms/Admin.php:230
@@ -428,119 +500,135 @@ msgstr "تلفن"
 msgid "E-mail"
 msgstr "ایمیل"
 
-#: modules/invoices/module.php:150
+#: modules/invoices/module.php:176
 msgid "Tax ID / economic code"
 msgstr "کد اقتصادی / شناسهٔ مالیاتی"
 
-#: modules/invoices/module.php:151
+#: modules/invoices/module.php:177
 msgid "Company registration number"
 msgstr "شمارهٔ ثبت شرکت"
 
-#: modules/invoices/module.php:152
+#: modules/invoices/module.php:178
 msgid "National ID (شناسه ملی)"
 msgstr "شناسهٔ ملی"
 
-#: modules/invoices/module.php:153
+#: modules/invoices/module.php:179
 msgid "Logo image URL"
 msgstr "نشانی تصویر لوگو"
 
-#: modules/invoices/module.php:154
+#: modules/invoices/module.php:180
 msgid "Stamp or signature image URL"
 msgstr "نشانی تصویر مهر یا امضا"
 
-#: modules/invoices/module.php:155
+#: modules/invoices/module.php:181
 msgid "Invoice number prefix"
 msgstr "پیشوند شمارهٔ فاکتور"
 
-#: modules/invoices/module.php:156
+#: modules/invoices/module.php:182
 msgid "Start number"
 msgstr "شمارهٔ شروع"
 
-#: modules/invoices/module.php:157
+#: modules/invoices/module.php:183
 msgid "Start again from the start number every Jalali year"
 msgstr "شروع دوباره از شمارهٔ شروع در هر سال شمسی"
 
-#: modules/invoices/module.php:158
+#: modules/invoices/module.php:184
 msgid "Show the product SKU"
 msgstr "نمایش شناسهٔ محصول (SKU)"
 
-#: modules/invoices/module.php:159
+#: modules/invoices/module.php:185
 msgid "Paper size"
 msgstr "اندازهٔ کاغذ"
 
-#: modules/invoices/module.php:160
+#: modules/invoices/module.php:186
 msgid "Footer note"
 msgstr "یادداشت پایین فاکتور"
 
-#: modules/invoices/module.php:161
+#: modules/invoices/module.php:187
 msgid "Say that the invoice is not an official Moadian e-invoice"
 msgstr "توضیح اینکه فاکتور، صورتحساب الکترونیکی رسمی سامانهٔ مودیان نیست"
 
-#: modules/invoices/module.php:162
+#: modules/invoices/module.php:188
+msgid "Add an \"I would like a paper invoice\" checkbox to the checkout"
+msgstr "افزودن گزینهٔ «مایل به دریافت فاکتور کاغذی هستم» به صفحهٔ تسویه حساب"
+
+#: modules/invoices/module.php:189
+msgid "Show these fields only when a paper invoice is requested"
+msgstr "این فیلدها فقط وقتی نمایش داده شوند که فاکتور کاغذی درخواست شده باشد"
+
+#: modules/invoices/module.php:190
+msgid "Require the national code (for companies: the national ID) when a paper invoice is requested"
+msgstr "در صورت درخواست فاکتور کاغذی، کد ملی (برای شرکت‌ها: شناسه ملی) الزامی باشد"
+
+#: modules/invoices/module.php:191
 msgid "Ask Iranian buyers for their national code, national ID, economic code and registration number (optional fields)"
 msgstr "دریافت کد ملی، شناسهٔ ملی، کد اقتصادی و شمارهٔ ثبت از خریداران ایرانی (فیلدهای اختیاری)"
 
-#: modules/invoices/module.php:163
+#: modules/invoices/module.php:192
 msgid "Require the national ID when a company name is given"
 msgstr "الزامی بودن شناسهٔ ملی وقتی نام شرکت وارد شده است"
 
-#: modules/invoices/module.php:167
+#: modules/invoices/module.php:196
 msgid "A4"
 msgstr "A4"
 
-#: modules/invoices/module.php:168
+#: modules/invoices/module.php:197
 msgid "A5"
 msgstr "A5"
 
-#: modules/invoices/module.php:169
+#: modules/invoices/module.php:198
 msgid "Letter"
 msgstr "Letter"
 
-#: modules/invoices/module.php:179
+#: modules/invoices/module.php:208
 msgid "Leave empty to use the site title."
 msgstr "برای استفاده از عنوان سایت خالی بگذارید."
 
-#: modules/invoices/module.php:180
+#: modules/invoices/module.php:209
 msgid "Leave empty to use the store address from WooCommerce settings."
 msgstr "برای استفاده از نشانی فروشگاه در تنظیمات ووکامرس خالی بگذارید."
 
-#: modules/invoices/module.php:181
+#: modules/invoices/module.php:210
 msgid "Printed when filled, for example a VAT number or, in Iran, the economic code."
 msgstr "اگر پر شود چاپ می‌شود؛ مثلاً کد اقتصادی (در کشورهای دیگر شمارهٔ مالیات بر ارزش افزوده)."
 
-#: modules/invoices/module.php:182
+#: modules/invoices/module.php:211
 msgid "Copy the address of an image from the Media Library (Media › Library › the image › Copy URL)."
 msgstr "نشانی یک تصویر را از کتابخانهٔ رسانه کپی کنید (رسانه › کتابخانه › تصویر › کپی نشانی)."
 
-#: modules/invoices/module.php:183
+#: modules/invoices/module.php:212
 msgid "Optional. Printed in the seller signature box."
 msgstr "اختیاری. در کادر مهر و امضای فروشنده چاپ می‌شود."
 
-#: modules/invoices/module.php:184
+#: modules/invoices/module.php:213
 msgid "Stored with each number: changing it later does not change invoices already issued."
 msgstr "همراه هر شماره ذخیره می‌شود: تغییر آن فاکتورهای صادرشده را تغییر نمی‌دهد."
 
-#: modules/invoices/module.php:185
+#: modules/invoices/module.php:214
 msgid "The next invoice gets this number, or the last number + 1 if that is higher. Numbers are never reused."
 msgstr "فاکتور بعدی این شماره را می‌گیرد، یا آخرین شماره + ۱ اگر بزرگ‌تر باشد. شماره‌ها هرگز دوباره استفاده نمی‌شوند."
 
-#: modules/invoices/module.php:186
+#: modules/invoices/module.php:215
 msgid "Numbers then include the Jalali year, for example INV-1405-1."
 msgstr "در این حالت سال شمسی در شماره می‌آید، مثلاً INV-1405-1."
 
-#: modules/invoices/module.php:187
+#: modules/invoices/module.php:216
 msgid "The browser's print dialog can still change it."
 msgstr "در پنجرهٔ چاپ مرورگر هم می‌توان آن را تغییر داد."
 
-#: modules/invoices/module.php:188
+#: modules/invoices/module.php:217
 msgid "For example return policy, bank details or a thank-you line."
 msgstr "مثلاً شرایط مرجوعی، اطلاعات حساب بانکی یا یک جملهٔ تشکر."
 
-#: modules/invoices/module.php:189
+#: modules/invoices/module.php:218
 msgid "A small line at the bottom of the invoice. Official e-invoices are issued in the tax authority's system, not by the store."
 msgstr "یک خط کوچک در پایین فاکتور. صورتحساب الکترونیکی رسمی در سامانهٔ سازمان امور مالیاتی صادر می‌شود، نه در فروشگاه."
 
-#: modules/invoices/module.php:190
+#: modules/invoices/module.php:219
+msgid "Classic and block checkout. The request is saved with the order and shown on the order screen and in order e-mails, so you know which orders need a printed invoice in the parcel."
+msgstr "در تسویه حساب کلاسیک و بلوکی. درخواست همراه سفارش ذخیره و در صفحهٔ سفارش و ایمیل‌های سفارش نمایش داده می‌شود تا بدانید کدام سفارش‌ها به فاکتور چاپی داخل بسته نیاز دارند."
+
+#: modules/invoices/module.php:220
 msgid "Shown at checkout (classic and block) only while the billing country is Iran. The numbers are checked and printed on the invoice; included in personal data export and erasure."
 msgstr "در صفحهٔ پرداخت (کلاسیک و بلوکی) فقط وقتی کشور صورتحساب ایران است نمایش داده می‌شود. شماره‌ها بررسی و روی فاکتور چاپ می‌شوند و در برون‌بری و پاک‌کردن اطلاعات شخصی گنجانده می‌شوند."
 
@@ -554,7 +642,7 @@ msgstr "تاریخ صدور"
 
 #: modules/invoices/views/invoice.php:60
 #: modules/refund-bank-details/class-refund-bank-details.php:1824
-#: src/Invoices/Buyer_Fields.php:546
+#: src/Invoices/Buyer_Fields.php:693
 msgid "Order number"
 msgstr "شماره سفارش"
 
@@ -1119,6 +1207,43 @@ msgstr "حذف فاصله‌های دو طرف نیم‌فاصله و نیم‌�
 msgid "The fixes are conservative: only these common patterns between Persian letters, inside one piece of text. Words split by formatting (bold, links) are left as they are. \"تر / ترین\" is off by default because تر alone also means \"wet\" (دستمال تر)."
 msgstr "اصلاح‌ها محتاطانه‌اند: فقط همین الگوهای رایج بین حروف فارسی، درون یک تکه متن. واژه‌هایی که با قالب‌بندی (درشت، پیوند) جدا شده‌اند دست‌نخورده می‌مانند. «تر / ترین» به‌طور پیش‌فرض خاموش است، چون «تر» به‌تنهایی به معنی «خیس» هم هست (دستمال تر)."
 
+#: modules/price-label/class-price-label.php:43
+#: modules/price-label/module.php:53
+msgid "Price:"
+msgstr "قیمت:"
+
+#: modules/price-label/module.php:39
+msgid "Price Label"
+msgstr "برچسب قیمت"
+
+#: modules/price-label/module.php:40
+msgid "Shows a short label such as \"Price:\" before WooCommerce product prices, on the product page, in product lists or both. Products without a price get no label."
+msgstr "برچسب کوتاهی مانند «قیمت:» را پیش از قیمت محصولات ووکامرس نمایش می‌دهد؛ در صفحهٔ محصول، در فهرست محصولات یا هر دو. محصولات بدون قیمت برچسب نمی‌گیرند."
+
+#: modules/price-label/module.php:42
+msgid "Label text"
+msgstr "متن برچسب"
+
+#: modules/price-label/module.php:43
+msgid "Show it on"
+msgstr "محل نمایش"
+
+#: modules/price-label/module.php:47
+msgid "Product pages and product lists"
+msgstr "صفحهٔ محصول و فهرست محصولات"
+
+#: modules/price-label/module.php:48
+msgid "Product pages only"
+msgstr "فقط صفحهٔ محصول"
+
+#: modules/price-label/module.php:49
+msgid "Product lists only (shop, categories, related products, blocks)"
+msgstr "فقط فهرست محصولات (فروشگاه، دسته‌ها، محصولات مرتبط، بلوک‌ها)"
+
+#: modules/price-label/module.php:56
+msgid "Leave empty to use \"Price:\" in the site language."
+msgstr "برای استفاده از «قیمت:» به زبان سایت خالی بگذارید."
+
 #: modules/refund-bank-details/class-refund-bank-details.php:143
 #: src/Payment_Forms/Admin.php:178
 msgid "Copied"
@@ -1228,7 +1353,7 @@ msgstr "%s (برای نگه داشتن مقدار ذخیره‌شده خالی �
 
 #. translators: %s: field label.
 #: modules/refund-bank-details/class-refund-bank-details.php:855
-#: src/Invoices/Buyer_Fields.php:345
+#: src/Invoices/Buyer_Fields.php:393
 #, php-format
 msgid "%s (optional)"
 msgstr "%s (اختیاری)"
@@ -1638,6 +1763,14 @@ msgstr "زبانهٔ متن چپ‌به‌راست"
 #: modules/rtl-editor-text/module.php:23
 msgid "In right-to-left admin languages, writes the Text (HTML) tab of the classic editor from left to right, so HTML code is easy to read and edit. The Visual tab and the block editor are not changed."
 msgstr "در زبان‌های راست‌به‌چپ مدیریت، زبانهٔ متن (HTML) ویرایشگر کلاسیک را چپ‌به‌راست می‌نویسد تا خواندن و ویرایش کد HTML آسان باشد. زبانهٔ دیداری و ویرایشگر بلوک تغییر نمی‌کنند."
+
+#: modules/show-empty-categories/module.php:26
+msgid "Show Empty Categories"
+msgstr "نمایش دسته‌های خالی"
+
+#: modules/show-empty-categories/module.php:27
+msgid "Shows product categories that have no products yet on the shop and category pages, when they are set to display categories. WooCommerce hides them by default."
+msgstr "دسته‌های محصولی را که هنوز محصولی ندارند در صفحهٔ فروشگاه و صفحه‌های دسته نمایش می‌دهد (وقتی آن صفحه‌ها برای نمایش دسته‌ها تنظیم شده باشند). ووکامرس به‌طور پیش‌فرض آن‌ها را پنهان می‌کند."
 
 #: modules/wide-editor/module.php:34
 #: modules/wide-editor/module.php:51
@@ -2982,56 +3115,74 @@ msgstr "گرد"
 msgid "%1$s – downloads %2$s"
 msgstr "%1$s – دانلود %2$s"
 
-#: src/Invoices/Buyer_Fields.php:85
+#: src/Invoices/Buyer_Fields.php:108
 #: src/Invoices/Document.php:415
 msgid "National code"
 msgstr "کد ملی"
 
-#: src/Invoices/Buyer_Fields.php:87
+#: src/Invoices/Buyer_Fields.php:110
 msgid "National ID (companies)"
 msgstr "شناسهٔ ملی (اشخاص حقوقی)"
 
-#: src/Invoices/Buyer_Fields.php:89
+#: src/Invoices/Buyer_Fields.php:112
 #: src/Invoices/Document.php:387
 #: src/Invoices/Document.php:417
 msgid "Economic code"
 msgstr "کد اقتصادی"
 
-#: src/Invoices/Buyer_Fields.php:91
+#: src/Invoices/Buyer_Fields.php:114
 #: src/Invoices/Document.php:389
 #: src/Invoices/Document.php:418
 msgid "Registration number"
 msgstr "شماره ثبت"
 
-#: src/Invoices/Buyer_Fields.php:124
+#: src/Invoices/Buyer_Fields.php:147
 msgid "The national code is not valid. Enter the 10 digits of your national card."
 msgstr "کد ملی معتبر نیست. ۱۰ رقم کارت ملی را وارد کنید."
 
-#: src/Invoices/Buyer_Fields.php:126
+#: src/Invoices/Buyer_Fields.php:149
 msgid "The national ID is not valid. Enter the 11-digit national ID of the company."
 msgstr "شناسهٔ ملی معتبر نیست. شناسهٔ ملی ۱۱ رقمی شرکت را وارد کنید."
 
-#: src/Invoices/Buyer_Fields.php:128
+#: src/Invoices/Buyer_Fields.php:151
 msgid "The economic code must have 10 to 14 digits."
 msgstr "کد اقتصادی باید ۱۰ تا ۱۴ رقم باشد."
 
-#: src/Invoices/Buyer_Fields.php:130
+#: src/Invoices/Buyer_Fields.php:153
 msgid "The registration number may contain letters, digits, spaces, dashes and slashes only."
 msgstr "شمارهٔ ثبت فقط می‌تواند حروف، ارقام، فاصله، خط تیره و ممیز داشته باشد."
 
-#: src/Invoices/Buyer_Fields.php:155
+#: src/Invoices/Buyer_Fields.php:179
 msgid "Enter the national ID of the company."
 msgstr "شناسهٔ ملی شرکت را وارد کنید."
 
-#: src/Invoices/Buyer_Fields.php:215
+#: src/Invoices/Buyer_Fields.php:185
+msgid "Enter the national ID of the company for a paper invoice."
+msgstr "برای فاکتور کاغذی، شناسه ملی شرکت را وارد کنید."
+
+#: src/Invoices/Buyer_Fields.php:186
+msgid "Enter your national code for a paper invoice."
+msgstr "برای فاکتور کاغذی، کد ملی خود را وارد کنید."
+
+#: src/Invoices/Buyer_Fields.php:247
 msgid "Invoice details"
 msgstr "مشخصات فاکتور"
 
-#: src/Invoices/Buyer_Fields.php:506
-#: src/Invoices/Buyer_Fields.php:522
-#: src/Invoices/Buyer_Fields.php:558
+#: src/Invoices/Buyer_Fields.php:652
+#: src/Invoices/Buyer_Fields.php:668
+#: src/Invoices/Buyer_Fields.php:711
 msgid "Invoice buyer details"
 msgstr "مشخصات خریدار در فاکتور"
+
+#: src/Invoices/Buyer_Fields.php:705
+#: src/Invoices/Paper_Invoice.php:230
+msgid "Paper invoice"
+msgstr "فاکتور کاغذی"
+
+#: src/Invoices/Buyer_Fields.php:706
+#: src/Invoices/Paper_Invoice.php:231
+msgid "Requested"
+msgstr "درخواست شده"
 
 #: src/Invoices/Document.php:271
 msgid "Subtotal"
@@ -3100,6 +3251,18 @@ msgstr "فاکتور %s"
 #: src/Invoices/Page.php:215
 msgid "Print / Save as PDF"
 msgstr "چاپ / ذخیره به‌صورت PDF"
+
+#: src/Invoices/Paper_Invoice.php:46
+msgid "I would like a paper invoice"
+msgstr "مایل به دریافت فاکتور کاغذی هستم"
+
+#: src/Invoices/Paper_Invoice.php:213
+msgid "Paper invoice:"
+msgstr "فاکتور کاغذی:"
+
+#: src/Invoices/Paper_Invoice.php:213
+msgid "Requested by the customer"
+msgstr "درخواست‌شده توسط مشتری"
 
 #: src/Payments/Admin/Screens.php:62
 msgid "Turn on a gateway, fill in the details your bank or payment facilitator gave you, and save. Enabled gateways appear as payment methods at checkout and on payment forms."

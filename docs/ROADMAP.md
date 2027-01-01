@@ -271,6 +271,15 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Module settings inline and collapsible on the Modules tab; Settings tab retired, its links redirected | R133 | Done (1.18.0) |
 | Bank Mellat marked live-tested (verified by the owner 2027-01-01) | R134 | Done (1.18.0) |
 
+## 1.19.0: WooCommerce store modules and paper invoice request (feature/woocommerce-store-modules-1.19.0)
+
+| Item | Requirement | Status |
+|---|---|---|
+| `price-label` module (text before prices, product pages / lists / both) | R135 | Done (1.19.0) |
+| `show-empty-categories` module | R136 | Done (1.19.0) |
+| `cart-quantity-limits` module (classic, AJAX, Store API, final check; per-product override) | R137 | Done (1.19.0) |
+| Invoices: paper invoice request, buyer fields shown/required only with it (invoices 1.1.0) | R138 | Done (1.19.0) |
+
 ## Repository cleanup, no release (docs/repository-cleanup)
 
 | Item | Requirement | Status |

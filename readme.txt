@@ -4,7 +4,7 @@ Tags: performance, optimization, persian, jalali, fonts
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.18.0
+Stable tag: 1.19.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -55,7 +55,9 @@ Language & Localization (Persian; shown only on Persian sites or for Persian adm
 
 WooCommerce (shown only when WooCommerce is active):
 
-* **Invoices**: a printable invoice for every paid order, printed or saved as PDF from the browser (A4, A5 or Letter), with automatic numbers that are never reused, discounts, fees, tax per rate and refunds. Customers print it from My Account and the thank-you page; shop managers from the order screen or several at once. Persian stores get an Iranian layout (Jalali dates, amount in words, optional buyer national code fields).
+* **Invoices**: a printable invoice for every paid order, printed or saved as PDF from the browser (A4, A5 or Letter), with automatic numbers that are never reused, discounts, fees, tax per rate and refunds. Customers print it from My Account and the thank-you page; shop managers from the order screen or several at once. An optional "I would like a paper invoice" checkbox at checkout marks the orders that need a printed invoice. Persian stores get an Iranian layout (Jalali dates, amount in words, optional buyer national code fields).
+* **Cart Quantity Limits**: a maximum quantity of each product per order (12 by default, or per product), enforced on the classic and the block cart and checkout.
+* **Price Label** and **Show Empty Categories**: "Price:" (or your own text) before product prices, and product categories that have no products yet listed in the shop.
 * **Refund Bank Details** (Persian stores): collects the customer's Iranian bank account (Sheba) for refunds at checkout, validates it, shows customers only the last 4 digits and records refund transfers on the order, with privacy export/erase support.
 
 Developers can use the Jalali calendar and Persian digit functions in their own code (`optikit_jalali_date()` and more): see https://github.com/DediData/OptiKit/blob/main/docs/DEVELOPER_API.md
@@ -166,6 +168,12 @@ Turn on Payment Forms and then Payment Gateways under OptiKit › Features, enab
 Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
+
+= 1.19.0 =
+* New WooCommerce module: Price Label. Shows "Price:" (or your own text) before product prices, on product pages, product lists or both.
+* New WooCommerce module: Show Empty Categories. Lists product subcategories that have no products yet.
+* New WooCommerce module: Cart Quantity Limits. A maximum quantity of each product per order (12 by default), enforced on the classic and the block cart and checkout, with an optional limit per product.
+* Invoices: optional "I would like a paper invoice" checkbox at checkout (classic and block), shown on the order screen and in order e-mails. On Persian sites the buyer's national code fields can appear only when it is ticked.
 
 = 1.18.0 =
 * Module settings now open right under each module's card on the Modules tab: a module that is on and has settings shows a "Settings" button, and its form opens below the card and saves without leaving the page. The separate Settings tab is gone; old links to it open the Modules tab.
@@ -309,6 +317,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.19.0 =
+Three new WooCommerce modules (Price Label, Show Empty Categories, Cart Quantity Limits) and a paper invoice option in Invoices. Nothing changes until you turn them on under OptiKit › Modules.
 
 = 1.18.0 =
 Module settings moved from the Settings tab to the Modules tab: click "Settings" on a module's card to open them. Your settings are unchanged.
