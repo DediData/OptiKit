@@ -1,119 +1,62 @@
 <?php
 /**
- * Settings tab: one form per module that has settings.
+ * Settings forms of modules, shown inline under each card on the Modules tab
+ * (R133, ADR-0058).
  *
  * @package Optikit
  */
 
-namespace Optikit\Admin\Tabs;
+namespace Optikit\Admin;
 
 use Optikit\Core\Fields;
 use Optikit\Core\Module;
+use Optikit\Core\Settings;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 /**
- * Data for assets/admin/js/tabs/settings.js.
+ * Plain descriptions of a module's settings fields (sections, values, labels;
+ * ADR-0018) for assets/admin/js/tabs/modules.js. Saving goes through the
+ * existing REST route POST optikit/v1/modules/{id} (capability + wp_rest nonce).
  */
-final class Settings_Tab extends Tab {
+final class Module_Settings {
 
 	/**
-	 * Tab id.
+	 * Sections of one module's settings form; empty when the module has no
+	 * settings or every field is for other site languages.
 	 *
-	 * @return string
+	 * @param string               $id       Module id.
+	 * @param array<string, mixed> $meta     Module metadata.
+	 * @param Settings             $settings Settings service.
+	 * @return array<int, array{id: string, title: string, fields: array<int, array<string, mixed>>}>
 	 */
-	public function id(): string {
-		return 'settings';
-	}
-
-	/**
-	 * Tab label.
-	 *
-	 * @return string
-	 */
-	public function label(): string {
-		return __( 'Settings', 'optikit' );
-	}
-
-	/**
-	 * Modules with settings: fields grouped in sections, values, labels (ADR-0018).
-	 *
-	 * @return array<string, mixed>
-	 */
-	public function data(): array {
-		$this->registry->load_catalogue();
-		$modules = array();
-		foreach ( $this->registry->all() as $id => $meta ) {
-			$schema = (array) $meta['settings'];
-			if ( array() === $schema || ! $this->registry->available( $meta ) ) {
-				// No settings, or a language module hidden on this site (ADR-0021).
+	public static function sections( string $id, array $meta, Settings $settings ): array {
+		$schema = isset( $meta['settings'] ) ? (array) $meta['settings'] : array();
+		if ( array() === $schema ) {
+			return array();
+		}
+		$labels   = Module::labels( $meta );
+		$values   = $settings->module_settings( $id, $schema );
+		$show_all = true === $settings->general( 'show_all' );
+		$sections = array();
+		foreach ( $schema as $key => $field ) {
+			if ( ! self::field_available( (array) $field, $show_all ) ) {
+				// A field for other site languages (R131, ADR-0057): hidden, its value is kept.
 				continue;
 			}
-			$id       = (string) $id;
-			$labels   = Module::labels( $meta );
-			$values   = $this->settings->module_settings( $id, $schema );
-			$sections = array();
-			$show_all = true === $this->settings->general( 'show_all' );
-			foreach ( $schema as $key => $field ) {
-				if ( ! self::field_available( (array) $field, $show_all ) ) {
-					// A field for other site languages (R131, ADR-0057): hidden, its value is kept.
-					continue;
-				}
-				$section = isset( $field['section'] ) ? (string) $field['section'] : '';
-				if ( ! isset( $sections[ $section ] ) ) {
-					$sections[ $section ] = array(
-						'id'     => $section,
-						'title'  => '' === $section ? '' : ( isset( $labels['sections'][ $section ] ) ? $labels['sections'][ $section ] : $section ),
-						'fields' => array(),
-					);
-				}
-				$sections[ $section ]['fields'][] = self::field( (string) $key, (array) $field, $values[ $key ], $labels );
+			$section = isset( $field['section'] ) ? (string) $field['section'] : '';
+			if ( ! isset( $sections[ $section ] ) ) {
+				$sections[ $section ] = array(
+					'id'     => $section,
+					'title'  => '' === $section ? '' : ( isset( $labels['sections'][ $section ] ) ? $labels['sections'][ $section ] : $section ),
+					'fields' => array(),
+				);
 			}
-			$modules[] = array(
-				$meta,
-				array(
-					'id'        => $id,
-					'name'      => $labels['name'],
-					'tier'      => (string) $meta['tier'],
-					'addon'     => 'core' === $meta['source'] ? '' : (string) $meta['addon'],
-					'languages' => \Optikit\Core\Scope::labels( $meta ),
-					'enabled'   => $this->settings->is_enabled( $id ),
-					'sections'  => array_values( $sections ),
-				),
-			);
+			$sections[ $section ]['fields'][] = self::field( (string) $key, (array) $field, $values[ $key ], $labels );
 		}
-		// Enabled modules first inside each group; ties keep catalogue order (usort is not stable before PHP 8).
-		$order = array_flip( array_keys( $modules ) );
-		uksort(
-			$modules,
-			static function ( $a, $b ) use ( $modules, $order ): int {
-				return array( (int) $modules[ $b ][1]['enabled'], $order[ $a ] ) <=> array( (int) $modules[ $a ][1]['enabled'], $order[ $b ] );
-			}
-		);
-		$modules = array_values( $modules );
-		return array(
-			// Same category grouping as the Modules tab (ADR-0022).
-			'categories' => $this->group_entries( $modules ),
-			'i18n'       => array(
-				'intro'   => __( 'Settings of each module. A module keeps its settings while it is off.', 'optikit' ),
-				'empty'   => __( 'No module has settings yet.', 'optikit' ),
-				'save'    => __( 'Save settings', 'optikit' ),
-				'on'      => __( 'On', 'optikit' ),
-				'off'     => __( 'Off', 'optikit' ),
-				'pro'     => __( 'Pro', 'optikit' ),
-				'invalid' => __( 'Please check the highlighted field.', 'optikit' ),
-				'addItem' => __( 'Add item', 'optikit' ),
-				/* translators: %s: item number in a list of settings. */
-				'item'    => __( 'Item %s', 'optikit' ),
-				'remove'  => __( 'Remove', 'optikit' ),
-				'maxRows' => __( 'The list is full.', 'optikit' ),
-				'search'  => __( 'Search settings', 'optikit' ),
-				'noMatch' => __( 'No module matches your search.', 'optikit' ),
-				'nav'     => __( 'Categories', 'optikit' ),
-			),
-		);
+		return array_values( $sections );
 	}
 
 	/**
@@ -139,7 +82,7 @@ final class Settings_Tab extends Tab {
 	 * @param array{name: string, description: string, settings: array<string, string>, choices: array<string, array<string, string>>, help: array<string, string>, placeholders: array<string, string>, sections: array<string, string>} $labels Module labels.
 	 * @return array<string, mixed>
 	 */
-	private static function field( string $key, array $field, $value, array $labels ): array {
+	public static function field( string $key, array $field, $value, array $labels ): array {
 		$type = isset( $field['type'] ) && in_array( $field['type'], Fields::TYPES, true ) ? (string) $field['type'] : 'string';
 		if ( 'select' === $type ) {
 			$type = 'enum';

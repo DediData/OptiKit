@@ -12,7 +12,6 @@ use Optikit\Core\Module;
 use Optikit\I18n\Jalali;
 use Optikit\Invoices\Access;
 use Optikit\Invoices\Buyer_Fields;
-use Optikit\Invoices\Legacy_Import;
 use Optikit\Invoices\Numbering;
 use Optikit\Invoices\Page;
 
@@ -26,6 +25,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  * and the privacy tools. The pieces live in `src/Invoices/`.
  */
 final class Invoices extends Module {
+
+	/**
+	 * Option of the one-time import from the standalone plugin, removed in
+	 * 1.18.0 (R132); only deleted, never written.
+	 */
+	const LEGACY_IMPORT_STATE = 'optikit_invoices_legacy_import';
 
 	/**
 	 * Orders whose customer button was printed in this request.
@@ -64,8 +69,6 @@ final class Invoices extends Module {
 		add_filter( 'wp_privacy_personal_data_erasers', array( Buyer_Fields::class, 'register_eraser' ) );
 		add_action( 'woocommerce_privacy_remove_order_personal_data', array( $this, 'anonymise_order' ) );
 		add_action( 'admin_init', array( $this, 'privacy_policy' ) );
-		// TEMPORARY (R130): one-time import from the standalone invoice plugin.
-		Legacy_Import::register();
 	}
 
 	/**
@@ -85,18 +88,20 @@ final class Invoices extends Module {
 	 */
 	public function migrate( string $from ): void {
 		Numbering::install();
+		// 1.0.1: the one-time import from the standalone plugin was removed (R132); drop its leftover state.
+		delete_option( self::LEGACY_IMPORT_STATE );
 	}
 
 	/**
 	 * Plugin deleted and data not kept: the numbers table, the buyer fields
-	 * on orders and the import state.
+	 * on orders and the leftover state of the removed import (R132).
 	 *
 	 * @return void
 	 */
 	public function on_uninstall(): void {
 		global $wpdb;
 		Numbering::drop();
-		Legacy_Import::uninstall();
+		delete_option( self::LEGACY_IMPORT_STATE );
 		$keys   = array_values( Buyer_Fields::META );
 		$tables = array( $wpdb->postmeta, $wpdb->prefix . 'wc_orders_meta' );
 		foreach ( $tables as $table ) {

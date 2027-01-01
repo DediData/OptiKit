@@ -228,7 +228,7 @@ Constants: `OPTIKIT_SAFE_MODE` (boot no module), `OPTIKIT_DEBUG` (log module fai
 
 ## Admin screen
 
-`Admin\Dashboard` renders a shell (header with version badge, real tab links, empty panels); `Admin\Tab_Registry` holds the tabs (`Admin\Tabs\*_Tab` classes, filter `optikit_admin_tabs`); each tab's script builds its panel from structured data with safe DOM APIs. The Modules and Settings tabs share `ctx.categoryView()` (admin.js): category sections with counts, sub-groups, a sticky category bar of real links and search (ADR-0022). Details: `docs/FRONTEND.md`, ADR-0007.
+`Admin\Dashboard` renders a shell (header with version badge, real tab links, empty panels); `Admin\Tab_Registry` holds the tabs (`Admin\Tabs\*_Tab` classes, filter `optikit_admin_tabs`); each tab's script builds its panel from structured data with safe DOM APIs. The Modules tab uses `ctx.categoryView()` (admin.js): category sections with counts, sub-groups, a sticky category bar of real links and search (ADR-0022). Module settings are edited inline under each card on the Modules tab (`Admin\Module_Settings` describes the fields; ADR-0058; the Settings tab was retired in 1.18.0 and `tab=settings` links redirect). Details: `docs/FRONTEND.md`, ADR-0007.
 
 ## Tooling and release (ADR-0006)
 

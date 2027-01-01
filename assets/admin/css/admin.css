@@ -360,6 +360,51 @@
 	outline-offset: 2px;
 }
 
+/* Inline module settings (ADR-0058): an open panel takes the whole row under its card. */
+.optikit-card.is-expanded {
+	grid-column: 1 / -1;
+}
+
+.optikit .optikit-card__toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	margin-inline-start: auto;
+	color: var(--optikit-accent);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.optikit .optikit-card__toggle[hidden] {
+	display: none;
+}
+
+.optikit .optikit-card__toggle:hover {
+	color: var(--optikit-accent-dark);
+}
+
+.optikit-card__toggle .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	transition: transform var(--optikit-ease);
+}
+
+.optikit-card__toggle[aria-expanded="true"] .dashicons {
+	transform: rotate(180deg);
+}
+
+.optikit-card__settings {
+	margin-block-start: 4px;
+	padding-block-start: 14px;
+	border-block-start: 1px solid var(--optikit-border);
+}
+
+.optikit-card__settings .optikit-form {
+	max-inline-size: 56rem;
+	margin-block-start: 0;
+}
+
 .optikit-card__header {
 	display: flex;
 	flex-wrap: wrap;

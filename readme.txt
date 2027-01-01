@@ -4,7 +4,7 @@ Tags: performance, optimization, persian, jalali, fonts
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.17.0
+Stable tag: 1.18.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -81,7 +81,7 @@ The Tools tab exports all OptiKit settings to a JSON file and imports such a fil
 
 Bigger tools are **Features** with their own page in the OptiKit menu (OptiKit › Features turns them on). They are shown only for stores that sell in rial or toman and on Persian sites.
 
-* **Payment Gateways**: Iranian online payment for WooCommerce (classic and block checkout) through Zarinpal, Zibal, Bank Mellat, Saman (SEP) or Pasargad (PEP). Zarinpal and Zibal have a test mode (test payments are marked "Test", their orders are put on hold, and the gateway is shown only to administrators and shop managers unless you choose otherwise). Credentials are stored encrypted or set as wp-config.php constants. Each payment is confirmed once, from your server, with the stored amount: values sent back by the browser are never trusted, one bank receipt pays only one payment, and undecided payments are rechecked automatically for an hour. Every payment is logged on the Transactions tab; refunds are not sent to the gateways. Zarinpal and Zibal were tested end to end with their test services; **Bank Mellat, Saman and Pasargad are not live-tested yet** (they follow the official documentation and are covered by automated tests), so make a small real payment first. Developer guide: https://github.com/DediData/OptiKit/blob/main/docs/PAYMENTS.md
+* **Payment Gateways**: Iranian online payment for WooCommerce (classic and block checkout) through Zarinpal, Zibal, Bank Mellat, Saman (SEP) or Pasargad (PEP). Zarinpal and Zibal have a test mode (test payments are marked "Test", their orders are put on hold, and the gateway is shown only to administrators and shop managers unless you choose otherwise). Credentials are stored encrypted or set as wp-config.php constants. Each payment is confirmed once, from your server, with the stored amount: values sent back by the browser are never trusted, one bank receipt pays only one payment, and undecided payments are rechecked automatically for an hour. Every payment is logged on the Transactions tab; refunds are not sent to the gateways. Zarinpal and Zibal were tested end to end with their test services and Bank Mellat with a real terminal; **Saman and Pasargad are not live-tested yet** (they follow the official documentation and are covered by automated tests), so make a small real payment first. Developer guide: https://github.com/DediData/OptiKit/blob/main/docs/PAYMENTS.md
 * **Payment Forms**: take payments without WooCommerce (donations, fees, tickets, invoices) through the same gateways, with a "Payment Form" block or shortcode, fixed, preset or payer-entered amounts, e-mail receipts, cache-friendly spam protection and privacy export/erase (payer details are erased after 11 years by default). Guide: https://github.com/DediData/OptiKit/blob/main/docs/PAYMENT_FORMS.md
 
 = Open development =
@@ -166,6 +166,11 @@ Turn on Payment Forms and then Payment Gateways under OptiKit › Features, enab
 Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
+
+= 1.18.0 =
+* Module settings now open right under each module's card on the Modules tab: a module that is on and has settings shows a "Settings" button, and its form opens below the card and saves without leaving the page. The separate Settings tab is gone; old links to it open the Modules tab.
+* Bank Mellat has now been tested with a real terminal. Saman and Pasargad are still not live-tested.
+* Removed the temporary one-time import from the standalone "OptiKit WooCommerce Invoice" plugin. Invoice numbers already imported are kept.
 
 = 1.17.0 =
 * New WooCommerce module: Invoices (off by default). Printable invoices for paid orders, printed or saved as PDF from the browser, with automatic numbering, discounts, fees, tax per rate and refunds. Customers get an "Invoice" button in My Account and on the thank-you page; shop managers print from the order screen, the orders list or in bulk. Persian sites get an Iranian layout with Jalali dates, Persian digits, the amount in words, signature boxes and optional buyer national code fields at checkout.
@@ -304,6 +309,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.18.0 =
+Module settings moved from the Settings tab to the Modules tab: click "Settings" on a module's card to open them. Your settings are unchanged.
 
 = 1.17.0 =
 New Invoices module for WooCommerce: printable invoices for paid orders. Nothing changes until you turn it on under OptiKit › Modules.

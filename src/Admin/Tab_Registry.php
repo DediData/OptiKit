@@ -12,7 +12,6 @@ use Optikit\Admin\Tabs\Features_Tab;
 use Optikit\Admin\Tabs\Fonts_Tab;
 use Optikit\Admin\Tabs\Modules_Tab;
 use Optikit\Admin\Tabs\Pro_Tab;
-use Optikit\Admin\Tabs\Settings_Tab;
 use Optikit\Admin\Tabs\Tools_Tab;
 use Optikit\Core\Registry;
 use Optikit\Core\Settings;
@@ -78,7 +77,7 @@ final class Tab_Registry {
 			return $this->tabs;
 		}
 		$tabs = array();
-		foreach ( array( Modules_Tab::class, Features_Tab::class, Settings_Tab::class, Fonts_Tab::class, Tools_Tab::class, Pro_Tab::class, About_Tab::class ) as $class ) {
+		foreach ( array( Modules_Tab::class, Features_Tab::class, Fonts_Tab::class, Tools_Tab::class, Pro_Tab::class, About_Tab::class ) as $class ) {
 			if ( Features_Tab::class === $class && ! Features_Tab::has_any() ) {
 				// No Feature is meant for this site (ADR-0044): no empty tab.
 				continue;

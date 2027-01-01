@@ -1,4 +1,4 @@
-# Copyright (C) 2026 DediData
+# Copyright (C) 2027 DediData
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-31T22:41:02+00:00\n"
-"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.17.0\n"
+"POT-Creation-Date: 2027-01-01T00:35:08+00:00\n"
+"Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.18.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/optikit\n"
 "X-Domain: optikit\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -333,42 +333,42 @@ msgstr ""
 msgid "Version numbers of plugins and themes stay, so their files still refresh after an update. WordPress core files may come from the browser cache for a while after a WordPress update."
 msgstr ""
 
-#: modules/invoices/class-invoices.php:188
-#: modules/invoices/class-invoices.php:206
-#: modules/invoices/class-invoices.php:238
+#: modules/invoices/class-invoices.php:193
+#: modules/invoices/class-invoices.php:211
+#: modules/invoices/class-invoices.php:243
 #: src/Invoices/Document.php:176
 #: src/Invoices/Page.php:138
 msgid "Invoice"
 msgstr ""
 
 #. translators: 1: invoice number, 2: date.
-#: modules/invoices/class-invoices.php:256
+#: modules/invoices/class-invoices.php:261
 #, php-format
 msgid "Invoice %1$s, issued %2$s"
 msgstr ""
 
-#: modules/invoices/class-invoices.php:258
+#: modules/invoices/class-invoices.php:263
 msgid "The number is assigned when the invoice is opened."
 msgstr ""
 
-#: modules/invoices/class-invoices.php:260
+#: modules/invoices/class-invoices.php:265
 msgid "An invoice is issued once the order is paid (Processing or Completed)."
 msgstr ""
 
-#: modules/invoices/class-invoices.php:263
-#: modules/invoices/class-invoices.php:277
+#: modules/invoices/class-invoices.php:268
+#: modules/invoices/class-invoices.php:282
 msgid "Print invoice"
 msgstr ""
 
-#: modules/invoices/class-invoices.php:311
+#: modules/invoices/class-invoices.php:316
 msgid "Print invoices"
 msgstr ""
 
-#: modules/invoices/class-invoices.php:369
+#: modules/invoices/class-invoices.php:374
 msgid "OptiKit Invoices"
 msgstr ""
 
-#: modules/invoices/class-invoices.php:370
+#: modules/invoices/class-invoices.php:375
 msgid "When you buy from Iran, you may give your national code, the national ID of your company, an economic code and a registration number at checkout. We print them on your invoice and keep them with your order. They are included when you ask for an export or erasure of your personal data."
 msgstr ""
 
@@ -1369,9 +1369,8 @@ msgstr ""
 
 #: modules/refund-bank-details/module.php:95
 #: src/Admin/Site_Health.php:200
-#: src/Admin/Tabs/Modules_Tab.php:64
+#: src/Admin/Tabs/Modules_Tab.php:76
 #: src/Admin/Tabs/Pro_Tab.php:89
-#: src/Admin/Tabs/Settings_Tab.php:104
 #: src/Payments/Admin/Screens.php:69
 msgid "Off"
 msgstr ""
@@ -1778,9 +1777,8 @@ msgstr ""
 msgid "Jalali date fields for ACF, Elementor Forms, JetEngine and Dokan, saving the same Gregorian values these plugins expect."
 msgstr ""
 
-#: src/Admin/Dashboard.php:114
-#: src/Admin/Tabs/Modules_Tab.php:55
-#: src/Admin/Tabs/Settings_Tab.php:37
+#: src/Admin/Dashboard.php:149
+#: src/Admin/Tabs/Modules_Tab.php:67
 #: features/payment-forms/assets/js/block.js:42
 #: modules/jalali-archives/assets/block.js:35
 #: features/payment-forms/assets/js/block.min.js:42
@@ -1788,67 +1786,67 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Dashboard.php:178
+#: src/Admin/Dashboard.php:213
 msgid "Loading…"
 msgstr ""
 
-#: src/Admin/Dashboard.php:179
-#: src/Admin/Tab_Registry.php:167
+#: src/Admin/Dashboard.php:214
+#: src/Admin/Tab_Registry.php:166
 #: src/Core/Feature_Registry.php:711
 msgid "This tab could not be loaded."
 msgstr ""
 
-#: src/Admin/Dashboard.php:180
+#: src/Admin/Dashboard.php:215
 msgid "The request took too long."
 msgstr ""
 
-#: src/Admin/Dashboard.php:181
+#: src/Admin/Dashboard.php:216
 msgid "Try again"
 msgstr ""
 
-#: src/Admin/Dashboard.php:182
+#: src/Admin/Dashboard.php:217
 msgid "Refresh"
 msgstr ""
 
-#: src/Admin/Dashboard.php:183
+#: src/Admin/Dashboard.php:218
 msgid "Saving…"
 msgstr ""
 
-#: src/Admin/Dashboard.php:184
+#: src/Admin/Dashboard.php:219
 #: src/Payments/Admin/Screens.php:77
 #: src/Payment_Forms/Admin.php:247
 msgid "Saved."
 msgstr ""
 
-#: src/Admin/Dashboard.php:185
+#: src/Admin/Dashboard.php:220
 #: src/Core/Feature_Registry.php:514
 #: src/Payment_Forms/Rest.php:208
 msgid "Could not save. Please try again."
 msgstr ""
 
-#: src/Admin/Dashboard.php:196
+#: src/Admin/Dashboard.php:231
 #: src/Admin/Feature_Screen.php:200
 msgid "Sorry, you are not allowed to access this page."
 msgstr ""
 
-#: src/Admin/Dashboard.php:209
+#: src/Admin/Dashboard.php:244
 #: src/Admin/Feature_Screen.php:213
 msgid "This screen needs JavaScript."
 msgstr ""
 
-#: src/Admin/Dashboard.php:211
+#: src/Admin/Dashboard.php:246
 msgid "OptiKit sections"
 msgstr ""
 
-#: src/Admin/Dashboard.php:232
+#: src/Admin/Dashboard.php:267
 msgid "Installed versions"
 msgstr ""
 
-#: src/Admin/Dashboard.php:265
+#: src/Admin/Dashboard.php:300
 msgid "OptiKit Pro adds more modules."
 msgstr ""
 
-#: src/Admin/Dashboard.php:266
+#: src/Admin/Dashboard.php:301
 #: src/Admin/Tabs/Pro_Tab.php:83
 msgid "Learn about OptiKit Pro"
 msgstr ""
@@ -1872,7 +1870,7 @@ msgid "Your site keeps working; you can turn the module on again from the OptiKi
 msgstr ""
 
 #: src/Admin/Rest_Controller.php:232
-#: src/Admin/Tabs/Modules_Tab.php:60
+#: src/Admin/Tabs/Modules_Tab.php:72
 msgid "This module is not available yet."
 msgstr ""
 
@@ -2004,9 +2002,8 @@ msgid "Safe mode"
 msgstr ""
 
 #: src/Admin/Site_Health.php:200
-#: src/Admin/Tabs/Modules_Tab.php:63
+#: src/Admin/Tabs/Modules_Tab.php:75
 #: src/Admin/Tabs/Pro_Tab.php:88
-#: src/Admin/Tabs/Settings_Tab.php:103
 #: src/Payments/Admin/Screens.php:68
 msgid "On"
 msgstr ""
@@ -2046,7 +2043,7 @@ msgid "Each tool is a module. Turn a module on in the Modules tab; a module that
 msgstr ""
 
 #: src/Admin/Tabs/About_Tab.php:67
-msgid "Modules with options show a Settings link; their forms are in the Settings tab and save with their own button."
+msgid "A module that is on and has options shows a Settings button on its card; its form opens below the card and saves with its own button."
 msgstr ""
 
 #: src/Admin/Tabs/About_Tab.php:68
@@ -2087,7 +2084,7 @@ msgstr ""
 
 #: src/Admin/Tabs/About_Tab.php:91
 #: src/Admin/Tabs/Features_Tab.php:90
-#: src/Admin/Tabs/Modules_Tab.php:62
+#: src/Admin/Tabs/Modules_Tab.php:74
 #: src/Admin/Tabs/Pro_Tab.php:84
 msgid "(opens in a new tab)"
 msgstr ""
@@ -2114,7 +2111,7 @@ msgid "Open"
 msgstr ""
 
 #: src/Admin/Tabs/Features_Tab.php:89
-#: src/Admin/Tabs/Modules_Tab.php:71
+#: src/Admin/Tabs/Modules_Tab.php:83
 msgid "Documentation"
 msgstr ""
 
@@ -2127,7 +2124,7 @@ msgid "Off. Its data is kept."
 msgstr ""
 
 #: src/Admin/Tabs/Features_Tab.php:93
-#: src/Admin/Tabs/Modules_Tab.php:66
+#: src/Admin/Tabs/Modules_Tab.php:78
 msgid "Cannot be turned on:"
 msgstr ""
 
@@ -2299,72 +2296,101 @@ msgid "Rounded"
 msgstr ""
 
 #: src/Admin/Tabs/Fonts_Tab.php:111
-msgid "Choose the font of each script on the Settings tab (Fonts & Appearance)."
+msgid "Choose the font of each script in the settings of its module on the Modules tab (Fonts & Appearance)."
 msgstr ""
 
 #: src/Admin/Tabs/Fonts_Tab.php:112
 msgid "No font module is available for the languages of this site."
 msgstr ""
 
-#: src/Admin/Tabs/Modules_Tab.php:36
+#: src/Admin/Tabs/Modules_Tab.php:37
 msgid "Modules"
 msgstr ""
 
-#: src/Admin/Tabs/Modules_Tab.php:50
+#: src/Admin/Tabs/Modules_Tab.php:62
 msgid "Turn the tools you need on and leave the rest off. Modules that are off load no code."
 msgstr ""
 
-#: src/Admin/Tabs/Modules_Tab.php:51
+#: src/Admin/Tabs/Modules_Tab.php:63
 msgid "Search modules"
 msgstr ""
 
-#: src/Admin/Tabs/Modules_Tab.php:52
-#: src/Admin/Tabs/Settings_Tab.php:113
+#: src/Admin/Tabs/Modules_Tab.php:64
 msgid "No module matches your search."
 msgstr ""
 
 #. translators: %s: module name.
-#: src/Admin/Tabs/Modules_Tab.php:54
+#: src/Admin/Tabs/Modules_Tab.php:66
 #, php-format
 msgid "Enable %s"
 msgstr ""
 
-#: src/Admin/Tabs/Modules_Tab.php:56
+#: src/Admin/Tabs/Modules_Tab.php:68
 #: src/Admin/Tabs/Pro_Tab.php:34
-#: src/Admin/Tabs/Settings_Tab.php:105
 msgid "Pro"
 msgstr ""
 
-#: src/Admin/Tabs/Modules_Tab.php:57
+#: src/Admin/Tabs/Modules_Tab.php:69
 msgid "Available in OptiKit Pro."
 msgstr ""
 
-#: src/Admin/Tabs/Modules_Tab.php:59
+#: src/Admin/Tabs/Modules_Tab.php:71
 #: src/Admin/Tabs/Pro_Tab.php:91
 msgid "Coming soon"
 msgstr ""
 
-#: src/Admin/Tabs/Modules_Tab.php:61
+#: src/Admin/Tabs/Modules_Tab.php:73
 msgid "Upgrade"
 msgstr ""
 
-#: src/Admin/Tabs/Modules_Tab.php:65
+#: src/Admin/Tabs/Modules_Tab.php:77
 msgid "On, but not running:"
 msgstr ""
 
 #. translators: %s: add-on name.
-#: src/Admin/Tabs/Modules_Tab.php:68
+#: src/Admin/Tabs/Modules_Tab.php:80
 #, php-format
 msgid "From %s"
 msgstr ""
 
-#: src/Admin/Tabs/Modules_Tab.php:69
+#: src/Admin/Tabs/Modules_Tab.php:81
 msgid "Language"
 msgstr ""
 
-#: src/Admin/Tabs/Modules_Tab.php:70
-#: src/Admin/Tabs/Settings_Tab.php:114
+#: src/Admin/Tabs/Modules_Tab.php:82
 msgid "Categories"
+msgstr ""
+
+#. translators: %s: module name.
+#: src/Admin/Tabs/Modules_Tab.php:86
+#, php-format
+msgid "Settings of %s"
+msgstr ""
+
+#: src/Admin/Tabs/Modules_Tab.php:87
+msgid "Save settings"
+msgstr ""
+
+#: src/Admin/Tabs/Modules_Tab.php:88
+msgid "Please check the highlighted field."
+msgstr ""
+
+#: src/Admin/Tabs/Modules_Tab.php:89
+msgid "Add item"
+msgstr ""
+
+#. translators: %s: item number in a list of settings.
+#: src/Admin/Tabs/Modules_Tab.php:91
+#, php-format
+msgid "Item %s"
+msgstr ""
+
+#: src/Admin/Tabs/Modules_Tab.php:92
+msgid "Remove"
+msgstr ""
+
+#: src/Admin/Tabs/Modules_Tab.php:93
+msgid "The list is full."
 msgstr ""
 
 #. translators: %s: OptiKit Pro version.
@@ -2403,44 +2429,6 @@ msgstr ""
 
 #: src/Admin/Tabs/Pro_Tab.php:92
 msgid "No Pro modules yet."
-msgstr ""
-
-#: src/Admin/Tabs/Settings_Tab.php:100
-msgid "Settings of each module. A module keeps its settings while it is off."
-msgstr ""
-
-#: src/Admin/Tabs/Settings_Tab.php:101
-msgid "No module has settings yet."
-msgstr ""
-
-#: src/Admin/Tabs/Settings_Tab.php:102
-msgid "Save settings"
-msgstr ""
-
-#: src/Admin/Tabs/Settings_Tab.php:106
-msgid "Please check the highlighted field."
-msgstr ""
-
-#: src/Admin/Tabs/Settings_Tab.php:107
-msgid "Add item"
-msgstr ""
-
-#. translators: %s: item number in a list of settings.
-#: src/Admin/Tabs/Settings_Tab.php:109
-#, php-format
-msgid "Item %s"
-msgstr ""
-
-#: src/Admin/Tabs/Settings_Tab.php:110
-msgid "Remove"
-msgstr ""
-
-#: src/Admin/Tabs/Settings_Tab.php:111
-msgid "The list is full."
-msgstr ""
-
-#: src/Admin/Tabs/Settings_Tab.php:112
-msgid "Search settings"
 msgstr ""
 
 #: src/Admin/Tabs/Tab.php:94
@@ -3091,36 +3079,6 @@ msgstr ""
 msgid "Shipping address"
 msgstr ""
 
-#. translators: 1: imported invoice numbers, 2: orders that already had a number, 3: numbers already used by other orders, 4: orders with buyer details.
-#: src/Invoices/Legacy_Import.php:448
-#, php-format
-msgid "Invoices: imported %1$d invoice numbers from the old invoice plugin (%2$d orders already had a number, %3$d numbers were already used by other orders) and the buyer details of %4$d orders. New invoices continue the old numbering."
-msgstr ""
-
-#: src/Invoices/Legacy_Import.php:461
-msgid "Invoices: data of the old \"OptiKit WooCommerce Invoice\" plugin was found."
-msgstr ""
-
-#: src/Invoices/Legacy_Import.php:463
-msgid "Deactivate the old invoice plugin first, then come back here to import its invoice numbers, so that both do not number orders at the same time."
-msgstr ""
-
-#: src/Invoices/Legacy_Import.php:466
-msgid "Import its invoice numbers, prefix, start number, seller details and buyer details once, so that the numbering continues. The old data is not changed."
-msgstr ""
-
-#: src/Invoices/Legacy_Import.php:469
-msgid "Import from the old invoice plugin"
-msgstr ""
-
-#: src/Invoices/Legacy_Import.php:480
-msgid "Sorry, you are not allowed to do that."
-msgstr ""
-
-#: src/Invoices/Legacy_Import.php:484
-msgid "Deactivate the old invoice plugin first."
-msgstr ""
-
 #: src/Invoices/Page.php:112
 msgid "This order does not exist."
 msgstr ""
@@ -3387,158 +3345,158 @@ msgstr ""
 msgid "Made in the gateway's test mode: no real money was received."
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:53
+#: src/Payments/Gateways/Mellat.php:62
 msgid "Bank Mellat (Behpardakht)"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:62
+#: src/Payments/Gateways/Mellat.php:71
 msgid "Bank gateway. Needs a terminal, user name and password from Behpardakht, and your server IP registered with the bank."
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:74
+#: src/Payments/Gateways/Mellat.php:83
 #: src/Payments/Gateways/Saman.php:72
 msgid "Terminal ID"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:80
+#: src/Payments/Gateways/Mellat.php:89
 #: src/Payments/Gateways/Pasargad.php:92
 msgid "User name"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:86
+#: src/Payments/Gateways/Mellat.php:95
 #: src/Payments/Gateways/Pasargad.php:98
 msgid "Password"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:101
+#: src/Payments/Gateways/Mellat.php:110
 msgid "Order number prefix (optional)"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:102
+#: src/Payments/Gateways/Mellat.php:111
 msgid "Only when this terminal is shared by more than one site: give each site a different prefix of 1 to 3 digits (not starting with 0), so their order numbers can never be the same at the bank. Leave empty on a terminal used by this site only."
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:195
+#: src/Payments/Gateways/Mellat.php:204
 msgid "Successful"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:197
+#: src/Payments/Gateways/Mellat.php:206
 msgid "Invalid card number"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:199
+#: src/Payments/Gateways/Mellat.php:208
 msgid "Insufficient balance"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:201
+#: src/Payments/Gateways/Mellat.php:210
 msgid "Wrong PIN"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:203
+#: src/Payments/Gateways/Mellat.php:212
 msgid "Too many PIN attempts"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:205
+#: src/Payments/Gateways/Mellat.php:214
 msgid "Invalid card"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:207
+#: src/Payments/Gateways/Mellat.php:216
 msgid "The payer cancelled the payment"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:209
+#: src/Payments/Gateways/Mellat.php:218
 msgid "The card has expired"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:211
+#: src/Payments/Gateways/Mellat.php:220
 msgid "Invalid merchant"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:213
+#: src/Payments/Gateways/Mellat.php:222
 msgid "Security error"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:215
+#: src/Payments/Gateways/Mellat.php:224
 msgid "Invalid merchant credentials (terminal, user name or password)"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:217
+#: src/Payments/Gateways/Mellat.php:226
 msgid "Invalid amount"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:220
+#: src/Payments/Gateways/Mellat.php:229
 msgid "Invalid request data"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:222
+#: src/Payments/Gateways/Mellat.php:231
 msgid "System error at the bank"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:224
+#: src/Payments/Gateways/Mellat.php:233
 msgid "Invalid date"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:226
+#: src/Payments/Gateways/Mellat.php:235
 msgid "Duplicate order number"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:228
+#: src/Payments/Gateways/Mellat.php:237
 msgid "Sale transaction not found"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:230
+#: src/Payments/Gateways/Mellat.php:239
 msgid "Already verified"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:232
+#: src/Payments/Gateways/Mellat.php:241
 msgid "Verify request not found"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:234
+#: src/Payments/Gateways/Mellat.php:243
 msgid "Already settled"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:236
+#: src/Payments/Gateways/Mellat.php:245
 msgid "Not settled"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:238
+#: src/Payments/Gateways/Mellat.php:247
 msgid "Settle transaction not found"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:240
+#: src/Payments/Gateways/Mellat.php:249
 msgid "Transaction reversed"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:242
+#: src/Payments/Gateways/Mellat.php:251
 msgid "Duplicate transaction"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:244
+#: src/Payments/Gateways/Mellat.php:253
 msgid "Reference transaction not found"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:246
+#: src/Payments/Gateways/Mellat.php:255
 msgid "Invalid transaction"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:248
+#: src/Payments/Gateways/Mellat.php:257
 msgid "Settlement to the merchant failed"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:250
+#: src/Payments/Gateways/Mellat.php:259
 msgid "The callback address is not on the domain registered with the bank"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:255
+#: src/Payments/Gateways/Mellat.php:264
 msgid "Card issuer error or not allowed for this card"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:257
+#: src/Payments/Gateways/Mellat.php:266
 msgid "The payment session expired"
 msgstr ""
 
-#: src/Payments/Gateways/Mellat.php:259
+#: src/Payments/Gateways/Mellat.php:268
 msgid "Invalid IP: register this server's IP address with the bank"
 msgstr ""
 

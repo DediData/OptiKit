@@ -561,7 +561,10 @@
 		}
 		if ( hash ) {
 			ready.then( function () {
-				const target = document.getElementById( hash );
+				// A tab may prepare the target first, e.g. open a module's settings panel (ADR-0058).
+				const detail = { id: hash, target: null };
+				emit( 'optikit:reveal', detail );
+				const target = detail.target || document.getElementById( hash );
 				if ( target ) {
 					target.scrollIntoView( { block: 'start' } );
 					target.classList.add( 'is-highlighted' );
@@ -605,7 +608,12 @@
 	};
 
 	function init() {
-		const hash = window.location.hash.slice( 1 );
+		let hash = window.location.hash.slice( 1 );
+		// &module=<id> opens that module's settings panel on the Modules tab (ADR-0058).
+		const module = new URLSearchParams( window.location.search ).get( 'module' );
+		if ( ! hash && module && /^[a-z0-9-]+$/.test( module ) ) {
+			hash = 'optikit-settings-' + module;
+		}
 		show( config.current, false, /^[a-z0-9-]+$/.test( hash ) ? hash : '' );
 	}
 

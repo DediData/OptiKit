@@ -97,6 +97,41 @@ final class Dashboard {
 			81
 		);
 		$this->hook_suffix = (string) $hook;
+		add_action( 'load-' . $this->hook_suffix, array( $this, 'redirect_settings_tab' ) );
+	}
+
+	/**
+	 * Address that replaces a link to the retired Settings tab (R133,
+	 * ADR-0058): `tab=settings` goes to the Modules tab, and
+	 * `&module=<id>` to that module's settings panel. Null for every other
+	 * address, or when an add-on registers its own `settings` tab.
+	 * A `#optikit-settings-<id>` fragment of an old link is kept by the
+	 * browser across the redirect and opens the panel.
+	 *
+	 * @param array<string, mixed> $query Query arguments of the request.
+	 * @return string|null
+	 */
+	public function settings_tab_redirect( array $query ): ?string {
+		$tab = isset( $query['tab'] ) && is_string( $query['tab'] ) ? sanitize_key( $query['tab'] ) : '';
+		if ( 'settings' !== $tab || $this->tabs->has( 'settings' ) ) {
+			return null;
+		}
+		$module = isset( $query['module'] ) && is_string( $query['module'] ) ? sanitize_key( $query['module'] ) : '';
+		return Tab_Registry::url( 'modules' ) . ( '' !== $module ? '#optikit-settings-' . $module : '' );
+	}
+
+	/**
+	 * Redirects old Settings tab links before the screen is drawn.
+	 *
+	 * @return void
+	 */
+	public function redirect_settings_tab(): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only redirect of an old address.
+		$url = $this->settings_tab_redirect( wp_unslash( $_GET ) );
+		if ( null !== $url && current_user_can( Plugin::capability() ) ) {
+			wp_safe_redirect( $url );
+			exit;
+		}
 	}
 
 	/**

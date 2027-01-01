@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Persian (Iran)\n"
 "Last-Translator: DediData\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-31T22:41:04+00:00\n"
+"PO-Revision-Date: 2027-01-01T00:35:10+00:00\n"
 "POT-Creation-Date: 2026-12-27T21:53:26+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.9.0\n"
@@ -333,42 +333,42 @@ msgstr "?ver= را هم از استایل‌ها و اسکریپت‌ها حذف
 msgid "Version numbers of plugins and themes stay, so their files still refresh after an update. WordPress core files may come from the browser cache for a while after a WordPress update."
 msgstr "شمارهٔ نسخهٔ افزونه‌ها و پوسته‌ها می‌ماند تا پرونده‌هایشان پس از به‌روزرسانی تازه شوند. پرونده‌های هستهٔ وردپرس ممکن است تا مدتی پس از به‌روزرسانی وردپرس از حافظهٔ پنهان مرورگر بیایند."
 
-#: modules/invoices/class-invoices.php:188
-#: modules/invoices/class-invoices.php:206
-#: modules/invoices/class-invoices.php:238
+#: modules/invoices/class-invoices.php:193
+#: modules/invoices/class-invoices.php:211
+#: modules/invoices/class-invoices.php:243
 #: src/Invoices/Document.php:176
 #: src/Invoices/Page.php:138
 msgid "Invoice"
 msgstr "فاکتور فروش"
 
 #. translators: 1: invoice number, 2: date.
-#: modules/invoices/class-invoices.php:256
+#: modules/invoices/class-invoices.php:261
 #, php-format
 msgid "Invoice %1$s, issued %2$s"
 msgstr "فاکتور %1$s، صادرشده در %2$s"
 
-#: modules/invoices/class-invoices.php:258
+#: modules/invoices/class-invoices.php:263
 msgid "The number is assigned when the invoice is opened."
 msgstr "شماره هنگام باز کردن فاکتور داده می‌شود."
 
-#: modules/invoices/class-invoices.php:260
+#: modules/invoices/class-invoices.php:265
 msgid "An invoice is issued once the order is paid (Processing or Completed)."
 msgstr "فاکتور پس از پرداخت سفارش (در حال انجام یا تکمیل‌شده) صادر می‌شود."
 
-#: modules/invoices/class-invoices.php:263
-#: modules/invoices/class-invoices.php:277
+#: modules/invoices/class-invoices.php:268
+#: modules/invoices/class-invoices.php:282
 msgid "Print invoice"
 msgstr "چاپ فاکتور"
 
-#: modules/invoices/class-invoices.php:311
+#: modules/invoices/class-invoices.php:316
 msgid "Print invoices"
 msgstr "چاپ فاکتورها"
 
-#: modules/invoices/class-invoices.php:369
+#: modules/invoices/class-invoices.php:374
 msgid "OptiKit Invoices"
 msgstr "فاکتورهای اپتی‌کیت"
 
-#: modules/invoices/class-invoices.php:370
+#: modules/invoices/class-invoices.php:375
 msgid "When you buy from Iran, you may give your national code, the national ID of your company, an economic code and a registration number at checkout. We print them on your invoice and keep them with your order. They are included when you ask for an export or erasure of your personal data."
 msgstr "هنگام خرید از ایران می‌توانید در صفحهٔ پرداخت کد ملی، شناسهٔ ملی شرکت، کد اقتصادی و شمارهٔ ثبت را وارد کنید. این اطلاعات روی فاکتور شما چاپ و همراه سفارش نگهداری می‌شود و در درخواست برون‌بری یا پاک‌کردن اطلاعات شخصی شما گنجانده می‌شود."
 
@@ -1369,9 +1369,8 @@ msgstr "اختیاری"
 
 #: modules/refund-bank-details/module.php:95
 #: src/Admin/Site_Health.php:200
-#: src/Admin/Tabs/Modules_Tab.php:64
+#: src/Admin/Tabs/Modules_Tab.php:76
 #: src/Admin/Tabs/Pro_Tab.php:89
-#: src/Admin/Tabs/Settings_Tab.php:104
 #: src/Payments/Admin/Screens.php:69
 msgid "Off"
 msgstr "خاموش"
@@ -1778,9 +1777,8 @@ msgstr "فیلدهای تاریخ شمسی برای افزونه‌های فرم
 msgid "Jalali date fields for ACF, Elementor Forms, JetEngine and Dokan, saving the same Gregorian values these plugins expect."
 msgstr "فیلدهای تاریخ شمسی برای ACF، فرم‌های المنتور، JetEngine و Dokan که همان مقادیر میلادی مورد انتظار این افزونه‌ها را ذخیره می‌کنند."
 
-#: src/Admin/Dashboard.php:114
-#: src/Admin/Tabs/Modules_Tab.php:55
-#: src/Admin/Tabs/Settings_Tab.php:37
+#: src/Admin/Dashboard.php:149
+#: src/Admin/Tabs/Modules_Tab.php:67
 #: features/payment-forms/assets/js/block.js:42
 #: modules/jalali-archives/assets/block.js:35
 #: features/payment-forms/assets/js/block.min.js:42
@@ -1788,67 +1786,67 @@ msgstr "فیلدهای تاریخ شمسی برای ACF، فرم‌های الم
 msgid "Settings"
 msgstr "تنظیمات"
 
-#: src/Admin/Dashboard.php:178
+#: src/Admin/Dashboard.php:213
 msgid "Loading…"
 msgstr "در حال بارگذاری…"
 
-#: src/Admin/Dashboard.php:179
-#: src/Admin/Tab_Registry.php:167
+#: src/Admin/Dashboard.php:214
+#: src/Admin/Tab_Registry.php:166
 #: src/Core/Feature_Registry.php:711
 msgid "This tab could not be loaded."
 msgstr "این زبانه بارگذاری نشد."
 
-#: src/Admin/Dashboard.php:180
+#: src/Admin/Dashboard.php:215
 msgid "The request took too long."
 msgstr "درخواست بیش از حد طول کشید."
 
-#: src/Admin/Dashboard.php:181
+#: src/Admin/Dashboard.php:216
 msgid "Try again"
 msgstr "تلاش دوباره"
 
-#: src/Admin/Dashboard.php:182
+#: src/Admin/Dashboard.php:217
 msgid "Refresh"
 msgstr "تازه‌سازی"
 
-#: src/Admin/Dashboard.php:183
+#: src/Admin/Dashboard.php:218
 msgid "Saving…"
 msgstr "در حال ذخیره…"
 
-#: src/Admin/Dashboard.php:184
+#: src/Admin/Dashboard.php:219
 #: src/Payments/Admin/Screens.php:77
 #: src/Payment_Forms/Admin.php:247
 msgid "Saved."
 msgstr "ذخیره شد."
 
-#: src/Admin/Dashboard.php:185
+#: src/Admin/Dashboard.php:220
 #: src/Core/Feature_Registry.php:514
 #: src/Payment_Forms/Rest.php:208
 msgid "Could not save. Please try again."
 msgstr "ذخیره نشد. لطفاً دوباره تلاش کنید."
 
-#: src/Admin/Dashboard.php:196
+#: src/Admin/Dashboard.php:231
 #: src/Admin/Feature_Screen.php:200
 msgid "Sorry, you are not allowed to access this page."
 msgstr "متأسفیم، شما اجازهٔ دسترسی به این برگه را ندارید."
 
-#: src/Admin/Dashboard.php:209
+#: src/Admin/Dashboard.php:244
 #: src/Admin/Feature_Screen.php:213
 msgid "This screen needs JavaScript."
 msgstr "این صفحه به جاوااسکریپت نیاز دارد."
 
-#: src/Admin/Dashboard.php:211
+#: src/Admin/Dashboard.php:246
 msgid "OptiKit sections"
 msgstr "بخش‌های OptiKit"
 
-#: src/Admin/Dashboard.php:232
+#: src/Admin/Dashboard.php:267
 msgid "Installed versions"
 msgstr "نسخه‌های نصب‌شده"
 
-#: src/Admin/Dashboard.php:265
+#: src/Admin/Dashboard.php:300
 msgid "OptiKit Pro adds more modules."
 msgstr "OptiKit Pro ماژول‌های بیشتری اضافه می‌کند."
 
-#: src/Admin/Dashboard.php:266
+#: src/Admin/Dashboard.php:301
 #: src/Admin/Tabs/Pro_Tab.php:83
 msgid "Learn about OptiKit Pro"
 msgstr "دربارهٔ OptiKit Pro بیشتر بدانید"
@@ -1872,7 +1870,7 @@ msgid "Your site keeps working; you can turn the module on again from the OptiKi
 msgstr "سایت شما همچنان کار می‌کند؛ می‌توانید ماژول را دوباره از صفحهٔ OptiKit روشن کنید."
 
 #: src/Admin/Rest_Controller.php:232
-#: src/Admin/Tabs/Modules_Tab.php:60
+#: src/Admin/Tabs/Modules_Tab.php:72
 msgid "This module is not available yet."
 msgstr "این ماژول هنوز در دسترس نیست."
 
@@ -2004,9 +2002,8 @@ msgid "Safe mode"
 msgstr "حالت امن"
 
 #: src/Admin/Site_Health.php:200
-#: src/Admin/Tabs/Modules_Tab.php:63
+#: src/Admin/Tabs/Modules_Tab.php:75
 #: src/Admin/Tabs/Pro_Tab.php:88
-#: src/Admin/Tabs/Settings_Tab.php:103
 #: src/Payments/Admin/Screens.php:68
 msgid "On"
 msgstr "روشن"
@@ -2046,8 +2043,8 @@ msgid "Each tool is a module. Turn a module on in the Modules tab; a module that
 msgstr "هر ابزار یک ماژول است. ماژول را در زبانهٔ ماژول‌ها روشن کنید؛ ماژولی که خاموش است هیچ کدی بارگذاری نمی‌کند."
 
 #: src/Admin/Tabs/About_Tab.php:67
-msgid "Modules with options show a Settings link; their forms are in the Settings tab and save with their own button."
-msgstr "ماژول‌های دارای گزینه پیوند «تنظیمات» دارند؛ فرم‌هایشان در زبانهٔ تنظیمات است و با دکمهٔ خودشان ذخیره می‌شوند."
+msgid "A module that is on and has options shows a Settings button on its card; its form opens below the card and saves with its own button."
+msgstr "ماژولی که روشن است و گزینه دارد، روی کارتش دکمهٔ «تنظیمات» دارد؛ فرمش زیر کارت باز می‌شود و با دکمهٔ خودش ذخیره می‌شود."
 
 #: src/Admin/Tabs/About_Tab.php:68
 msgid "If a module causes an error, OptiKit turns it off and shows a notice. Your site keeps working."
@@ -2087,7 +2084,7 @@ msgstr "پیوندها"
 
 #: src/Admin/Tabs/About_Tab.php:91
 #: src/Admin/Tabs/Features_Tab.php:90
-#: src/Admin/Tabs/Modules_Tab.php:62
+#: src/Admin/Tabs/Modules_Tab.php:74
 #: src/Admin/Tabs/Pro_Tab.php:84
 msgid "(opens in a new tab)"
 msgstr "(در زبانهٔ تازه باز می‌شود)"
@@ -2114,7 +2111,7 @@ msgid "Open"
 msgstr "باز کردن"
 
 #: src/Admin/Tabs/Features_Tab.php:89
-#: src/Admin/Tabs/Modules_Tab.php:71
+#: src/Admin/Tabs/Modules_Tab.php:83
 msgid "Documentation"
 msgstr "مستندات"
 
@@ -2127,7 +2124,7 @@ msgid "Off. Its data is kept."
 msgstr "خاموش شد. داده‌های آن نگه داشته می‌شود."
 
 #: src/Admin/Tabs/Features_Tab.php:93
-#: src/Admin/Tabs/Modules_Tab.php:66
+#: src/Admin/Tabs/Modules_Tab.php:78
 msgid "Cannot be turned on:"
 msgstr "نمی‌توان روشن کرد:"
 
@@ -2299,73 +2296,102 @@ msgid "Rounded"
 msgstr "گرد"
 
 #: src/Admin/Tabs/Fonts_Tab.php:111
-msgid "Choose the font of each script on the Settings tab (Fonts & Appearance)."
-msgstr "فونت هر خط را در زبانهٔ تنظیمات (فونت‌ها و ظاهر) انتخاب کنید."
+msgid "Choose the font of each script in the settings of its module on the Modules tab (Fonts & Appearance)."
+msgstr "فونت هر خط را در تنظیمات ماژول آن در زبانهٔ ماژول‌ها (فونت‌ها و ظاهر) انتخاب کنید."
 
 #: src/Admin/Tabs/Fonts_Tab.php:112
 msgid "No font module is available for the languages of this site."
 msgstr "هیچ ماژول فونتی برای زبان‌های این سایت در دسترس نیست."
 
-#: src/Admin/Tabs/Modules_Tab.php:36
+#: src/Admin/Tabs/Modules_Tab.php:37
 msgid "Modules"
 msgstr "ماژول‌ها"
 
-#: src/Admin/Tabs/Modules_Tab.php:50
+#: src/Admin/Tabs/Modules_Tab.php:62
 msgid "Turn the tools you need on and leave the rest off. Modules that are off load no code."
 msgstr "ابزارهایی را که لازم دارید روشن کنید و بقیه را خاموش بگذارید. ماژول‌های خاموش هیچ کدی بارگذاری نمی‌کنند."
 
-#: src/Admin/Tabs/Modules_Tab.php:51
+#: src/Admin/Tabs/Modules_Tab.php:63
 msgid "Search modules"
 msgstr "جست‌وجوی ماژول‌ها"
 
-#: src/Admin/Tabs/Modules_Tab.php:52
-#: src/Admin/Tabs/Settings_Tab.php:113
+#: src/Admin/Tabs/Modules_Tab.php:64
 msgid "No module matches your search."
 msgstr "هیچ ماژولی با جست‌وجوی شما جور نیست."
 
 #. translators: %s: module name.
-#: src/Admin/Tabs/Modules_Tab.php:54
+#: src/Admin/Tabs/Modules_Tab.php:66
 #, php-format
 msgid "Enable %s"
 msgstr "روشن کردن %s"
 
-#: src/Admin/Tabs/Modules_Tab.php:56
+#: src/Admin/Tabs/Modules_Tab.php:68
 #: src/Admin/Tabs/Pro_Tab.php:34
-#: src/Admin/Tabs/Settings_Tab.php:105
 msgid "Pro"
 msgstr "Pro"
 
-#: src/Admin/Tabs/Modules_Tab.php:57
+#: src/Admin/Tabs/Modules_Tab.php:69
 msgid "Available in OptiKit Pro."
 msgstr "در OptiKit Pro در دسترس است."
 
-#: src/Admin/Tabs/Modules_Tab.php:59
+#: src/Admin/Tabs/Modules_Tab.php:71
 #: src/Admin/Tabs/Pro_Tab.php:91
 msgid "Coming soon"
 msgstr "به‌زودی"
 
-#: src/Admin/Tabs/Modules_Tab.php:61
+#: src/Admin/Tabs/Modules_Tab.php:73
 msgid "Upgrade"
 msgstr "ارتقا"
 
-#: src/Admin/Tabs/Modules_Tab.php:65
+#: src/Admin/Tabs/Modules_Tab.php:77
 msgid "On, but not running:"
 msgstr "روشن، اما اجرا نمی‌شود:"
 
 #. translators: %s: add-on name.
-#: src/Admin/Tabs/Modules_Tab.php:68
+#: src/Admin/Tabs/Modules_Tab.php:80
 #, php-format
 msgid "From %s"
 msgstr "از %s"
 
-#: src/Admin/Tabs/Modules_Tab.php:69
+#: src/Admin/Tabs/Modules_Tab.php:81
 msgid "Language"
 msgstr "زبان"
 
-#: src/Admin/Tabs/Modules_Tab.php:70
-#: src/Admin/Tabs/Settings_Tab.php:114
+#: src/Admin/Tabs/Modules_Tab.php:82
 msgid "Categories"
 msgstr "دسته‌ها"
+
+#. translators: %s: module name.
+#: src/Admin/Tabs/Modules_Tab.php:86
+#, php-format
+msgid "Settings of %s"
+msgstr "تنظیمات %s"
+
+#: src/Admin/Tabs/Modules_Tab.php:87
+msgid "Save settings"
+msgstr "ذخیرهٔ تنظیمات"
+
+#: src/Admin/Tabs/Modules_Tab.php:88
+msgid "Please check the highlighted field."
+msgstr "لطفاً فیلد مشخص‌شده را بررسی کنید."
+
+#: src/Admin/Tabs/Modules_Tab.php:89
+msgid "Add item"
+msgstr "افزودن مورد"
+
+#. translators: %s: item number in a list of settings.
+#: src/Admin/Tabs/Modules_Tab.php:91
+#, php-format
+msgid "Item %s"
+msgstr "مورد %s"
+
+#: src/Admin/Tabs/Modules_Tab.php:92
+msgid "Remove"
+msgstr "حذف"
+
+#: src/Admin/Tabs/Modules_Tab.php:93
+msgid "The list is full."
+msgstr "فهرست پر است."
 
 #. translators: %s: OptiKit Pro version.
 #: src/Admin/Tabs/Pro_Tab.php:77
@@ -2404,44 +2430,6 @@ msgstr "قفل"
 #: src/Admin/Tabs/Pro_Tab.php:92
 msgid "No Pro modules yet."
 msgstr "هنوز ماژول Pro وجود ندارد."
-
-#: src/Admin/Tabs/Settings_Tab.php:100
-msgid "Settings of each module. A module keeps its settings while it is off."
-msgstr "تنظیمات هر ماژول. ماژول تنظیماتش را وقتی خاموش است هم نگه می‌دارد."
-
-#: src/Admin/Tabs/Settings_Tab.php:101
-msgid "No module has settings yet."
-msgstr "هنوز هیچ ماژولی تنظیمات ندارد."
-
-#: src/Admin/Tabs/Settings_Tab.php:102
-msgid "Save settings"
-msgstr "ذخیرهٔ تنظیمات"
-
-#: src/Admin/Tabs/Settings_Tab.php:106
-msgid "Please check the highlighted field."
-msgstr "لطفاً فیلد مشخص‌شده را بررسی کنید."
-
-#: src/Admin/Tabs/Settings_Tab.php:107
-msgid "Add item"
-msgstr "افزودن مورد"
-
-#. translators: %s: item number in a list of settings.
-#: src/Admin/Tabs/Settings_Tab.php:109
-#, php-format
-msgid "Item %s"
-msgstr "مورد %s"
-
-#: src/Admin/Tabs/Settings_Tab.php:110
-msgid "Remove"
-msgstr "حذف"
-
-#: src/Admin/Tabs/Settings_Tab.php:111
-msgid "The list is full."
-msgstr "فهرست پر است."
-
-#: src/Admin/Tabs/Settings_Tab.php:112
-msgid "Search settings"
-msgstr "جست‌وجوی تنظیمات"
 
 #: src/Admin/Tabs/Tab.php:94
 msgid "Add-on"
@@ -3091,36 +3079,6 @@ msgstr "کد پستی"
 msgid "Shipping address"
 msgstr "نشانی ارسال"
 
-#. translators: 1: imported invoice numbers, 2: orders that already had a number, 3: numbers already used by other orders, 4: orders with buyer details.
-#: src/Invoices/Legacy_Import.php:448
-#, php-format
-msgid "Invoices: imported %1$d invoice numbers from the old invoice plugin (%2$d orders already had a number, %3$d numbers were already used by other orders) and the buyer details of %4$d orders. New invoices continue the old numbering."
-msgstr "فاکتورها: %1$d شمارهٔ فاکتور از افزونهٔ قدیمی فاکتور درون‌ریزی شد (%2$d سفارش از قبل شماره داشت و %3$d شماره پیش‌تر به سفارش‌های دیگری داده شده بود) و مشخصات خریدار %4$d سفارش هم منتقل شد. فاکتورهای جدید شماره‌گذاری قدیمی را ادامه می‌دهند."
-
-#: src/Invoices/Legacy_Import.php:461
-msgid "Invoices: data of the old \"OptiKit WooCommerce Invoice\" plugin was found."
-msgstr "فاکتورها: اطلاعات افزونهٔ قدیمی «OptiKit WooCommerce Invoice» پیدا شد."
-
-#: src/Invoices/Legacy_Import.php:463
-msgid "Deactivate the old invoice plugin first, then come back here to import its invoice numbers, so that both do not number orders at the same time."
-msgstr "ابتدا افزونهٔ قدیمی فاکتور را غیرفعال کنید و سپس برای درون‌ریزی شماره‌های فاکتور به اینجا برگردید تا هر دو هم‌زمان سفارش‌ها را شماره‌گذاری نکنند."
-
-#: src/Invoices/Legacy_Import.php:466
-msgid "Import its invoice numbers, prefix, start number, seller details and buyer details once, so that the numbering continues. The old data is not changed."
-msgstr "شماره‌های فاکتور، پیشوند، شمارهٔ شروع، مشخصات فروشنده و مشخصات خریداران را یک بار درون‌ریزی کنید تا شماره‌گذاری ادامه پیدا کند. اطلاعات قدیمی تغییر نمی‌کند."
-
-#: src/Invoices/Legacy_Import.php:469
-msgid "Import from the old invoice plugin"
-msgstr "درون‌ریزی از افزونهٔ قدیمی فاکتور"
-
-#: src/Invoices/Legacy_Import.php:480
-msgid "Sorry, you are not allowed to do that."
-msgstr "متأسفیم، شما اجازهٔ این کار را ندارید."
-
-#: src/Invoices/Legacy_Import.php:484
-msgid "Deactivate the old invoice plugin first."
-msgstr "ابتدا افزونهٔ قدیمی فاکتور را غیرفعال کنید."
-
 #: src/Invoices/Page.php:112
 msgid "This order does not exist."
 msgstr "این سفارش وجود ندارد."
@@ -3387,158 +3345,158 @@ msgstr "آزمایشی"
 msgid "Made in the gateway's test mode: no real money was received."
 msgstr "در حالت آزمایشی درگاه انجام شده است: هیچ پول واقعی دریافت نشد."
 
-#: src/Payments/Gateways/Mellat.php:53
+#: src/Payments/Gateways/Mellat.php:62
 msgid "Bank Mellat (Behpardakht)"
 msgstr "بانک ملت (به‌پرداخت)"
 
-#: src/Payments/Gateways/Mellat.php:62
+#: src/Payments/Gateways/Mellat.php:71
 msgid "Bank gateway. Needs a terminal, user name and password from Behpardakht, and your server IP registered with the bank."
 msgstr "درگاه بانکی. به شمارهٔ پایانه، نام کاربری و رمز عبور از به‌پرداخت ملت و ثبت IP سرور شما نزد بانک نیاز دارد."
 
-#: src/Payments/Gateways/Mellat.php:74
+#: src/Payments/Gateways/Mellat.php:83
 #: src/Payments/Gateways/Saman.php:72
 msgid "Terminal ID"
 msgstr "شمارهٔ پایانه (ترمینال)"
 
-#: src/Payments/Gateways/Mellat.php:80
+#: src/Payments/Gateways/Mellat.php:89
 #: src/Payments/Gateways/Pasargad.php:92
 msgid "User name"
 msgstr "نام کاربری"
 
-#: src/Payments/Gateways/Mellat.php:86
+#: src/Payments/Gateways/Mellat.php:95
 #: src/Payments/Gateways/Pasargad.php:98
 msgid "Password"
 msgstr "رمز عبور"
 
-#: src/Payments/Gateways/Mellat.php:101
+#: src/Payments/Gateways/Mellat.php:110
 msgid "Order number prefix (optional)"
 msgstr "پیشوند شمارهٔ سفارش (اختیاری)"
 
-#: src/Payments/Gateways/Mellat.php:102
+#: src/Payments/Gateways/Mellat.php:111
 msgid "Only when this terminal is shared by more than one site: give each site a different prefix of 1 to 3 digits (not starting with 0), so their order numbers can never be the same at the bank. Leave empty on a terminal used by this site only."
 msgstr "فقط وقتی این پایانه میان بیش از یک سایت مشترک است: به هر سایت پیشوند متفاوتی از ۱ تا ۳ رقم (که با ۰ شروع نشود) بدهید تا شماره‌های سفارش آن‌ها در بانک هرگز یکسان نشود. اگر پایانه فقط برای همین سایت است، خالی بگذارید."
 
-#: src/Payments/Gateways/Mellat.php:195
+#: src/Payments/Gateways/Mellat.php:204
 msgid "Successful"
 msgstr "موفق"
 
-#: src/Payments/Gateways/Mellat.php:197
+#: src/Payments/Gateways/Mellat.php:206
 msgid "Invalid card number"
 msgstr "شماره کارت نامعتبر است"
 
-#: src/Payments/Gateways/Mellat.php:199
+#: src/Payments/Gateways/Mellat.php:208
 msgid "Insufficient balance"
 msgstr "موجودی کافی نیست"
 
-#: src/Payments/Gateways/Mellat.php:201
+#: src/Payments/Gateways/Mellat.php:210
 msgid "Wrong PIN"
 msgstr "رمز نادرست است"
 
-#: src/Payments/Gateways/Mellat.php:203
+#: src/Payments/Gateways/Mellat.php:212
 msgid "Too many PIN attempts"
 msgstr "تعداد دفعات وارد کردن رمز بیش از حد مجاز است"
 
-#: src/Payments/Gateways/Mellat.php:205
+#: src/Payments/Gateways/Mellat.php:214
 msgid "Invalid card"
 msgstr "کارت نامعتبر است"
 
-#: src/Payments/Gateways/Mellat.php:207
+#: src/Payments/Gateways/Mellat.php:216
 msgid "The payer cancelled the payment"
 msgstr "پرداخت‌کننده از پرداخت منصرف شد"
 
-#: src/Payments/Gateways/Mellat.php:209
+#: src/Payments/Gateways/Mellat.php:218
 msgid "The card has expired"
 msgstr "تاریخ انقضای کارت گذشته است"
 
-#: src/Payments/Gateways/Mellat.php:211
+#: src/Payments/Gateways/Mellat.php:220
 msgid "Invalid merchant"
 msgstr "پذیرنده نامعتبر است"
 
-#: src/Payments/Gateways/Mellat.php:213
+#: src/Payments/Gateways/Mellat.php:222
 msgid "Security error"
 msgstr "خطای امنیتی رخ داده است"
 
-#: src/Payments/Gateways/Mellat.php:215
+#: src/Payments/Gateways/Mellat.php:224
 msgid "Invalid merchant credentials (terminal, user name or password)"
 msgstr "اطلاعات کاربری پذیرنده نامعتبر است (ترمینال، نام کاربری یا رمز)"
 
-#: src/Payments/Gateways/Mellat.php:217
+#: src/Payments/Gateways/Mellat.php:226
 msgid "Invalid amount"
 msgstr "مبلغ نامعتبر است"
 
-#: src/Payments/Gateways/Mellat.php:220
+#: src/Payments/Gateways/Mellat.php:229
 msgid "Invalid request data"
 msgstr "اطلاعات درخواست نامعتبر است"
 
-#: src/Payments/Gateways/Mellat.php:222
+#: src/Payments/Gateways/Mellat.php:231
 msgid "System error at the bank"
 msgstr "خطای سیستمی در بانک"
 
-#: src/Payments/Gateways/Mellat.php:224
+#: src/Payments/Gateways/Mellat.php:233
 msgid "Invalid date"
 msgstr "تاریخ نامعتبر است"
 
-#: src/Payments/Gateways/Mellat.php:226
+#: src/Payments/Gateways/Mellat.php:235
 msgid "Duplicate order number"
 msgstr "شماره درخواست تکراری است"
 
-#: src/Payments/Gateways/Mellat.php:228
+#: src/Payments/Gateways/Mellat.php:237
 msgid "Sale transaction not found"
 msgstr "تراکنش خرید یافت نشد"
 
-#: src/Payments/Gateways/Mellat.php:230
+#: src/Payments/Gateways/Mellat.php:239
 msgid "Already verified"
 msgstr "قبلاً تأیید (Verify) شده است"
 
-#: src/Payments/Gateways/Mellat.php:232
+#: src/Payments/Gateways/Mellat.php:241
 msgid "Verify request not found"
 msgstr "درخواست تأیید (Verify) یافت نشد"
 
-#: src/Payments/Gateways/Mellat.php:234
+#: src/Payments/Gateways/Mellat.php:243
 msgid "Already settled"
 msgstr "قبلاً تسویه (Settle) شده است"
 
-#: src/Payments/Gateways/Mellat.php:236
+#: src/Payments/Gateways/Mellat.php:245
 msgid "Not settled"
 msgstr "تسویه (Settle) نشده است"
 
-#: src/Payments/Gateways/Mellat.php:238
+#: src/Payments/Gateways/Mellat.php:247
 msgid "Settle transaction not found"
 msgstr "تراکنش تسویه یافت نشد"
 
-#: src/Payments/Gateways/Mellat.php:240
+#: src/Payments/Gateways/Mellat.php:249
 msgid "Transaction reversed"
 msgstr "تراکنش برگشت خورده است"
 
-#: src/Payments/Gateways/Mellat.php:242
+#: src/Payments/Gateways/Mellat.php:251
 msgid "Duplicate transaction"
 msgstr "تراکنش تکراری است"
 
-#: src/Payments/Gateways/Mellat.php:244
+#: src/Payments/Gateways/Mellat.php:253
 msgid "Reference transaction not found"
 msgstr "تراکنش مرجع موجود نیست"
 
-#: src/Payments/Gateways/Mellat.php:246
+#: src/Payments/Gateways/Mellat.php:255
 msgid "Invalid transaction"
 msgstr "تراکنش نامعتبر است"
 
-#: src/Payments/Gateways/Mellat.php:248
+#: src/Payments/Gateways/Mellat.php:257
 msgid "Settlement to the merchant failed"
 msgstr "خطا در واریز به پذیرنده"
 
-#: src/Payments/Gateways/Mellat.php:250
+#: src/Payments/Gateways/Mellat.php:259
 msgid "The callback address is not on the domain registered with the bank"
 msgstr "آدرس بازگشت در دامنهٔ ثبت‌شده برای پذیرنده نیست"
 
-#: src/Payments/Gateways/Mellat.php:255
+#: src/Payments/Gateways/Mellat.php:264
 msgid "Card issuer error or not allowed for this card"
 msgstr "خطای صادرکنندهٔ کارت یا عدم مجوز این کارت"
 
-#: src/Payments/Gateways/Mellat.php:257
+#: src/Payments/Gateways/Mellat.php:266
 msgid "The payment session expired"
 msgstr "زمان جلسهٔ پرداخت به پایان رسیده است"
 
-#: src/Payments/Gateways/Mellat.php:259
+#: src/Payments/Gateways/Mellat.php:268
 msgid "Invalid IP: register this server's IP address with the bank"
 msgstr "IP نامعتبر است: آدرس IP این سرور را نزد بانک ثبت کنید"
 
