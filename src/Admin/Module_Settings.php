@@ -136,6 +136,13 @@ final class Module_Settings {
 					$out['fields'][] = self::field( $key . '.' . $sub_key, (array) $sub, Fields::default_value( (array) $sub ), $labels );
 				}
 				break;
+			case 'secret':
+				// Never sent to the browser (R144): the form only learns whether a value is saved; empty input keeps it.
+				$out['saved']     = is_string( $value ) && '' !== $value;
+				$out['value']     = '';
+				$out['dir']       = 'ltr';
+				$out['maxLength'] = 500;
+				break;
 			case 'string':
 				$out['maxLength'] = isset( $field['max_length'] ) ? (int) $field['max_length'] : 200;
 				$out['dir']       = isset( $field['dir'] ) && 'ltr' === $field['dir'] ? 'ltr' : 'auto';

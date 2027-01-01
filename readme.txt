@@ -4,7 +4,7 @@ Tags: performance, optimization, persian, jalali, fonts
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.19.0
+Stable tag: 1.20.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -29,6 +29,7 @@ Security:
 
 * **Disable XML-RPC**: turns off the legacy XML-RPC API, a common target for brute-force and pingback attacks. Option: disable the whole API (requests to `xmlrpc.php` get HTTP 403) or pingbacks only. Both options also close pingbacks and trackbacks on all posts.
 * **Hide WordPress Version**: removes the WordPress version from the page source and feeds, and optionally from style and script addresses.
+* **Spam Shield**: stops spam and bots on comments, registration, login, lost password and WooCommerce registration, reviews and checkout (card testing), with no CAPTCHA for real visitors: a hidden trap field, a signed time check and a tiny browser proof-of-work, plus content checks (links, blocked words, expected writing systems, a bundled CC0 list of disposable e-mail domains) and rate limits. Works with page caching, sets no cookies and sends nothing to outside services. Repeated failed logins only pause that network and user name for a while, so you are never locked out. Optional Cloudflare Turnstile for suspicious submissions only.
 
 Cleanup:
 
@@ -106,6 +107,8 @@ All fonts are under the SIL Open Font License 1.1; the license text is saved nex
 * Saman Electronic Payment, SEP (`https://sep.shaparak.ir`): amount, order number, callback address, terminal ID, mobile. Provider: https://www.sep.ir/ — terms are part of your merchant contract; network rules: https://www.shaparak.ir/
 * Pasargad Electronic Payment, PEP (`https://pep.shaparak.ir`, or the address PEP gave you, which must be on `shaparak.ir` or `pep.co.ir`): user name and password (to get an access token), amount, order number, date, callback address, terminal number, description, mobile and e-mail. Provider: https://www.pep.co.ir/ — terms are part of your merchant contract; network rules: https://www.shaparak.ir/
 
+**Cloudflare Turnstile (Spam Shield module, optional, off by default).** Only when an administrator turns on "Ask suspicious visitors to pass Cloudflare Turnstile" and enters both keys, a visitor whose comment, review, registration or lost-password request would be held gets a page that loads Cloudflare's widget script from `https://challenges.cloudflare.com/turnstile/v0/api.js`; the widget collects what Cloudflare needs to tell a person from a bot in the visitor's browser. Your server then sends the widget's answer and your secret key to `https://challenges.cloudflare.com/turnstile/v0/siteverify` (the visitor's IP address is not sent). Other visitors never contact Cloudflare. Terms: https://www.cloudflare.com/website-terms/ — privacy: https://www.cloudflare.com/privacypolicy/ — Turnstile privacy addendum: https://www.cloudflare.com/turnstile-privacy-policy/
+
 = Source code of minified files =
 
 The admin CSS and JavaScript ship minified (`*.min.css`, `*.min.js`) with source maps. The readable source of every minified file is included in the plugin next to it (for example `assets/admin/js/admin.js` for `admin.min.js`). They are built with `tools/build-assets.sh` (esbuild) in the GitHub repository.
@@ -159,6 +162,10 @@ They are shown only where they make sense: Persian modules when the site languag
 
 OptiKit turns a module off when it causes errors. If you cannot reach the admin screens, add `define( 'OPTIKIT_SAFE_MODE', true );` to wp-config.php: no OptiKit module runs until you remove it. With `define( 'OPTIKIT_DEBUG', true );` module errors are written to the PHP error log with a stack trace.
 
+= Spam Shield paused my login or blocks something it should not. What can I do? =
+
+A login pause ends by itself (15 minutes by default) and only applies to the network and user name that failed, so you can log in from another network (for example your phone's mobile data). To lift all pauses now run `wp optikit spam-shield unlock`. To stop every Spam Shield check at once, add `define( 'OPTIKIT_SPAM_SHIELD_DISABLE', true );` to wp-config.php (the module stays on but does nothing until you remove the line); `wp optikit module disable spam-shield` turns it off. Lower the strictness to Relaxed if real comments are held.
+
 = How do I take a payment without WooCommerce? =
 
 Turn on Payment Forms and then Payment Gateways under OptiKit › Features, enable a gateway under OptiKit › Payment Gateways, create a form under OptiKit › Payment Forms and add the "Payment Form" block (or the shortcode shown in the list) to a page. Payments appear under Payment Gateways › Transactions; the Payments link of a form shows only that form's payments.
@@ -168,6 +175,11 @@ Turn on Payment Forms and then Payment Gateways under OptiKit › Features, enab
 Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
+
+= 1.20.0 =
+* New Security module: Spam Shield. Stops spam and bots on comments (also over the REST API), registration, login, lost password and WooCommerce registration, reviews and checkout without CAPTCHAs: hidden trap field, signed time check and a tiny browser proof-of-work, content checks, rate limits, login pauses per network and user name, card-testing protection at checkout. Works with page caching; no cookies; no external service (optional Cloudflare Turnstile for suspicious submissions only). Off by default.
+* Spam Shield tells you when other anti-spam plugins are active, on its card and in one dismissible notice.
+* Module API: an encrypted `secret` settings field and an optional status line on module cards.
 
 = 1.19.0 =
 * New WooCommerce module: Price Label. Shows "Price:" (or your own text) before product prices, on product pages, product lists or both.
@@ -317,6 +329,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.20.0 =
+New Spam Shield module (anti-spam without CAPTCHAs or external services, with WooCommerce checkout protection). Nothing changes until you turn it on under OptiKit › Modules.
 
 = 1.19.0 =
 Three new WooCommerce modules (Price Label, Show Empty Categories, Cart Quantity Limits) and a paper invoice option in Invoices. Nothing changes until you turn them on under OptiKit › Modules.

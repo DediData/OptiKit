@@ -71,7 +71,8 @@ final class Settings_Transfer {
 		foreach ( $this->registry->all() as $id => $meta ) {
 			$schema = (array) $meta['settings'];
 			if ( array() !== $schema ) {
-				$modules[ $id ] = $this->settings->module_settings( (string) $id, $schema );
+				// Secret fields (R144) are not exported: their ciphertext only opens on this site.
+				$modules[ $id ] = Fields::without_secrets( $schema, $this->settings->module_settings( (string) $id, $schema ) );
 			}
 		}
 		// Keep values of modules that are not registered now (inactive add-on) as stored.

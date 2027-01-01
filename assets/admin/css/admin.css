@@ -779,6 +779,36 @@ fieldset.optikit-field > legend {
 	font-size: 12px;
 }
 
+/* Highlighted note of a card (metadata `card`, R144), e.g. overlapping plugins. */
+.optikit-card__note--info {
+	padding-block: 8px;
+	padding-inline: 10px;
+	border-inline-start: 3px solid var(--wp-admin-theme-color, #2271b1);
+	background: #f0f6fc;
+	color: #1d2327;
+	font-size: 12px;
+	line-height: 1.6;
+}
+
+/* Card extras of an enabled module (metadata `card`, R144): status line and links. */
+.optikit-card__info {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+	align-items: baseline;
+	margin: 0;
+	color: var(--optikit-muted);
+	font-size: 12px;
+}
+
+.optikit-field--secret .optikit-choice {
+	margin-block-start: 4px;
+}
+
+.optikit-field--secret [hidden] {
+	display: none;
+}
+
 .optikit-field__label {
 	font-weight: 500;
 }

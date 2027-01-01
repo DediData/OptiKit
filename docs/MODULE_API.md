@@ -55,6 +55,9 @@ return array(
 	'tier'      => 'pro',                                // add-ons only: free | pro (default: pro only when the id is in the core's Pro catalogue)
 	'addon'     => 'OptiKit Pro',                        // add-ons only: name shown as "From …" on the cards
 	'settings'  => array( /* §3 */ ),
+	'card'      => static function ( bool $enabled ): array { // optional (≥ 1.20.0, R144): extras on the Modules tab card
+		return array( 'text' => '', 'note' => '', 'links' => array( array( 'label' => '', 'url' => admin_url( '…' ) ) ) ); // plain text; admin URLs only
+	},
 	'labels'    => static function (): array {           // required; called only when texts are displayed
 		return array(
 			'name'         => __( 'Redirects', 'optikit' ),
@@ -133,6 +136,7 @@ Validate CSS lengths typed by site owners with `Optikit\Core\Css::length( $value
 | `url` | string | `default` | http/https only; `dir="ltr"` |
 | `email` | string | `default` | `sanitize_email`; `dir="ltr"` |
 | `list` | list of rows | `fields` (row schema, simple types only), `max_items` (50), `default` (array) | repeater with Add/Remove; no nested lists |
+| `secret` | string (stored encrypted) | — | ≥ 1.20.0 (R144, ADR-0060): password input, `dir="ltr"`. Stored encrypted with `Payments\Secrets` (ADR-0054); never sent to the browser, REST answers, WP-CLI output or the settings export. Empty input keeps the stored value, `false` clears it ("Remove the saved value" box). Read it with `$this->secret( 'key' )` ('' when empty or unreadable). Top-level fields only. |
 
 Keys every field may have:
 

@@ -23,7 +23,7 @@ final class Registry {
 	 *             modules/manifest.php (tools/build-manifest.php, ADR-0020).
 	 *             Kept for code that read it; build-manifest.php checks it matches.
 	 */
-	const CORE_MODULES = array( 'cart-quantity-limits', 'clean-head', 'disable-embeds', 'disable-emojis', 'disable-self-pingbacks', 'disable-xmlrpc', 'fonts', 'fonts-arabic', 'fonts-hebrew', 'heartbeat-control', 'hide-wp-version', 'invoices', 'jalali-admin-filters', 'jalali-archives', 'jalali-calendar-widget', 'jalali-date-picker', 'jalali-dates', 'jalali-dual-date', 'jalali-url-archives', 'persian-date', 'persian-digit-input', 'persian-digits', 'persian-letters', 'persian-number-format', 'persian-zwnj-fixer', 'price-label', 'refund-bank-details', 'remove-jquery-migrate', 'rtl-editor-text', 'show-empty-categories', 'wide-editor' );
+	const CORE_MODULES = array( 'cart-quantity-limits', 'clean-head', 'disable-embeds', 'disable-emojis', 'disable-self-pingbacks', 'disable-xmlrpc', 'fonts', 'fonts-arabic', 'fonts-hebrew', 'heartbeat-control', 'hide-wp-version', 'invoices', 'jalali-admin-filters', 'jalali-archives', 'jalali-calendar-widget', 'jalali-date-picker', 'jalali-dates', 'jalali-dual-date', 'jalali-url-archives', 'persian-date', 'persian-digit-input', 'persian-digits', 'persian-letters', 'persian-number-format', 'persian-zwnj-fixer', 'price-label', 'refund-bank-details', 'remove-jquery-migrate', 'rtl-editor-text', 'show-empty-categories', 'spam-shield', 'wide-editor' );
 
 	/**
 	 * Modules that were (or were announced as) OptiKit Pro modules and are free
@@ -700,6 +700,8 @@ final class Registry {
 			'docs_url'   => self::docs_url( $meta ),
 			'settings'   => $schema,
 			'labels'     => $meta['labels'],
+			// Optional status line and admin links on the module card (R144), called only on the Modules tab while the module is on.
+			'card'       => isset( $meta['card'] ) && is_callable( $meta['card'] ) ? $meta['card'] : null,
 			'version'    => $version,
 			'failsafe'   => isset( $meta['failsafe'] ) && 'immediate' === $meta['failsafe'] ? 'immediate' : 'threshold',
 		);

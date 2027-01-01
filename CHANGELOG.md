@@ -4,6 +4,14 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.20.0] - 2027-01-01
+
+### Added
+- **New Security module: Spam Shield** (R139–R143, ADR-0060), off by default. Layered and invisible to real visitors: a hidden honeypot field with a site-specific name, a signed time trap and a small proof-of-work solved in the browser with Web Crypto (about 0.2 s), fetched from the REST API so fully cached pages keep working; content checks for comments, reviews and registrations (links, `[url]` BBCode, duplicates, blocked words, writing systems the site does not expect with a default from the site language, a bundled CC0 list of disposable e-mail domains); rate limits per salted IP hash. A score decides allow, hold or reject per strictness (relaxed, balanced, strict). Protects WordPress comments (also `wp/v2/comments`), registration, login and lost password, and WooCommerce My Account registration, product reviews and checkout (classic and block/Store API: failed orders and attempts per IP against card testing, honeypot, challenge). Suspicious comments are held or marked spam (setting). The login is never refused by the score: repeated failures only pause that IP address + user name (and, after four times as many, that IP address) for a while, so an administrator is not locked out from another network; `OPTIKIT_SPAM_SHIELD_DISABLE` and `wp optikit spam-shield unlock` are escape hatches. Moderators are never checked. Optional Cloudflare Turnstile shown only to submissions that would be held (off by default; secret stored encrypted). No cookies, no data sent out by default; one counter table with salted hashes only, cleaned daily and dropped on uninstall. The card shows how many submissions were blocked in the last 30 days. Every decision fires `optikit_spam_shield_verdict` (no log in the free plugin; a Spam log and form-builder integrations are planned for OptiKit Pro). Developer filters for weights, score, thresholds, decision, time trap, difficulty, limits and the client IP.
+- **Other anti-spam plugins** (R145): Spam Shield names the other active anti-spam / CAPTCHA plugins (filterable list) on its card, with its advantages and the suggestion to use one layer; while the module is on, administrators also see one dismissible notice on the Dashboard and Plugins screens (dismissed for good per user). Nothing is deactivated.
+- **Module API** (R144): a `secret` settings field type (encrypted at rest like gateway secrets, never sent back to the browser, REST, WP-CLI or the export; empty keeps, `false` clears; `Module::secret()`), and an optional `card` callable in module metadata for a status line, a note and admin links on the module card.
+- Persian (fa_IR) translation of the new strings.
+
 ## [1.19.0] - 2027-01-01
 
 ### Added

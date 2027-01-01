@@ -72,4 +72,5 @@ if ( is_multisite() ) {
 
 if ( ! $optikit_kept ) {
 	delete_metadata( 'user', 0, 'optikit_dismissed_upsell', '', true );
+	delete_metadata( 'user', 0, 'optikit_dismissed_spam_overlap', '', true );
 }

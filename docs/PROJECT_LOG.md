@@ -4,6 +4,7 @@ Chronological project-level events (newest first). PR numbers refer to the archi
 
 ## 2027-01-01
 
+- Version 1.20.0 (R139–R145, ADR-0060): new free Security module Spam Shield (layered anti-spam without CAPTCHAs or external services, cache-friendly, WooCommerce checkout card-testing protection, login pauses that never lock out the administrator). Owner decisions the same day: form-builder integrations and a Spam log/report are OptiKit Pro features (the free module fires `optikit_spam_shield_verdict` for them); Spam Shield mentions other active anti-spam plugins without nagging.
 - Version 1.19.0 (R135–R138, ADR-0059): three new free WooCommerce modules from a client's custom plugin (Price Label, Show Empty Categories, Cart Quantity Limits with Store API enforcement and a per-product override) and a paper invoice request in Invoices, with the Iranian buyer fields optionally tied to it.
 - Version 1.18.0 (R132–R134, ADR-0058): module settings open inline under each card on the Modules tab and the Settings tab is retired (old links redirect); the temporary invoice import from the standalone plugin is removed (the owner's site has imported its numbers); Bank Mellat verified live by the owner. An "Active modules only" filter was requested and dropped the same day (not needed with inline settings).
 
