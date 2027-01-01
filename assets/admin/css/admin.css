@@ -375,6 +375,10 @@
 	text-decoration: none;
 }
 
+.optikit .optikit-card__toggle[hidden] {
+	display: none;
+}
+
 .optikit .optikit-card__toggle:hover {
 	color: var(--optikit-accent-dark);
 }
