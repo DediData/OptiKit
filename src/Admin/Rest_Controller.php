@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Routes:
  * - POST optikit/v1/modules/{id}             enabled (bool) and/or settings (object)
- * - POST optikit/v1/notices/{notice}/dismiss  upsell | fault-{id}
+ * - POST optikit/v1/notices/{notice}/dismiss  upsell | fault-{id} | spam-shield-overlap
  * - GET  optikit/v1/admin/tabs/{tab}           structured data of one screen tab (ADR-0007)
  * - GET  optikit/v1/settings/export            settings as a JSON document (ADR-0014)
  * - POST optikit/v1/settings/import            document (object), dry_run (bool)
@@ -279,6 +279,7 @@ final class Rest_Controller {
 
 		$enabled = $this->settings->is_enabled( $id );
 		$values  = $this->settings->module_settings( $id, $schema );
+		$values  = Fields::mask_secrets( $schema, $values );
 		/**
 		 * Filters the notices shown after a module was turned on/off or its
 		 * settings were saved on the OptiKit screen. Listeners may act on the
@@ -411,6 +412,11 @@ final class Rest_Controller {
 		$notice = (string) $request->get_param( 'notice' );
 		if ( 'upsell' === $notice ) {
 			update_user_meta( get_current_user_id(), self::UPSELL_META, 1 );
+			return new WP_REST_Response( array( 'dismissed' => $notice ) );
+		}
+		if ( \Optikit\Spam_Shield\Overlap::NOTICE === $notice ) {
+			// Spam Shield's note about other anti-spam plugins (R145): dismissed for good, per user.
+			\Optikit\Spam_Shield\Overlap::dismiss();
 			return new WP_REST_Response( array( 'dismissed' => $notice ) );
 		}
 		if ( 0 === strpos( $notice, 'fault-' ) ) {

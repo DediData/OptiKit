@@ -175,6 +175,22 @@ abstract class Module {
 	}
 
 	/**
+	 * The plain value of a `secret` setting (R144): decrypted, '' when empty
+	 * or unreadable (the site's keys changed; the owner types it again).
+	 *
+	 * @param string $key Setting key.
+	 * @return string
+	 */
+	protected function secret( string $key ): string {
+		$stored = $this->setting( $key );
+		if ( ! is_string( $stored ) || '' === $stored ) {
+			return '';
+		}
+		$plain = \Optikit\Payments\Secrets::decrypt( $stored );
+		return null === $plain ? '' : $plain;
+	}
+
+	/**
 	 * Enqueues a stylesheet of this module (ADR-0019). Call it from boot(): the
 	 * module only boots when it is on and its context matches, so the file is
 	 * only loaded then, and only on the screens in `where`.

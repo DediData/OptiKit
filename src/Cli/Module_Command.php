@@ -159,7 +159,7 @@ final class Module_Command {
 	 */
 	public function get( array $args, array $assoc_args ): void {
 		$meta   = $this->meta( $args[0] );
-		$values = optikit()->settings()->module_settings( $args[0], (array) $meta['settings'] );
+		$values = \Optikit\Core\Fields::mask_secrets( (array) $meta['settings'], optikit()->settings()->module_settings( $args[0], (array) $meta['settings'] ) );
 		$format = isset( $assoc_args['format'] ) ? $assoc_args['format'] : 'table';
 		if ( isset( $args[1] ) ) {
 			if ( ! array_key_exists( $args[1], $values ) ) {
@@ -235,6 +235,11 @@ final class Module_Command {
 			);
 		}
 		$saved = optikit()->settings()->update_module_settings( $id, $schema, array( $key => $value ) );
+		if ( isset( $schema[ $key ]['type'] ) && 'secret' === $schema[ $key ]['type'] ) {
+			// Secret fields (R144) are stored encrypted and never printed.
+			\WP_CLI::success( sprintf( '%1$s.%2$s saved (secret, not shown).', $id, $key ) );
+			return;
+		}
 		$shown = $saved[ $key ];
 		if ( wp_json_encode( $shown ) !== wp_json_encode( Settings::sanitize_value( $shown, (array) $schema[ $key ] ) ) || ( is_scalar( $value ) && is_scalar( $shown ) && ! is_bool( $shown ) && (string) $value !== (string) $shown ) ) {
 			\WP_CLI::warning( sprintf( 'The value was not accepted as given; stored %s.', is_scalar( $shown ) ? var_export( $shown, true ) : (string) wp_json_encode( $shown ) ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_var_export -- CLI display.

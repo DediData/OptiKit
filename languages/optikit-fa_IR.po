@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Persian (Iran)\n"
 "Last-Translator: DediData\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2027-01-01T10:20:11+00:00\n"
+"PO-Revision-Date: 2027-01-01T13:51:54+00:00\n"
 "POT-Creation-Date: 2026-12-27T21:53:26+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.9.0\n"
@@ -1494,7 +1494,7 @@ msgstr "اختیاری"
 
 #: modules/refund-bank-details/module.php:95
 #: src/Admin/Site_Health.php:200
-#: src/Admin/Tabs/Modules_Tab.php:76
+#: src/Admin/Tabs/Modules_Tab.php:113
 #: src/Admin/Tabs/Pro_Tab.php:89
 #: src/Payments/Admin/Screens.php:69
 msgid "Off"
@@ -1772,6 +1772,268 @@ msgstr "نمایش دسته‌های خالی"
 msgid "Shows product categories that have no products yet on the shop and category pages, when they are set to display categories. WooCommerce hides them by default."
 msgstr "دسته‌های محصولی را که هنوز محصولی ندارند در صفحهٔ فروشگاه و صفحه‌های دسته نمایش می‌دهد (وقتی آن صفحه‌ها برای نمایش دسته‌ها تنظیم شده باشند). ووکامرس به‌طور پیش‌فرض آن‌ها را پنهان می‌کند."
 
+#: modules/spam-shield/class-spam-shield.php:85
+msgid "OptiKit Spam Shield"
+msgstr "سپر هرزنامهٔ OptiKit"
+
+#: modules/spam-shield/class-spam-shield.php:86
+msgid "To protect our forms from spam and abuse, a short-lived counter is kept for each visitor IP address, stored only as a salted one-way hash, never as the address itself, and deleted automatically within hours (at most a day). No cookies are set and no data is sent to third parties. If suspicious submissions are asked to pass a Cloudflare Turnstile challenge, the visitor's browser connects to Cloudflare for that challenge only."
+msgstr "برای محافظت از فرم‌ها در برابر هرزنامه و سوءاستفاده، برای نشانی IP هر بازدیدکننده یک شمارندهٔ کوتاه‌مدت نگه داشته می‌شود که فقط به‌صورت درهم‌سازی یک‌طرفهٔ نمک‌دار ذخیره می‌شود، هرگز خود نشانی، و ظرف چند ساعت (حداکثر یک روز) خودکار پاک می‌شود. هیچ کوکی‌ای تنظیم نمی‌شود و هیچ داده‌ای برای اشخاص ثالث فرستاده نمی‌شود. اگر از ارسال‌های مشکوک خواسته شود آزمون Cloudflare Turnstile را بگذرانند، مرورگر بازدیدکننده فقط برای همان آزمون به Cloudflare وصل می‌شود."
+
+#: modules/spam-shield/module.php:109
+#: src/Spam_Shield/Overlap.php:172
+msgid "Review plugins"
+msgstr "بررسی افزونه‌ها"
+
+#: modules/spam-shield/module.php:119
+msgid "Paused by OPTIKIT_SPAM_SHIELD_DISABLE in wp-config.php."
+msgstr "با ⁦OPTIKIT_SPAM_SHIELD_DISABLE⁩ در ⁦wp-config.php⁩ متوقف شده است."
+
+#. translators: %s: number of blocked submissions.
+#: modules/spam-shield/module.php:124
+#, php-format
+msgid "%s submission blocked in the last 30 days."
+msgid_plural "%s submissions blocked in the last 30 days."
+msgstr[0] "%s ارسال در ۳۰ روز گذشته مسدود شد."
+msgstr[1] "%s ارسال در ۳۰ روز گذشته مسدود شد."
+
+#: modules/spam-shield/module.php:129
+msgid "Spam Shield"
+msgstr "سپر هرزنامه"
+
+#: modules/spam-shield/module.php:130
+msgid "Stops spam and bots on comments, registration, login, lost password and WooCommerce registration, reviews and checkout, without puzzles for real visitors: a hidden trap field, a time check and a tiny browser challenge, plus content checks and rate limits. Works with page caching. No external service, no cookies."
+msgstr "جلوی هرزنامه و ربات‌ها را در دیدگاه‌ها، ثبت‌نام، ورود، فراموشی رمز و ثبت‌نام، نقد و بررسی و تسویه‌حساب ووکامرس می‌گیرد، بدون معما برای بازدیدکنندگان واقعی: یک فیلد تله‌ی پنهان، بررسی زمان و یک چالش کوچک در مرورگر، به‌همراه بررسی محتوا و محدودیت تعداد. با کش صفحه سازگار است. بدون سرویس خارجی، بدون کوکی."
+
+#: modules/spam-shield/module.php:132
+msgid "Strictness"
+msgstr "سخت‌گیری"
+
+#: modules/spam-shield/module.php:133
+msgid "Protected forms"
+msgstr "فرم‌های محافظت‌شده"
+
+#: modules/spam-shield/module.php:134
+msgid "Suspicious comments and reviews"
+msgstr "دیدگاه‌ها و نقدهای مشکوک"
+
+#: modules/spam-shield/module.php:135
+msgid "Expected writing systems"
+msgstr "خط‌های مورد انتظار"
+
+#: modules/spam-shield/module.php:136
+msgid "Blocked words"
+msgstr "واژه‌های مسدود"
+
+#: modules/spam-shield/module.php:137
+msgid "Treat disposable e-mail addresses as suspicious"
+msgstr "نشانی‌های ایمیل یک‌بارمصرف مشکوک شمرده شوند"
+
+#: modules/spam-shield/module.php:138
+msgid "Submissions per form from one IP address in 10 minutes"
+msgstr "تعداد ارسال هر فرم از یک نشانی IP در ۱۰ دقیقه"
+
+#: modules/spam-shield/module.php:139
+msgid "Failed logins before a pause"
+msgstr "ورودهای ناموفق پیش از توقف"
+
+#: modules/spam-shield/module.php:140
+msgid "Pause after failed logins (minutes)"
+msgstr "مدت توقف پس از ورودهای ناموفق (دقیقه)"
+
+#: modules/spam-shield/module.php:141
+msgid "Failed orders from one IP address per hour before checkout is paused"
+msgstr "سفارش‌های ناموفق از یک نشانی IP در هر ساعت پیش از توقف تسویه‌حساب"
+
+#: modules/spam-shield/module.php:142
+msgid "Ask suspicious visitors to pass Cloudflare Turnstile"
+msgstr "از بازدیدکنندگان مشکوک خواسته شود Cloudflare Turnstile را بگذرانند"
+
+#: modules/spam-shield/module.php:143
+msgid "Turnstile site key"
+msgstr "کلید سایت Turnstile"
+
+#: modules/spam-shield/module.php:144
+msgid "Turnstile secret key"
+msgstr "کلید محرمانهٔ Turnstile"
+
+#: modules/spam-shield/module.php:148
+msgid "Relaxed: block only clear bots"
+msgstr "آسان‌گیر: فقط ربات‌های آشکار مسدود شوند"
+
+#: modules/spam-shield/module.php:149
+msgid "Balanced (recommended)"
+msgstr "متعادل (پیشنهادی)"
+
+#: modules/spam-shield/module.php:150
+msgid "Strict: hold anything unusual"
+msgstr "سخت‌گیر: هر چیز غیرعادی نگه داشته شود"
+
+#: modules/spam-shield/module.php:153
+msgid "Comments"
+msgstr "دیدگاه‌ها"
+
+#: modules/spam-shield/module.php:154
+msgid "Registration"
+msgstr "ثبت‌نام"
+
+#: modules/spam-shield/module.php:155
+msgid "Login"
+msgstr "ورود"
+
+#: modules/spam-shield/module.php:156
+msgid "Lost password"
+msgstr "فراموشی رمز"
+
+#: modules/spam-shield/module.php:157
+msgid "WooCommerce account registration"
+msgstr "ثبت‌نام حساب ووکامرس"
+
+#: modules/spam-shield/module.php:158
+msgid "WooCommerce product reviews"
+msgstr "نقد و بررسی محصولات ووکامرس"
+
+#: modules/spam-shield/module.php:159
+msgid "WooCommerce checkout (card testing)"
+msgstr "تسویه‌حساب ووکامرس (آزمایش کارت)"
+
+#: modules/spam-shield/module.php:162
+msgid "Hold for moderation"
+msgstr "نگه‌داشتن برای بررسی"
+
+#: modules/spam-shield/module.php:163
+msgid "Mark as spam"
+msgstr "علامت‌گذاری به‌عنوان هرزنامه"
+
+#: modules/spam-shield/module.php:166
+msgid "Latin"
+msgstr "لاتین"
+
+#: modules/spam-shield/module.php:167
+msgid "Arabic script (Persian, Arabic, Urdu…)"
+msgstr "خط عربی (فارسی، عربی، اردو…)"
+
+#: modules/spam-shield/module.php:168
+msgid "Cyrillic"
+msgstr "سیریلیک"
+
+#: modules/spam-shield/module.php:169
+msgid "Greek"
+msgstr "یونانی"
+
+#: modules/spam-shield/module.php:170
+#: src/Admin/Tabs/Fonts_Tab.php:61
+msgid "Hebrew"
+msgstr "عبری"
+
+#: modules/spam-shield/module.php:171
+msgid "Armenian"
+msgstr "ارمنی"
+
+#: modules/spam-shield/module.php:172
+msgid "Georgian"
+msgstr "گرجی"
+
+#: modules/spam-shield/module.php:173
+msgid "Devanagari"
+msgstr "دوناگری"
+
+#: modules/spam-shield/module.php:174
+msgid "Bengali"
+msgstr "بنگالی"
+
+#: modules/spam-shield/module.php:175
+msgid "Tamil"
+msgstr "تامیلی"
+
+#: modules/spam-shield/module.php:176
+msgid "Thai"
+msgstr "تایلندی"
+
+#: modules/spam-shield/module.php:177
+msgid "Chinese characters (Han)"
+msgstr "نویسه‌های چینی (هان)"
+
+#: modules/spam-shield/module.php:178
+msgid "Japanese kana"
+msgstr "کانای ژاپنی"
+
+#: modules/spam-shield/module.php:179
+msgid "Korean (Hangul)"
+msgstr "کره‌ای (هانگول)"
+
+#: modules/spam-shield/module.php:180
+msgid "Ethiopic"
+msgstr "حبشی"
+
+#: modules/spam-shield/module.php:184
+msgid "Each check adds points. Balanced holds a submission from 40 points and refuses it from 80; Relaxed uses 60 and 100, Strict 30 and 60. Login is never refused by points, only paused after repeated failed attempts."
+msgstr "هر بررسی امتیاز اضافه می‌کند. حالت متعادل ارسال را از ۴۰ امتیاز نگه می‌دارد و از ۸۰ رد می‌کند؛ آسان‌گیر ۶۰ و ۱۰۰ و سخت‌گیر ۳۰ و ۶۰. ورود هرگز به‌خاطر امتیاز رد نمی‌شود، فقط پس از تلاش‌های ناموفق پیاپی مدتی متوقف می‌شود."
+
+#: modules/spam-shield/module.php:185
+msgid "WooCommerce forms are protected only while WooCommerce is active. Administrators, editors and shop managers are never checked."
+msgstr "فرم‌های ووکامرس فقط وقتی ووکامرس فعال است محافظت می‌شوند. مدیران، ویرایشگران و مدیران فروشگاه هرگز بررسی نمی‌شوند."
+
+#: modules/spam-shield/module.php:186
+msgid "For comments between the hold and refuse thresholds. Clear bots are refused either way."
+msgstr "برای دیدگاه‌هایی که بین آستانهٔ نگه‌داشتن و رد هستند. ربات‌های آشکار در هر حال رد می‌شوند."
+
+#: modules/spam-shield/module.php:187
+msgid "Comments and names written mostly in other writing systems are suspicious. Leave all unticked to use Latin plus the script of the site language."
+msgstr "دیدگاه‌ها و نام‌هایی که بیشترشان با خط‌های دیگر نوشته شده‌اند مشکوک‌اند. اگر هیچ‌کدام را انتخاب نکنید، لاتین به‌همراه خط زبان سایت استفاده می‌شود."
+
+#: modules/spam-shield/module.php:188
+msgid "One word or phrase per line, matched as whole words in any letter case, in comments, reviews, names, e-mail addresses and user names."
+msgstr "در هر خط یک واژه یا عبارت؛ به‌صورت واژهٔ کامل و بدون توجه به بزرگی و کوچکی حروف، در دیدگاه‌ها، نقدها، نام‌ها، نشانی‌های ایمیل و نام‌های کاربری جست‌وجو می‌شود."
+
+#: modules/spam-shield/module.php:189
+msgid "Uses a list of throw-away mail domains bundled with the plugin; nothing is looked up online."
+msgstr "از فهرست دامنه‌های ایمیل یک‌بارمصرفِ همراه افزونه استفاده می‌کند؛ هیچ چیزی به‌صورت آنلاین جست‌وجو نمی‌شود."
+
+#: modules/spam-shield/module.php:190
+msgid "IP addresses are stored only as salted hashes and counters expire by themselves."
+msgstr "نشانی‌های IP فقط به‌صورت درهم‌سازی نمک‌دار ذخیره می‌شوند و شمارنده‌ها خودبه‌خود منقضی می‌شوند."
+
+#: modules/spam-shield/module.php:191
+msgid "Counted per IP address and user name, so an attacker cannot lock you out from another network. An IP address that fails four times as often with any user names is paused too."
+msgstr "برای هر ترکیب نشانی IP و نام کاربری شمرده می‌شود، پس مهاجم از شبکهٔ دیگری نمی‌تواند شما را بیرون نگه دارد. نشانی IP‌ای که با هر نام کاربری چهار برابر این تعداد ناموفق باشد هم متوقف می‌شود."
+
+#: modules/spam-shield/module.php:192
+msgid "Pauses end by themselves. To lift them now: wp optikit spam-shield unlock. To turn the whole module off from wp-config.php: define( 'OPTIKIT_SPAM_SHIELD_DISABLE', true );"
+msgstr "توقف‌ها خودبه‌خود تمام می‌شوند. برای برداشتن فوری: ⁦wp optikit spam-shield unlock⁩. برای خاموش‌کردن کل ماژول از ⁦wp-config.php⁩: ⁦define( 'OPTIKIT_SPAM_SHIELD_DISABLE', true );⁩"
+
+#: modules/spam-shield/module.php:193
+msgid "Stops card testing: after this many declined payments from one IP address in an hour, its checkout attempts are refused for the rest of the hour."
+msgstr "جلوی آزمایش کارت را می‌گیرد: پس از این تعداد پرداخت ردشده از یک نشانی IP در یک ساعت، تلاش‌های تسویه‌حساب آن تا پایان همان ساعت رد می‌شود."
+
+#: modules/spam-shield/module.php:194
+msgid "Only visitors whose submission would be held see the challenge, on comments, reviews, registration and lost password. Their browser then connects to Cloudflare (see the plugin's readme). Off by default."
+msgstr "فقط بازدیدکنندگانی که ارسالشان نگه داشته می‌شد این آزمون را می‌بینند، در دیدگاه‌ها، نقدها، ثبت‌نام و فراموشی رمز. در این حالت مرورگرشان به Cloudflare وصل می‌شود (راهنمای افزونه را ببینید). به‌طور پیش‌فرض خاموش است."
+
+#: modules/spam-shield/module.php:195
+msgid "Stored encrypted. You can also define OPTIKIT_SPAM_SHIELD_TURNSTILE_SECRET in wp-config.php instead."
+msgstr "رمزنگاری‌شده ذخیره می‌شود. به‌جای آن می‌توانید ⁦OPTIKIT_SPAM_SHIELD_TURNSTILE_SECRET⁩ را در ⁦wp-config.php⁩ تعریف کنید."
+
+#: modules/spam-shield/module.php:198
+msgid ""
+"casino\n"
+"cheap pills"
+msgstr ""
+"کازینو\n"
+"قرص ارزان"
+
+#: modules/spam-shield/module.php:201
+msgid "Content checks"
+msgstr "بررسی محتوا"
+
+#: modules/spam-shield/module.php:202
+msgid "Rate limits"
+msgstr "محدودیت تعداد"
+
+#: modules/spam-shield/module.php:203
+msgid "Cloudflare Turnstile (optional)"
+msgstr "Cloudflare Turnstile (اختیاری)"
+
 #: modules/wide-editor/module.php:34
 #: modules/wide-editor/module.php:51
 msgid "Enter a number with px (320–3840), % (30–100) or rem (20–240), for example 1200px, 90% or 75rem."
@@ -1911,7 +2173,7 @@ msgid "Jalali date fields for ACF, Elementor Forms, JetEngine and Dokan, saving 
 msgstr "فیلدهای تاریخ شمسی برای ACF، فرم‌های المنتور، JetEngine و Dokan که همان مقادیر میلادی مورد انتظار این افزونه‌ها را ذخیره می‌کنند."
 
 #: src/Admin/Dashboard.php:149
-#: src/Admin/Tabs/Modules_Tab.php:67
+#: src/Admin/Tabs/Modules_Tab.php:104
 #: features/payment-forms/assets/js/block.js:42
 #: modules/jalali-archives/assets/block.js:35
 #: features/payment-forms/assets/js/block.min.js:42
@@ -2003,7 +2265,7 @@ msgid "Your site keeps working; you can turn the module on again from the OptiKi
 msgstr "سایت شما همچنان کار می‌کند؛ می‌توانید ماژول را دوباره از صفحهٔ OptiKit روشن کنید."
 
 #: src/Admin/Rest_Controller.php:232
-#: src/Admin/Tabs/Modules_Tab.php:72
+#: src/Admin/Tabs/Modules_Tab.php:109
 msgid "This module is not available yet."
 msgstr "این ماژول هنوز در دسترس نیست."
 
@@ -2020,7 +2282,7 @@ msgid "This module needs OptiKit Pro."
 msgstr "این ماژول به OptiKit Pro نیاز دارد."
 
 #: src/Admin/Rest_Controller.php:244
-#: src/Core/Settings_Transfer.php:220
+#: src/Core/Settings_Transfer.php:221
 msgid "Unknown module."
 msgstr "ماژول ناشناخته."
 
@@ -2030,20 +2292,20 @@ msgstr "ماژول ناشناخته."
 msgid "Please correct the highlighted fields."
 msgstr "لطفاً فیلدهای مشخص‌شده را اصلاح کنید."
 
-#: src/Admin/Rest_Controller.php:324
+#: src/Admin/Rest_Controller.php:325
 msgid "Unknown tab."
 msgstr "زبانهٔ ناشناخته."
 
-#: src/Admin/Rest_Controller.php:379
-#: src/Core/Settings_Transfer.php:273
+#: src/Admin/Rest_Controller.php:380
+#: src/Core/Settings_Transfer.php:274
 msgid "The settings are being saved by another request. Please try again."
 msgstr "تنظیمات در حال ذخیره شدن توسط درخواست دیگری است. لطفاً دوباره تلاش کنید."
 
-#: src/Admin/Rest_Controller.php:383
+#: src/Admin/Rest_Controller.php:384
 msgid "No option was given."
 msgstr "هیچ گزینه‌ای داده نشد."
 
-#: src/Admin/Rest_Controller.php:420
+#: src/Admin/Rest_Controller.php:426
 msgid "Unknown notice."
 msgstr "اعلان ناشناخته."
 
@@ -2135,7 +2397,7 @@ msgid "Safe mode"
 msgstr "حالت امن"
 
 #: src/Admin/Site_Health.php:200
-#: src/Admin/Tabs/Modules_Tab.php:75
+#: src/Admin/Tabs/Modules_Tab.php:112
 #: src/Admin/Tabs/Pro_Tab.php:88
 #: src/Payments/Admin/Screens.php:68
 msgid "On"
@@ -2217,7 +2479,7 @@ msgstr "پیوندها"
 
 #: src/Admin/Tabs/About_Tab.php:91
 #: src/Admin/Tabs/Features_Tab.php:90
-#: src/Admin/Tabs/Modules_Tab.php:74
+#: src/Admin/Tabs/Modules_Tab.php:111
 #: src/Admin/Tabs/Pro_Tab.php:84
 msgid "(opens in a new tab)"
 msgstr "(در زبانهٔ تازه باز می‌شود)"
@@ -2244,7 +2506,7 @@ msgid "Open"
 msgstr "باز کردن"
 
 #: src/Admin/Tabs/Features_Tab.php:89
-#: src/Admin/Tabs/Modules_Tab.php:83
+#: src/Admin/Tabs/Modules_Tab.php:120
 msgid "Documentation"
 msgstr "مستندات"
 
@@ -2257,7 +2519,7 @@ msgid "Off. Its data is kept."
 msgstr "خاموش شد. داده‌های آن نگه داشته می‌شود."
 
 #: src/Admin/Tabs/Features_Tab.php:93
-#: src/Admin/Tabs/Modules_Tab.php:78
+#: src/Admin/Tabs/Modules_Tab.php:115
 msgid "Cannot be turned on:"
 msgstr "نمی‌توان روشن کرد:"
 
@@ -2285,10 +2547,6 @@ msgstr "لاتین، یونانی و سیریلیک"
 #: src/Admin/Tabs/Fonts_Tab.php:60
 msgid "Arabic script (Persian, Arabic, Urdu …)"
 msgstr "خط عربی (فارسی، عربی، اردو …)"
-
-#: src/Admin/Tabs/Fonts_Tab.php:61
-msgid "Hebrew"
-msgstr "عبری"
 
 #: src/Admin/Tabs/Fonts_Tab.php:62
 msgid "No longer offered"
@@ -2440,91 +2698,99 @@ msgstr "هیچ ماژول فونتی برای زبان‌های این سایت 
 msgid "Modules"
 msgstr "ماژول‌ها"
 
-#: src/Admin/Tabs/Modules_Tab.php:62
+#: src/Admin/Tabs/Modules_Tab.php:99
 msgid "Turn the tools you need on and leave the rest off. Modules that are off load no code."
 msgstr "ابزارهایی را که لازم دارید روشن کنید و بقیه را خاموش بگذارید. ماژول‌های خاموش هیچ کدی بارگذاری نمی‌کنند."
 
-#: src/Admin/Tabs/Modules_Tab.php:63
+#: src/Admin/Tabs/Modules_Tab.php:100
 msgid "Search modules"
 msgstr "جست‌وجوی ماژول‌ها"
 
-#: src/Admin/Tabs/Modules_Tab.php:64
+#: src/Admin/Tabs/Modules_Tab.php:101
 msgid "No module matches your search."
 msgstr "هیچ ماژولی با جست‌وجوی شما جور نیست."
 
 #. translators: %s: module name.
-#: src/Admin/Tabs/Modules_Tab.php:66
+#: src/Admin/Tabs/Modules_Tab.php:103
 #, php-format
 msgid "Enable %s"
 msgstr "روشن کردن %s"
 
-#: src/Admin/Tabs/Modules_Tab.php:68
+#: src/Admin/Tabs/Modules_Tab.php:105
 #: src/Admin/Tabs/Pro_Tab.php:34
 msgid "Pro"
 msgstr "Pro"
 
-#: src/Admin/Tabs/Modules_Tab.php:69
+#: src/Admin/Tabs/Modules_Tab.php:106
 msgid "Available in OptiKit Pro."
 msgstr "در OptiKit Pro در دسترس است."
 
-#: src/Admin/Tabs/Modules_Tab.php:71
+#: src/Admin/Tabs/Modules_Tab.php:108
 #: src/Admin/Tabs/Pro_Tab.php:91
 msgid "Coming soon"
 msgstr "به‌زودی"
 
-#: src/Admin/Tabs/Modules_Tab.php:73
+#: src/Admin/Tabs/Modules_Tab.php:110
 msgid "Upgrade"
 msgstr "ارتقا"
 
-#: src/Admin/Tabs/Modules_Tab.php:77
+#: src/Admin/Tabs/Modules_Tab.php:114
 msgid "On, but not running:"
 msgstr "روشن، اما اجرا نمی‌شود:"
 
 #. translators: %s: add-on name.
-#: src/Admin/Tabs/Modules_Tab.php:80
+#: src/Admin/Tabs/Modules_Tab.php:117
 #, php-format
 msgid "From %s"
 msgstr "از %s"
 
-#: src/Admin/Tabs/Modules_Tab.php:81
+#: src/Admin/Tabs/Modules_Tab.php:118
 msgid "Language"
 msgstr "زبان"
 
-#: src/Admin/Tabs/Modules_Tab.php:82
+#: src/Admin/Tabs/Modules_Tab.php:119
 msgid "Categories"
 msgstr "دسته‌ها"
 
 #. translators: %s: module name.
-#: src/Admin/Tabs/Modules_Tab.php:86
+#: src/Admin/Tabs/Modules_Tab.php:123
 #, php-format
 msgid "Settings of %s"
 msgstr "تنظیمات %s"
 
-#: src/Admin/Tabs/Modules_Tab.php:87
+#: src/Admin/Tabs/Modules_Tab.php:124
 msgid "Save settings"
 msgstr "ذخیرهٔ تنظیمات"
 
-#: src/Admin/Tabs/Modules_Tab.php:88
+#: src/Admin/Tabs/Modules_Tab.php:125
 msgid "Please check the highlighted field."
 msgstr "لطفاً فیلد مشخص‌شده را بررسی کنید."
 
-#: src/Admin/Tabs/Modules_Tab.php:89
+#: src/Admin/Tabs/Modules_Tab.php:126
 msgid "Add item"
 msgstr "افزودن مورد"
 
 #. translators: %s: item number in a list of settings.
-#: src/Admin/Tabs/Modules_Tab.php:91
+#: src/Admin/Tabs/Modules_Tab.php:128
 #, php-format
 msgid "Item %s"
 msgstr "مورد %s"
 
-#: src/Admin/Tabs/Modules_Tab.php:92
+#: src/Admin/Tabs/Modules_Tab.php:129
 msgid "Remove"
 msgstr "حذف"
 
-#: src/Admin/Tabs/Modules_Tab.php:93
+#: src/Admin/Tabs/Modules_Tab.php:130
 msgid "The list is full."
 msgstr "فهرست پر است."
+
+#: src/Admin/Tabs/Modules_Tab.php:132
+msgid "Saved. Leave empty to keep it, or type a new value."
+msgstr "ذخیره شده است. برای نگه‌داشتن خالی بگذارید یا مقدار تازه‌ای بنویسید."
+
+#: src/Admin/Tabs/Modules_Tab.php:133
+msgid "Remove the saved value"
+msgstr "حذف مقدار ذخیره‌شده"
 
 #. translators: %s: OptiKit Pro version.
 #: src/Admin/Tabs/Pro_Tab.php:77
@@ -2832,7 +3098,7 @@ msgstr "این قابلیت برای زبان، کشور یا واحد پول ا
 msgid "This feature could not be turned on."
 msgstr "این قابلیت روشن نشد."
 
-#: src/Core/Fields.php:217
+#: src/Core/Fields.php:266
 msgid "This value is not valid."
 msgstr "این مقدار معتبر نیست."
 
@@ -2953,27 +3219,27 @@ msgctxt "country name"
 msgid "Afghanistan"
 msgstr "افغانستان"
 
-#: src/Core/Settings_Transfer.php:107
+#: src/Core/Settings_Transfer.php:108
 msgid "This is not an OptiKit settings file."
 msgstr "این یک پروندهٔ تنظیمات OptiKit نیست."
 
-#: src/Core/Settings_Transfer.php:110
+#: src/Core/Settings_Transfer.php:111
 msgid "This settings file was made by a newer OptiKit. Update OptiKit first."
 msgstr "این پروندهٔ تنظیمات با نسخهٔ جدیدتری از OptiKit ساخته شده است. ابتدا OptiKit را به‌روز کنید."
 
-#: src/Core/Settings_Transfer.php:254
-#: src/Core/Settings_Transfer.php:270
+#: src/Core/Settings_Transfer.php:255
+#: src/Core/Settings_Transfer.php:271
 msgid "The module reported an error and was turned off."
 msgstr "ماژول خطا گزارش کرد و خاموش شد."
 
 #. translators: %s: languages, countries or currencies, e.g. "فارسی / Persian".
-#: src/Core/Settings_Transfer.php:292
+#: src/Core/Settings_Transfer.php:293
 #, php-format
 msgid "This module is only for sites with %s, and that is not active here. Turn on \"Show all items\" on the Tools tab to use it anyway."
 msgstr "این ماژول فقط برای سایت‌هایی با %s است و این مورد اینجا فعال نیست. برای استفاده در هر حال، «نمایش همهٔ موارد» را در زبانهٔ ابزارها روشن کنید."
 
 #. translators: %s: plugin name, e.g. WooCommerce.
-#: src/Core/Settings_Transfer.php:325
+#: src/Core/Settings_Transfer.php:326
 #, php-format
 msgid "This module needs %s. Install and activate it first."
 msgstr "این ماژول به %s نیاز دارد. ابتدا آن را نصب و فعال کنید."
@@ -4419,6 +4685,55 @@ msgstr "فرم ارسال نشد. لطفاً صفحه را دوباره بارگ
 #: src/Payment_Forms/Rest.php:422
 msgid "Too many payment attempts. Please wait a few minutes and try again."
 msgstr "تلاش‌های پرداخت بیش از حد مجاز است. لطفاً چند دقیقه صبر کنید و دوباره تلاش کنید."
+
+#: src/Spam_Shield/Forms.php:181
+msgid "Your submission looks automated and was not accepted. If you are a person, please wait a moment and try again."
+msgstr "ارسال شما خودکار به نظر می‌رسد و پذیرفته نشد. اگر انسان هستید، لطفاً کمی صبر کنید و دوباره تلاش کنید."
+
+#. translators: %d: minutes.
+#: src/Spam_Shield/Forms.php:638
+#, php-format
+msgid "Too many failed login attempts. Please try again in %d minute."
+msgid_plural "Too many failed login attempts. Please try again in %d minutes."
+msgstr[0] "تلاش‌های ناموفق ورود بیش از حد است. لطفاً %d دقیقهٔ دیگر دوباره تلاش کنید."
+msgstr[1] "تلاش‌های ناموفق ورود بیش از حد است. لطفاً %d دقیقهٔ دیگر دوباره تلاش کنید."
+
+#: src/Spam_Shield/Forms.php:756
+msgid "Too many checkout attempts from your network. Please try again later."
+msgstr "تلاش‌های تسویه‌حساب از شبکهٔ شما بیش از حد است. لطفاً بعداً دوباره تلاش کنید."
+
+#: src/Spam_Shield/Guard.php:189
+msgid "Leave this field empty"
+msgstr "این فیلد را خالی بگذارید"
+
+#. translators: 1: number of plugins, 2: comma-separated plugin names.
+#: src/Spam_Shield/Overlap.php:111
+#, php-format
+msgid "%1$d other anti-spam plugin is active: %2$s."
+msgid_plural "%1$d other anti-spam plugins are active: %2$s."
+msgstr[0] "هم‌اکنون %1$d افزونهٔ ضدهرزنامهٔ دیگر فعال است: %2$s."
+msgstr[1] "هم‌اکنون %1$d افزونهٔ ضدهرزنامهٔ دیگر فعال است: %2$s."
+
+#: src/Spam_Shield/Overlap.php:114
+msgid "Spam Shield needs no CAPTCHA, uses no external service (better privacy), works with page caching, also protects the WooCommerce checkout and stays lightweight. Consider using Spam Shield alone to avoid double checks, conflicts and extra load."
+msgstr "سپر هرزنامه به کپچا نیاز ندارد، از هیچ سرویس خارجی استفاده نمی‌کند (حریم خصوصی بهتر)، با کش صفحه کار می‌کند، از تسویه‌حساب ووکامرس هم محافظت می‌کند و سبک است. پیشنهاد می‌شود برای جلوگیری از بررسی تکراری، تداخل و بار اضافه فقط از سپر هرزنامه استفاده کنید."
+
+#: src/Spam_Shield/Overlap.php:176
+msgid "OptiKit Spam Shield:"
+msgstr "سپر هرزنامهٔ OptiKit:"
+
+#: src/Spam_Shield/Turnstile.php:143
+#: src/Spam_Shield/Turnstile.php:155
+msgid "One more step"
+msgstr "یک گام دیگر"
+
+#: src/Spam_Shield/Turnstile.php:144
+msgid "Please confirm that you are a person to send your submission."
+msgstr "لطفاً برای ارسال، تأیید کنید که انسان هستید."
+
+#: src/Spam_Shield/Turnstile.php:147
+msgid "Send"
+msgstr "ارسال"
 
 #: features/payment-forms/assets/js/block.js:23
 #: features/payment-forms/assets/js/block.min.js:23

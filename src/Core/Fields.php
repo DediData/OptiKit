@@ -27,7 +27,7 @@ final class Fields {
 	/**
 	 * Every field type.
 	 */
-	const TYPES = array( 'bool', 'int', 'string', 'enum', 'select', 'textarea', 'multiselect', 'list', 'color', 'url', 'email' );
+	const TYPES = array( 'bool', 'int', 'string', 'enum', 'select', 'textarea', 'multiselect', 'list', 'color', 'url', 'email', 'secret' );
 
 	/**
 	 * Types allowed inside a `list` row.
@@ -85,6 +85,52 @@ final class Fields {
 	}
 
 	/**
+	 * Keys of the `secret` fields of a schema (R144).
+	 *
+	 * @param array<string, array<string, mixed>> $schema Schema.
+	 * @return array<int, string>
+	 */
+	public static function secret_keys( array $schema ): array {
+		$keys = array();
+		foreach ( $schema as $key => $field ) {
+			if ( isset( $field['type'] ) && 'secret' === $field['type'] ) {
+				$keys[] = (string) $key;
+			}
+		}
+		return $keys;
+	}
+
+	/**
+	 * Values safe to show outside the server: every `secret` field reads ''
+	 * (REST answers, WP-CLI output). Export drops them with
+	 * without_secrets().
+	 *
+	 * @param array<string, array<string, mixed>> $schema Schema.
+	 * @param array<string, mixed>                $values Values.
+	 * @return array<string, mixed>
+	 */
+	public static function mask_secrets( array $schema, array $values ): array {
+		foreach ( self::secret_keys( $schema ) as $key ) {
+			if ( array_key_exists( $key, $values ) ) {
+				$values[ $key ] = '';
+			}
+		}
+		return $values;
+	}
+
+	/**
+	 * Values without their `secret` fields (settings export: a ciphertext is
+	 * bound to the site's keys and useless elsewhere).
+	 *
+	 * @param array<string, array<string, mixed>> $schema Schema.
+	 * @param array<string, mixed>                $values Values.
+	 * @return array<string, mixed>
+	 */
+	public static function without_secrets( array $schema, array $values ): array {
+		return array_diff_key( $values, array_flip( self::secret_keys( $schema ) ) );
+	}
+
+	/**
 	 * Validates one value against a field.
 	 *
 	 * @param mixed                $value Raw value.
@@ -125,6 +171,9 @@ final class Fields {
 				return esc_url_raw( is_scalar( $value ) ? trim( (string) $value ) : '', array( 'http', 'https' ) );
 			case 'email':
 				return sanitize_email( is_scalar( $value ) ? trim( (string) $value ) : '' );
+			case 'secret':
+				// Stored form: a ciphertext of Payments\Secrets (or the plain value without a cipher); see Settings::store_secret().
+				return self::trim_text( sanitize_text_field( is_scalar( $value ) ? trim( (string) $value ) : '' ), 1000 );
 			case 'textarea':
 				$text = sanitize_textarea_field( is_scalar( $value ) ? (string) $value : '' );
 				return self::trim_text( $text, isset( $field['max_length'] ) ? (int) $field['max_length'] : 2000 );

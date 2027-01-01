@@ -280,6 +280,37 @@
 				break;
 			}
 
+			case 'secret': {
+				// Secret fields (R144): the stored value never reaches the browser. Empty keeps it,
+				// the "Remove" box clears it (sent as false), anything typed replaces it.
+				let saved = !! field.saved;
+				input = textInput( 'password', { dir: 'ltr', spellcheck: 'false', autocomplete: 'new-password', maxlength: field.maxLength } );
+				const note = el( 'p', { class: 'description optikit-field__help', text: i18n.secretSaved } );
+				const clearId = nextId( id + '-clear' );
+				const clear = el( 'input', { attrs: { type: 'checkbox', id: clearId } } );
+				const clearRow = el( 'label', { class: 'optikit-choice', attrs: { for: clearId } }, [ clear, ' ', i18n.secretClear ] );
+				const paint = function () {
+					note.hidden = ! saved;
+					clearRow.hidden = ! saved;
+				};
+				get = function () {
+					return clear.checked ? false : input.value.trim();
+				};
+				set = function () {
+					if ( clear.checked ) {
+						saved = false;
+					} else if ( input.value.trim() ) {
+						saved = true;
+					}
+					input.value = '';
+					clear.checked = false;
+					paint();
+				};
+				wrap = el( 'div', { class: 'optikit-field optikit-field--secret' }, [ labelFor(), input, note, clearRow, help, errorNode ] );
+				paint();
+				break;
+			}
+
 			case 'url':
 			case 'email':
 				input = textInput( field.type, { dir: 'ltr', spellcheck: 'false' } );
@@ -542,6 +573,17 @@
 		}
 		if ( module.languageNote ) {
 			node.appendChild( el( 'p', { class: 'optikit-card__note', text: module.languageNote } ) );
+		}
+		// Card extras (metadata `card`, R144): a highlighted note, a status line and admin links.
+		if ( module.card && module.card.note ) {
+			node.appendChild( el( 'p', { class: 'optikit-card__note optikit-card__note--info', text: module.card.note, attrs: { role: 'note' } } ) );
+		}
+		if ( module.card && ( module.card.text || ( module.card.links || [] ).length ) ) {
+			node.appendChild( el( 'p', { class: 'optikit-card__info' }, [
+				module.card.text ? el( 'span', { text: module.card.text } ) : null,
+			].concat( ( module.card.links || [] ).map( function ( link ) {
+				return /^https?:\/\//.test( link.url ) ? el( 'a', { class: 'optikit-link', text: link.label, attrs: { href: link.url } } ) : null;
+			} ) ) ) );
 		}
 		if ( module.problems && module.problems.length ) {
 			node.appendChild(

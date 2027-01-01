@@ -38,6 +38,42 @@ final class Modules_Tab extends Tab {
 	}
 
 	/**
+	 * The module's card extras (metadata `card`, R144): a short plain-text
+	 * status line, a plain-text note (highlighted) and links to admin
+	 * screens. Anything else is dropped. The callable receives whether the
+	 * module is on.
+	 *
+	 * @param array<string, mixed> $meta    Module metadata.
+	 * @param bool                 $enabled Whether the module is on.
+	 * @return array{text: string, note: string, links: array<int, array{label: string, url: string}>}|null
+	 */
+	public static function card( array $meta, bool $enabled = true ): ?array {
+		if ( ! isset( $meta['card'] ) || ! is_callable( $meta['card'] ) ) {
+			return null;
+		}
+		$raw   = call_user_func( $meta['card'], $enabled );
+		$raw   = is_array( $raw ) ? $raw : array();
+		$links = array();
+		foreach ( isset( $raw['links'] ) && is_array( $raw['links'] ) ? $raw['links'] : array() as $link ) {
+			$url = is_array( $link ) && isset( $link['url'] ) && is_string( $link['url'] ) ? esc_url_raw( $link['url'] ) : '';
+			if ( '' === $url || 0 !== strpos( $url, admin_url() ) || ! isset( $link['label'] ) || ! is_scalar( $link['label'] ) ) {
+				continue;
+			}
+			$links[] = array(
+				'label' => wp_strip_all_tags( (string) $link['label'] ),
+				'url'   => $url,
+			);
+		}
+		$text = isset( $raw['text'] ) && is_scalar( $raw['text'] ) ? wp_strip_all_tags( (string) $raw['text'] ) : '';
+		$note = isset( $raw['note'] ) && is_scalar( $raw['note'] ) ? wp_strip_all_tags( (string) $raw['note'] ) : '';
+		return '' === $text && '' === $note && array() === $links ? null : array(
+			'text'  => $text,
+			'note'  => $note,
+			'links' => $links,
+		);
+	}
+
+	/**
 	 * Tab data.
 	 *
 	 * @return array<string, mixed>
@@ -52,6 +88,7 @@ final class Modules_Tab extends Tab {
 					// The Settings toggle shows while the module is on and has fields for this site (ADR-0058).
 					$categories[ $c ]['groups'][ $g ]['modules'][ $m ]['hasSettings'] = array() !== $sections;
 					$categories[ $c ]['groups'][ $g ]['modules'][ $m ]['sections']    = $sections;
+					$categories[ $c ]['groups'][ $g ]['modules'][ $m ]['card']        = null !== $meta ? self::card( $meta, ! empty( $module['enabled'] ) ) : null;
 				}
 			}
 		}
@@ -91,6 +128,9 @@ final class Modules_Tab extends Tab {
 				'item'        => __( 'Item %s', 'optikit' ),
 				'remove'      => __( 'Remove', 'optikit' ),
 				'maxRows'     => __( 'The list is full.', 'optikit' ),
+				// Secret fields (R144): the saved value is never shown.
+				'secretSaved' => __( 'Saved. Leave empty to keep it, or type a new value.', 'optikit' ),
+				'secretClear' => __( 'Remove the saved value', 'optikit' ),
 			),
 		);
 	}

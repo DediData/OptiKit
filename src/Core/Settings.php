@@ -211,7 +211,7 @@ final class Settings {
 				$values = self::values_for( isset( $data['modules'][ $id ] ) ? $data['modules'][ $id ] : array(), $schema );
 				foreach ( $schema as $key => $field ) {
 					if ( array_key_exists( $key, $input ) ) {
-						$values[ $key ] = self::sanitize_value( $input[ $key ], $field );
+						$values[ $key ] = self::input_value( $input[ $key ], $field, $values[ $key ] );
 					}
 				}
 				$data['modules'][ $id ] = $values;
@@ -234,10 +234,35 @@ final class Settings {
 		$values = $this->module_settings( $id, $schema );
 		foreach ( $schema as $key => $field ) {
 			if ( array_key_exists( $key, $input ) ) {
-				$values[ $key ] = self::sanitize_value( $input[ $key ], $field );
+				$values[ $key ] = self::input_value( $input[ $key ], $field, $values[ $key ] );
 			}
 		}
 		return $values;
+	}
+
+	/**
+	 * The value to store for one field from raw input. A `secret` field
+	 * (R144) keeps its stored value when the input is empty (the form never
+	 * receives it back), is cleared by `false`, and stores anything else
+	 * encrypted (Payments\Secrets, ADR-0054).
+	 *
+	 * @param mixed                $input  Raw input.
+	 * @param array<string, mixed> $field  Schema field.
+	 * @param mixed                $stored Stored value.
+	 * @return mixed
+	 */
+	private static function input_value( $input, array $field, $stored ) {
+		if ( ! isset( $field['type'] ) || 'secret' !== $field['type'] ) {
+			return self::sanitize_value( $input, $field );
+		}
+		if ( false === $input ) {
+			return '';
+		}
+		$plain = self::sanitize_value( $input, $field );
+		if ( '' === $plain ) {
+			return $stored;
+		}
+		return \Optikit\Payments\Secrets::is_encrypted( (string) $plain ) ? $stored : \Optikit\Payments\Secrets::encrypt( (string) $plain );
 	}
 
 	/**

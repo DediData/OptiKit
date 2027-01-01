@@ -105,6 +105,39 @@ The algorithm is exact (Jalali years -61 to 3177, with the 33-year cycle breaks)
 | `optikit_jalali_archive_url` | `string $url, int $jy, int $jm (0 = year), int $jd (0 = month/year)` | Links to Jalali archives (`Jalali_Urls`); **Jalali Archive Addresses** returns `/1405/10/`-style addresses. |
 | `optikit_price_label_text` | `string $text` | Text the **Price Label** module prints before product prices (plain text, escaped on output; `''` prints nothing). Since 1.19.0. |
 | `optikit_cart_quantity_limit` | `int $limit, WC_Product $product` | Maximum quantity of a product (or variation) per order used by **Cart Quantity Limits**; `0` = no limit. Since 1.19.0. |
+| `optikit_spam_shield_weights` | `array $weights, string $form` | Points of each **Spam Shield** reason (`Optikit\Spam_Shield\Scoring::WEIGHTS`: `honeypot` 100, `honeypot_missing` 45, `no_token` 35, `bad_token` 60, `expired_token` 25, `reused_token` 60, `too_fast` 40, `bad_pow` 60, `links` 15 per extra link (cap 45), `bbcode` 40, `duplicate` 50, `blocked_word` 60 (cap 120), `foreign_script` 35, `disposable_email` 45, `rate_limit` 100, `card_testing` 100, `captcha_failed` 100). Since 1.20.0. |
+| `optikit_spam_shield_score` | `int $score, array $reasons, string $form` | Final score of a submission (`$reasons`: code ⇒ count). Since 1.20.0. |
+| `optikit_spam_shield_thresholds` | `array{hold:int,reject:int} $thresholds, string $form, string $strictness` | Hold and reject thresholds (relaxed 60/100, balanced 40/80, strict 30/60). Since 1.20.0. |
+| `optikit_spam_shield_decision` | `string $decision, string $form, int $score, array $reasons` | `allow`, `hold` or `reject`. Login is never refused by the score whatever this returns (only reported). Since 1.20.0. |
+| `optikit_spam_shield_bypass` | `bool $bypass, string $form` | Skip every check for the current visitor (default: signed in with `moderate_comments`). Since 1.20.0. |
+| `optikit_spam_shield_client_ip` | `string $ip` | Visitor IP used for the hashed limits (default `REMOTE_ADDR`; use it behind a proxy/CDN you trust). Since 1.20.0. |
+| `optikit_spam_shield_min_seconds` | `int $seconds, string $form` | Time trap (default 2 / 3 / 5 s by strictness). Since 1.20.0. |
+| `optikit_spam_shield_pow_bits` | `int $bits, string $strictness` | Proof-of-work difficulty, 0–24 (default 10 / 12 / 14). Since 1.20.0. |
+| `optikit_spam_shield_token_lifetime` | `int $seconds` | Challenge lifetime (default 7200, at least 300). Since 1.20.0. |
+| `optikit_spam_shield_lost_password_limit` | `int $limit` | Lost password requests per IP per hour (default 5). Since 1.20.0. |
+| `optikit_spam_shield_checkout_attempts` | `int $limit` | Checkout attempts per IP per hour (default 4 × the failed-orders setting). Since 1.20.0. |
+| `optikit_spam_shield_disposable_domains` | `array $domains` (domain ⇒ true) | The bundled disposable e-mail domains; add or remove. Since 1.20.0. |
+| `optikit_spam_shield_overlapping_plugins` | `array $plugins` (folder slug or basename ⇒ name) | Anti-spam plugins Spam Shield mentions when they are active. Since 1.20.0. |
+
+### Action `optikit_spam_shield_verdict` (Spam Shield, since 1.20.0)
+
+Fired after **every** Spam Shield decision, also for allowed submissions. The free plugin keeps no log (owner decision 2027-01-01); OptiKit Pro or your own code can log or report from this action. No personal data is passed.
+
+```php
+add_action(
+	'optikit_spam_shield_verdict',
+	static function ( string $action, array $context ): void {
+		// $action: allowed | rejected | spam | held | challenged | flagged | locked
+		// $context: form (comment|review|register|wc_register|login|lostpassword|checkout),
+		//           score (int), reasons (code => count), decision (allow|hold|reject),
+		//           ip_hash (salted, 32 hex; never the address), time (Unix)
+	},
+	10,
+	2
+);
+```
+
+For form plugins, `Optikit\Spam_Shield\Guard` is the shared evaluator (`evaluate( $form, $input )`, `Guard::fields_html( $form )`, `Guard::report( $verdict, $action )`); challenges are issued for the form ids in `Optikit\Spam_Shield\Token::FORMS`.
 
 ### Shortcode `[optikit_jalali_date]` (module Persian Date)
 

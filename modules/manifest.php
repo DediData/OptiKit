@@ -221,6 +221,13 @@ return array(
 			'subgroup'  => 'store',
 			'languages' => array(),
 		),
+		'spam-shield'            => array(
+			'meta'      => 'spam-shield/module.php',
+			'version'   => '1.0.0',
+			'category'  => 'security',
+			'subgroup'  => '',
+			'languages' => array(),
+		),
 		'wide-editor'            => array(
 			'meta'      => 'wide-editor/module.php',
 			'version'   => '',

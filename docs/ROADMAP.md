@@ -280,6 +280,20 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | `cart-quantity-limits` module (classic, AJAX, Store API, final check; per-product override) | R137 | Done (1.19.0) |
 | Invoices: paper invoice request, buyer fields shown/required only with it (invoices 1.1.0) | R138 | Done (1.19.0) |
 
+## 1.20.0: Spam Shield anti-spam module (feature/spam-shield-1.20.0)
+
+| Item | Requirement | Status |
+|---|---|---|
+| `spam-shield` module: honeypot, signed time trap, proof-of-work, scoring (allow / hold / reject) | R139 | Done (1.20.0) |
+| Content analysis: links, BBCode, duplicates, blocked words, allowed scripts, disposable e-mail domains | R140 | Done (1.20.0) |
+| Rate limits, login / lost password throttling, escape hatch | R141 | Done (1.20.0) |
+| Coverage: comments (+ REST), registration, login, lost password, WooCommerce registration, reviews, checkout (classic + Store API) | R142 | Done (1.20.0) |
+| Inline settings, optional Turnstile, card counter, counter table, `optikit_spam_shield_verdict` action (no log in free) | R143 | Done (1.20.0) |
+| Module API: `secret` field type, `card` callable | R144 | Done (1.20.0) |
+| Note about other active anti-spam plugins (card + one dismissible notice) | R145 | Done (1.20.0) |
+| Spam Shield for form builders (Contact Form 7, WPForms, Elementor Forms, Gravity Forms) | R142 | Planned (Pro, owner 2027-01-01) |
+| Spam log / report screen on the `optikit_spam_shield_verdict` action | R143 | Planned (Pro, owner 2027-01-01) |
+
 ## Repository cleanup, no release (docs/repository-cleanup)
 
 | Item | Requirement | Status |
@@ -309,6 +323,8 @@ The other R69 catalogue items moved to the free core in 1.7.0 (R74–R79) or to 
 | Easy Digital Downloads Toman | R69, R106 | Planned (Pro) |
 | Jalali date fields for ACF, Elementor Forms, JetEngine, Dokan | R69, R106 | Planned (Pro) |
 | Iran official holidays calendar | R69, R106 | Planned (Pro) |
+| Spam Shield: form-builder integrations (Contact Form 7, WPForms, Elementor Forms, Gravity Forms) | R142 | Planned (Pro; design in OptiKit-Pro) |
+| Spam Shield: Spam log and reports (on `optikit_spam_shield_verdict`) | R143 | Planned (Pro; design in OptiKit-Pro) |
 
 ## Next (proposed, not yet requested)
 
