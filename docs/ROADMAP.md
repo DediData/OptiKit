@@ -172,7 +172,7 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Payment layer (records, flow, consumer API, REST, logs), Gateways and Transactions screens | R90 | Done (ADR-0041) |
 | WooCommerce payment methods (classic + block checkout, HPOS) | R90 | Done (ADR-0041) |
 | Zarinpal (v4), Zibal (v1): live-tested with sandbox / test merchant | R90, R92 | Done (ADR-0042) |
-| Bank Mellat (SOAP), Saman (SEP REST), Pasargad (PEP Dorsa REST): mocked tests, not live-tested | R90, R92 | Done (ADR-0042); live test needs a terminal |
+| Bank Mellat (SOAP), Saman (SEP REST), Pasargad (PEP Dorsa REST): mocked tests, not live-tested | R90, R92 | Done (ADR-0042); Mellat live-tested by the owner 2027-01-01 (R134); Saman and Pasargad: live test needs a terminal |
 | Feature follow-ups: Pro Features as locked cards, `wp optikit feature …`, Features in settings export/import, Permissions screen | R91 | Planned |
 | Order forms and "connect any form to a gateway" (Pro, on the consumer API) | R90 | Planned (Pro) |
 | Gateways without a free plugin elsewhere | R92 | Planned (Pro, ADR-0043) |
@@ -184,7 +184,7 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Generic scope (`languages`, `countries`, `currencies`) for modules and Features, one context resolver, combination rule | R93 | Done (ADR-0044) |
 | "Show all items" option replacing "Show modules for all languages" (migrated) | R94 | Done (ADR-0044) |
 | Payment Gateways scoped to Iran/rial and hidden without a consumer (WooCommerce or a registered form) | R93, R95 | Done (ADR-0044) |
-| Review of the Mellat, Saman and Pasargad drivers against the official docs; fixes and tests | R96 | Done (ADR-0045); live test by the owner pending |
+| Review of the Mellat, Saman and Pasargad drivers against the official docs; fixes and tests | R96 | Done (ADR-0045); Mellat live-tested 2027-01-01 (R134), Saman and Pasargad pending |
 | Documentation notes for the owner's 1.12.0 answers | R97 | Done |
 
 ## 1.13.1: currency-only scope for Payment Gateways (fix/currency-only-payment-scope)

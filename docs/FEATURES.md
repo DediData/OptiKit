@@ -103,7 +103,7 @@ Drops links to this site (any scheme, exact host: `home_url()` followed by end, 
 | Feature | Since | Tier | Notes |
 |---|---|---|---|
 | Payment Forms (`payment-forms`) | 1.14.0 | Free | Online payment forms without WooCommerce: fixed/free/preset amount, payer fields, block + shortcode, receipt, e-mails, token + honeypot + rate limit (docs/PAYMENT_FORMS.md, ADR-0047) |
-| Payment Gateways (`payments`) | 1.12.0 | Free | Zarinpal, Zibal (live-tested), Bank Mellat, Saman, Pasargad (not live-tested); WooCommerce classic + block checkout; transactions log; consumer API for forms (docs/PAYMENTS.md) |
+| Payment Gateways (`payments`) | 1.12.0 | Free | Zarinpal, Zibal, Bank Mellat (live-tested; Mellat verified 2027-01-01), Saman, Pasargad (not live-tested); WooCommerce classic + block checkout; transactions log; consumer API for forms (docs/PAYMENTS.md) |
 
 ## Core features that must keep working
 

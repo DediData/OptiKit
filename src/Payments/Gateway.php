@@ -84,8 +84,9 @@ abstract class Gateway {
 
 	/**
 	 * Whether the driver was tested against the live gateway or its sandbox.
-	 * Bank gateways need a terminal and an Iranian server IP; they are covered
-	 * by tests with responses from the official documentation only.
+	 * Bank gateways need a terminal and an Iranian server IP; until a real
+	 * terminal confirms them they are covered by tests with responses from
+	 * the official documentation only (Mellat: verified 2027-01-01).
 	 *
 	 * @return bool
 	 */

@@ -19,11 +19,11 @@ Who can use it (ADR-0052): site administrators (`manage_options`) manage gateway
 |---|---|---|
 | Zarinpal | 36-character merchant code | Live (sandbox) |
 | Zibal | merchant code | Live (test merchant) |
-| Bank Mellat (Behpardakht) | terminal ID, user name, password; server IP registered with the bank (optional order number prefix) | **Not live-tested** (automated tests with documented responses) |
+| Bank Mellat (Behpardakht) | terminal ID, user name, password; server IP registered with the bank (optional order number prefix) | **Live-tested** (verified by the owner with a real terminal on 2027-01-01) |
 | Saman (SEP) | terminal ID; server IP registered with SEP | **Not live-tested** |
 | Pasargad (PEP) | service address, terminal number, user name, password (optional order number prefix) | **Not live-tested** |
 
-Make a small real payment first with a bank gateway and report any problem. The bank drivers were reviewed against the official documentation in 1.13.0 (ADR-0045): Mellat reverses a sale whose verify or settle fails and logs the meaning of its result codes (for example 421 = server IP not registered, 24 = wrong terminal/user/password, 62 = callback domain not registered); Saman keeps a payment pending when the bank says "verified before" without details; Pasargad keeps undecided sales pending and reverses a confirmed sale with a wrong amount.
+Make a small real payment first with Saman or Pasargad (not live-tested yet) and report any problem. The bank drivers were reviewed against the official documentation in 1.13.0 (ADR-0045): Mellat reverses a sale whose verify or settle fails and logs the meaning of its result codes (for example 421 = server IP not registered, 24 = wrong terminal/user/password, 62 = callback domain not registered); Saman keeps a payment pending when the bank says "verified before" without details; Pasargad keeps undecided sales pending and reverses a confirmed sale with a wrong amount.
 
 Zibal's public test merchant (`zibal`) is a low-quality sandbox: for example its "failed" and "cancel" buttons both return status 3, so both show as cancelled. Known and accepted (owner, 2026-12-29); a real merchant reports them separately.
 

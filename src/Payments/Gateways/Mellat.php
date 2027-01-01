@@ -27,13 +27,22 @@ if ( ! defined( 'ABSPATH' ) ) {
  * unsuccessful Verify or Settle, call Reversal"), so the payer gets the
  * money back at once instead of after the bank's automatic reversal.
  * SOAP envelopes are built by Http::soap() (no nusoap, no ext-soap needed).
- * Not live-tested: needs a terminal and an Iranian server IP.
+ * Live-tested: verified by the owner with a real terminal on 2027-01-01 (R134).
  */
 final class Mellat extends Gateway {
 
 	const SERVICE   = 'https://bpm.shaparak.ir/pgwchannel/services/pgw';
 	const START     = 'https://bpm.shaparak.ir/pgwchannel/startpay.mellat';
 	const NAMESPACE = 'http://interfaces.core.sw.bps.com/';
+
+	/**
+	 * Verified live by the owner with a real terminal on 2027-01-01 (R134).
+	 *
+	 * @return bool
+	 */
+	public function live_tested(): bool {
+		return true;
+	}
 
 	/**
 	 * Gateway id.
