@@ -304,6 +304,7 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | `block-editor-cleanup` module (fullscreen/welcome guide, Block Directory, remote patterns, Openverse, Code editor for administrators) | R149 | Planned |
 | `remove-block-css` module (Performance; classic themes only) | R150 | Planned |
 | Translations, tests, browser check, docs, release | R151 | Planned |
+| International-first reaffirmed: neutral wording, readme pass (general modules first, one localization section), ADR-0056 note | R152 | Planned |
 | Editor Switcher: multisite network settings (network default editor, per-site override) | R147 | Planned (later; not requested for now) |
 
 ## Repository cleanup, no release (docs/repository-cleanup)
