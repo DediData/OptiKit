@@ -36,3 +36,7 @@ The owner narrowed the scope: "we just want an invoice printing plugin". OptiKit
 - Customers' invoices cannot be opened by other customers; tests cover the access rules, numbering (including parallel assignment), totals, validators and the import.
 - The review's larger plan (presets, packing slip, PDF in Pro, credit notes, Moadian) is not pursued unless the owner asks again.
 - The import class and its notice are expected to be removed in a later release, once the owner's site has imported its numbers.
+
+## Note (2027-01-01, R132)
+
+The owner confirmed that the import has been done on his site. The temporary import of point 8 (`Optikit\Invoices\Legacy_Import`, its admin notice, `admin-post` handler, test and strings, and `Numbering::insert_existing()`) was removed in 1.18.0, as this ADR foresaw. The numbers it imported stay in `{prefix}optikit_invoices` (`source` = `legacy`); the module (version 1.0.1) deletes the leftover state option `optikit_invoices_legacy_import` on upgrade and on uninstall. The rest of this ADR is unchanged.

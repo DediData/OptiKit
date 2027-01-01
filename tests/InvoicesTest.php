@@ -1,12 +1,11 @@
 <?php
 /**
  * Invoices module (ADR-0057): numbering, totals, access, buyer fields,
- * rendering and the legacy import.
+ * rendering.
  *
  * Kept because invoices are legal records: numbers must be unique and never
  * reused (also under parallel requests), the printed amounts must add up to
- * what the customer paid, one customer must never see another's invoice,
- * and the one-time import must continue the old sequence.
+ * what the customer paid, and one customer must never see another's invoice.
  *
  * Needs WooCommerce on the test site; the Persian rendering test also needs
  * the fa_IR core language (`wp language core install fa_IR`).
@@ -19,7 +18,6 @@ namespace Optikit\Tests;
 use Optikit\Invoices\Access;
 use Optikit\Invoices\Buyer_Fields;
 use Optikit\Invoices\Document;
-use Optikit\Invoices\Legacy_Import;
 use Optikit\Invoices\Numbering;
 use Optikit\Invoices\Page;
 
@@ -424,65 +422,5 @@ final class InvoicesTest extends Test_Case {
 	 */
 	public function assign_for_test( \WC_Order $order ): ?array {
 		return Numbering::assign( (int) $order->get_id(), 'INV-', 1, 0 );
-	}
-
-	/*
-	 * Legacy import (temporary, R130).
-	 */
-
-	public function test_legacy_import_continues_the_old_sequence(): void {
-		global $wpdb;
-		$old = Legacy_Import::old_table();
-		$wpdb->query( "DROP TABLE IF EXISTS {$old}" ); // phpcs:ignore
-		$wpdb->query( "CREATE TABLE {$old} (invoice_number bigint(20) unsigned NOT NULL AUTO_INCREMENT, order_id bigint(20) unsigned NOT NULL, created_at datetime NOT NULL, PRIMARY KEY (invoice_number), UNIQUE KEY order_id (order_id))" ); // phpcs:ignore
-		$wpdb->query( 'DELETE FROM ' . Numbering::table() . ' WHERE period = 0' ); // phpcs:ignore
-		delete_option( Legacy_Import::STATE );
-		update_option( 'optikit_wc_invoice_prefix', 'OLD-' );
-		update_option( 'optikit_wc_invoice_start_number', 1001 );
-		update_option( 'optikit_wc_invoice_seller_economic_id', '411111111111' );
-		// Settings already filled are kept by the import; start from empty ones.
-		optikit()->settings()->update_module_settings( 'invoices', (array) optikit()->registry()->get( 'invoices' )['settings'], array( 'seller_tax_id' => '' ) );
-
-		$a = $this->order();
-		$b = $this->order();
-		$c = $this->order();
-		$d = $this->order();
-		$wpdb->insert( $old, array( 'invoice_number' => 1042, 'order_id' => $a->get_id(), 'created_at' => '2026-12-01 08:00:00' ) );
-		$wpdb->insert( $old, array( 'invoice_number' => 1043, 'order_id' => $b->get_id(), 'created_at' => '2026-12-02 08:00:00' ) );
-		$c->update_meta_data( '_optikit_invoice_number', 1044 );
-		$c->update_meta_data( '_billing_national_id', '0499370899' );
-		$c->update_meta_data( '_wc_other/optikit-invoice/economic-id', '10380284790' );
-		$c->save();
-		$d->update_meta_data( '_billing_registration_number', '۱۲۳۴۵' );
-		$d->update_meta_data( '_billing_customer_type', 'company' );
-		$d->save();
-
-		$state = Legacy_Import::run();
-		$this->assertTrue( $state['done'] );
-		$this->assertSame( 3, $state['numbers'] );
-		$this->assertSame( 0, $state['conflicts'] );
-		$this->assertSame( 'OLD-1042', Numbering::find( $a->get_id() )['number'] ?? '' );
-		$this->assertSame( '2026-12-01 08:00:00', Numbering::find( $a->get_id() )['created_at'] ?? '', 'issue date kept' );
-		$this->assertSame( 'OLD-1044', Numbering::find( $c->get_id() )['number'] ?? '' );
-		$meta     = optikit()->registry()->get( 'invoices' );
-		$settings = optikit()->settings()->module_settings( 'invoices', (array) $meta['settings'] );
-		$this->assertSame( 'OLD-', $settings['prefix'] );
-		$this->assertSame( 1001, $settings['start_number'] );
-		$this->assertSame( '411111111111', $settings['seller_tax_id'] );
-		$next = Numbering::assign( $d->get_id(), $settings['prefix'], $settings['start_number'], 0 );
-		$this->assertSame( 'OLD-1045', $next['number'] ?? '', 'the sequence continues' );
-		$this->assertSame( array( 'national_code' => '0499370899', 'economic_code' => '10380284790' ), Buyer_Fields::values( wc_get_order( $c->get_id() ) ) );
-		$this->assertSame( array( 'registration' => '12345' ), Buyer_Fields::values( wc_get_order( $d->get_id() ) ), 'early shared key, company' );
-
-		// Running it again changes nothing.
-		delete_option( Legacy_Import::STATE );
-		$again = Legacy_Import::run();
-		$this->assertSame( 0, $again['numbers'] );
-		$this->assertSame( 3, $again['skipped'] );
-
-		$wpdb->query( "DROP TABLE IF EXISTS {$old}" ); // phpcs:ignore
-		foreach ( array( Legacy_Import::STATE, 'optikit_wc_invoice_prefix', 'optikit_wc_invoice_start_number', 'optikit_wc_invoice_seller_economic_id' ) as $option ) {
-			delete_option( $option );
-		}
 	}
 }

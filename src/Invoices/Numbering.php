@@ -155,40 +155,6 @@ UNIQUE KEY period_seq (period,seq)
 	}
 
 	/**
-	 * Inserts a number taken over from elsewhere (the legacy import). Never
-	 * replaces a row.
-	 *
-	 * @param int    $order_id Order id.
-	 * @param int    $seq      Sequence number.
-	 * @param string $prefix   Prefix.
-	 * @param string $created  Issue time, `Y-m-d H:i:s` UTC.
-	 * @param string $source   Source label.
-	 * @return bool Whether the row was added.
-	 */
-	public static function insert_existing( int $order_id, int $seq, string $prefix, string $created, string $source ): bool {
-		global $wpdb;
-		if ( $order_id <= 0 || $seq <= 0 ) {
-			return false;
-		}
-		$errors = $wpdb->suppress_errors( true );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Own table.
-		$rows = $wpdb->insert(
-			self::table(),
-			array(
-				'order_id'   => $order_id,
-				'period'     => 0,
-				'seq'        => $seq,
-				'prefix'     => substr( $prefix, 0, 40 ),
-				'source'     => substr( $source, 0, 20 ),
-				'created_at' => $created,
-			),
-			array( '%d', '%d', '%d', '%s', '%s', '%s' )
-		);
-		$wpdb->suppress_errors( $errors );
-		return 1 === $rows;
-	}
-
-	/**
 	 * Highest sequence number of a period (0 when none).
 	 *
 	 * @param int $period Period.

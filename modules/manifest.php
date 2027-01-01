@@ -83,7 +83,7 @@ return array(
 		),
 		'invoices'               => array(
 			'meta'      => 'invoices/module.php',
-			'version'   => '1.0.0',
+			'version'   => '1.0.1',
 			'category'  => 'woocommerce',
 			'subgroup'  => 'store',
 			'languages' => array(),

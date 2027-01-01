@@ -21,7 +21,7 @@ return array(
 	),
 	// Order status changes (front end, admin, REST, cron, CLI), the printable page, checkout (wc-ajax, Store API), admin screens, privacy tools.
 	'contexts' => array( 'all' ),
-	'version'  => '1.0.0',
+	'version'  => '1.0.1',
 	'docs_url' => 'https://github.com/DediData/OptiKit/blob/main/docs/adr/0057-woocommerce-invoice-printing-module.md',
 	'settings' => array(
 		'seller_name'            => array(
