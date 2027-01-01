@@ -103,6 +103,8 @@ The algorithm is exact (Jalali years -61 to 3177, with the 33-year cycle breaks)
 | `optikit_display_conversions` | `bool $run` | Turn the display conversions of **Persian Digits**, **Persian Letters** and the **Half-Space Fixer** off for a request (e.g. a print view or an API you serve from a template). |
 | `optikit_jalali_display_date` | `string $text, DateTimeImmutable $moment, string $format, string $kind (date\|modified\|comment), bool $persian_digits` | Change a date shown by **Jalali Dates** (plain text). **Dual Dates** uses it to add the Gregorian date. Machine formats never reach it. |
 | `optikit_jalali_archive_url` | `string $url, int $jy, int $jm (0 = year), int $jd (0 = month/year)` | Links to Jalali archives (`Jalali_Urls`); **Jalali Archive Addresses** returns `/1405/10/`-style addresses. |
+| `optikit_price_label_text` | `string $text` | Text the **Price Label** module prints before product prices (plain text, escaped on output; `''` prints nothing). Since 1.19.0. |
+| `optikit_cart_quantity_limit` | `int $limit, WC_Product $product` | Maximum quantity of a product (or variation) per order used by **Cart Quantity Limits**; `0` = no limit. Since 1.19.0. |
 
 ### Shortcode `[optikit_jalali_date]` (module Persian Date)
 

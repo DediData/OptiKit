@@ -4,6 +4,15 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.19.0] - 2027-01-01
+
+### Added
+- **New WooCommerce module: Price Label** (R135, ADR-0059), off by default. Shows a label such as "Price:" (the default, translated; Persian sites get «قیمت:») before product prices, on product pages, in product lists or both. Products without a price get no label. Filter `optikit_price_label_text`.
+- **New WooCommerce module: Show Empty Categories** (R136), off by default. Shows product subcategories that have no products yet where the shop displays categories.
+- **New WooCommerce module: Cart Quantity Limits** (R137, ADR-0059), off by default. A maximum quantity of each product per order (12 by default), checked when adding to the cart (with what the cart already holds), when changing quantities in the classic cart, in the quantity fields, in the block cart and checkout (Store API) and again at checkout. Variations of a product count together by default or separately. Products can have their own limit in the Inventory tab of the product editor (empty = store-wide limit, 0 = no limit). Filter `optikit_cart_quantity_limit`.
+- **Invoices: paper invoice request** (R138, ADR-0059; module version 1.1.0). New option adds an "I would like a paper invoice" checkbox to the classic and block checkout; the request is saved with the order (HPOS-compatible), shown on the order screen and in order e-mails with the buyer's national code or company national ID when given, and included in personal-data export and erasure. On Persian sites the Iranian buyer fields can be shown only when the box is ticked, and the national code (for companies the national ID) can be required for a paper invoice.
+- Persian (fa_IR) translation of the new strings.
+
 ## [1.18.0] - 2027-01-01
 
 ### Changed

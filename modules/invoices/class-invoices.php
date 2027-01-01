@@ -13,6 +13,7 @@ use Optikit\I18n\Jalali;
 use Optikit\Invoices\Access;
 use Optikit\Invoices\Buyer_Fields;
 use Optikit\Invoices\Numbering;
+use Optikit\Invoices\Paper_Invoice;
 use Optikit\Invoices\Page;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -59,10 +60,21 @@ final class Invoices extends Module {
 			add_filter( 'bulk_actions-' . $screen, array( $this, 'bulk_actions' ) );
 			add_filter( 'handle_bulk_actions-' . $screen, array( $this, 'handle_bulk' ), 10, 3 );
 		}
-		// Buyer identity fields (Iran, Persian sites).
+		// Paper invoice request (any language); orders that have one keep showing it when the option is turned off.
+		$paper         = true === $this->setting( 'paper_invoice' );
+		$paper_invoice = new Paper_Invoice();
+		$paper_invoice->register_display();
+		if ( $paper ) {
+			$paper_invoice->register_checkout();
+		}
+		// Buyer identity fields (Iran, Persian sites), optionally tied to the paper invoice request.
 		add_filter( 'woocommerce_admin_billing_fields', array( $this, 'admin_billing_fields' ), 20, 2 );
 		if ( $this->buyer_fields_active() ) {
-			( new Buyer_Fields( true === $this->setting( 'buyer_company_required' ) ) )->register_checkout();
+			( new Buyer_Fields(
+				true === $this->setting( 'buyer_company_required' ),
+				$paper && true === $this->setting( 'buyer_paper_only' ),
+				$paper && true === $this->setting( 'buyer_paper_required' )
+			) )->register_checkout();
 		}
 		// Privacy.
 		add_filter( 'wp_privacy_personal_data_exporters', array( Buyer_Fields::class, 'register_exporter' ) );
@@ -94,7 +106,8 @@ final class Invoices extends Module {
 
 	/**
 	 * Plugin deleted and data not kept: the numbers table, the buyer fields
-	 * on orders and the leftover state of the removed import (R132).
+	 * and paper invoice requests on orders and the leftover state of the
+	 * removed import (R132).
 	 *
 	 * @return void
 	 */
@@ -103,6 +116,7 @@ final class Invoices extends Module {
 		Numbering::drop();
 		delete_option( self::LEGACY_IMPORT_STATE );
 		$keys   = array_values( Buyer_Fields::META );
+		$keys[] = Paper_Invoice::META;
 		$tables = array( $wpdb->postmeta, $wpdb->prefix . 'wc_orders_meta' );
 		foreach ( $tables as $table ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Uninstall: one-time cleanup of our own meta keys.
@@ -110,7 +124,7 @@ final class Invoices extends Module {
 				continue;
 			}
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Uninstall: one-time cleanup of our own meta keys; the table name comes from $wpdb.
-			$wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE meta_key IN (%s, %s, %s, %s)", $keys[0], $keys[1], $keys[2], $keys[3] ) );
+			$wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE meta_key IN (%s, %s, %s, %s, %s)", $keys[0], $keys[1], $keys[2], $keys[3], $keys[4] ) );
 		}
 	}
 
@@ -367,12 +381,18 @@ final class Invoices extends Module {
 	 * @return void
 	 */
 	public function privacy_policy(): void {
-		if ( ! function_exists( 'wp_add_privacy_policy_content' ) || ! $this->buyer_fields_active() ) {
+		$buyer = $this->buyer_fields_active();
+		$paper = true === $this->setting( 'paper_invoice' );
+		if ( ! function_exists( 'wp_add_privacy_policy_content' ) || ( ! $buyer && ! $paper ) ) {
 			return;
 		}
-		wp_add_privacy_policy_content(
-			__( 'OptiKit Invoices', 'optikit' ),
-			'<p>' . esc_html__( 'When you buy from Iran, you may give your national code, the national ID of your company, an economic code and a registration number at checkout. We print them on your invoice and keep them with your order. They are included when you ask for an export or erasure of your personal data.', 'optikit' ) . '</p>'
-		);
+		$text = '';
+		if ( $buyer ) {
+			$text .= '<p>' . esc_html__( 'When you buy from Iran, you may give your national code, the national ID of your company, an economic code and a registration number at checkout. We print them on your invoice and keep them with your order. They are included when you ask for an export or erasure of your personal data.', 'optikit' ) . '</p>';
+		}
+		if ( $paper ) {
+			$text .= '<p>' . esc_html__( 'When you ask for a paper invoice at checkout, we keep that request with your order. It is included when you ask for an export or erasure of your personal data.', 'optikit' ) . '</p>';
+		}
+		wp_add_privacy_policy_content( __( 'OptiKit Invoices', 'optikit' ), $text );
 	}
 }

@@ -19,6 +19,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  * billing country is Iran, stored on the order (`_billing_optikit_*`, shown
  * and editable with the billing address on the order screen), included in
  * the privacy exporter and eraser.
+ *
+ * With the paper invoice request (`Paper_Invoice`, ADR-0059) the fields can
+ * be asked only when the customer ticks "I would like a paper invoice"
+ * ("paper only"), and the national code (or, with a company name, the
+ * national ID) can be required for such a request ("paper required").
  */
 final class Buyer_Fields {
 
@@ -45,6 +50,20 @@ final class Buyer_Fields {
 	private $company_required;
 
 	/**
+	 * Whether the fields are asked only with a paper invoice request.
+	 *
+	 * @var bool
+	 */
+	private $paper_only;
+
+	/**
+	 * Whether a paper invoice request needs the national code (companies: the national ID).
+	 *
+	 * @var bool
+	 */
+	private $paper_required;
+
+	/**
 	 * Values validated at the classic checkout, waiting for the order.
 	 *
 	 * @var array<string, string>|null
@@ -55,9 +74,13 @@ final class Buyer_Fields {
 	 * Creates the fields.
 	 *
 	 * @param bool $company_required Whether the national ID is required for companies.
+	 * @param bool $paper_only       Whether the fields are asked only with a paper invoice request.
+	 * @param bool $paper_required   Whether a paper invoice request needs the national code (companies: national ID).
 	 */
-	public function __construct( bool $company_required ) {
+	public function __construct( bool $company_required, bool $paper_only = false, bool $paper_required = false ) {
 		$this->company_required = $company_required;
+		$this->paper_only       = $paper_only;
+		$this->paper_required   = $paper_required;
 	}
 
 	/**
@@ -138,9 +161,10 @@ final class Buyer_Fields {
 	 * @param array<string, string> $values  Normalized values (field => value).
 	 * @param string                $country Billing country.
 	 * @param string                $company Billing company.
+	 * @param bool                  $paper   Whether a paper invoice is requested.
 	 * @return array<string, string> Field => error message.
 	 */
-	public function errors( array $values, string $country, string $company ): array {
+	public function errors( array $values, string $country, string $company, bool $paper = false ): array {
 		$errors = array();
 		if ( self::COUNTRY !== $country ) {
 			return $errors;
@@ -153,6 +177,14 @@ final class Buyer_Fields {
 		}
 		if ( $this->company_required && '' !== trim( $company ) && ! isset( $errors['national_id'] ) && '' === ( isset( $values['national_id'] ) ? $values['national_id'] : '' ) ) {
 			$errors['national_id'] = __( 'Enter the national ID of the company.', 'optikit' );
+		}
+		if ( $this->paper_required && $paper ) {
+			$needed = '' !== trim( $company ) ? 'national_id' : 'national_code';
+			if ( ! isset( $errors[ $needed ] ) && '' === ( isset( $values[ $needed ] ) ? $values[ $needed ] : '' ) ) {
+				$errors[ $needed ] = 'national_id' === $needed
+					? __( 'Enter the national ID of the company for a paper invoice.', 'optikit' )
+					: __( 'Enter your national code for a paper invoice.', 'optikit' );
+			}
 		}
 		return $errors;
 	}
@@ -210,8 +242,8 @@ final class Buyer_Fields {
 		if ( isset( $vars['customer'] ) && $vars['customer'] instanceof \WC_Customer ) {
 			$country = (string) $vars['customer']->get_billing_country();
 		}
-		$hidden = '' !== $country && self::COUNTRY !== $country;
-		echo '<div id="optikit-invoice-buyer" class="optikit-invoice-buyer"' . ( $hidden ? ' hidden' : '' ) . '>';
+		$hidden = ( '' !== $country && self::COUNTRY !== $country ) || ( $this->paper_only && ! self::classic_paper_checked() );
+		echo '<div id="optikit-invoice-buyer" class="optikit-invoice-buyer"' . ( $hidden ? ' hidden' : '' ) . ' data-paper-only="' . ( $this->paper_only ? '1' : '0' ) . '">';
 		echo '<h3>' . esc_html__( 'Invoice details', 'optikit' ) . '</h3>';
 		foreach ( array_keys( self::META ) as $field ) {
 			$latin = 'registration' !== $field;
@@ -239,8 +271,19 @@ final class Buyer_Fields {
 		wp_enqueue_script( 'optikit-invoices-checkout' );
 		wp_add_inline_script(
 			'optikit-invoices-checkout',
-			"(function(){var w=document.getElementById('optikit-invoice-buyer'),s=document.getElementById('billing_country');if(!w||!s){return;}function t(){w.hidden=s.value!=='IR';}s.addEventListener('change',t);if(window.jQuery){window.jQuery(s).on('change',t);}t();})();"
+			"(function(){var w=document.getElementById('optikit-invoice-buyer'),s=document.getElementById('billing_country'),p=document.getElementById('" . Paper_Invoice::FIELD . "');if(!w||!s){return;}var o=w.getAttribute('data-paper-only')==='1';function t(){w.hidden=s.value!=='IR'||(o&&!(p&&p.checked));}s.addEventListener('change',t);if(p){p.addEventListener('change',t);}if(window.jQuery){window.jQuery(s).on('change',t);}t();})();"
 		);
+	}
+
+	/**
+	 * Whether the paper invoice box is ticked in the current checkout values
+	 * (posted form or the customer's session), for the first render.
+	 *
+	 * @return bool
+	 */
+	private static function classic_paper_checked(): bool {
+		$vars = function_exists( 'WC' ) ? get_object_vars( WC() ) : array();
+		return isset( $vars['checkout'] ) && $vars['checkout'] instanceof \WC_Checkout && (bool) $vars['checkout']->get_value( Paper_Invoice::FIELD );
 	}
 
 	/**
@@ -275,8 +318,13 @@ final class Buyer_Fields {
 		if ( self::COUNTRY !== $country ) {
 			return;
 		}
+		$paper = Paper_Invoice::posted();
+		if ( $this->paper_only && ! $paper ) {
+			// Hidden without a paper invoice request: nothing is checked or stored.
+			return;
+		}
 		$values = self::posted();
-		$found  = $this->errors( $values, $country, isset( $data['billing_company'] ) ? (string) $data['billing_company'] : '' );
+		$found  = $this->errors( $values, $country, isset( $data['billing_company'] ) ? (string) $data['billing_company'] : '', $paper );
 		foreach ( $found as $field => $message ) {
 			$errors->add( 'validation', $message, array( 'id' => 'optikit_invoice_' . $field ) );
 		}
@@ -361,38 +409,131 @@ final class Buyer_Fields {
 				},
 			);
 			if ( $rules ) {
-				$args['hidden'] = array(
-					'customer' => array(
-						'properties' => array(
-							'billing_address' => array(
-								'properties' => array(
-									'country' => array( 'not' => array( 'const' => self::COUNTRY ) ),
-								),
-							),
-						),
-					),
-				);
-				if ( 'national_id' === $field && $this->company_required ) {
-					$args['required'] = array(
-						'customer' => array(
-							'properties' => array(
-								'billing_address' => array(
-									'properties' => array(
-										'country' => array( 'const' => self::COUNTRY ),
-										'company' => array(
-											'type'    => 'string',
-											'pattern' => '\\S',
-										),
-									),
-									'required'   => array( 'country', 'company' ),
-								),
-							),
-						),
-					);
-				}
+				$args = array_merge( $args, $this->block_rules( $field ) );
 			}
 			woocommerce_register_additional_checkout_field( $args );
 		}
+	}
+
+	/**
+	 * Conditional rules of a block field: `hidden` (always) and `required`
+	 * (when one applies), as JSON schemas over WooCommerce's checkout document.
+	 *
+	 * @param string $field Field.
+	 * @return array<string, array<string, mixed>>
+	 */
+	public function block_rules( string $field ): array {
+		$rules = array( 'hidden' => self::rule_not_iran() );
+		if ( $this->paper_only ) {
+			$rules['hidden'] = array(
+				'anyOf' => array(
+					array(
+						'type'       => 'object',
+						'properties' => self::rule_not_iran(),
+					),
+					self::rule_paper( false ),
+				),
+			);
+		}
+		if ( 'national_id' === $field && $this->company_required ) {
+			$rules['required'] = array(
+				'customer' => array(
+					'properties' => array(
+						'billing_address' => array(
+							'properties' => array(
+								'country' => array( 'const' => self::COUNTRY ),
+								'company' => array(
+									'type'    => 'string',
+									'pattern' => '\\S',
+								),
+							),
+							'required'   => array( 'country', 'company' ),
+						),
+					),
+				),
+			);
+		} elseif ( $this->paper_required && in_array( $field, array( 'national_code', 'national_id' ), true ) ) {
+			$rules['required'] = array(
+				'allOf' => array(
+					self::rule_iran_company( 'national_id' === $field ),
+					self::rule_paper( true ),
+				),
+			);
+		}
+		return $rules;
+	}
+
+	/**
+	 * Rule: the billing country is not Iran.
+	 *
+	 * @return array<string, mixed>
+	 */
+	private static function rule_not_iran(): array {
+		return array(
+			'customer' => array(
+				'properties' => array(
+					'billing_address' => array(
+						'properties' => array(
+							'country' => array( 'not' => array( 'const' => self::COUNTRY ) ),
+						),
+					),
+				),
+			),
+		);
+	}
+
+	/**
+	 * Rule: the billing country is Iran and a company name is (or is not) given.
+	 *
+	 * @param bool $company Whether a company name is given.
+	 * @return array<string, mixed>
+	 */
+	private static function rule_iran_company( bool $company ): array {
+		return array(
+			'type'       => 'object',
+			'properties' => array(
+				'customer' => array(
+					'properties' => array(
+						'billing_address' => array(
+							'properties' => array(
+								'country' => array( 'const' => self::COUNTRY ),
+								'company' => array(
+									'type'    => 'string',
+									'pattern' => $company ? '\\S' : '^\\s*$',
+								),
+							),
+							'required'   => array( 'country', 'company' ),
+						),
+					),
+				),
+			),
+		);
+	}
+
+	/**
+	 * Rule: the paper invoice box (block checkout, order field) is ticked, or not.
+	 *
+	 * @param bool $ticked Whether the rule matches a ticked box.
+	 * @return array<string, mixed>
+	 */
+	private static function rule_paper( bool $ticked ): array {
+		$checkout = array(
+			'properties' => array(
+				'additional_fields' => array(
+					'properties' => array(
+						Paper_Invoice::BLOCK_ID => $ticked ? array( 'const' => true ) : array( 'not' => array( 'const' => true ) ),
+					),
+				),
+			),
+		);
+		if ( $ticked ) {
+			$checkout['properties']['additional_fields']['required'] = array( Paper_Invoice::BLOCK_ID );
+			$checkout['required']                                    = array( 'additional_fields' );
+		}
+		return array(
+			'type'       => 'object',
+			'properties' => array( 'checkout' => $checkout ),
+		);
 	}
 
 	/**
@@ -419,7 +560,12 @@ final class Buyer_Fields {
 		if ( self::COUNTRY !== $country ) {
 			return;
 		}
-		$errors = $this->errors( $values, $country, (string) $order->get_billing_company() );
+		// Paper_Invoice::save_block() (priority 5) stored the request already.
+		$paper = Paper_Invoice::requested( $order );
+		if ( $this->paper_only && ! $paper ) {
+			return;
+		}
+		$errors = $this->errors( $values, $country, (string) $order->get_billing_company(), $paper );
 		if ( array() !== $errors ) {
 			throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException( 'optikit_invoice_buyer_fields', esc_html( implode( ' ', $errors ) ), 400 );
 		}
@@ -538,7 +684,8 @@ final class Buyer_Fields {
 		$data   = array();
 		foreach ( $orders as $order ) {
 			$values = self::values( $order );
-			if ( array() === $values ) {
+			$paper  = Paper_Invoice::requested( $order );
+			if ( array() === $values && ! $paper ) {
 				continue;
 			}
 			$items = array(
@@ -551,6 +698,12 @@ final class Buyer_Fields {
 				$items[] = array(
 					'name'  => self::label( $field ),
 					'value' => $value,
+				);
+			}
+			if ( $paper ) {
+				$items[] = array(
+					'name'  => __( 'Paper invoice', 'optikit' ),
+					'value' => __( 'Requested', 'optikit' ),
 				);
 			}
 			$data[] = array(
@@ -588,18 +741,19 @@ final class Buyer_Fields {
 	}
 
 	/**
-	 * Removes the buyer fields of an order (and saves them away).
+	 * Removes the buyer fields and the paper invoice request of an order (and saves them away).
 	 *
 	 * @param mixed $order Order.
 	 * @return bool Whether something was removed.
 	 */
 	public static function erase_order( $order ): bool {
-		if ( ! $order instanceof \WC_Order || array() === self::values( $order ) ) {
+		if ( ! $order instanceof \WC_Order || ( array() === self::values( $order ) && ! Paper_Invoice::requested( $order ) ) ) {
 			return false;
 		}
 		foreach ( self::META as $key ) {
 			$order->delete_meta_data( $key );
 		}
+		$order->delete_meta_data( Paper_Invoice::META );
 		$order->save_meta_data();
 		return true;
 	}

@@ -21,7 +21,7 @@ return array(
 	),
 	// Order status changes (front end, admin, REST, cron, CLI), the printable page, checkout (wc-ajax, Store API), admin screens, privacy tools.
 	'contexts' => array( 'all' ),
-	'version'  => '1.0.1',
+	'version'  => '1.1.0',
 	'docs_url' => 'https://github.com/DediData/OptiKit/blob/main/docs/adr/0057-woocommerce-invoice-printing-module.md',
 	'settings' => array(
 		'seller_name'            => array(
@@ -118,6 +118,11 @@ return array(
 			'section'   => 'document',
 			'languages' => array( 'fa' ),
 		),
+		'paper_invoice'          => array(
+			'type'    => 'bool',
+			'default' => false,
+			'section' => 'paper',
+		),
 		'buyer_fields'           => array(
 			'type'      => 'bool',
 			'default'   => false,
@@ -131,6 +136,26 @@ return array(
 			'show_if'   => array( 'buyer_fields' => true ),
 			'languages' => array( 'fa' ),
 		),
+		'buyer_paper_only'       => array(
+			'type'      => 'bool',
+			'default'   => false,
+			'section'   => 'buyer',
+			'show_if'   => array(
+				'buyer_fields'  => true,
+				'paper_invoice' => true,
+			),
+			'languages' => array( 'fa' ),
+		),
+		'buyer_paper_required'   => array(
+			'type'      => 'bool',
+			'default'   => false,
+			'section'   => 'buyer',
+			'show_if'   => array(
+				'buyer_fields'  => true,
+				'paper_invoice' => true,
+			),
+			'languages' => array( 'fa' ),
+		),
 	),
 	'labels'   => static function (): array {
 		return array(
@@ -140,6 +165,7 @@ return array(
 				'seller'    => __( 'Seller', 'optikit' ),
 				'numbering' => __( 'Numbering', 'optikit' ),
 				'document'  => __( 'Document', 'optikit' ),
+				'paper'     => __( 'Paper invoice request', 'optikit' ),
 				'buyer'     => __( 'Buyer details at checkout', 'optikit' ),
 			),
 			'settings'     => array(
@@ -159,6 +185,9 @@ return array(
 				'paper'                  => __( 'Paper size', 'optikit' ),
 				'footer_note'            => __( 'Footer note', 'optikit' ),
 				'moadian_note'           => __( 'Say that the invoice is not an official Moadian e-invoice', 'optikit' ),
+				'paper_invoice'          => __( 'Add an "I would like a paper invoice" checkbox to the checkout', 'optikit' ),
+				'buyer_paper_only'       => __( 'Show these fields only when a paper invoice is requested', 'optikit' ),
+				'buyer_paper_required'   => __( 'Require the national code (for companies: the national ID) when a paper invoice is requested', 'optikit' ),
 				'buyer_fields'           => __( 'Ask Iranian buyers for their national code, national ID, economic code and registration number (optional fields)', 'optikit' ),
 				'buyer_company_required' => __( 'Require the national ID when a company name is given', 'optikit' ),
 			),
@@ -187,6 +216,7 @@ return array(
 				'paper'          => __( 'The browser\'s print dialog can still change it.', 'optikit' ),
 				'footer_note'    => __( 'For example return policy, bank details or a thank-you line.', 'optikit' ),
 				'moadian_note'   => __( 'A small line at the bottom of the invoice. Official e-invoices are issued in the tax authority\'s system, not by the store.', 'optikit' ),
+				'paper_invoice'  => __( 'Classic and block checkout. The request is saved with the order and shown on the order screen and in order e-mails, so you know which orders need a printed invoice in the parcel.', 'optikit' ),
 				'buyer_fields'   => __( 'Shown at checkout (classic and block) only while the billing country is Iran. The numbers are checked and printed on the invoice; included in personal data export and erasure.', 'optikit' ),
 			),
 		);
