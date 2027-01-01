@@ -263,6 +263,14 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | One-time import from the standalone OptiKit WooCommerce Invoice plugin (temporary) | R130 | Done (1.17.0) |
 | Field-level `languages` in the Module API settings schema | R131 | Done (1.17.0) |
 
+## 1.18.0: inline module settings, legacy invoice import removed, Mellat verified (feature/inline-module-settings-1.18.0)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Remove the temporary invoice import (`Legacy_Import`) | R132 | Planned |
+| Module settings inline and collapsible on the Modules tab; Settings tab retired, its links redirected | R133 | Planned |
+| Bank Mellat marked live-tested (verified by the owner 2027-01-01) | R134 | Planned |
+
 ## Repository cleanup, no release (docs/repository-cleanup)
 
 | Item | Requirement | Status |
