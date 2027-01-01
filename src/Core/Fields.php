@@ -27,7 +27,12 @@ final class Fields {
 	/**
 	 * Every field type.
 	 */
-	const TYPES = array( 'bool', 'int', 'string', 'enum', 'select', 'textarea', 'multiselect', 'list', 'color', 'url', 'email', 'secret' );
+	const TYPES = array( 'bool', 'int', 'string', 'enum', 'select', 'textarea', 'multiselect', 'list', 'color', 'url', 'email', 'secret', 'map' );
+
+	/**
+	 * Most entries of a `map` field (ADR-0061).
+	 */
+	const MAX_MAP = 200;
 
 	/**
 	 * Types allowed inside a `list` row.
@@ -63,6 +68,9 @@ final class Fields {
 					continue;
 				}
 				$field['max_items'] = isset( $field['max_items'] ) ? max( 1, (int) $field['max_items'] ) : self::MAX_ITEMS;
+			}
+			if ( 'map' === $type && isset( $field['keys'] ) && ! is_callable( $field['keys'] ) ) {
+				unset( $field['keys'] );
 			}
 			if ( isset( $field['validate'] ) && ! is_callable( $field['validate'] ) ) {
 				unset( $field['validate'] );
@@ -164,6 +172,8 @@ final class Fields {
 				return array_values( array_intersect( self::choices( $field ), $given ) );
 			case 'list':
 				return self::sanitize_list( $value, $field );
+			case 'map':
+				return self::sanitize_map( $value, $field );
 			case 'color':
 				$color = is_string( $value ) ? sanitize_hex_color( strtolower( trim( $value ) ) ) : '';
 				return is_string( $color ) && '' !== $color ? $color : ( '' === trim( is_scalar( $value ) ? (string) $value : '' ) ? '' : self::default_value( $field ) );
@@ -200,7 +210,7 @@ final class Fields {
 		$type = isset( $field['type'] ) ? (string) $field['type'] : 'string';
 		if ( array_key_exists( 'default', $field ) ) {
 			// A list/multiselect default must be an array; anything else falls back to empty.
-			if ( in_array( $type, array( 'multiselect', 'list' ), true ) && ! is_array( $field['default'] ) ) {
+			if ( in_array( $type, array( 'multiselect', 'list', 'map' ), true ) && ! is_array( $field['default'] ) ) {
 				return array();
 			}
 			return $field['default'];
@@ -216,6 +226,7 @@ final class Fields {
 				return isset( $choices[0] ) ? $choices[0] : '';
 			case 'multiselect':
 			case 'list':
+			case 'map':
 				return array();
 			default:
 				return '';
@@ -280,6 +291,57 @@ final class Fields {
 	 */
 	public static function choices( array $field ): array {
 		return isset( $field['choices'] ) && is_array( $field['choices'] ) ? array_values( array_map( 'strval', array_filter( $field['choices'], 'is_scalar' ) ) ) : array();
+	}
+
+	/**
+	 * Keys of a `map` field with their translated labels, from its `keys`
+	 * callable (ADR-0061). Called only to show the form, never while
+	 * sanitizing: the keys (post types, roles) may not be registered yet when
+	 * settings are read.
+	 *
+	 * @param array<string, mixed> $field Field.
+	 * @return array<string, string> Key => label.
+	 */
+	public static function map_keys( array $field ): array {
+		if ( ! isset( $field['keys'] ) || ! is_callable( $field['keys'] ) ) {
+			return array();
+		}
+		$keys = array();
+		foreach ( (array) call_user_func( $field['keys'] ) as $key => $label ) {
+			$key = (string) $key;
+			if ( '' !== $key && sanitize_key( $key ) === $key && is_scalar( $label ) ) {
+				$keys[ $key ] = (string) $label;
+			}
+		}
+		return $keys;
+	}
+
+	/**
+	 * Entries of a `map` field: key (a `sanitize_key()` string of at most
+	 * 64 characters) => one of the choices; at most MAX_MAP entries. Keys are
+	 * checked for shape only (see map_keys()).
+	 *
+	 * @param mixed                $value Raw value.
+	 * @param array<string, mixed> $field Field.
+	 * @return array<string, string>
+	 */
+	private static function sanitize_map( $value, array $field ): array {
+		if ( ! is_array( $value ) ) {
+			$value = self::default_value( $field );
+		}
+		$choices = self::choices( $field );
+		$map     = array();
+		foreach ( (array) $value as $key => $choice ) {
+			$key = (string) $key;
+			if ( '' === $key || strlen( $key ) > 64 || sanitize_key( $key ) !== $key || ! is_scalar( $choice ) || ! in_array( (string) $choice, $choices, true ) ) {
+				continue;
+			}
+			$map[ $key ] = (string) $choice;
+			if ( count( $map ) >= self::MAX_MAP ) {
+				break;
+			}
+		}
+		return $map;
 	}
 
 	/**

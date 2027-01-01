@@ -638,6 +638,29 @@ fieldset.optikit-field > legend {
 	color: #646970;
 }
 
+/* `map` fields (ADR-0061): a label and a select per row. */
+.optikit-map {
+	display: grid;
+	grid-template-columns: minmax(8em, max-content) minmax(10em, 22em);
+	gap: 8px 16px;
+	align-items: center;
+}
+
+.optikit-map__label {
+	overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+	.optikit-map {
+		grid-template-columns: 1fr;
+		gap: 4px;
+	}
+
+	.optikit-map select {
+		margin-block-end: 6px;
+	}
+}
+
 .optikit-field__error {
 	margin: 0;
 	color: #b32d2e;

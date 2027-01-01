@@ -73,4 +73,8 @@ if ( is_multisite() ) {
 if ( ! $optikit_kept ) {
 	delete_metadata( 'user', 0, 'optikit_dismissed_upsell', '', true );
 	delete_metadata( 'user', 0, 'optikit_dismissed_spam_overlap', '', true );
+	delete_metadata( 'user', 0, 'optikit_dismissed_editor_switcher_overlap', '', true );
+	delete_metadata( 'user', 0, 'optikit_dismissed_classic_widgets_overlap', '', true );
+	// Editor Switcher: each user's default editor (user meta is shared by every site of a network).
+	delete_metadata( 'user', 0, 'optikit_editor', '', true );
 }

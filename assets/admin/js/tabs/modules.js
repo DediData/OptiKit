@@ -6,7 +6,8 @@
  * module REST route (capability + wp_rest nonce). `#optikit-settings-<id>` or
  * `&module=<id>` opens a panel (old Settings tab links are redirected here).
  * Module API v2 fields (ADR-0018): bool, int, string, enum/select, textarea,
- * multiselect, list (repeater), color, url, email; sections, help text,
+ * multiselect, list (repeater), color, url, email, secret, map (one select per
+ * key, ADR-0061); sections, help text,
  * placeholders, show_if conditions and server-side validation errors.
  * Builds DOM with safe APIs only (ADR-0007). Latin inputs get dir="ltr".
  *
@@ -152,6 +153,52 @@
 				};
 				wrap = group;
 				input = boxes[ 0 ] || null;
+				break;
+			}
+
+			case 'map': {
+				// One select per row (post type, role…); the first choice is the default and is not stored.
+				const selects = [];
+				const group = el( 'fieldset', { class: 'optikit-field optikit-field--group optikit-field--map', attrs: { 'aria-describedby': describedBy } }, [
+					el( 'legend', { class: 'optikit-field__label', text: field.label } ),
+				] );
+				const grid = el( 'div', { class: 'optikit-map' } );
+				const choices = field.choices || [];
+				( field.rows || [] ).forEach( function ( row ) {
+					const rowId = nextId( id );
+					const select = el( 'select', { attrs: { id: rowId } } );
+					choices.forEach( function ( choice ) {
+						select.appendChild( el( 'option', { text: choice.label, attrs: { value: choice.value } } ) );
+					} );
+					selects.push( { key: String( row.key ), select: select } );
+					grid.appendChild( el( 'label', { class: 'optikit-map__label', text: row.label, attrs: { for: rowId } } ) );
+					grid.appendChild( select );
+				} );
+				group.appendChild( grid );
+				group.appendChild( help || document.createTextNode( '' ) );
+				group.appendChild( errorNode );
+				get = function () {
+					const out = {};
+					const first = choices.length ? String( choices[ 0 ].value ) : '';
+					selects.forEach( function ( item ) {
+						if ( item.select.value !== first ) {
+							out[ item.key ] = item.select.value;
+						}
+					} );
+					return out;
+				};
+				set = function ( value ) {
+					const map = value && 'object' === typeof value && ! Array.isArray( value ) ? value : {};
+					selects.forEach( function ( item ) {
+						const wanted = Object.prototype.hasOwnProperty.call( map, item.key ) ? String( map[ item.key ] ) : '';
+						const known = choices.some( function ( choice ) {
+							return String( choice.value ) === wanted;
+						} );
+						item.select.value = known ? wanted : ( choices.length ? String( choices[ 0 ].value ) : '' );
+					} );
+				};
+				wrap = group;
+				input = selects.length ? selects[ 0 ].select : null;
 				break;
 			}
 

@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Routes:
  * - POST optikit/v1/modules/{id}             enabled (bool) and/or settings (object)
- * - POST optikit/v1/notices/{notice}/dismiss  upsell | fault-{id} | spam-shield-overlap
+ * - POST optikit/v1/notices/{notice}/dismiss  upsell | fault-{id} | spam-shield-overlap | editor-switcher-overlap | classic-widgets-overlap
  * - GET  optikit/v1/admin/tabs/{tab}           structured data of one screen tab (ADR-0007)
  * - GET  optikit/v1/settings/export            settings as a JSON document (ADR-0014)
  * - POST optikit/v1/settings/import            document (object), dry_run (bool)
@@ -417,6 +417,12 @@ final class Rest_Controller {
 		if ( \Optikit\Spam_Shield\Overlap::NOTICE === $notice ) {
 			// Spam Shield's note about other anti-spam plugins (R145): dismissed for good, per user.
 			\Optikit\Spam_Shield\Overlap::dismiss();
+			return new WP_REST_Response( array( 'dismissed' => $notice ) );
+		}
+		$editor_module = \Optikit\Editor\Overlap::module_for_notice( $notice );
+		if ( '' !== $editor_module ) {
+			// Editor Switcher / Classic Widgets note about plugins that do the same job (R147, R148): dismissed for good, per user.
+			\Optikit\Editor\Overlap::dismiss( $editor_module );
 			return new WP_REST_Response( array( 'dismissed' => $notice ) );
 		}
 		if ( 0 === strpos( $notice, 'fault-' ) ) {
