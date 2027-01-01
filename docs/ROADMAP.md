@@ -294,6 +294,18 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | Spam Shield for form builders (Contact Form 7, WPForms, Elementor Forms, Gravity Forms) | R142 | Planned (Pro, owner 2027-01-01) |
 | Spam log / report screen on the `optikit_spam_shield_verdict` action | R143 | Planned (Pro, owner 2027-01-01) |
 
+## 1.21.0: editor modules (feature/editor-modules-1.21.0)
+
+| Item | Requirement | Status |
+|---|---|---|
+| `editor-switcher` module: site default, per post type, switching + profile default, role lock, remember, row actions and post state, switch in both editors, block-content warning, classic-screen fixes | R146 | Planned |
+| Classic Editor / Disable Gutenberg detection: card note, dismissible notice, filters stand down | R147 | Planned |
+| `classic-widgets` module (admin + Customizer), Jalali widgets checked there | R148 | Planned |
+| `block-editor-cleanup` module (fullscreen/welcome guide, Block Directory, remote patterns, Openverse, Code editor for administrators) | R149 | Planned |
+| `remove-block-css` module (Performance; classic themes only) | R150 | Planned |
+| Translations, tests, browser check, docs, release | R151 | Planned |
+| Editor Switcher: multisite network settings (network default editor, per-site override) | R147 | Planned (later; not requested for now) |
+
 ## Repository cleanup, no release (docs/repository-cleanup)
 
 | Item | Requirement | Status |
