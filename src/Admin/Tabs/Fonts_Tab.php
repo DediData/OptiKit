@@ -54,7 +54,7 @@ final class Fonts_Tab extends Tab {
 			'folder'   => $folder,
 			'release'  => Catalogue::DOWNLOAD_BASE,
 			'rest'     => 'optikit/v1/fonts',
-			'settings' => \Optikit\Admin\Tab_Registry::url( 'settings' ),
+			'settings' => \Optikit\Admin\Tab_Registry::url( 'modules' ) . '#optikit-cat-appearance',
 			'scripts'  => array(
 				'latin'  => __( 'Latin, Greek and Cyrillic', 'optikit' ),
 				'arabic' => __( 'Arabic script (Persian, Arabic, Urdu …)', 'optikit' ),
@@ -108,7 +108,7 @@ final class Fonts_Tab extends Tab {
 					'serif'   => __( 'Serif', 'optikit' ),
 					'rounded' => __( 'Rounded', 'optikit' ),
 				),
-				'chooseHint'    => __( 'Choose the font of each script on the Settings tab (Fonts & Appearance).', 'optikit' ),
+				'chooseHint'    => __( 'Choose the font of each script in the settings of its module on the Modules tab (Fonts & Appearance).', 'optikit' ),
 				'empty'         => __( 'No font module is available for the languages of this site.', 'optikit' ),
 			),
 		);

@@ -64,7 +64,7 @@ final class About_Tab extends Tab {
 			'versions' => $versions,
 			'help'     => array(
 				__( 'Each tool is a module. Turn a module on in the Modules tab; a module that is off loads no code.', 'optikit' ),
-				__( 'Modules with options show a Settings link; their forms are in the Settings tab and save with their own button.', 'optikit' ),
+				__( 'A module that is on and has options shows a Settings button on its card; its form opens below the card and saves with its own button.', 'optikit' ),
 				__( 'If a module causes an error, OptiKit turns it off and shows a notice. Your site keeps working.', 'optikit' ),
 				__( 'Every tab has its own address, so you can bookmark it or open it in a new browser tab.', 'optikit' ),
 			),
