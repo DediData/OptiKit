@@ -167,6 +167,11 @@ Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
 
+= 1.18.0 =
+* Module settings now open right under each module's card on the Modules tab: a module that is on and has settings shows a "Settings" button, and its form opens below the card and saves without leaving the page. The separate Settings tab is gone; old links to it open the Modules tab.
+* Bank Mellat has now been tested with a real terminal. Saman and Pasargad are still not live-tested.
+* Removed the temporary one-time import from the standalone "OptiKit WooCommerce Invoice" plugin. Invoice numbers already imported are kept.
+
 = 1.17.0 =
 * New WooCommerce module: Invoices (off by default). Printable invoices for paid orders, printed or saved as PDF from the browser, with automatic numbering, discounts, fees, tax per rate and refunds. Customers get an "Invoice" button in My Account and on the thank-you page; shop managers print from the order screen, the orders list or in bulk. Persian sites get an Iranian layout with Jalali dates, Persian digits, the amount in words, signature boxes and optional buyer national code fields at checkout.
 * Sites that used the standalone "OptiKit WooCommerce Invoice" plugin can import its invoice numbers once, so the sequence continues.
@@ -304,6 +309,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.18.0 =
+Module settings moved from the Settings tab to the Modules tab: click "Settings" on a module's card to open them. Your settings are unchanged.
 
 = 1.17.0 =
 New Invoices module for WooCommerce: printable invoices for paid orders. Nothing changes until you turn it on under OptiKit › Modules.

@@ -2,6 +2,10 @@
 
 Chronological project-level events (newest first). PR numbers refer to the archived pull requests in `docs/history/GITHUB_ARCHIVE.md`.
 
+## 2027-01-01
+
+- Version 1.18.0 (R132–R134, ADR-0058): module settings open inline under each card on the Modules tab and the Settings tab is retired (old links redirect); the temporary invoice import from the standalone plugin is removed (the owner's site has imported its numbers); Bank Mellat verified live by the owner. An "Active modules only" filter was requested and dropped the same day (not needed with inline settings).
+
 ## 2026-12-31
 
 - Version 1.17.0 (R129–R131, ADR-0057): new free WooCommerce module Invoices (printable invoices, Iran and Standard layouts by site language, numbering, optional Iranian buyer fields, temporary import from the standalone invoice plugin) and field-level `languages` in the Module API. Replaces the owner's standalone "OptiKit WooCommerce Invoice" plugin.
