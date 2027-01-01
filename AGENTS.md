@@ -14,7 +14,7 @@ OptiKit is a multi-purpose WordPress toolkit. Many small tools (performance twea
 
 In the owner's words: "Not everything in OptiKit must be a module. Some things are bigger than a module and need their own menu/screen and dedicated capabilities (add, edit, list, delete...). Do not put everything in the Modules area."
 
-- **Module**: a small on/off behaviour with a few settings (card on the Modules tab, form on the Settings tab). Most tools.
+- **Module**: a small on/off behaviour with a few settings (card on the Modules tab, its settings form inline under the card, ADR-0058). Most tools.
 - **Feature**: a sub-application: its own screen(s) under the OptiKit menu (lazy tabs, real links), its own capabilities, its own REST routes under `optikit/v1/<feature>/`, its own data (tables/CPT) with versioned migrations and clean uninstall, sharing the core services. Use it when a component needs list/add/edit/delete screens, stores records, needs its own permissions or REST resources, or is a WooCommerce extension with its own admin (gateway, shipping tables, invoices).
 - The Feature layer is built (ADR-0040, 1.12.0): `Core\Feature`, `Core\Feature_Registry`, the Features tab and the Feature page shell; the contract is `docs/FEATURE_API.md`, the reference Feature is Payment Gateways (`features/payments/`, `src/Payments/`, docs/PAYMENTS.md). Never put a Feature-sized component into the Modules area.
 
@@ -64,7 +64,8 @@ Also maintained: `docs/REQUIREMENTS.md` (owner requests and their status), `docs
 | `src/functions.php` | Global developer functions `optikit_*` (docs/DEVELOPER_API.md). |
 | `src/Admin/Dashboard.php` | Top-level "OptiKit" admin screen shell (header, version badge, real tab links, empty panels), Plugins-screen "Settings" link. |
 | `src/Admin/Tab_Registry.php` | Tabs of the screen (filter `optikit_admin_tabs`), current tab, tab URLs (ADR-0007). |
-| `src/Admin/Tabs/*_Tab.php` | One class per tab returning its structured data (Modules, Settings, Fonts, Tools, Pro, About). |
+| `src/Admin/Tabs/*_Tab.php` | One class per tab returning its structured data (Modules, Features, Fonts, Tools, Pro, About). |
+| `src/Admin/Module_Settings.php` | Field descriptions of a module's settings form, shown inline under its card on the Modules tab (ADR-0058). |
 | `src/Admin/Assets.php` | `.min` asset URLs, sources with `SCRIPT_DEBUG`. |
 | `src/Admin/Rest_Controller.php` | REST routes `optikit/v1/...` used by the screen (module toggle/settings, notice dismiss, tab data). |
 | `src/Admin/Notices.php` | Dismissible notices for modules turned off after an error. |

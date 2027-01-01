@@ -267,9 +267,9 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 
 | Item | Requirement | Status |
 |---|---|---|
-| Remove the temporary invoice import (`Legacy_Import`) | R132 | Planned |
-| Module settings inline and collapsible on the Modules tab; Settings tab retired, its links redirected | R133 | Planned |
-| Bank Mellat marked live-tested (verified by the owner 2027-01-01) | R134 | Planned |
+| Remove the temporary invoice import (`Legacy_Import`) | R132 | Done (1.18.0) |
+| Module settings inline and collapsible on the Modules tab; Settings tab retired, its links redirected | R133 | Done (1.18.0) |
+| Bank Mellat marked live-tested (verified by the owner 2027-01-01) | R134 | Done (1.18.0) |
 
 ## Repository cleanup, no release (docs/repository-cleanup)
 

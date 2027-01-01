@@ -4,6 +4,13 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+### Changed
+- **Module settings open inline on the Modules tab** (R133, ADR-0058). A module that is on and has settings shows a "Settings" button on its card; its form opens below the card (several can be open) and saves with its own button without leaving the page. Links to a module's settings (`#optikit-settings-<id>` or `&module=<id>`) open its panel. The separate Settings tab is gone; old Settings tab links and bookmarks are redirected to the Modules tab. Search on the Modules tab also finds settings labels.
+- Bank Mellat is now marked as live-tested (verified with a real terminal on 2027-01-01, R134); its "Not live-tested" badge is gone. Saman and Pasargad are still not live-tested.
+
+### Removed
+- The temporary one-time import from the standalone "OptiKit WooCommerce Invoice" plugin (R132, added in 1.17.0). Numbers already imported are kept; its leftover state option is deleted.
+
 ## [1.17.0] - 2026-12-31
 
 ### Added
