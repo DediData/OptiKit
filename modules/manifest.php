@@ -25,6 +25,13 @@ return array(
 			'subgroup'  => 'store',
 			'languages' => array(),
 		),
+		'classic-editor-toolbar' => array(
+			'meta'      => 'classic-editor-toolbar/module.php',
+			'version'   => '',
+			'category'  => 'editor',
+			'subgroup'  => '',
+			'languages' => array(),
+		),
 		'classic-widgets'        => array(
 			'meta'      => 'classic-widgets/module.php',
 			'version'   => '',

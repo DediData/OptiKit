@@ -319,6 +319,16 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 |---|---|---|
 | Card lists in at most two columns (one on narrow screens); module cards in two independent column stacks so an open settings panel grows only its own column; search hides non-matching cards again | R154 | Done (1.21.2) |
 
+## 1.22.0: Classic Editor Toolbar (feature/classic-editor-toolbar)
+
+| Item | Requirement | Status |
+|---|---|---|
+| `classic-editor-toolbar` module (Editor, free, off by default): presets, per-feature choice, appended buttons, advanced rows shown | R155, R157 | Done (1.22.0) |
+| Vendored official TinyMCE 4.9.11 plugins (manifest + SHA-256, `tools/vendor-tinymce.php`), version guard (test + runtime, filterable), core-only buttons, OptiKit fonts in the font list | R156, R157 | Done (1.22.0) |
+| Safety (verify_html, valid elements, kses, no base64 images), scope (main content editor; optionally every full classic editor in the admin), nothing on the front end | R158 | Done (1.22.0) |
+| Stand down for Advanced Classic Editor / Advanced Editor Tools / similar (card note, dismissible notice, filter) | R159 | Done (1.22.0) |
+| Translations (incl. missing TinyMCE strings), tests, browser check, docs, release | R160 | Done (1.22.0) |
+
 ## Repository cleanup, no release (docs/repository-cleanup)
 
 | Item | Requirement | Status |
