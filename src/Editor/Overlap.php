@@ -12,7 +12,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Finds the Classic Editor, Classic Widgets and Disable Gutenberg plugins.
+ * Finds the Classic Editor, Classic Widgets and Disable Gutenberg plugins,
+ * and plugins that rebuild the classic editor toolbar (Advanced Classic
+ * Editor, Advanced Editor Tools, WP Edit).
  * While one is active, the matching OptiKit module stands down (adds none of
  * its editor or widget filters), so the two never filter the same thing
  * twice. Informational only (WordPress.org guideline 11): a note on the
@@ -27,13 +29,19 @@ final class Overlap {
 	 * Known plugins per module: folder slug (or `folder/file.php` basename) => name.
 	 */
 	const PLUGINS = array(
-		'editor-switcher' => array(
+		'editor-switcher'        => array(
 			'classic-editor'    => 'Classic Editor',
 			'disable-gutenberg' => 'Disable Gutenberg',
 		),
-		'classic-widgets' => array(
+		'classic-widgets'        => array(
 			'classic-widgets'   => 'Classic Widgets',
 			'disable-gutenberg' => 'Disable Gutenberg',
+		),
+		// Plugins that rebuild the classic editor toolbar (R159, ADR-0062).
+		'classic-editor-toolbar' => array(
+			'best-editor'      => 'Advanced Classic Editor',
+			'tinymce-advanced' => 'Advanced Editor Tools',
+			'wp-edit'          => 'WP Edit',
 		),
 	);
 
@@ -100,7 +108,7 @@ final class Overlap {
 		 * Filters the plugins an OptiKit editor module stands down for.
 		 *
 		 * @param array<string, string> $plugins Folder slug or plugin basename => name.
-		 * @param string                $module  editor-switcher | classic-widgets.
+		 * @param string                $module  editor-switcher | classic-widgets | classic-editor-toolbar.
 		 */
 		$known = (array) apply_filters( 'optikit_editor_overlapping_plugins', self::PLUGINS[ $module ] ?? array(), $module );
 		$found = array();
@@ -133,6 +141,11 @@ final class Overlap {
 			/* translators: %s: plugin name(s). */
 			$first = sprintf( _n( 'The %s plugin is active and also restores the classic widgets.', 'These plugins are active and also restore the classic widgets: %s.', count( $found ), 'optikit' ), $names );
 			return $first . ' ' . __( 'While it is active, OptiKit\'s Classic Widgets stands down so the two do not overlap. Use only one of them: deactivate the plugin or turn this module off.', 'optikit' );
+		}
+		if ( 'classic-editor-toolbar' === $module ) {
+			/* translators: %s: plugin name(s). */
+			$first = sprintf( _n( 'The %s plugin is active and also changes the classic editor toolbar.', 'These plugins are active and also change the classic editor toolbar: %s.', count( $found ), 'optikit' ), $names );
+			return $first . ' ' . __( 'While it is active, Classic Editor Toolbar stands down (adds no buttons) so the two do not overlap. Use only one of them: deactivate the plugin or turn this module off.', 'optikit' );
 		}
 		/* translators: %s: plugin name(s). */
 		$first = sprintf( _n( 'The %s plugin is active and also chooses the editor.', 'These plugins are active and also choose the editor: %s.', count( $found ), 'optikit' ), $names );
@@ -230,7 +243,11 @@ final class Overlap {
 		\Optikit\Admin\Notices::enqueue_script();
 		$screen = get_current_screen();
 		$link   = null !== $screen && 'plugins' === $screen->id ? '' : ' <a href="' . esc_url( admin_url( 'plugins.php' ) ) . '">' . esc_html__( 'Review plugins', 'optikit' ) . '</a>';
-		$title  = 'classic-widgets' === $module ? __( 'OptiKit Classic Widgets:', 'optikit' ) : __( 'OptiKit Editor Switcher:', 'optikit' );
+		$titles = array(
+			'classic-widgets'        => __( 'OptiKit Classic Widgets:', 'optikit' ),
+			'classic-editor-toolbar' => __( 'OptiKit Classic Editor Toolbar:', 'optikit' ),
+		);
+		$title  = $titles[ $module ] ?? __( 'OptiKit Editor Switcher:', 'optikit' );
 		printf(
 			'<div class="notice notice-info is-dismissible" data-optikit-notice="%1$s"><p><strong>%2$s</strong> %3$s%4$s</p></div>',
 			esc_attr( self::notice_id( $module ) ),

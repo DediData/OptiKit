@@ -1,0 +1,41 @@
+{
+    "package": "tinymce",
+    "version": "4.9.11",
+    "license": "LGPL-2.1",
+    "source": "https://registry.npmjs.org/tinymce/-/tinymce-4.9.11.tgz",
+    "integrity": "sha512-nkSLsax+VY5DBRjMFnHFqPwTnlLEGHCco82FwJF2JNH6W+5/ClvNC1P4uhD5lXPDNiDykSHR0XJdEh7w/ICHzA==",
+    "notes": "Official npm build, unmodified. Only plugin.min.js of each plugin and the CSS a plugin loads into the editor itself. Regenerate with: php tools/vendor-tinymce.php --vendor --version=4.9.11",
+    "files": {
+        "license.txt": "47a9dcd2574891a5a465112fd9dfcebcc7e61844edec27fa936a64642008fe66",
+        "plugins/advlist/plugin.min.js": "5ced5195bd272da68803e42bf5746aa946ed9a3d846e1a6386a111d5484530cd",
+        "plugins/anchor/plugin.min.js": "52fd3f7293b94a90aa56380ac12848c47000aae3d5541599536491954162d93e",
+        "plugins/code/plugin.min.js": "b38f0d55a3f7cbaaf7908d74f6970e2c8f5c94bce948f075bb0a2d9dfb716083",
+        "plugins/codesample/css/prism.css": "2ad32f589dc4bb4445067207e37a8dac29987054b68ee6cd7b8596d836e17018",
+        "plugins/codesample/plugin.min.js": "0dde51366b505aa22935c99752383fa1b3ea943792a3b6b2fb9fc1c8d615e336",
+        "plugins/contextmenu/plugin.min.js": "9ec923ef0f58d2734ff8fa1359000204e9bb588d517f4dae19561b2887dc6c46",
+        "plugins/importcss/plugin.min.js": "f9acb48dd371d874ba5562519f510c4188f5ce87cb33f1354d77982240b20caf",
+        "plugins/insertdatetime/plugin.min.js": "92290a9999d3bcd7dc16cae335bdd7fe9ca5b2babf7eaa57bb8b9c458d6d18db",
+        "plugins/nonbreaking/plugin.min.js": "166d22b16f10b32788d068fa49f77ef1c3c298934d2922cd0933613dd288ed00",
+        "plugins/print/plugin.min.js": "c005b30b555045d9f957a0df7dbb41fec98d9b4fb4fca9201c90492cab012554",
+        "plugins/searchreplace/plugin.min.js": "c992147c974c2f0a46b36a2288cd5106d96aa3d69a3b0d553e1a37cb066ab20b",
+        "plugins/table/plugin.min.js": "5ce300faa7d3dc3e1090e222a9969f033cf5f2731affc49d4849c3e22d707f67",
+        "plugins/toc/plugin.min.js": "8832719f109860c8881e57df29ea3ef26bc9c9bedbc70fb6ea58766ee90db6bf",
+        "plugins/visualblocks/css/visualblocks.css": "38af77cad34b0cc4beed256e10d7f2a6dfdde074c25d27d7e147505e5fd334ba",
+        "plugins/visualblocks/plugin.min.js": "55414fd7a1ea371e23678ce05dea76669930e3be0893277538420dfa2a8d61a1",
+        "plugins/visualchars/plugin.min.js": "1ce4fe5427f729001062344257075e48e453413a30f026a7dbc5cbe418617851"
+    },
+    "shared": {
+        "charmap": "f7f129649dd03e78c621e54ce7cb2642acc80f52e8114b5dc3e3bb42b35e02b0",
+        "colorpicker": "44b45ab8b7d470cb166bd4a3fde9994dbb7305d9274b4b470c91f98e4b14c9d1",
+        "directionality": "f0aabb563087feac0b0cad11c6aaeed03489244d6a77d83c0d9deb81ff099c27",
+        "fullscreen": "22fdf660a5955b036bd037db797408d4c3461f4ac7c097a3b057240e9bfb4ba0",
+        "hr": "043194ef7f5efece27728e81e821df49586aaac13e006346236b4d5fa627d109",
+        "image": "a4a31f63fd4ca7b642c74adf53687dc80af5d172009cc4ad81d75ea485af337c",
+        "link": "b4e1a80902e2aa4cc79fd483a8b787687396419c12d7411e15b7135a69bb2b48",
+        "lists": "b916e1ec06e7e50dea51b744991c5bd142a7e28fdeac451678bd6a8b56d2672f",
+        "media": "dfcd9e6e1a24dfe869481a6dff0c1919439c9aa44d7487bdc823b36389ce57a6",
+        "paste": "26d131b5a88e878ed52573b651cf8c4c78ff40952920952b4eff3cd8e8d22265",
+        "tabfocus": "19be5837567054ccc84016a2e1903bf5d4b7ab6c81e426be2272f2d67408e3fb",
+        "textcolor": "22462f794e6941a18a19c6e92f1192a2a4768524c2755c3fec4478ac51afdd1c"
+    }
+}

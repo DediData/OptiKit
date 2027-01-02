@@ -295,6 +295,48 @@ final class Manager {
 	}
 
 	/**
+	 * Fonts of the font modules on this request, for the classic editor's
+	 * font list (Classic Editor Toolbar, R157): every slot whose files are on
+	 * disk, whatever its areas. `faces` holds the @font-face rules (single
+	 * quotes only, safe inside TinyMCE's double-quoted `content_style`) for
+	 * slots the editor area does not load already.
+	 *
+	 * @return array<int, array{name: string, family: string, faces: string}>
+	 */
+	public static function editor_font_choices(): array {
+		$out     = array();
+		$editor  = wp_list_pluck( self::slots( 'editor' ), 'slug' );
+		$ordered = self::$slots;
+		uasort(
+			$ordered,
+			static function ( array $a, array $b ): int {
+				return $a['order'] <=> $b['order'];
+			}
+		);
+		$seen = array();
+		foreach ( $ordered as $slot ) {
+			$font = Files::font( $slot['slug'] );
+			if ( null === $font || isset( $seen[ $slot['slug'] ] ) || ! Files::is_available( $slot['slug'] ) ) {
+				continue;
+			}
+			$seen[ $slot['slug'] ] = true;
+			$faces                 = '';
+			if ( ! in_array( $slot['slug'], $editor, true ) ) {
+				foreach ( Files::faces( $slot['slug'] ) as $face ) {
+					$faces .= "@font-face{font-family:'" . $face['family'] . "';font-style:normal;font-weight:" . $face['weight'] . ';font-display:swap;'
+						. "src:url('" . self::url( $face['url'] ) . "') format('woff2');unicode-range:" . $face['range'] . '}';
+				}
+			}
+			$out[] = array(
+				'name'   => (string) $font['name'],
+				'family' => (string) $font['family'],
+				'faces'  => $faces,
+			);
+		}
+		return $out;
+	}
+
+	/**
 	 * Front end: body text and form controls; themes keep their own heading
 	 * fonts when they set one.
 	 *
