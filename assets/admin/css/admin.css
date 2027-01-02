@@ -413,8 +413,11 @@
 }
 
 .optikit .optikit-card__title {
-	flex: 1 1 auto;
+	/* A small basis: a long name wraps inside the title instead of pushing the switch to its own line. */
+	flex: 1 1 10rem;
+	min-inline-size: 0;
 	margin: 0;
+	overflow-wrap: anywhere;
 	font-size: 15px;
 	font-weight: 600;
 }
