@@ -4,7 +4,7 @@ Tags: performance, security, classic editor, woocommerce, optimization
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.21.2
+Stable tag: 1.22.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 

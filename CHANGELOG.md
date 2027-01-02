@@ -4,6 +4,8 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.22.0] - 2027-01-02
+
 ### Added
 - **New Editor module: Classic Editor Toolbar** (R155–R160, ADR-0063), off by default. Adds the missing buttons to the classic editor: tables, search and replace, font family and size (px sizes), background colour, left-to-right/right-to-left, underline, justify, subscript/superscript, anchors, a table of contents, code samples, date and time, non-breaking space, page break, show blocks, show invisible characters, source code, print, list styles, a Formats menu with the theme's editor styles and a right-click menu for links and tables. Presets Minimal, Standard (default), Full or your own choice; the advanced toolbar rows are always shown while the module is on (optional). Buttons of WordPress and of other plugins keep their place; the new ones are added after them. Applies to the content editor of every post type edited in the classic editor (also with Editor Switcher or the Classic Editor plugin), optionally to every full classic editor in the admin; never the Classic block, small editors or the front end. Fonts chosen in OptiKit's font modules appear first in the font list.
 - Uses only official TinyMCE plugins of the version WordPress bundles (TinyMCE 4.9.11 in WordPress 7.2), shipped unmodified with a checksum manifest. If WordPress ships a TinyMCE with another major.minor version, those plugins are not loaded (the module card says so) until OptiKit is updated; filter `optikit_classic_toolbar_load_plugins`. Filter `optikit_classic_toolbar_applies` chooses the editors.
