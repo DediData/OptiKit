@@ -31,9 +31,37 @@ final class Manager {
 
 	/**
 	 * Elements and classes the admin font never applies to: icon fonts
-	 * (Dashicons, TinyMCE, Font Awesome, Elementor …) and code.
+	 * (Dashicons, TinyMCE, Font Awesome, Elementor …) and code. Kept as a
+	 * string for code that read it before 1.21.1; the admin CSS uses
+	 * admin_exclude(), which adds ICON_ELEMENTS and the filter.
 	 */
 	const ADMIN_EXCLUDE = '.dashicons, .dashicons-before, [class*="dashicons"], .ab-icon, .wp-menu-image, .mce-ico, [class*="mce-i-"], i, [class*="icon"], .fa, .fab, .fas, .far, .fal, [class^="fa-"], [class*=" fa-"], code, pre, kbd, samp, tt, var, .code, textarea.code, .wp-editor-area, .CodeMirror, .CodeMirror *, .cm-editor, .cm-editor *';
+
+	/**
+	 * Elements that get an icon font on the element itself (not on its
+	 * ::before), so their glyph inherits it: the admin font must not reach
+	 * them or their children (ADR-0027 amendment 2027-01-02). Audited from the
+	 * stylesheets of WordPress 7.2 (wp-admin/css, wp-includes/css) and
+	 * WooCommerce 11.4 (admin, dashboard, blocks); tests/AdminFontsTest.php
+	 * parses the installed stylesheets and fails when a new one is missing.
+	 * Selectors already covered by ADMIN_EXCLUDE (.dashicons, .ab-icon,
+	 * .mce-ico, i.mce-i-*) are not repeated.
+	 */
+	const ICON_ELEMENTS = array(
+		'.star-rating', // Core plugin/theme ratings (.star-rating .star), WooCommerce ratings (dashboard Recent reviews, blocks).
+		'.star-rating *',
+		'.star',
+		'.qt-dfw', // Text editor (Quicktags) distraction-free button.
+		'.wp-admin-bar-arrow', // Toolbar submenu arrow.
+		'[role="treeitem"] span[aria-hidden]', // File editors: folder arrows.
+		'.toggle-indicator', // Meta box toggles (WooCommerce order attribution).
+		'[class*="rating__stars"]', // WooCommerce blocks: product and review ratings.
+		'[class*="rating__stars"] *',
+		'[class*="rating-stars__"]',
+		'[class*="rating-stars__"] *',
+		'[class*="rating__norating"]',
+		'[class*="rating__norating"] *',
+	);
 
 	/**
 	 * Code areas that keep a monospace font.
@@ -172,7 +200,7 @@ final class Manager {
 		$css   = self::letter_spacing_css( 'admin' );
 		if ( '' !== $stack ) {
 			$css = self::font_faces( 'admin' )
-				. ':where(body.wp-admin, body.wp-admin :not(' . self::ADMIN_EXCLUDE . ')){font-family:' . $stack . ' !important}'
+				. ':where(body.wp-admin, body.wp-admin :not(:is(' . implode( ', ', self::admin_exclude() ) . '))){font-family:' . $stack . ' !important}'
 				. ':where(body.wp-admin) :is(code, pre, .code, textarea.code, .wp-editor-area){font-family:' . self::MONOSPACE . ' !important}'
 				. $css;
 		}
@@ -182,6 +210,51 @@ final class Manager {
 		wp_register_style( 'optikit-fonts-admin', false, array(), OPTIKIT_VERSION );
 		wp_enqueue_style( 'optikit-fonts-admin' );
 		wp_add_inline_style( 'optikit-fonts-admin', $css );
+	}
+
+	/**
+	 * Selectors the admin font never applies to: ADMIN_EXCLUDE, ICON_ELEMENTS
+	 * and what plugins add through the `optikit_fonts_admin_exclude` filter
+	 * (an icon font set on an element instead of its ::before). They are used
+	 * inside `:not(:is(…))`, a forgiving list: a selector the browser does not
+	 * understand is skipped without dropping the rule. Entries that could end
+	 * the rule or the style element are removed.
+	 *
+	 * @return array<int, string>
+	 */
+	public static function admin_exclude(): array {
+		$selectors = array_merge( array_map( 'trim', explode( ',', self::ADMIN_EXCLUDE ) ), self::ICON_ELEMENTS );
+		/**
+		 * Filters the selectors of elements that keep their own font in the admin.
+		 *
+		 * Add elements that get an icon font on the element itself, e.g.
+		 * `.my-rating` and `.my-rating *` for `.my-rating{font-family:my-icons}`.
+		 *
+		 * @param array<int, string> $selectors CSS selectors.
+		 */
+		return self::clean_selectors( apply_filters( 'optikit_fonts_admin_exclude', $selectors ), $selectors );
+	}
+
+	/**
+	 * Safe selectors from a filter's answer (the defaults when it is no array).
+	 *
+	 * @param mixed              $value    Filtered value.
+	 * @param array<int, string> $defaults Selectors before the filter.
+	 * @return array<int, string>
+	 */
+	private static function clean_selectors( $value, array $defaults ): array {
+		$clean = array();
+		foreach ( is_array( $value ) ? $value : $defaults as $selector ) {
+			if ( ! is_string( $selector ) ) {
+				continue;
+			}
+			$selector = trim( preg_replace( '/\s+/', ' ', $selector ) ?? '' );
+			if ( '' === $selector || strlen( $selector ) > 200 || preg_match( '#[{};<@\\\\]|/\*#', $selector ) ) {
+				continue;
+			}
+			$clean[] = $selector;
+		}
+		return array_values( array_unique( $clean ) );
 	}
 
 	/**

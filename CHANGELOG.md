@@ -4,6 +4,14 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.21.1] - 2027-01-02
+
+### Fixed
+- **Fonts in the admin screens no longer break icons that get their icon font on the element itself** (R153, ADR-0027 amendment): the star ratings on Plugins › Add New and in the plugin details window, WooCommerce's ratings in the Dashboard's Recent reviews widget, the Text editor's distraction-free button, the toolbar submenu arrow, the folder arrows of the file editors, the order attribution toggle and the rating elements of WooCommerce blocks. The exclusions come from an audit of every WordPress and WooCommerce stylesheet, and a test checks them against the installed stylesheets.
+
+### Added
+- Filter `optikit_fonts_admin_exclude` for plugins that set an icon font on an element: selectors added there keep their own font in the admin.
+
 ## [1.21.0] - 2027-01-02
 
 ### Added
