@@ -307,6 +307,12 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 | International-first reaffirmed: neutral wording, readme pass (general modules first, one localization section), ADR-0056 note | R152 | Done (1.21.0) |
 | Editor Switcher: multisite network settings (network default editor, per-site override) | R147 | Planned (later; not requested for now) |
 
+## 1.21.1: admin font and icon glyphs (fix/admin-font-icon-glyphs)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Audited icon-font elements excluded from the admin font (core ratings, Quicktags, admin bar arrow, file editor tree, WooCommerce ratings and toggles), stylesheet audit test, `optikit_fonts_admin_exclude` filter | R153 | Done (1.21.1) |
+
 ## Repository cleanup, no release (docs/repository-cleanup)
 
 | Item | Requirement | Status |

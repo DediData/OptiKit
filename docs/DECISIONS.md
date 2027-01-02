@@ -30,7 +30,7 @@ Index of Architecture Decision Records. Full records live in `docs/adr/` (format
 | [0024](adr/0024-display-layer-only-conversions.md) | Persian conversions only in the display layer | Accepted | 2026-12-27 |
 | [0025](adr/0025-jalali-date-pickers.md) | Jalali date pickers write core's Gregorian fields | Accepted | 2026-12-27 |
 | [0026](adr/0026-font-sourcing-storage-licensing.md) | Fonts are bundled in the plugin (OFL only, with license files) | Superseded by 0034 | 2026-12-27 |
-| [0027](adr/0027-applying-fonts-safely.md) | Applying fonts per script and area without breaking icons or code | Accepted | 2026-12-27 |
+| [0027](adr/0027-applying-fonts-safely.md) | Applying fonts per script and area without breaking icons or code | Accepted (amended 2027-01-02: audited icon-font elements, `optikit_fonts_admin_exclude`) | 2026-12-27 |
 | [0028](adr/0028-category-order-by-importance.md) | Category order by importance and usage (Language & Localization last) | Accepted | 2026-12-27 |
 | [0029](adr/0029-former-pro-modules-in-the-free-core.md) | Former Pro Persian modules move to the free core (same ids keep settings) | Accepted | 2026-12-27 |
 | [0030](adr/0030-jalali-archive-addresses-and-calendar.md) | Jalali archive addresses (rewrite rules + date_query) and the Jalali calendar | Accepted | 2026-12-27 |

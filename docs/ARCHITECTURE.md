@@ -208,6 +208,7 @@ Every route: `permission_callback` = `current_user_can( Plugin::capability() )` 
 | `optikit_jalali_machine_formats` | filter ( `array` ) | date formats Jalali Dates keeps Gregorian (ADR-0024) |
 | `wp_theme_json_data_theme` (core) | filter | font modules add their front-end fonts to block themes' font families (ADR-0027) |
 | `optikit_module_saved_notices` | filter ( `array $notices, string $id, bool $enabled, array $settings` ) | after a module was saved or turned on/off on the screen; listeners may act and return `[ type, message ]` notices (the font library installs a newly selected font, ADR-0034) |
+| `optikit_fonts_admin_exclude` | filter ( `array $selectors` ) | elements the admin font never applies to (icon fonts set on an element, code); since 1.21.1 (ADR-0027 amendment) |
 | `optikit_fonts_location` | filter ( `array{path, url}` ) | folder and URL of downloaded fonts (default `uploads/optikit-fonts`) |
 | `optikit_font_download_url` | filter ( `string $url, string $slug, string $file, string $release` ) | where a font file is downloaded from (mirrors); files are still checked by SHA-256 |
 | `optikit_fonts_install_missing` | WP-Cron action | installs fonts selected by enabled modules that are missing (after imports, WP-CLI changes, the 1.9.0 update) |

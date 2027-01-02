@@ -190,6 +190,10 @@ Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
 
+= 1.21.1 =
+* Fix: with a font chosen for the admin screens, star ratings (Plugins › Add New, plugin details, WooCommerce reviews) and a few other icons showed as empty boxes. Every WordPress and WooCommerce icon is now left alone.
+* New filter `optikit_fonts_admin_exclude` for plugins with their own icon fonts.
+
 = 1.21.0 =
 * New Editor module: Editor Switcher. Choose the classic or the block editor for the site, per post type and per role, and let users switch per post ("Edit (Classic)" / "Edit (Block)" links, a switch in both editors, a default in their profile, the last editor remembered per post). Posts with blocks stay in the block editor and warn before the classic editor opens them.
 * New Editor module: Classic Widgets. The classic Widgets screen and Customizer widget panel instead of the block-based widget editor.
@@ -351,6 +355,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.21.1 =
+Fixes star ratings and other icons in the admin screens when a font is used there.
 
 = 1.21.0 =
 Four new modules: Editor Switcher, Classic Widgets, Block Editor Cleanup and Remove Block CSS on Classic Pages. Nothing changes until you turn them on under OptiKit › Modules.

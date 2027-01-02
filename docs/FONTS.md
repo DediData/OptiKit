@@ -57,7 +57,7 @@ Not added (2026-12-28): **Yekan** (owner's decision); **Dana**, **IRANSans**, **
 
 | Area | How |
 |---|---|
-| Admin screens (incl. the block editor's interface) | inline style on `admin_enqueue_scripts`: every element under `body.wp-admin` except icon-font and code elements (`Manager::ADMIN_EXCLUDE`), with `!important` at zero specificity (`:where()`); code areas keep `Consolas, Monaco, monospace`. |
+| Admin screens (incl. the block editor's interface) | inline style on `admin_enqueue_scripts`: every element under `body.wp-admin` except icon-font and code elements (`Manager::admin_exclude()`: generic icon classes and code, the audited `Manager::ICON_ELEMENTS` of WordPress and WooCommerce that set an icon font on the element itself, such as `.star-rating *`, and the filter `optikit_fonts_admin_exclude`; checked by `tests/AdminFontsTest.php` against the installed stylesheets), with `!important` at zero specificity (`:where()`); code areas keep `Consolas, Monaco, monospace`. |
 | Block editor canvas | `block_editor_settings_all` → an editor style (scoped to the canvas iframe by core). |
 | Classic editor | `tiny_mce_before_init` → `content_style` (single quotes only). |
 | Front end (`frontend` on) | inline style: `html body` and form controls inherit it; block themes (6.1+) also get the font in their font families (`wp_theme_json_data_theme`). |
@@ -66,5 +66,5 @@ Not added (2026-12-28): **Yekan** (owner's decision); **Dana**, **IRANSans**, **
 ## For developers
 
 - `Optikit\Fonts\Manager::stack( 'admin' | 'editor' | 'frontend' )` returns the current font stack ('' when none).
-- Filters: `optikit_fonts_location` (array `path`, `url` of the fonts folder), `optikit_font_download_url` ($url, $slug, $file, $release; e.g. a mirror — files are still checked by SHA-256), `optikit_module_saved_notices` (notices after a module save; the font library uses it to install fonts).
+- Filters: `optikit_fonts_admin_exclude` (array of CSS selectors that keep their own font in the admin; add elements that get an icon font on the element itself, e.g. `.my-rating` and `.my-rating *`; since 1.21.1), `optikit_fonts_location` (array `path`, `url` of the fonts folder), `optikit_font_download_url` ($url, $slug, $file, $release; e.g. a mirror — files are still checked by SHA-256), `optikit_module_saved_notices` (notices after a module save; the font library uses it to install fonts).
 - An add-on can offer another script with a module class that extends `Optikit\Fonts\Font_Module` (sub-group `fonts`, a `font` select of catalogue slugs, areas `admin`, `editor`, `frontend`). New fonts are added through the build tool: add the definition, pin a release zip's SHA-256 in `tools/font-sources.sha256`, run `php tools/build-font-catalogue.php`, bump the `RELEASE` tag when files change, upload `build/fonts/<tag>/*` to that GitHub release, then release the plugin.
