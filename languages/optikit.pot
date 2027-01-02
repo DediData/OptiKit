@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2027-01-01T13:51:52+00:00\n"
+"POT-Creation-Date: 2027-01-01T16:54:10+00:00\n"
 "Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.20.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/optikit\n"
 "X-Domain: optikit\n"
@@ -101,6 +101,54 @@ msgstr ""
 msgid "Iranian online payment gateways (Zarinpal, Zibal, Bank Mellat, Saman, Pasargad) for WooCommerce, with a transaction log. One payment layer that other forms can use later."
 msgstr ""
 
+#: modules/block-editor-cleanup/module.php:44
+msgid "Block Editor Cleanup"
+msgstr ""
+
+#: modules/block-editor-cleanup/module.php:45
+msgid "Small, safe tweaks for the block editor, each with its own switch: open it without fullscreen mode and the welcome guide, hide the Block Directory, skip the patterns loaded from WordPress.org, remove the Openverse media tab and keep the Code editor for administrators."
+msgstr ""
+
+#: modules/block-editor-cleanup/module.php:47
+msgid "Open the editor without fullscreen mode and the welcome guide"
+msgstr ""
+
+#: modules/block-editor-cleanup/module.php:48
+msgid "Hide the Block Directory (installing blocks from the inserter)"
+msgstr ""
+
+#: modules/block-editor-cleanup/module.php:49
+msgid "Do not load patterns from the WordPress.org Pattern Directory"
+msgstr ""
+
+#: modules/block-editor-cleanup/module.php:50
+msgid "Remove the Openverse tab from the media inserter"
+msgstr ""
+
+#: modules/block-editor-cleanup/module.php:51
+msgid "Only administrators can use the Code editor"
+msgstr ""
+
+#: modules/block-editor-cleanup/module.php:54
+msgid "Only the default changes: each user can still turn fullscreen mode on, and WordPress remembers it."
+msgstr ""
+
+#: modules/block-editor-cleanup/module.php:55
+msgid "The inserter stops searching WordPress.org for blocks to install: fewer outbound requests and no plugin installs from the editor. Installed blocks are not affected."
+msgstr ""
+
+#: modules/block-editor-cleanup/module.php:56
+msgid "Fewer outbound requests when the inserter opens: faster, more private and quieter on networks that restrict outside connections. Patterns of your theme and plugins and the ones bundled with WordPress stay."
+msgstr ""
+
+#: modules/block-editor-cleanup/module.php:57
+msgid "Openverse searches an external image service from the editor. Removing the tab means fewer outbound requests (privacy, speed, restricted networks); your own Media Library stays."
+msgstr ""
+
+#: modules/block-editor-cleanup/module.php:58
+msgid "Other users edit in the visual editor only; the Code editor and its keyboard shortcut are hidden for them. Users who can manage options keep it."
+msgstr ""
+
 #. translators: 1: maximum quantity, 2: product name, 3: quantity already in the cart.
 #: modules/cart-quantity-limits/class-cart-quantity-limits.php:204
 #, php-format
@@ -163,6 +211,14 @@ msgstr ""
 
 #: modules/cart-quantity-limits/module.php:59
 msgid "Adds a \"Maximum quantity per order\" field to the Inventory tab of the product editor. Empty uses the limit above; 0 means no limit for that product."
+msgstr ""
+
+#: modules/classic-widgets/module.php:26
+msgid "Classic Widgets"
+msgstr ""
+
+#: modules/classic-widgets/module.php:27
+msgid "Brings back the classic Widgets screen (Appearance > Widgets) and the classic widget panel in the Customizer instead of the block-based widget editor. Existing widgets stay as they are. Block themes without widget areas are not affected."
 msgstr ""
 
 #: modules/clean-head/module.php:26
@@ -243,6 +299,158 @@ msgstr ""
 
 #: modules/disable-xmlrpc/module.php:36
 msgid "Pingbacks only"
+msgstr ""
+
+#. translators: %s: post title.
+#: modules/editor-switcher/class-editor-switcher.php:287
+#, php-format
+msgid "Edit &#8220;%s&#8221; in the classic editor"
+msgstr ""
+
+#: modules/editor-switcher/class-editor-switcher.php:287
+#, php-format
+msgid "Edit &#8220;%s&#8221; in the block editor"
+msgstr ""
+
+#: modules/editor-switcher/class-editor-switcher.php:289
+msgid "Edit (Classic)"
+msgstr ""
+
+#: modules/editor-switcher/class-editor-switcher.php:289
+msgid "Edit (Block)"
+msgstr ""
+
+#: modules/editor-switcher/class-editor-switcher.php:315
+#: modules/editor-switcher/class-editor-switcher.php:570
+#: modules/editor-switcher/module.php:68
+#: modules/editor-switcher/module.php:73
+#: modules/wide-editor/module.php:66
+msgid "Classic editor"
+msgstr ""
+
+#: modules/editor-switcher/class-editor-switcher.php:315
+#: modules/editor-switcher/class-editor-switcher.php:571
+#: modules/editor-switcher/module.php:69
+#: modules/editor-switcher/module.php:74
+#: modules/wide-editor/module.php:65
+msgid "Block editor"
+msgstr ""
+
+#: modules/editor-switcher/class-editor-switcher.php:395
+#: modules/editor-switcher/class-editor-switcher.php:454
+#: src/Admin/Tabs/Tab.php:272
+#: src/Admin/Tabs/Tab.php:298
+msgid "Editor"
+msgstr ""
+
+#: modules/editor-switcher/class-editor-switcher.php:410
+msgid "This post is being edited in the classic editor."
+msgstr ""
+
+#: modules/editor-switcher/class-editor-switcher.php:412
+msgid "Switch to the block editor"
+msgstr ""
+
+#: modules/editor-switcher/class-editor-switcher.php:413
+msgid "Save your changes first; unsaved changes are lost when you switch."
+msgstr ""
+
+#: modules/editor-switcher/class-editor-switcher.php:453
+msgid "Switch to the classic editor"
+msgstr ""
+
+#: modules/editor-switcher/class-editor-switcher.php:466
+msgid "This post contains blocks. The classic editor does not understand blocks: their layout and settings may be lost when you save there. Open it in the classic editor anyway?"
+msgstr ""
+
+#: modules/editor-switcher/class-editor-switcher.php:483
+msgid "Open it in the block editor"
+msgstr ""
+
+#: modules/editor-switcher/class-editor-switcher.php:487
+msgid "This post contains blocks. The classic editor does not understand blocks: their layout and settings may be lost when you save here."
+msgstr ""
+
+#: modules/editor-switcher/class-editor-switcher.php:562
+#: modules/editor-switcher/class-editor-switcher.php:573
+msgid "Default editor"
+msgstr ""
+
+#: modules/editor-switcher/class-editor-switcher.php:564
+msgid "The classic editor is always used for this role."
+msgstr ""
+
+#: modules/editor-switcher/class-editor-switcher.php:564
+msgid "The block editor is always used for this role."
+msgstr ""
+
+#: modules/editor-switcher/class-editor-switcher.php:569
+#: modules/editor-switcher/module.php:72
+msgid "Site default"
+msgstr ""
+
+#: modules/editor-switcher/class-editor-switcher.php:582
+msgid "Posts open in this editor unless they contain blocks or were last edited in the other editor."
+msgstr ""
+
+#: modules/editor-switcher/module.php:57
+msgid "Editor Switcher"
+msgstr ""
+
+#: modules/editor-switcher/module.php:58
+msgid "Choose the classic or the block editor for the whole site, per post type and per role, and let users switch per post: \"Edit (Classic)\" and \"Edit (Block)\" links in the lists, a switch in both editors, a default in each user's profile and the last editor remembered per post. Posts that contain blocks open in the block editor and warn before the classic editor opens them."
+msgstr ""
+
+#: modules/editor-switcher/module.php:60
+msgid "Default editor for the site"
+msgstr ""
+
+#: modules/editor-switcher/module.php:61
+msgid "Editor per post type"
+msgstr ""
+
+#: modules/editor-switcher/module.php:62
+msgid "Let users switch editors"
+msgstr ""
+
+#: modules/editor-switcher/module.php:63
+msgid "Open each post in the editor it was last edited in"
+msgstr ""
+
+#: modules/editor-switcher/module.php:64
+msgid "Lock the editor for roles"
+msgstr ""
+
+#: modules/editor-switcher/module.php:77
+msgid "Not locked"
+msgstr ""
+
+#: modules/editor-switcher/module.php:78
+msgid "Always the classic editor"
+msgstr ""
+
+#: modules/editor-switcher/module.php:79
+msgid "Always the block editor"
+msgstr ""
+
+#: modules/editor-switcher/module.php:83
+msgid "Only post types that support the block editor are listed (WooCommerce products only when the block editor is enabled for them)."
+msgstr ""
+
+#: modules/editor-switcher/module.php:84
+msgid "Adds the switch links and a \"Default editor\" choice to each user's profile. Users who may switch can still open a post in the other editor. Existing posts that contain blocks open in the block editor unless the classic editor is chosen for them."
+msgstr ""
+
+#: modules/editor-switcher/module.php:85
+msgid "A locked role always gets that editor and sees no switch. When a user's roles disagree, the classic editor wins."
+msgstr ""
+
+#: modules/editor-switcher/module.php:88
+msgid "Switching"
+msgstr ""
+
+#: modules/editor-switcher/module.php:89
+msgid "Roles"
 msgstr ""
 
 #: modules/fonts-arabic/module.php:49
@@ -1740,6 +1948,18 @@ msgstr ""
 msgid "The bank account refunds of this customer are paid to. Visible only to users who manage WooCommerce. Empty a field to remove it."
 msgstr ""
 
+#: modules/remove-block-css/module.php:22
+msgid "Your theme is a block theme, which needs the block styles: this module does nothing on this site."
+msgstr ""
+
+#: modules/remove-block-css/module.php:28
+msgid "Remove Block CSS on Classic Pages"
+msgstr ""
+
+#: modules/remove-block-css/module.php:29
+msgid "With a classic (non-block) theme, stops loading the block editor's stylesheets (block library, global styles, classic theme styles) on single posts and pages that contain no blocks, such as content written in the classic editor. Pages with blocks or block widgets keep them. Does nothing with block themes."
+msgstr ""
+
 #: modules/remove-jquery-migrate/module.php:26
 msgid "Remove jQuery Migrate"
 msgstr ""
@@ -1781,6 +2001,8 @@ msgid "To protect our forms from spam and abuse, a short-lived counter is kept f
 msgstr ""
 
 #: modules/spam-shield/module.php:109
+#: src/Editor/Overlap.php:158
+#: src/Editor/Overlap.php:232
 #: src/Spam_Shield/Overlap.php:172
 msgid "Review plugins"
 msgstr ""
@@ -2057,14 +2279,6 @@ msgstr ""
 msgid "Makes the writing area of the post editor wider: a custom width or the full width of the screen, instead of the narrow column of the theme. Only the editor changes; your site looks exactly the same. Wide and full-width blocks keep working."
 msgstr ""
 
-#: modules/wide-editor/module.php:65
-msgid "Block editor"
-msgstr ""
-
-#: modules/wide-editor/module.php:66
-msgid "Classic editor"
-msgstr ""
-
 #: modules/wide-editor/module.php:69
 msgid "Content width in the block editor"
 msgstr ""
@@ -2303,7 +2517,7 @@ msgstr ""
 msgid "No option was given."
 msgstr ""
 
-#: src/Admin/Rest_Controller.php:426
+#: src/Admin/Rest_Controller.php:432
 msgid "Unknown notice."
 msgstr ""
 
@@ -2848,11 +3062,6 @@ msgstr ""
 msgid "Cleanup"
 msgstr ""
 
-#: src/Admin/Tabs/Tab.php:272
-#: src/Admin/Tabs/Tab.php:298
-msgid "Editor"
-msgstr ""
-
 #: src/Admin/Tabs/Tab.php:273
 msgid "Fonts & Appearance"
 msgstr ""
@@ -3096,7 +3305,7 @@ msgstr ""
 msgid "This feature could not be turned on."
 msgstr ""
 
-#: src/Core/Fields.php:266
+#: src/Core/Fields.php:277
 msgid "This value is not valid."
 msgstr ""
 
@@ -3240,6 +3449,38 @@ msgstr ""
 #: src/Core/Settings_Transfer.php:326
 #, php-format
 msgid "This module needs %s. Install and activate it first."
+msgstr ""
+
+#. translators: %s: plugin name(s).
+#: src/Editor/Overlap.php:134
+#, php-format
+msgid "The %s plugin is active and also restores the classic widgets."
+msgid_plural "These plugins are active and also restore the classic widgets: %s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Editor/Overlap.php:135
+msgid "While it is active, OptiKit's Classic Widgets stands down so the two do not overlap. Use only one of them: deactivate the plugin or turn this module off."
+msgstr ""
+
+#. translators: %s: plugin name(s).
+#: src/Editor/Overlap.php:138
+#, php-format
+msgid "The %s plugin is active and also chooses the editor."
+msgid_plural "These plugins are active and also choose the editor: %s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Editor/Overlap.php:139
+msgid "While it is active, Editor Switcher stands down (its settings are not applied) so the two do not overlap. Use only one of them: deactivate the plugin or turn this module off."
+msgstr ""
+
+#: src/Editor/Overlap.php:233
+msgid "OptiKit Classic Widgets:"
+msgstr ""
+
+#: src/Editor/Overlap.php:233
+msgid "OptiKit Editor Switcher:"
 msgstr ""
 
 #: src/Fonts/Installer.php:59
