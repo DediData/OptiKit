@@ -4,7 +4,7 @@ Tags: performance, security, classic editor, woocommerce, optimization
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.21.1
+Stable tag: 1.21.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -190,6 +190,10 @@ Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
 
+= 1.21.2 =
+* Modules screen: module cards in two columns (one on phones). A module's settings now open right under its card, in the same column, without moving the cards next to it.
+* Fix: searching the Modules screen now hides the modules that do not match.
+
 = 1.21.1 =
 * Fix: with a font chosen for the admin screens, star ratings (Plugins › Add New, plugin details, WooCommerce reviews) and a few other icons showed as empty boxes. Every WordPress and WooCommerce icon is now left alone.
 * New filter `optikit_fonts_admin_exclude` for plugins with their own icon fonts.
@@ -355,6 +359,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.21.2 =
+Modules in two columns, with each module's settings opening under its card.
 
 = 1.21.1 =
 Fixes star ratings and other icons in the admin screens when a font is used there.

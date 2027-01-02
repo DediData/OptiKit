@@ -317,7 +317,7 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 
 | Item | Requirement | Status |
 |---|---|---|
-| Card lists in at most two columns (one on narrow screens); module cards in two independent column stacks so an open settings panel grows only its own column | R154 | Planned |
+| Card lists in at most two columns (one on narrow screens); module cards in two independent column stacks so an open settings panel grows only its own column; search hides non-matching cards again | R154 | Done (1.21.2) |
 
 ## Repository cleanup, no release (docs/repository-cleanup)
 

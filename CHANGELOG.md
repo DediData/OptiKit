@@ -4,6 +4,14 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.21.2] - 2027-01-02
+
+### Changed
+- **Modules screen in two columns** (R154, ADR-0062): card lists show exactly two columns (one on narrow screens, below 700px of content width, about a 722px window), no more extra columns on wide screens. Module cards sit in two independent columns per group, filled column by column, so a module's settings open right under its card in the same column and the cards in the other column do not move; keyboard order follows the visual order, also in right-to-left languages. Tools, About, Features and Payment Gateways cards follow the same two-column rule.
+
+### Fixed
+- Searching the Modules screen hid nothing: non-matching cards stayed visible (only the counts changed). Elements hidden by the screen now always stay hidden.
+
 ## [1.21.1] - 2027-01-02
 
 ### Fixed

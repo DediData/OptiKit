@@ -19,3 +19,7 @@ ADR-0022 ordered the module categories Performance, Security, Cleanup, Editor, L
 - General modules are reached first; language modules, which only show for sites in that language, come after them.
 - `Utilities` (not named by the owner) sits after Developer, before Language & Localization.
 - Add-ons that add a category cannot place it after Language & Localization.
+
+## Note (2027-01-02, ADR-0062)
+
+The fluid auto-fill card grid that shipped with this change (R72: more columns on wide screens, larger minimum widths from 2200px) is replaced by at most two columns, one on narrow screens, with module cards in two column stacks (R154, ADR-0062). The category order above is unchanged; every category and group keeps its own two columns.

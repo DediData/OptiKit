@@ -19,11 +19,11 @@
 	--optikit-radius: 12px;
 	--optikit-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
 	--optikit-ease: 160ms ease;
-	/* Fluid (R72): the screen uses the full width WordPress gives it; card grids add columns on wide screens and only text keeps a readable measure. */
-	--optikit-card-min: 280px;
-	--optikit-card-wide-min: 380px;
+	/* Fluid (R72): the screen uses the full width WordPress gives it; only text keeps a readable measure. */
 	--optikit-measure: 75ch;
 	max-width: none;
+	/* Card lists switch between one and two columns by the width of the screen's content area (R154, ADR-0062). */
+	container: optikit / inline-size;
 }
 
 /* Header and version badge */
@@ -291,24 +291,46 @@
 	font-weight: 600;
 }
 
+/* Elements the screen hides with the `hidden` attribute (search, toggles) stay hidden even when a rule sets their display. */
+.optikit [hidden] {
+	display: none !important;
+}
+
 .optikit-cards {
 	display: grid;
-	/* min() keeps one full-width column on screens narrower than a card. */
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--optikit-card-min)), 1fr));
+	/* R154, ADR-0062: one column on narrow screens, exactly two from 700px of content width. */
+	grid-template-columns: minmax(0, 1fr);
 	gap: 16px;
 }
 
 .optikit-cards--wide {
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--optikit-card-wide-min)), 1fr));
 	/* Settings cards differ a lot in height; do not stretch short ones to the tallest of the row. */
 	align-items: start;
 }
 
-/* Very wide screens: slightly larger cards so a row does not become a strip of narrow columns. */
-@media (min-width: 2200px) {
-	.optikit {
-		--optikit-card-min: 320px;
-		--optikit-card-wide-min: 420px;
+/*
+ * Module lists: two independent column stacks (first half, second half), so an
+ * open settings panel grows only its own column and never moves the other one.
+ * On one column the stacks follow each other and keep the original order.
+ */
+.optikit-cards--stacks {
+	align-items: start;
+}
+
+.optikit-cards__stack {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	min-inline-size: 0;
+}
+
+.optikit-cards__stack:empty {
+	display: none;
+}
+
+@container optikit (min-width: 700px) {
+	.optikit-cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
@@ -358,11 +380,6 @@
 .optikit-card.is-highlighted {
 	outline: 2px solid var(--optikit-accent);
 	outline-offset: 2px;
-}
-
-/* Inline module settings (ADR-0058): an open panel takes the whole row under its card. */
-.optikit-card.is-expanded {
-	grid-column: 1 / -1;
 }
 
 .optikit .optikit-card__toggle {
@@ -943,10 +960,6 @@ fieldset.optikit-field > legend {
 }
 
 @media (max-width: 600px) {
-	.optikit-cards--wide {
-		grid-template-columns: 1fr;
-	}
-
 	.optikit .optikit-search {
 		min-width: 0;
 		width: 100%;

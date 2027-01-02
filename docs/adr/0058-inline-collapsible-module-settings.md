@@ -1,6 +1,6 @@
 # ADR-0058: Module settings inline and collapsible on the Modules tab; Settings tab retired
 
-- Status: Accepted
+- Status: Accepted (amended 2027-01-02 by ADR-0062: an open panel grows its card in its own column instead of spanning the row)
 - Date: 2027-01-01
 - Requirements: R133
 - Amends: ADR-0022 (category-grouped Modules and Settings tabs), ADR-0007 (tab list)
@@ -27,3 +27,7 @@ The same brief asked for an "Active modules only / All modules" view filter on t
 - Bookmarks and links to the Settings tab keep working through the redirect.
 - The strings of the Settings tab intro and empty state are gone; three new strings (Persian translation bundled).
 - Tests: `tests/ModuleSettingsUiTest.php` (tab data, redirect, capability and nonce of the save path).
+
+## Amendment (2027-01-02, ADR-0062)
+
+The Modules tab shows at most two columns, built as two independent column stacks per group. An open panel no longer spans the row: it opens under its card in the same column, grows only that column and moves no card in the other column (R154). The consequence above about a new full-width row and a gap no longer applies; cards still keep their order and `grid-auto-flow: dense` is still not used.
