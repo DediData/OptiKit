@@ -413,8 +413,11 @@
 }
 
 .optikit .optikit-card__title {
-	flex: 1 1 auto;
+	/* A small basis: a long name wraps inside the title instead of pushing the switch to its own line. */
+	flex: 1 1 10rem;
+	min-inline-size: 0;
 	margin: 0;
+	overflow-wrap: anywhere;
 	font-size: 15px;
 	font-weight: 600;
 }
@@ -636,6 +639,29 @@ fieldset.optikit-field > legend {
 .optikit-field__help {
 	margin: 0;
 	color: #646970;
+}
+
+/* `map` fields (ADR-0061): a label and a select per row. */
+.optikit-map {
+	display: grid;
+	grid-template-columns: minmax(8em, max-content) minmax(10em, 22em);
+	gap: 8px 16px;
+	align-items: center;
+}
+
+.optikit-map__label {
+	overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+	.optikit-map {
+		grid-template-columns: 1fr;
+		gap: 4px;
+	}
+
+	.optikit-map select {
+		margin-block-end: 6px;
+	}
 }
 
 .optikit-field__error {

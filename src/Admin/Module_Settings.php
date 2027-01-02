@@ -113,6 +113,24 @@ final class Module_Settings {
 					);
 				}
 				break;
+			case 'map':
+				// Rows from the field's `keys` callable (post types, roles…), each with a select of the choices (ADR-0061).
+				$out['choices'] = array();
+				foreach ( Fields::choices( $field ) as $choice ) {
+					$out['choices'][] = array(
+						'value' => $choice,
+						'label' => isset( $labels['choices'][ $key ][ $choice ] ) ? (string) $labels['choices'][ $key ][ $choice ] : $choice,
+					);
+				}
+				$out['rows'] = array();
+				foreach ( Fields::map_keys( $field ) as $row_key => $row_label ) {
+					$out['rows'][] = array(
+						'key'   => $row_key,
+						'label' => $row_label,
+					);
+				}
+				$out['value'] = (object) ( is_array( $value ) ? $value : array() );
+				break;
 			case 'int':
 				$out['min'] = isset( $field['min'] ) ? (int) $field['min'] : null;
 				$out['max'] = isset( $field['max'] ) ? (int) $field['max'] : null;

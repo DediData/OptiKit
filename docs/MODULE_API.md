@@ -1,4 +1,4 @@
-# Writing an OptiKit module (Module API v2, OptiKit ≥ 1.3.0; `languages`, `subgroup` ≥ 1.4.0; `docs_url`, `rtl` ≥ 1.5.0; `requires.plugins` ≥ 1.10.0; field `languages` ≥ 1.17.0)
+# Writing an OptiKit module (Module API v2, OptiKit ≥ 1.3.0; `languages`, `subgroup` ≥ 1.4.0; `docs_url`, `rtl` ≥ 1.5.0; `requires.plugins` ≥ 1.10.0; field `languages` ≥ 1.17.0; field types `secret` ≥ 1.20.0, `map` ≥ 1.21.0)
 
 A practical guide for AI agents and humans who write OptiKit modules, free (in this repository) or in an add-on. Read `AGENTS.md` first for the workflow rules; this file is the contract of the module API. Decisions behind it: ADR-0001, ADR-0012, ADR-0013, ADR-0018, ADR-0019, ADR-0020, ADR-0021, ADR-0022.
 
@@ -137,6 +137,7 @@ Validate CSS lengths typed by site owners with `Optikit\Core\Css::length( $value
 | `email` | string | `default` | `sanitize_email`; `dir="ltr"` |
 | `list` | list of rows | `fields` (row schema, simple types only), `max_items` (50), `default` (array) | repeater with Add/Remove; no nested lists |
 | `secret` | string (stored encrypted) | — | ≥ 1.20.0 (R144, ADR-0060): password input, `dir="ltr"`. Stored encrypted with `Payments\Secrets` (ADR-0054); never sent to the browser, REST answers, WP-CLI output or the settings export. Empty input keeps the stored value, `false` clears it ("Remove the saved value" box). Read it with `$this->secret( 'key' )` ('' when empty or unreadable). Top-level fields only. |
+| `map` | object `key => choice` | `choices` (list), `keys` (callable ⇒ `key => label`), `default` (array) | ≥ 1.21.0 (ADR-0061): one choice per runtime key, such as per post type or per role. The form shows one labelled select per key returned by `keys`; choice labels come from `labels['choices'][ field ]`. `keys` is called only to build the form, never while sanitizing (post types and roles may not be registered when settings are read). Sanitizing keeps entries whose key is a `sanitize_key()` string of ≤ 64 characters and whose value is one of `choices`, at most 200. A key without an entry means "use the module's fallback"; give `choices` a neutral first value (such as `default` or `none`) for it. Top-level fields only. |
 
 Keys every field may have:
 
@@ -178,6 +179,18 @@ Example:
 		},
 	),
 ),
+```
+
+A `map` field (Editor Switcher, ADR-0061):
+
+```php
+'post_types' => array(
+	'type'    => 'map',
+	'choices' => array( 'default', 'classic', 'block' ),
+	'default' => array(),
+	'keys'    => array( \Optikit\Editor\Native::class, 'block_post_types' ), // post type => plural label
+),
+// Stored value: array( 'page' => 'block', 'product' => 'classic' ); read with (array) $this->setting( 'post_types' ).
 ```
 
 ## 4. Contexts

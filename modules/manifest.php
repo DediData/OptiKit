@@ -11,11 +11,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 return array(
 	'modules' => array(
+		'block-editor-cleanup'   => array(
+			'meta'      => 'block-editor-cleanup/module.php',
+			'version'   => '',
+			'category'  => 'editor',
+			'subgroup'  => '',
+			'languages' => array(),
+		),
 		'cart-quantity-limits'   => array(
 			'meta'      => 'cart-quantity-limits/module.php',
 			'version'   => '1.0.0',
 			'category'  => 'woocommerce',
 			'subgroup'  => 'store',
+			'languages' => array(),
+		),
+		'classic-widgets'        => array(
+			'meta'      => 'classic-widgets/module.php',
+			'version'   => '',
+			'category'  => 'editor',
+			'subgroup'  => '',
 			'languages' => array(),
 		),
 		'clean-head'             => array(
@@ -50,6 +64,13 @@ return array(
 			'meta'      => 'disable-xmlrpc/module.php',
 			'version'   => '',
 			'category'  => 'security',
+			'subgroup'  => '',
+			'languages' => array(),
+		),
+		'editor-switcher'        => array(
+			'meta'      => 'editor-switcher/module.php',
+			'version'   => '',
+			'category'  => 'editor',
 			'subgroup'  => '',
 			'languages' => array(),
 		),
@@ -199,6 +220,13 @@ return array(
 			'category'  => 'woocommerce',
 			'subgroup'  => 'store',
 			'languages' => array( 'fa' ),
+		),
+		'remove-block-css'       => array(
+			'meta'      => 'remove-block-css/module.php',
+			'version'   => '',
+			'category'  => 'performance',
+			'subgroup'  => '',
+			'languages' => array(),
 		),
 		'remove-jquery-migrate'  => array(
 			'meta'      => 'remove-jquery-migrate/module.php',

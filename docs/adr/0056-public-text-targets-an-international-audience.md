@@ -19,3 +19,7 @@ OptiKit has universal modules (performance, security, cleanup, editor, fonts) an
 
 - The readme Description was reorganised accordingly (R127), at 1,987 words, well under WordPress.org's 2,500-word limit.
 - Future readme and catalogue edits follow this order and tone.
+
+## Note (2027-01-01)
+
+The owner reaffirmed this decision as a standing rule (2027-01-01 20:22 +0330, R152): OptiKit is an international plugin, not an Iran- or Persian-focused one. Copy, rationale and defaults must not lean on Persian or Iran anywhere (readme, module descriptions and help, docs). English strings are written neutrally for a global audience and Persian is one translation among others. Reasons for an option are given in universal terms (for example privacy, speed, fewer outbound requests, networks that restrict outside connections) rather than by country. In the readme, the general-purpose modules (performance, security, cleanup, editor, WooCommerce, fonts) lead, and the Persian/Jalali/RTL tools form one localization section among the others; nothing is removed for this. Applied in 1.21.0 (readme pass, the Block Editor Cleanup wording).

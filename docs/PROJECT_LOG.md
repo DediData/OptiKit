@@ -2,6 +2,10 @@
 
 Chronological project-level events (newest first). PR numbers refer to the archived pull requests in `docs/history/GITHUB_ARCHIVE.md`.
 
+## 2027-01-02
+
+- Version 1.21.0 (R146–R152, ADR-0061): four new free modules from the owner-approved editor brief of 2027-01-01: Editor Switcher (classic or block editor per site, post type, role, user and post, with switching links, remembering and a warning for posts with blocks), Classic Widgets, Block Editor Cleanup and Remove Block CSS on Classic Pages; they stand aside while Classic Editor, Classic Widgets or Disable Gutenberg is active. New `map` settings field type. Owner's standing rule of 2027-01-01 20:22 applied (R152): OptiKit is international, not Iran/Persian-focused; the readme was reordered so general modules lead and the Persian/Jalali/RTL tools form one localization section (nothing removed), with a dated note on ADR-0056.
+
 ## 2027-01-01
 
 - Version 1.20.0 (R139–R145, ADR-0060): new free Security module Spam Shield (layered anti-spam without CAPTCHAs or external services, cache-friendly, WooCommerce checkout card-testing protection, login pauses that never lock out the administrator). Owner decisions the same day: form-builder integrations and a Spam log/report are OptiKit Pro features (the free module fires `optikit_spam_shield_verdict` for them); Spam Shield mentions other active anti-spam plugins without nagging.
