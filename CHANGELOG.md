@@ -4,6 +4,8 @@ All notable changes to OptiKit (free core). Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [1.21.0] - 2027-01-02
+
 ### Added
 - **New Editor module: Editor Switcher** (R146, R147, ADR-0061), off by default. Site default editor (classic by default), an editor per post type (only types that support the block editor; WooCommerce products only when the block editor is enabled for them) and a role lock (chosen roles always get one editor; the classic editor wins when a user's roles disagree). When users may switch (on by default): "Edit (Classic)" / "Edit (Block)" row actions and a post state in post and page lists, an "Editor" box in the classic editor, a "Switch to the classic editor" item in the block editor's sidebar and options menu, a "Default editor" choice in each user's profile and, optionally (on by default), each post reopens in the editor it was last edited in. Existing posts that contain blocks open in the block editor unless chosen otherwise, and opening one in the classic editor asks first; the classic screen then shows a warning with a link back. Only ever turns the block editor off, never forces it. Classic editor screen fixes only where still needed (Safari 18.0 float bug; the WordPress 7.0.0 Publish box). Filters `optikit_editor_switcher_editor`, `optikit_editor_switcher_fixes`.
 - **New Editor module: Classic Widgets** (R148), off by default. The classic Widgets screen and Customizer widget panel instead of the block-based widget editor; OptiKit's Jalali calendar and archives widgets work there.
