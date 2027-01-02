@@ -370,6 +370,44 @@
 	}
 
 	/**
+	 * Splits a group's cards into its two column stacks (R154, ADR-0062): the
+	 * first half of the visible cards (the extra one when odd) in the first
+	 * stack, the rest in the second, each in the original order. Visual order
+	 * is down the first column, then down the second (the first column is on
+	 * the right in RTL), which is also the DOM and keyboard order; on one
+	 * column the stacks follow each other, so the list reads as before.
+	 * Only search changes the split, never an open settings panel.
+	 *
+	 * @param {HTMLElement[]} stacks The two stack elements.
+	 * @param {Array}         cards  [{ node }] in display order.
+	 */
+	function balance( stacks, cards ) {
+		const visible = cards.filter( function ( card ) {
+			return ! card.node.hidden;
+		} ).length;
+		const first = Math.ceil( visible / 2 );
+		const wanted = [ [], [] ];
+		let seen = 0;
+		cards.forEach( function ( card ) {
+			wanted[ seen < first ? 0 : 1 ].push( card.node );
+			if ( ! card.node.hidden ) {
+				seen++;
+			}
+		} );
+		// Nodes move only when the split changes, so focus and open panels stay put.
+		stacks.forEach( function ( stack, index ) {
+			const same = stack.children.length === wanted[ index ].length && wanted[ index ].every( function ( node, i ) {
+				return stack.children[ i ] === node;
+			} );
+			if ( ! same ) {
+				wanted[ index ].forEach( function ( node ) {
+					stack.appendChild( node );
+				} );
+			}
+		} );
+	}
+
+	/**
 	 * Category view shared by the Modules and Settings tabs (ADR-0022): a sticky
 	 * bar with a search box and one real link (<a href="…#id">) per category with
 	 * its count, then one section per category (heading + count), each with
@@ -420,7 +458,9 @@
 			links.appendChild( item );
 			const groups = [];
 			( category.groups || [] ).forEach( function ( group ) {
-				const grid = el( 'div', { class: options.gridClass || 'optikit-cards' } );
+				// Two column stacks (R154, ADR-0062): an open settings panel grows only its own column.
+				const stacks = [ el( 'div', { class: 'optikit-cards__stack' } ), el( 'div', { class: 'optikit-cards__stack' } ) ];
+				const grid = el( 'div', { class: ( options.gridClass || 'optikit-cards' ) + ' optikit-cards--stacks' }, stacks );
 				const groupCount = countNode( ( group.modules || [] ).length );
 				// Language as its own badge (isolated bidi run), then the sub-group: reads well in LTR and RTL.
 				const groupHeading = group.label
@@ -434,10 +474,10 @@
 				const wrap = el( 'div', { class: 'optikit-group' }, [ groupHeading, grid ] );
 				const cards = ( group.modules || [] ).map( function ( module ) {
 					const built = options.build( module );
-					grid.appendChild( built.node );
 					return { node: built.node, text: String( built.text || '' ).toLowerCase() };
 				} );
-				groups.push( { node: wrap, count: groupCount, cards: cards } );
+				balance( stacks, cards );
+				groups.push( { node: wrap, count: groupCount, cards: cards, stacks: stacks } );
 				section.appendChild( wrap );
 			} );
 			sections.push( { node: section, item: item, counts: [ headCount, linkCount ], groups: groups } );
@@ -458,6 +498,7 @@
 					} );
 					group.node.hidden = 0 === shown;
 					group.count.textContent = String( shown );
+					balance( group.stacks, group.cards );
 					inSection += shown;
 				} );
 				section.node.hidden = 0 === inSection;
