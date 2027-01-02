@@ -42,9 +42,10 @@ Editor:
 * **Editor Switcher**: choose the classic or the block editor for the whole site, per post type and per role, and let users switch per post with "Edit (Classic)" and "Edit (Block)" links, a switch in both editors and a default in their profile. Each post can reopen in the editor it was last edited in; posts with blocks stay in the block editor and warn before the classic editor opens them.
 * **Classic Widgets**: brings back the classic Widgets screen and Customizer widget panel instead of the block-based widget editor.
 * **Block Editor Cleanup**: small tweaks, each with its own switch: open the editor without fullscreen mode and the welcome guide, hide the Block Directory, skip patterns loaded from WordPress.org, remove the Openverse media tab (fewer outbound requests: faster, more private, friendlier to restricted networks) and keep the Code editor for administrators.
+* **Classic Editor Toolbar**: tables, search and replace, fonts, background colour, text direction, anchors, a table of contents, code samples and more for the classic editor; a preset or button by button. Official TinyMCE plugins only; other plugins' buttons stay.
 * **Wide Editor**: a wider writing area in the post editor: a custom width (px, % or rem) or the full width, for the block editor and optionally the classic editor. Only the editor changes; your site looks the same.
 
-If the Classic Editor, Classic Widgets or Disable Gutenberg plugin is active, the matching OptiKit module says so and stands aside; nothing is deactivated.
+If the Classic Editor, Classic Widgets or Disable Gutenberg plugin, or another classic toolbar plugin, is active, the matching OptiKit module says so and stands aside; nothing is deactivated.
 
 WooCommerce (shown only when WooCommerce is active):
 
@@ -90,7 +91,7 @@ The Tools tab exports all OptiKit settings to a JSON file and imports such a fil
 
 Bigger tools are **Features** with their own page in the OptiKit menu (OptiKit › Features turns them on). The current ones are regional: they are shown only for stores that sell in rial or toman and on Persian sites.
 
-* **Payment Gateways**: Iranian online payment for WooCommerce (classic and block checkout) through Zarinpal, Zibal, Bank Mellat, Saman (SEP) or Pasargad (PEP). Zarinpal and Zibal have a test mode (test payments are marked "Test", their orders are put on hold, and the gateway is shown only to administrators and shop managers unless you choose otherwise). Credentials are stored encrypted or set as wp-config.php constants. Each payment is confirmed once, from your server, with the stored amount: one bank receipt pays only one payment, and undecided payments are rechecked automatically for an hour. Payments are logged on the Transactions tab; refunds are not sent to the gateways. Zarinpal and Zibal were tested with their test services and Bank Mellat with a real terminal; **Saman and Pasargad are not live-tested yet** (they follow the official documentation and have automated tests), so make a small real payment first. Developer guide: https://github.com/DediData/OptiKit/blob/main/docs/PAYMENTS.md
+* **Payment Gateways**: Iranian online payment for WooCommerce (classic and block checkout) through Zarinpal, Zibal, Bank Mellat, Saman (SEP) or Pasargad (PEP), with a test mode for Zarinpal and Zibal, encrypted credentials (or wp-config.php constants), one confirmation per payment from your server and a Transactions tab. Zarinpal and Zibal were tested with their test services and Bank Mellat with a real terminal; **Saman and Pasargad are not live-tested yet**, so make a small real payment first. Developer guide: https://github.com/DediData/OptiKit/blob/main/docs/PAYMENTS.md
 * **Payment Forms**: take payments without WooCommerce (donations, fees, tickets, invoices) through the same gateways, with a "Payment Form" block or shortcode, fixed, preset or payer-entered amounts, e-mail receipts, cache-friendly spam protection and privacy export/erase (payer details are erased after 11 years by default). Guide: https://github.com/DediData/OptiKit/blob/main/docs/PAYMENT_FORMS.md
 
 = Open development =
@@ -118,6 +119,10 @@ All fonts are under the SIL Open Font License 1.1; the license text is saved nex
 = Source code of minified files =
 
 The admin CSS and JavaScript ship minified (`*.min.css`, `*.min.js`) with source maps. The readable source of every minified file is included in the plugin next to it (for example `assets/admin/js/admin.js` for `admin.min.js`). They are built with `tools/build-assets.sh` (esbuild) in the GitHub repository.
+
+= Third-party code: TinyMCE plugins =
+
+Classic Editor Toolbar includes unmodified official plugins of TinyMCE 4.9.11 (LGPL 2.1) from the npm package `tinymce@4.9.11`; source: https://github.com/tinymce/tinymce-dist/tree/4.9.11. License and checksums: `modules/classic-editor-toolbar/tinymce/`.
 
 = Translations =
 
@@ -189,6 +194,11 @@ They were removed in 1.1.0. OptiKit no longer loads front-end libraries, and it 
 Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
+
+= 1.22.0 =
+* New Editor module: Classic Editor Toolbar. Adds tables, search and replace, font family and size, background colour, text direction, underline, justify, subscript and superscript, anchors, a table of contents, code samples, date and time, non-breaking spaces, page break, show blocks and invisible characters, source code, print, list styles, a Formats menu with the theme's editor styles and a right-click menu to the classic editor. Presets Minimal, Standard and Full, or choose each button. Other plugins' buttons keep their place.
+* Uses only official TinyMCE plugins of the TinyMCE version WordPress bundles; if WordPress changes that version, they pause (the module card says so) until OptiKit is updated. HTML checks and content filtering stay on, pasted images are never stored as base64 data, nothing loads on your site's front end.
+* Classic Editor Toolbar stands aside while Advanced Classic Editor, Advanced Editor Tools or WP Edit is active, and says so.
 
 = 1.21.2 =
 * Modules screen: module cards in two columns (one on phones). A module's settings now open right under its card, in the same column, without moving the cards next to it.
@@ -359,6 +369,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.22.0 =
+New Classic Editor Toolbar module: tables, search and replace, fonts and more for the classic editor. Nothing changes until you turn it on under OptiKit › Modules.
 
 = 1.21.2 =
 Modules in two columns, with each module's settings opening under its card.

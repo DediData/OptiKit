@@ -74,6 +74,9 @@ fi
 step "2b. Module manifest (ADR-0020)"
 php tools/build-manifest.php --check
 
+step "2c. Vendored TinyMCE plugins (ADR-0063)"
+php tools/vendor-tinymce.php --verify
+
 step "3. Assets (no-diff check)"
 sum_assets() { find assets $(ls -d modules/*/assets features/*/assets 2>/dev/null) \( -name '*.min.js' -o -name '*.min.css' -o -name '*.map' \) -type f -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum; }
 before="$(sum_assets)"

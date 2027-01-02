@@ -14,9 +14,9 @@ return array(
 	'class'    => 'Optikit\\Modules\\Classic_Editor_Toolbar',
 	'file'     => __DIR__ . '/class-classic-editor-toolbar.php',
 	'category' => 'editor',
-	// The classic editor runs on admin screens only; nothing on the front end (R158, ADR-0062).
+	// The classic editor runs on admin screens only; nothing on the front end (R158, ADR-0063).
 	'contexts' => array( 'admin' ),
-	'docs_url' => 'https://github.com/DediData/OptiKit/blob/main/docs/adr/0062-classic-editor-toolbar.md',
+	'docs_url' => 'https://github.com/DediData/OptiKit/blob/main/docs/adr/0063-classic-editor-toolbar.md',
 	'settings' => array(
 		'preset'    => array(
 			'type'    => 'select',
@@ -96,7 +96,7 @@ return array(
 				),
 			),
 			'help'        => array(
-				'preset'    => __( 'New buttons are added after the existing ones; buttons of WordPress and of other plugins are kept in their place. Code samples are saved as plain preformatted code: they are highlighted in the editor only, not on your site, unless your theme highlights code.', 'optikit' ),
+				'preset'    => __( 'New buttons are added after the existing ones; buttons of WordPress and of other plugins are kept in their place. Code samples are saved as plain preformatted code: they are highlighted in the editor only, not on your site, unless your theme highlights code. Fonts chosen in OptiKit\'s font modules are listed first in the font list; text set in one of them shows in that font on your site only when the font module is also used for the front end.', 'optikit' ),
 				'features'  => __( 'The right-click menu replaces the browser\'s own menu inside the editor; hold Ctrl while right-clicking for the browser\'s menu (for example spelling suggestions).', 'optikit' ),
 				'show_rows' => __( 'When off, the second and third rows follow WordPress\'s Toolbar Toggle button.', 'optikit' ),
 				'scope'     => __( 'Used wherever posts of any type are edited in the classic editor (also with Editor Switcher or the Classic Editor plugin). Small editors with a reduced toolbar, the Classic block inside the block editor and editors on the front end are never changed.', 'optikit' ),

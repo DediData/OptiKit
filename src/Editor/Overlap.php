@@ -37,7 +37,7 @@ final class Overlap {
 			'classic-widgets'   => 'Classic Widgets',
 			'disable-gutenberg' => 'Disable Gutenberg',
 		),
-		// Plugins that rebuild the classic editor toolbar (R159, ADR-0062).
+		// Plugins that rebuild the classic editor toolbar (R159, ADR-0063).
 		'classic-editor-toolbar' => array(
 			'best-editor'      => 'Advanced Classic Editor',
 			'tinymce-advanced' => 'Advanced Editor Tools',

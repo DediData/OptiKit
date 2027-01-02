@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Persian (Iran)\n"
 "Last-Translator: DediData\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2027-01-02T19:39:53+00:00\n"
+"PO-Revision-Date: 2027-01-02T19:49:46+00:00\n"
 "POT-Creation-Date: 2026-12-27T21:53:26+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: OptiKit - Performance Optimization & Utility Toolkit 1.9.0\n"
@@ -212,6 +212,221 @@ msgstr "با هم: محدودیت ۱۲ مثلاً ۸ پیراهن قرمز و ۴
 #: modules/cart-quantity-limits/module.php:59
 msgid "Adds a \"Maximum quantity per order\" field to the Inventory tab of the product editor. Empty uses the limit above; 0 means no limit for that product."
 msgstr "فیلد «حداکثر تعداد در هر سفارش» را به زبانهٔ فهرست موجودی ویرایشگر محصول می‌افزاید. خالی یعنی همان محدودیت بالا؛ ۰ یعنی بدون محدودیت برای آن محصول."
+
+#: modules/classic-editor-toolbar/class-classic-editor-toolbar.php:369
+msgid "Code sample"
+msgstr "نمونه کد"
+
+#: modules/classic-editor-toolbar/class-classic-editor-toolbar.php:370
+msgid "Border style"
+msgstr "سبک حاشیه"
+
+#: modules/classic-editor-toolbar/class-classic-editor-toolbar.php:371
+msgctxt "CSS class of a table or cell"
+msgid "Class"
+msgstr "کلاس"
+
+#: modules/classic-editor-toolbar/class-classic-editor-toolbar.php:372
+msgid "Select..."
+msgstr "انتخاب…"
+
+#: modules/classic-editor-toolbar/class-classic-editor-toolbar.php:373
+msgctxt "table border style"
+msgid "Solid"
+msgstr "توپر"
+
+#: modules/classic-editor-toolbar/class-classic-editor-toolbar.php:374
+msgctxt "table border style"
+msgid "Dotted"
+msgstr "نقطه‌چین"
+
+#: modules/classic-editor-toolbar/class-classic-editor-toolbar.php:375
+msgctxt "table border style"
+msgid "Dashed"
+msgstr "خط‌چین"
+
+#: modules/classic-editor-toolbar/class-classic-editor-toolbar.php:376
+msgctxt "table border style"
+msgid "Double"
+msgstr "دوخطی"
+
+#: modules/classic-editor-toolbar/class-classic-editor-toolbar.php:377
+msgctxt "table border style"
+msgid "Groove"
+msgstr "شیاردار"
+
+#: modules/classic-editor-toolbar/class-classic-editor-toolbar.php:378
+msgctxt "table border style"
+msgid "Ridge"
+msgstr "برجسته"
+
+#: modules/classic-editor-toolbar/class-classic-editor-toolbar.php:379
+msgctxt "table border style"
+msgid "Inset"
+msgstr "فرورفته"
+
+#: modules/classic-editor-toolbar/class-classic-editor-toolbar.php:380
+msgctxt "table border style"
+msgid "Outset"
+msgstr "بیرون‌زده"
+
+#: modules/classic-editor-toolbar/class-classic-editor-toolbar.php:381
+msgctxt "table border style"
+msgid "Hidden"
+msgstr "پنهان"
+
+#: modules/classic-editor-toolbar/class-classic-editor-toolbar.php:382
+msgctxt "update the table of contents"
+msgid "Update"
+msgstr "به‌روزرسانی"
+
+#: modules/classic-editor-toolbar/module.php:55
+msgid "Classic Editor Toolbar"
+msgstr "نوار ابزار ویرایشگر کلاسیک"
+
+#: modules/classic-editor-toolbar/module.php:56
+msgid "Adds the missing buttons to the classic editor: tables, search and replace, font family and size, background colour, text direction, anchors, a table of contents, code samples, date and time, non-breaking spaces, visual blocks and characters, source code and print. Uses only official TinyMCE plugins of the version WordPress ships, and keeps the buttons of other plugins."
+msgstr "دکمه‌های کم‌دارِ ویرایشگر کلاسیک را اضافه می‌کند: جدول، جست‌وجو و جایگزینی، نوع و اندازهٔ قلم، رنگ پس‌زمینه، جهت متن، لنگر، فهرست محتوا، نمونه کد، تاریخ و زمان، فاصلهٔ نشکن، نمایش بلوک‌ها و نویسه‌های نامرئی، کد منبع و چاپ. فقط از افزونه‌های رسمی TinyMCE با همان نسخه‌ای که وردپرس همراه دارد استفاده می‌کند و دکمه‌های افزونه‌های دیگر را نگه می‌دارد."
+
+#: modules/classic-editor-toolbar/module.php:58
+msgid "Buttons"
+msgstr "دکمه‌ها"
+
+#: modules/classic-editor-toolbar/module.php:59
+msgid "Choose the buttons"
+msgstr "انتخاب دکمه‌ها"
+
+#: modules/classic-editor-toolbar/module.php:60
+msgid "Always show all toolbar rows"
+msgstr "همیشه همهٔ ردیف‌های نوار ابزار نمایش داده شود"
+
+#: modules/classic-editor-toolbar/module.php:61
+msgid "Where"
+msgstr "کجا"
+
+#: modules/classic-editor-toolbar/module.php:65
+msgid "Minimal: tables, search and replace, basic formatting"
+msgstr "کمینه: جدول، جست‌وجو و جایگزینی، قالب‌بندی پایه"
+
+#: modules/classic-editor-toolbar/module.php:66
+msgid "Standard: adds fonts, text direction, anchors, code samples and more"
+msgstr "استاندارد: به‌علاوهٔ قلم‌ها، جهت متن، لنگر، نمونه کد و موارد دیگر"
+
+#: modules/classic-editor-toolbar/module.php:67
+msgid "Full: every button"
+msgstr "کامل: همهٔ دکمه‌ها"
+
+#: modules/classic-editor-toolbar/module.php:68
+msgid "Custom"
+msgstr "سفارشی"
+
+#: modules/classic-editor-toolbar/module.php:71
+msgid "Underline"
+msgstr "زیرخط"
+
+#: modules/classic-editor-toolbar/module.php:72
+msgid "Justify"
+msgstr "تراز دوطرفه"
+
+#: modules/classic-editor-toolbar/module.php:73
+msgid "Background colour"
+msgstr "رنگ پس‌زمینه"
+
+#: modules/classic-editor-toolbar/module.php:74
+msgid "Subscript and superscript"
+msgstr "زیرنویس و بالانویس"
+
+#: modules/classic-editor-toolbar/module.php:75
+msgid "Left to right / right to left"
+msgstr "چپ به راست / راست به چپ"
+
+#: modules/classic-editor-toolbar/module.php:76
+msgid "Font family and font size"
+msgstr "نوع قلم و اندازهٔ قلم"
+
+#: modules/classic-editor-toolbar/module.php:77
+msgid "Formats menu with the theme's editor styles"
+msgstr "منوی قالب‌ها با سبک‌های ویرایشگرِ پوسته"
+
+#: modules/classic-editor-toolbar/module.php:78
+msgid "List styles (numbers, letters, bullets)"
+msgstr "سبک فهرست‌ها (عدد، حرف، نشانه)"
+
+#: modules/classic-editor-toolbar/module.php:79
+msgid "Tables"
+msgstr "جدول‌ها"
+
+#: modules/classic-editor-toolbar/module.php:80
+msgid "Anchors"
+msgstr "لنگرها"
+
+#: modules/classic-editor-toolbar/module.php:81
+msgid "Table of contents"
+msgstr "فهرست محتوا"
+
+#: modules/classic-editor-toolbar/module.php:82
+msgid "Code samples"
+msgstr "نمونه کدها"
+
+#: modules/classic-editor-toolbar/module.php:83
+msgid "Date and time"
+msgstr "تاریخ و زمان"
+
+#: modules/classic-editor-toolbar/module.php:84
+msgid "Non-breaking space"
+msgstr "فاصلهٔ نشکن"
+
+#: modules/classic-editor-toolbar/module.php:85
+msgid "Page break"
+msgstr "شکست صفحه"
+
+#: modules/classic-editor-toolbar/module.php:86
+msgid "Search and replace"
+msgstr "جست‌وجو و جایگزینی"
+
+#: modules/classic-editor-toolbar/module.php:87
+msgid "Show blocks"
+msgstr "نمایش بلوک‌ها"
+
+#: modules/classic-editor-toolbar/module.php:88
+msgid "Show invisible characters"
+msgstr "نمایش نویسه‌های نامرئی"
+
+#: modules/classic-editor-toolbar/module.php:89
+msgid "Source code"
+msgstr "کد منبع"
+
+#: modules/classic-editor-toolbar/module.php:90
+msgid "Print"
+msgstr "چاپ"
+
+#: modules/classic-editor-toolbar/module.php:91
+msgid "Right-click menu for links and tables"
+msgstr "منوی راست‌کلیک برای پیوندها و جدول‌ها"
+
+#: modules/classic-editor-toolbar/module.php:94
+msgid "The content editor of posts, pages and other post types"
+msgstr "ویرایشگر محتوای نوشته‌ها، برگه‌ها و دیگر انواع نوشته"
+
+#: modules/classic-editor-toolbar/module.php:95
+msgid "Every full classic editor in the admin"
+msgstr "همهٔ ویرایشگرهای کلاسیکِ کامل در پیشخوان"
+
+#: modules/classic-editor-toolbar/module.php:99
+msgid "New buttons are added after the existing ones; buttons of WordPress and of other plugins are kept in their place. Code samples are saved as plain preformatted code: they are highlighted in the editor only, not on your site, unless your theme highlights code. Fonts chosen in OptiKit's font modules are listed first in the font list; text set in one of them shows in that font on your site only when the font module is also used for the front end."
+msgstr "دکمه‌های تازه بعد از دکمه‌های موجود اضافه می‌شوند؛ دکمه‌های وردپرس و افزونه‌های دیگر سر جای خود می‌مانند. نمونه کدها به‌صورت کد پیش‌قالب‌بندی‌شدهٔ ساده ذخیره می‌شوند: رنگ‌آمیزی فقط در ویرایشگر است، نه در سایت شما، مگر اینکه پوسته‌تان کد را رنگ‌آمیزی کند. قلم‌هایی که در ماژول‌های قلم OptiKit انتخاب شده‌اند اول فهرست قلم‌ها می‌آیند؛ متنی که با یکی از آن‌ها نوشته شود فقط وقتی در سایت با همان قلم دیده می‌شود که آن ماژول قلم برای سایت (بخش عمومی) هم به کار رفته باشد."
+
+#: modules/classic-editor-toolbar/module.php:100
+msgid "The right-click menu replaces the browser's own menu inside the editor; hold Ctrl while right-clicking for the browser's menu (for example spelling suggestions)."
+msgstr "منوی راست‌کلیک درون ویرایشگر جای منوی خود مرورگر را می‌گیرد؛ برای منوی مرورگر (مثلاً پیشنهادهای املایی) هنگام راست‌کلیک کلید Ctrl را نگه دارید."
+
+#: modules/classic-editor-toolbar/module.php:101
+msgid "When off, the second and third rows follow WordPress's Toolbar Toggle button."
+msgstr "وقتی خاموش باشد، ردیف دوم و سوم از دکمهٔ «نوار ابزار گسترده» وردپرس پیروی می‌کنند."
+
+#: modules/classic-editor-toolbar/module.php:102
+msgid "Used wherever posts of any type are edited in the classic editor (also with Editor Switcher or the Classic Editor plugin). Small editors with a reduced toolbar, the Classic block inside the block editor and editors on the front end are never changed."
+msgstr "هر جا نوشته‌ای از هر نوعی در ویرایشگر کلاسیک ویرایش شود به کار می‌رود (همراه با تغییر ویرایشگر یا افزونهٔ Classic Editor هم). ویرایشگرهای کوچک با نوار ابزار کوتاه، بلوک کلاسیک درون ویرایشگر بلوکی و ویرایشگرهای بخش عمومی سایت هرگز تغییر نمی‌کنند."
 
 #: modules/classic-widgets/module.php:26
 msgid "Classic Widgets"
@@ -2001,8 +2216,8 @@ msgid "To protect our forms from spam and abuse, a short-lived counter is kept f
 msgstr "برای محافظت از فرم‌ها در برابر هرزنامه و سوءاستفاده، برای نشانی IP هر بازدیدکننده یک شمارندهٔ کوتاه‌مدت نگه داشته می‌شود که فقط به‌صورت درهم‌سازی یک‌طرفهٔ نمک‌دار ذخیره می‌شود، هرگز خود نشانی، و ظرف چند ساعت (حداکثر یک روز) خودکار پاک می‌شود. هیچ کوکی‌ای تنظیم نمی‌شود و هیچ داده‌ای برای اشخاص ثالث فرستاده نمی‌شود. اگر از ارسال‌های مشکوک خواسته شود آزمون Cloudflare Turnstile را بگذرانند، مرورگر بازدیدکننده فقط برای همان آزمون به Cloudflare وصل می‌شود."
 
 #: modules/spam-shield/module.php:109
-#: src/Editor/Overlap.php:158
-#: src/Editor/Overlap.php:232
+#: src/Editor/Overlap.php:171
+#: src/Editor/Overlap.php:245
 #: src/Spam_Shield/Overlap.php:172
 msgid "Review plugins"
 msgstr "بررسی افزونه‌ها"
@@ -3454,36 +3669,62 @@ msgid "This module needs %s. Install and activate it first."
 msgstr "این ماژول به %s نیاز دارد. ابتدا آن را نصب و فعال کنید."
 
 #. translators: %s: plugin name(s).
-#: src/Editor/Overlap.php:134
+#: src/Editor/Overlap.php:142
 #, php-format
 msgid "The %s plugin is active and also restores the classic widgets."
 msgid_plural "These plugins are active and also restore the classic widgets: %s."
 msgstr[0] "افزونهٔ %s فعال است و آن هم ابزارک‌های کلاسیک را برمی‌گرداند."
 msgstr[1] "این افزونه‌ها فعال‌اند و آن‌ها هم ابزارک‌های کلاسیک را برمی‌گردانند: %s."
 
-#: src/Editor/Overlap.php:135
+#: src/Editor/Overlap.php:143
 msgid "While it is active, OptiKit's Classic Widgets stands down so the two do not overlap. Use only one of them: deactivate the plugin or turn this module off."
 msgstr "تا وقتی آن افزونه فعال است، ابزارک‌های کلاسیک اپتی‌کیت کنار می‌رود تا این دو هم‌پوشانی نداشته باشند. فقط یکی را نگه دارید: افزونه را غیرفعال کنید یا این ماژول را خاموش کنید."
 
 #. translators: %s: plugin name(s).
-#: src/Editor/Overlap.php:138
+#: src/Editor/Overlap.php:147
+#, php-format
+msgid "The %s plugin is active and also changes the classic editor toolbar."
+msgid_plural "These plugins are active and also change the classic editor toolbar: %s."
+msgstr[0] "افزونهٔ %s فعال است و آن هم نوار ابزار ویرایشگر کلاسیک را تغییر می‌دهد."
+msgstr[1] "این افزونه‌ها فعال‌اند و آن‌ها هم نوار ابزار ویرایشگر کلاسیک را تغییر می‌دهند: %s."
+
+#: src/Editor/Overlap.php:148
+msgid "While it is active, Classic Editor Toolbar stands down (adds no buttons) so the two do not overlap. Use only one of them: deactivate the plugin or turn this module off."
+msgstr "تا وقتی فعال است، «نوار ابزار ویرایشگر کلاسیک» کنار می‌کشد (دکمه‌ای اضافه نمی‌کند) تا این دو هم‌پوشانی نداشته باشند. فقط یکی را به کار ببرید: افزونه را غیرفعال یا این ماژول را خاموش کنید."
+
+#. translators: %s: plugin name(s).
+#: src/Editor/Overlap.php:151
 #, php-format
 msgid "The %s plugin is active and also chooses the editor."
 msgid_plural "These plugins are active and also choose the editor: %s."
 msgstr[0] "افزونهٔ %s فعال است و آن هم ویرایشگر را انتخاب می‌کند."
 msgstr[1] "این افزونه‌ها فعال‌اند و آن‌ها هم ویرایشگر را انتخاب می‌کنند: %s."
 
-#: src/Editor/Overlap.php:139
+#: src/Editor/Overlap.php:152
 msgid "While it is active, Editor Switcher stands down (its settings are not applied) so the two do not overlap. Use only one of them: deactivate the plugin or turn this module off."
 msgstr "تا وقتی آن افزونه فعال است، انتخاب ویرایشگر کنار می‌رود (تنظیماتش اعمال نمی‌شود) تا این دو هم‌پوشانی نداشته باشند. فقط یکی را نگه دارید: افزونه را غیرفعال کنید یا این ماژول را خاموش کنید."
 
-#: src/Editor/Overlap.php:233
+#: src/Editor/Overlap.php:247
 msgid "OptiKit Classic Widgets:"
 msgstr "ابزارک‌های کلاسیک اپتی‌کیت:"
 
-#: src/Editor/Overlap.php:233
+#: src/Editor/Overlap.php:248
+msgid "OptiKit Classic Editor Toolbar:"
+msgstr "نوار ابزار ویرایشگر کلاسیک OptiKit:"
+
+#: src/Editor/Overlap.php:250
 msgid "OptiKit Editor Switcher:"
 msgstr "انتخاب ویرایشگر اپتی‌کیت:"
+
+#. translators: 1: TinyMCE version bundled with WordPress, 2: TinyMCE version of the module's plugins.
+#: src/Editor/Toolbar.php:368
+#, php-format
+msgid "WordPress now ships TinyMCE %1$s, but this module's TinyMCE plugins are version %2$s. To avoid breaking the editor, the plugin-based buttons (table, search and replace, anchor, code sample and others) are not loaded until an OptiKit update matches the new version. The other buttons still work."
+msgstr "وردپرس اکنون TinyMCE نسخهٔ %1$s را همراه دارد، اما افزونه‌های TinyMCE این ماژول نسخهٔ %2$s هستند. برای اینکه ویرایشگر خراب نشود، دکمه‌هایی که به افزونه نیاز دارند (جدول، جست‌وجو و جایگزینی، لنگر، نمونه کد و دیگر موارد) تا به‌روزرسانیِ هماهنگِ OptiKit بارگذاری نمی‌شوند. دکمه‌های دیگر همچنان کار می‌کنند."
+
+#: src/Editor/Toolbar.php:369
+msgid "(unknown)"
+msgstr "(نامشخص)"
 
 #: src/Fonts/Installer.php:59
 #: src/Fonts/Installer.php:144

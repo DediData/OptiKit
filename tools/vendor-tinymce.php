@@ -1,7 +1,7 @@
 <?php
 /**
  * Vendors or verifies the official TinyMCE plugins of the Classic Editor
- * Toolbar module (R156, ADR-0062). Development only; not in the release zip.
+ * Toolbar module (R156, ADR-0063). Development only; not in the release zip.
  *
  * The files come from the official npm package `tinymce@<version>` (LGPL-2.1):
  * only `plugins/<name>/plugin.min.js` of the listed plugins, plus the CSS a

@@ -1,6 +1,6 @@
 <?php
 /**
- * Classic Editor Toolbar module (R155–R160, ADR-0062).
+ * Classic Editor Toolbar module (R155–R160, ADR-0063).
  *
  * @package Optikit
  */
@@ -275,16 +275,20 @@ final class Classic_Editor_Toolbar extends Module {
 				}
 			}
 		}
-		if ( array() !== $this->core_added && isset( $init['plugins'] ) && is_string( $init['plugins'] ) ) {
-			// Only what this module added; a plugin another filter asked for stays.
-			$init['plugins'] = implode( ',', array_diff( explode( ',', $init['plugins'] ), $this->core_added ) );
+		// Only what this module added; a plugin another filter asked for stays, and
+		// on right-to-left screens WordPress itself needs directionality (_mce_set_direction()).
+		$remove = is_rtl() ? array_diff( $this->core_added, array( 'directionality' ) ) : $this->core_added;
+		if ( array() !== $remove && isset( $init['plugins'] ) && is_string( $init['plugins'] ) ) {
+			$init['plugins'] = implode( ',', array_diff( explode( ',', $init['plugins'] ), $remove ) );
 		}
 		return $init;
 	}
 
 	/**
 	 * Drops a button this module added when another plugin also put it on
-	 * row 1 or row 4 (their placement wins).
+	 * row 1 or row 4 (their placement wins). On right-to-left screens
+	 * WordPress adds "Left to right" to row 1 (_mce_set_direction()); the
+	 * module's "Right to left" then joins it there so the pair stays together.
 	 *
 	 * @param array<string, mixed> $init TinyMCE settings.
 	 * @param string               $key  Editor id.
@@ -296,6 +300,13 @@ final class Classic_Editor_Toolbar extends Module {
 			if ( isset( $init[ $toolbar ] ) && is_string( $init[ $toolbar ] ) ) {
 				$others = array_merge( $others, explode( ',', $init[ $toolbar ] ) );
 			}
+		}
+		$row1 = isset( $init['toolbar1'] ) && is_string( $init['toolbar1'] ) ? explode( ',', $init['toolbar1'] ) : array();
+		$pos  = array_search( 'ltr', $row1, true );
+		if ( false !== $pos && in_array( 'rtl', $this->added[ $key . ':2' ] ?? array(), true ) && ! in_array( 'rtl', $row1, true ) ) {
+			array_splice( $row1, (int) $pos + 1, 0, array( 'rtl' ) );
+			$init['toolbar1'] = implode( ',', $row1 );
+			$others[]         = 'rtl';
 		}
 		foreach ( array( 2, 3 ) as $row ) {
 			$toolbar = 'toolbar' . $row;
@@ -330,7 +341,8 @@ final class Classic_Editor_Toolbar extends Module {
 			if ( '' === $name || '' === $fam ) {
 				continue;
 			}
-			$list[] = $name . "='" . $fam . "',sans-serif";
+			// Unquoted like TinyMCE's own list, so the list shows the font of the text under the cursor (OptiKit family names start with a letter).
+			$list[] = $name . '=' . $fam . ',sans-serif';
 			$faces .= $font['faces'];
 		}
 		$base                 = isset( $init['font_formats'] ) && is_string( $init['font_formats'] ) ? $init['font_formats'] : Toolbar::DEFAULT_FONTS;

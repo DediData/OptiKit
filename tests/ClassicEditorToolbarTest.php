@@ -1,6 +1,6 @@
 <?php
 /**
- * Classic Editor Toolbar (R155–R160, ADR-0062).
+ * Classic Editor Toolbar (R155–R160, ADR-0063).
  *
  * Kept because this module injects third-party JavaScript (vendored official
  * TinyMCE plugins) into every classic editor and edits WordPress's toolbar
@@ -252,6 +252,43 @@ final class ClassicEditorToolbarTest extends Test_Case {
 		$this->assertInstanceOf( \Optikit\Modules\Classic_Editor_Toolbar::class, $module );
 	}
 
+	public function test_rtl_screens_keep_the_direction_pair(): void {
+		global $wp_locale;
+		$this->boot();
+		$row2 = (array) apply_filters( 'mce_buttons_2', self::WP_ROW2, 'content' );
+		$this->assertContains( 'rtl', $row2 );
+		$direction              = $wp_locale->text_direction;
+		$wp_locale->text_direction = 'rtl';
+		try {
+			// WordPress's _mce_set_direction() adds "ltr" to row 1 on RTL screens (priority 10).
+			$init = (array) apply_filters(
+				'tiny_mce_before_init',
+				array(
+					'toolbar1' => 'bold,italic',
+					'toolbar2' => implode( ',', $row2 ),
+					'plugins'  => 'lists',
+				),
+				'content'
+			);
+			$this->assertSame( 'bold,italic,ltr,rtl', $init['toolbar1'] );
+			$this->assertNotContains( 'ltr', explode( ',', $init['toolbar2'] ) );
+			$this->assertNotContains( 'rtl', explode( ',', $init['toolbar2'] ) );
+			// Editors the module does not change keep the directionality WordPress needs there.
+			$core = (array) apply_filters( 'tiny_mce_plugins', array( 'lists' ), 'content' );
+			$init = (array) apply_filters(
+				'tiny_mce_before_init',
+				array(
+					'toolbar1' => 'bold',
+					'plugins'  => implode( ',', $core ),
+				),
+				'excerpt'
+			);
+			$this->assertContains( 'directionality', explode( ',', $init['plugins'] ) );
+		} finally {
+			$wp_locale->text_direction = $direction;
+		}
+	}
+
 	public function test_minimal_preset_rows(): void {
 		$this->boot( array( 'preset' => 'minimal' ) );
 		$this->assertSame( array( 'strikethrough', 'hr', 'forecolor', 'backcolor', 'pastetext', 'removeformat', 'charmap', 'outdent', 'indent', 'undo', 'redo', 'underline', 'alignjustify', 'wp_help' ), (array) apply_filters( 'mce_buttons_2', self::WP_ROW2, 'content' ) );
@@ -355,7 +392,7 @@ final class ClassicEditorToolbarTest extends Test_Case {
 			$this->boot();
 			$init = (array) apply_filters( 'tiny_mce_before_init', array(), 'content' );
 			$font = (array) \Optikit\Fonts\Files::font( $bundled );
-			$this->assertStringStartsWith( $font['name'] . "='" . $font['family'] . "',sans-serif;", $init['font_formats'] );
+			$this->assertStringStartsWith( $font['name'] . '=' . $font['family'] . ',sans-serif;', $init['font_formats'] );
 			$this->assertStringEndsWith( Toolbar::DEFAULT_FONTS, $init['font_formats'] );
 			$this->assertStringContainsString( '@font-face', $init['content_style'], 'not loaded by the editor area: faces added' );
 			$this->assertStringNotContainsString( '"', $init['content_style'] );

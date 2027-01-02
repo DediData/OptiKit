@@ -1,7 +1,7 @@
 <?php
 /**
  * Classic Editor Toolbar: features, presets, button placement and the
- * TinyMCE version guard (R155–R158, ADR-0062).
+ * TinyMCE version guard (R155–R158, ADR-0063).
  *
  * @package Optikit
  */
