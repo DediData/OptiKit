@@ -313,6 +313,12 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 |---|---|---|
 | Audited icon-font elements excluded from the admin font (core ratings, Quicktags, admin bar arrow, file editor tree, WooCommerce ratings and toggles), stylesheet audit test, `optikit_fonts_admin_exclude` filter | R153 | Done (1.21.1) |
 
+## 1.21.2: two-column Modules tab (feature/modules-two-columns)
+
+| Item | Requirement | Status |
+|---|---|---|
+| Card lists in at most two columns (one on narrow screens); module cards in two independent column stacks so an open settings panel grows only its own column | R154 | Planned |
+
 ## Repository cleanup, no release (docs/repository-cleanup)
 
 | Item | Requirement | Status |
