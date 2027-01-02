@@ -1,6 +1,6 @@
 === OptiKit - Performance Optimization & Utility Toolkit ===
 Contributors: dedidata, farhad0
-Tags: performance, optimization, persian, jalali, fonts
+Tags: performance, security, classic editor, woocommerce, optimization
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -8,11 +8,11 @@ Stable tag: 1.20.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-One toolkit, many small tools: turn performance, security and utility modules on or off instead of installing many small plugins.
+One toolkit, many small tools: performance, security, editor, WooCommerce and utility modules you turn on or off instead of many plugins.
 
 == Description ==
 
-OptiKit bundles small, focused tools as **modules**. Open the OptiKit screen, switch on the modules you need and leave the rest off. A module that is off loads no code at all, so OptiKit stays light however many modules it ships.
+OptiKit bundles small, focused tools as **modules** for any WordPress site, in any language. Open the OptiKit screen, switch on the modules you need and leave the rest off. A module that is off loads no code at all, so OptiKit stays light however many modules it ships.
 
 = Modules in this version =
 
@@ -20,16 +20,17 @@ Modules are grouped by category on the OptiKit screen, with a category bar and s
 
 Performance:
 
-* **Disable Emojis**: removes the emoji detection script and styles WordPress adds to every page, feed and email. Browsers still show emojis natively. Option: also remove the emoji CDN DNS prefetch hint that older WordPress versions add.
-* **Disable Embeds**: stops other sites from embedding your posts (oEmbed discovery links, the wp-embed script, the /embed/ addresses, the classic editor embed button). Options: keep embedding YouTube and other providers in your own posts (on by default); also remove the oEmbed REST endpoint.
+* **Disable Emojis**: removes the emoji detection script and styles WordPress adds to every page, feed and email. Browsers still show emojis natively. Option: also remove the emoji DNS prefetch hint of older WordPress versions.
+* **Disable Embeds**: stops other sites from embedding your posts (oEmbed discovery links, the wp-embed script, the /embed/ addresses, the classic editor embed button). You can still embed YouTube and other providers (on by default) and optionally remove the oEmbed REST endpoint.
 * **Heartbeat Control**: turn off or slow down the WordPress Heartbeat separately on the front end, the admin screens and the post editor (the editor can only be slowed, because autosave and post locking need it).
 * **Remove jQuery Migrate**: stops loading the jQuery Migrate compatibility script on the front end (optionally in the admin too). jQuery itself still loads.
+* **Remove Block CSS on Classic Pages**: with a classic (non-block) theme, stops loading the block stylesheets on posts and pages that contain no blocks. Does nothing with block themes.
 
 Security:
 
-* **Disable XML-RPC**: turns off the legacy XML-RPC API, a common target for brute-force and pingback attacks. Option: disable the whole API (requests to `xmlrpc.php` get HTTP 403) or pingbacks only. Both options also close pingbacks and trackbacks on all posts.
+* **Disable XML-RPC**: turns off the legacy XML-RPC API, a common target for brute-force and pingback attacks: the whole API (requests to `xmlrpc.php` get HTTP 403) or pingbacks only. Both also close pingbacks and trackbacks on all posts.
 * **Hide WordPress Version**: removes the WordPress version from the page source and feeds, and optionally from style and script addresses.
-* **Spam Shield**: stops spam and bots on comments, registration, login, lost password and WooCommerce registration, reviews and checkout (card testing), with no CAPTCHA for real visitors: a hidden trap field, a signed time check and a tiny browser proof-of-work, plus content checks (links, blocked words, expected writing systems, a bundled CC0 list of disposable e-mail domains) and rate limits. Works with page caching, sets no cookies and sends nothing to outside services. Repeated failed logins only pause that network and user name for a while, so you are never locked out. Optional Cloudflare Turnstile for suspicious submissions only.
+* **Spam Shield**: stops spam and bots on comments, registration, login, lost password and WooCommerce registration, reviews and checkout (card testing), with no CAPTCHA for real visitors: a hidden trap field, a signed time check and a tiny browser proof-of-work, plus content checks (links, blocked words, writing systems, disposable e-mail domains) and rate limits. Works with page caching, sets no cookies and sends nothing to outside services. Failed logins only pause that network and user name for a while, so you are never locked out. Optional Cloudflare Turnstile for suspicious submissions only.
 
 Cleanup:
 
@@ -38,8 +39,18 @@ Cleanup:
 
 Editor:
 
+* **Editor Switcher**: choose the classic or the block editor for the whole site, per post type and per role, and let users switch per post with "Edit (Classic)" and "Edit (Block)" links, a switch in both editors and a default in their profile. Each post can reopen in the editor it was last edited in; posts with blocks stay in the block editor and warn before the classic editor opens them.
+* **Classic Widgets**: brings back the classic Widgets screen and Customizer widget panel instead of the block-based widget editor.
+* **Block Editor Cleanup**: small tweaks, each with its own switch: open the editor without fullscreen mode and the welcome guide, hide the Block Directory, skip patterns loaded from WordPress.org, remove the Openverse media tab (fewer outbound requests: faster, more private, friendlier to restricted networks) and keep the Code editor for administrators.
 * **Wide Editor**: a wider writing area in the post editor: a custom width (px, % or rem) or the full width, for the block editor and optionally the classic editor. Only the editor changes; your site looks the same.
-* **Left-to-Right Text Tab**: in right-to-left admin languages, the classic editor's Text (HTML) tab is written left to right.
+
+If the Classic Editor, Classic Widgets or Disable Gutenberg plugin is active, the matching OptiKit module says so and stands aside; nothing is deactivated.
+
+WooCommerce (shown only when WooCommerce is active):
+
+* **Invoices**: a printable invoice for every paid order, printed or saved as PDF from the browser (A4, A5 or Letter), with automatic numbers that are never reused, discounts, fees, tax per rate and refunds. Customers print it from My Account and the thank-you page, shop managers from the order screen or in bulk. An optional checkout checkbox marks orders that need a paper invoice. The layout follows the site language (for example an Iranian layout with Jalali dates on Persian stores).
+* **Cart Quantity Limits**: a maximum quantity of each product per order (12 by default, or per product), enforced on the classic and the block cart and checkout.
+* **Price Label** and **Show Empty Categories**: "Price:" (or your own text) before product prices, and product categories that have no products yet listed in the shop.
 
 Fonts & Appearance:
 
@@ -47,31 +58,26 @@ Fonts & Appearance:
 * **Arabic-Script Fonts** (shown for Arabic, Persian, Urdu and other Arabic-script languages): Noto Sans Arabic, Noto Kufi Arabic, Noto Naskh Arabic, IBM Plex Sans Arabic, Markazi Text, Vazirmatn, Estedad, Sahel, Samim, Shabnam, Mikhak or Parastoo. Also resets letter-spacing for Arabic-script text, which otherwise breaks the joined letters.
 * **Hebrew Fonts** (shown for Hebrew and Yiddish): Heebo, Rubik, Assistant or Noto Sans Hebrew.
 
-All fonts are open source (SIL Open Font License). Vazirmatn comes with OptiKit; any other font is downloaded once, when you choose or install it, checked against its published checksum and stored in `wp-content/uploads/optikit-fonts/` with its license. Your pages always load fonts from your own site, never from another server. The Fonts tab lists the installed fonts with their size and use and deletes the ones you no longer need. Dashicons and code areas keep their fonts.
+All fonts are open source (SIL Open Font License). Vazirmatn comes with OptiKit; any other font is downloaded once, when you choose or install it, checked against its published checksum and stored in `wp-content/uploads/optikit-fonts/` with its license. Your pages always load fonts from your own site, never from another server. The Fonts tab lists installed fonts with their size and use, and deletes unused ones. Dashicons and code areas keep their fonts.
 
-Language & Localization (Persian; shown only on Persian sites or for Persian admin users):
+Language & Localization (shown only for the languages they serve):
 
-* Jalali (Solar Hijri) calendar tools: Jalali dates, a Jalali date picker in the editors, month filters, archive addresses (/1405/10/), an archive and a calendar block/widget, dual Jalali/Gregorian dates and a `[optikit_jalali_date]` shortcode. Saved dates, feeds and the REST API stay Gregorian.
-* Persian text tools: Persian digits in content and formatted numbers, Latin digits in forms, Persian letters (ی and ک) with search for both spellings, and a half-space fixer, all without changing your saved content.
+* **Left-to-Right Text Tab** (right-to-left admin languages): the classic editor's Text (HTML) tab is written left to right.
+* **Jalali (Solar Hijri) calendar tools** (Persian): Jalali dates, a Jalali date picker in the editors, month filters, archive addresses (/1405/10/), an archive and a calendar block/widget, dual Jalali/Gregorian dates and a `[optikit_jalali_date]` shortcode. Saved dates, feeds and the REST API stay Gregorian.
+* **Persian text tools**: Persian digits in content and formatted numbers, Latin digits in forms, Persian letters (ی and ک) with search for both spellings, and a half-space fixer, all without changing your saved content.
+* **Refund Bank Details** (Persian WooCommerce stores): collects the customer's Iranian bank account (Sheba) for refunds, validates it, shows customers only the last 4 digits and records refund transfers on the order, with privacy export/erase support.
 
-WooCommerce (shown only when WooCommerce is active):
+Modules and features made for one language, country or currency are only shown when your site uses it (site or admin language, store country, store currency): an English site never sees Persian tools, and a store selling in US dollars never sees the rial gateways. The Tools tab can show all items anyway.
 
-* **Invoices**: a printable invoice for every paid order, printed or saved as PDF from the browser (A4, A5 or Letter), with automatic numbers that are never reused, discounts, fees, tax per rate and refunds. Customers print it from My Account and the thank-you page; shop managers from the order screen or several at once. An optional "I would like a paper invoice" checkbox at checkout marks the orders that need a printed invoice. Persian stores get an Iranian layout (Jalali dates, amount in words, optional buyer national code fields).
-* **Cart Quantity Limits**: a maximum quantity of each product per order (12 by default, or per product), enforced on the classic and the block cart and checkout.
-* **Price Label** and **Show Empty Categories**: "Price:" (or your own text) before product prices, and product categories that have no products yet listed in the shop.
-* **Refund Bank Details** (Persian stores): collects the customer's Iranian bank account (Sheba) for refunds at checkout, validates it, shows customers only the last 4 digits and records refund transfers on the order, with privacy export/erase support.
+Developers get filters for the modules and functions such as `optikit_jalali_date()`: see https://github.com/DediData/OptiKit/blob/main/docs/DEVELOPER_API.md
 
-Developers can use the Jalali calendar and Persian digit functions in their own code (`optikit_jalali_date()` and more): see https://github.com/DediData/OptiKit/blob/main/docs/DEVELOPER_API.md
-
-Modules and features made for one language, country or currency (for example Persian, Iran or the rial) are only shown when your site uses it: the site language (or your own admin language), the WooCommerce store country and the store currency. An English site never sees Persian tools, and a store selling in US dollars never sees the rial gateways. The Tools tab has an option to show all items anyway.
-
-More modules are planned. The OptiKit screen lists upcoming free modules with a "Coming soon" badge until a release includes them. It also lists the modules planned for the separate OptiKit Pro add-on, marked "Pro" and "Coming soon"; they are not part of this plugin.
+More modules are planned: the OptiKit screen lists upcoming free modules with a "Coming soon" badge, and modules planned for the separate OptiKit Pro add-on marked "Pro" and "Coming soon" (not part of this plugin).
 
 = Built to be safe =
 
 * Every setting is checked against the module's own list of allowed values before it is saved.
 * Only administrators (the `manage_options` capability, adjustable with the `optikit_capability` filter) can change modules, through a nonce-protected REST endpoint.
-* If a module causes errors (also PHP fatal errors), OptiKit turns that module off, keeps your site running and tells you in a notice you can dismiss, with the file and line. A single error is noted; two within ten minutes turn the module off.
+* If a module causes errors (also PHP fatal errors), OptiKit turns it off after two errors within ten minutes, keeps your site running and tells you in a dismissible notice with the file and line.
 * Safe mode: add `define( 'OPTIKIT_SAFE_MODE', true );` to wp-config.php and no module runs.
 * Site Health shows whether OptiKit had to turn modules off and whether XML-RPC is really blocked.
 * No tracking, no ads outside the OptiKit screen. External requests happen only for the font download and for payment gateways you turn on, as described below (External services).
@@ -80,11 +86,11 @@ More modules are planned. The OptiKit screen lists upcoming free modules with a 
 
 The Tools tab exports all OptiKit settings to a JSON file and imports such a file (every value is checked first). The same works on the command line: `wp optikit module list|enable|disable|get|set`, `wp optikit faults`, `wp optikit settings export|import`, `wp optikit font list|install|delete`.
 
-= Features: Iranian payments =
+= Features: payments in Iran =
 
-Bigger tools are **Features** with their own page in the OptiKit menu (OptiKit › Features turns them on). They are shown only for stores that sell in rial or toman and on Persian sites.
+Bigger tools are **Features** with their own page in the OptiKit menu (OptiKit › Features turns them on). The current ones are regional: they are shown only for stores that sell in rial or toman and on Persian sites.
 
-* **Payment Gateways**: Iranian online payment for WooCommerce (classic and block checkout) through Zarinpal, Zibal, Bank Mellat, Saman (SEP) or Pasargad (PEP). Zarinpal and Zibal have a test mode (test payments are marked "Test", their orders are put on hold, and the gateway is shown only to administrators and shop managers unless you choose otherwise). Credentials are stored encrypted or set as wp-config.php constants. Each payment is confirmed once, from your server, with the stored amount: values sent back by the browser are never trusted, one bank receipt pays only one payment, and undecided payments are rechecked automatically for an hour. Every payment is logged on the Transactions tab; refunds are not sent to the gateways. Zarinpal and Zibal were tested end to end with their test services and Bank Mellat with a real terminal; **Saman and Pasargad are not live-tested yet** (they follow the official documentation and are covered by automated tests), so make a small real payment first. Developer guide: https://github.com/DediData/OptiKit/blob/main/docs/PAYMENTS.md
+* **Payment Gateways**: Iranian online payment for WooCommerce (classic and block checkout) through Zarinpal, Zibal, Bank Mellat, Saman (SEP) or Pasargad (PEP). Zarinpal and Zibal have a test mode (test payments are marked "Test", their orders are put on hold, and the gateway is shown only to administrators and shop managers unless you choose otherwise). Credentials are stored encrypted or set as wp-config.php constants. Each payment is confirmed once, from your server, with the stored amount: one bank receipt pays only one payment, and undecided payments are rechecked automatically for an hour. Payments are logged on the Transactions tab; refunds are not sent to the gateways. Zarinpal and Zibal were tested with their test services and Bank Mellat with a real terminal; **Saman and Pasargad are not live-tested yet** (they follow the official documentation and have automated tests), so make a small real payment first. Developer guide: https://github.com/DediData/OptiKit/blob/main/docs/PAYMENTS.md
 * **Payment Forms**: take payments without WooCommerce (donations, fees, tickets, invoices) through the same gateways, with a "Payment Form" block or shortcode, fixed, preset or payer-entered amounts, e-mail receipts, cache-friendly spam protection and privacy export/erase (payer details are erased after 11 years by default). Guide: https://github.com/DediData/OptiKit/blob/main/docs/PAYMENT_FORMS.md
 
 = Open development =
@@ -146,35 +152,51 @@ All settings live in one option, `optikit_settings`. Deleting the plugin from th
 
 No. OptiKit reads only the metadata of enabled modules on a normal page view; the code of a module that is off is never loaded.
 
-= Will disabling XML-RPC break anything? =
-
-Apps that still use XML-RPC (for example some Jetpack features or old mobile and desktop publishing apps) stop working. Choose "Pingbacks only" if you need those apps.
-
-= What happened to the Bootstrap, Font Awesome and meta description features of version 1.0? =
-
-They were removed in 1.1.0. OptiKit no longer loads front-end libraries, and it no longer prints a `<meta name="description">` tag (the 1.0.3 "Meta Booster" added one automatically on every front-end page). Its old option is deleted on update. If your theme needs Bootstrap or Font Awesome, load them from the theme or a dedicated plugin; for meta descriptions use an SEO plugin.
-
-= I cannot find Payment Gateways, Payment Forms or a Persian module. Why? =
-
-They are shown only where they make sense: Persian modules when the site language (or your admin language) is Persian; Payment Gateways when WooCommerce is active and the store currency is rial or toman (WooCommerce › Settings › General › Currency), whatever the store country, or when Payment Forms is on; Payment Forms on Persian sites and on stores selling in rial or toman. Turn on "Show all items" on OptiKit › Tools to see everything anyway.
-
 = A module broke my site. What can I do? =
 
 OptiKit turns a module off when it causes errors. If you cannot reach the admin screens, add `define( 'OPTIKIT_SAFE_MODE', true );` to wp-config.php: no OptiKit module runs until you remove it. With `define( 'OPTIKIT_DEBUG', true );` module errors are written to the PHP error log with a stack trace.
+
+= Will disabling XML-RPC break anything? =
+
+Apps that still use XML-RPC (for example some Jetpack features or old mobile and desktop publishing apps) stop working. Choose "Pingbacks only" if you need those apps.
 
 = Spam Shield paused my login or blocks something it should not. What can I do? =
 
 A login pause ends by itself (15 minutes by default) and only applies to the network and user name that failed, so you can log in from another network (for example your phone's mobile data). To lift all pauses now run `wp optikit spam-shield unlock`. To stop every Spam Shield check at once, add `define( 'OPTIKIT_SPAM_SHIELD_DISABLE', true );` to wp-config.php (the module stays on but does nothing until you remove the line); `wp optikit module disable spam-shield` turns it off. Lower the strictness to Relaxed if real comments are held.
 
+= Can some posts use the classic editor and others the block editor? =
+
+Yes. Turn on Editor Switcher and choose the site default, an editor per post type and, if you like, a fixed editor for some roles. When users may switch, the post lists get "Edit (Classic)" and "Edit (Block)" links, both editors get a switch and each user can pick a default in their profile. Posts that already contain blocks open in the block editor, and you are asked before the classic editor opens them.
+
+= I already use the Classic Editor, Classic Widgets or Disable Gutenberg plugin. Do I need these modules? =
+
+No, one tool is enough. While one of those plugins is active, Editor Switcher or Classic Widgets adds none of its own changes and its card says which plugin is in charge (with one notice you can dismiss). If you prefer to manage it in OptiKit, deactivate the other plugin yourself and turn the module on; OptiKit never deactivates plugins.
+
+= I cannot find a module or feature, such as a Persian module or Payment Gateways. Why? =
+
+Modules and features made for one language, country or currency are shown only where they make sense: Persian modules when the site language (or your admin language) is Persian; Payment Gateways when WooCommerce is active and the store currency is rial or toman (WooCommerce › Settings › General › Currency), whatever the store country, or when Payment Forms is on; Payment Forms on Persian sites and on stores selling in rial or toman. Turn on "Show all items" on OptiKit › Tools to see everything anyway.
+
 = How do I take a payment without WooCommerce? =
 
 Turn on Payment Forms and then Payment Gateways under OptiKit › Features, enable a gateway under OptiKit › Payment Gateways, create a form under OptiKit › Payment Forms and add the "Payment Form" block (or the shortcode shown in the list) to a page. Payments appear under Payment Gateways › Transactions; the Payments link of a form shows only that form's payments.
+
+= What happened to the Bootstrap, Font Awesome and meta description features of version 1.0? =
+
+They were removed in 1.1.0. OptiKit no longer loads front-end libraries, and it no longer prints a `<meta name="description">` tag (the 1.0.3 "Meta Booster" added one automatically on every front-end page). Its old option is deleted on update. If your theme needs Bootstrap or Font Awesome, load them from the theme or a dedicated plugin; for meta descriptions use an SEO plugin.
 
 = Where do I get support? =
 
 Use the support forum of this plugin on WordPress.org.
 
 == Changelog ==
+
+= 1.21.0 =
+* New Editor module: Editor Switcher. Choose the classic or the block editor for the site, per post type and per role, and let users switch per post ("Edit (Classic)" / "Edit (Block)" links, a switch in both editors, a default in their profile, the last editor remembered per post). Posts with blocks stay in the block editor and warn before the classic editor opens them.
+* New Editor module: Classic Widgets. The classic Widgets screen and Customizer widget panel instead of the block-based widget editor.
+* New Editor module: Block Editor Cleanup. Separate switches for no fullscreen mode and welcome guide by default, no Block Directory, no remote patterns from WordPress.org, no Openverse media tab, and the Code editor for administrators only.
+* New Performance module: Remove Block CSS on Classic Pages. Skips the block stylesheets on posts and pages without blocks when a classic theme is active.
+* Editor Switcher and Classic Widgets stand aside while the Classic Editor, Classic Widgets or Disable Gutenberg plugin is active, and say so.
+* Long module names no longer push the on/off switch onto its own line.
 
 = 1.20.0 =
 * New Security module: Spam Shield. Stops spam and bots on comments (also over the REST API), registration, login, lost password and WooCommerce registration, reviews and checkout without CAPTCHAs: hidden trap field, signed time check and a tiny browser proof-of-work, content checks, rate limits, login pauses per network and user name, card-testing protection at checkout. Works with page caching; no cookies; no external service (optional Cloudflare Turnstile for suspicious submissions only). Off by default.
@@ -329,6 +351,9 @@ Use the support forum of this plugin on WordPress.org.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.21.0 =
+Four new modules: Editor Switcher, Classic Widgets, Block Editor Cleanup and Remove Block CSS on Classic Pages. Nothing changes until you turn them on under OptiKit › Modules.
 
 = 1.20.0 =
 New Spam Shield module (anti-spam without CAPTCHAs or external services, with WooCommerce checkout protection). Nothing changes until you turn it on under OptiKit › Modules.

@@ -1,4 +1,4 @@
-# OptiKit developer API (Jalali calendar, Persian digits and letters)
+# OptiKit developer API (module filters and actions, Jalali calendar, Persian digits and letters)
 
 For theme and plugin developers, and for AI agents writing code against OptiKit ≥ 1.5.0. Decisions behind this API: ADR-0023 (engine and API), ADR-0024 (display layer), ADR-0025 (date pickers). The module contract (writing your own OptiKit module) is in `MODULE_API.md`.
 
@@ -118,6 +118,11 @@ The algorithm is exact (Jalali years -61 to 3177, with the 33-year cycle breaks)
 | `optikit_spam_shield_checkout_attempts` | `int $limit` | Checkout attempts per IP per hour (default 4 × the failed-orders setting). Since 1.20.0. |
 | `optikit_spam_shield_disposable_domains` | `array $domains` (domain ⇒ true) | The bundled disposable e-mail domains; add or remove. Since 1.20.0. |
 | `optikit_spam_shield_overlapping_plugins` | `array $plugins` (folder slug or basename ⇒ name) | Anti-spam plugins Spam Shield mentions when they are active. Since 1.20.0. |
+| `optikit_editor_switcher_editor` | `string $editor` (`classic`\|`block`), `WP_Post $post`, `int $user_id` | The editor **Editor Switcher** opens a post in for the current user, after its own rules (role lock, switch link, last editor, blocks, user default, post type, site default). Any other value is ignored. The block editor is still used only where WordPress allows it. Since 1.21.0. |
+| `optikit_editor_switcher_fixes` | `array $fixes` (`safari18`, `wp70_publish` ⇒ bool), `string $wp_version` | Which classic editor screen fixes Editor Switcher prints (Safari 18.0 float bug; WordPress 7.0.0 Publish box, on only for 7.0.0). Since 1.21.0. |
+| `optikit_editor_overlapping_plugins` | `array $plugins` (folder slug or basename ⇒ name), `string $module` (`editor-switcher`\|`classic-widgets`) | Plugins the **Editor Switcher** / **Classic Widgets** module stands down for while they are active (defaults: Classic Editor and Disable Gutenberg; Classic Widgets and Disable Gutenberg). Since 1.21.0. |
+| `optikit_remove_block_css` | `bool $remove`, `WP_Post\|null $post` | Whether **Remove Block CSS on Classic Pages** removes the block stylesheets on this front-end request (default: a singular page whose content has no blocks and no active Block widget). Never asked with a block theme. Since 1.21.0. |
+| `optikit_remove_block_css_handles` | `array $handles` | Stylesheet handles it removes (default `wp-block-library`, `wp-block-library-theme`, `global-styles`, `classic-theme-styles`). Since 1.21.0. |
 
 ### Action `optikit_spam_shield_verdict` (Spam Shield, since 1.20.0)
 
@@ -188,5 +193,9 @@ add_filter(
 | Persian Digits / Persian Letters | text nodes of content, titles, excerpts, comments, terms, comment counts, the document title (front end only) | attributes, URLs, code, input values, the admin, REST, feeds, saved content |
 | Latin Digits in Forms | user names at login/registration, search terms, WooCommerce checkout phone/postcode | passwords, `$_POST` |
 | Jalali Date Picker | adds Jalali fields next to the publish date (block editor, classic editor, Quick Edit) that write core's own Gregorian fields | how WordPress saves the date |
+| Editor Switcher | `use_block_editor_for_post` / `use_block_editor_for_post_type` (only ever to `false`), post and page row actions, post states, a box in the classic editor, a block editor sidebar/menu item, a profile field; post meta `_optikit_editor`, user meta `optikit_editor` | post content; where WordPress cannot use the block editor |
+| Classic Widgets | `use_widgets_block_editor` and `gutenberg_use_widgets_block_editor` return `false` | saved widgets |
+| Block Editor Cleanup | editor preference defaults (fullscreen, welcome guide), Block Directory assets, `should_load_remote_block_patterns`, `enableOpenverseMediaCategory`, `codeEditingEnabled` for non-administrators | users' own saved preferences; installed blocks; theme, plugin and bundled patterns |
+| Remove Block CSS on Classic Pages | dequeues block stylesheets on front-end singular pages without blocks (classic themes only) | block themes; pages with blocks or Block widgets; the admin |
 
 To show Jalali dates in your own template code use `optikit_jalali_date()`; do not call `get_the_date()` and expect it to be Jalali, because that depends on whether the site owner turned the module on.

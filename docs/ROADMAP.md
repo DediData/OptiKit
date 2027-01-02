@@ -298,13 +298,13 @@ Planned and in-progress work. Every item is added here (and in REQUIREMENTS.md) 
 
 | Item | Requirement | Status |
 |---|---|---|
-| `editor-switcher` module: site default, per post type, switching + profile default, role lock, remember, row actions and post state, switch in both editors, block-content warning, classic-screen fixes | R146 | Planned |
-| Classic Editor / Disable Gutenberg detection: card note, dismissible notice, filters stand down | R147 | Planned |
-| `classic-widgets` module (admin + Customizer), Jalali widgets checked there | R148 | Planned |
-| `block-editor-cleanup` module (fullscreen/welcome guide, Block Directory, remote patterns, Openverse, Code editor for administrators) | R149 | Planned |
-| `remove-block-css` module (Performance; classic themes only) | R150 | Planned |
-| Translations, tests, browser check, docs, release | R151 | Planned |
-| International-first reaffirmed: neutral wording, readme pass (general modules first, one localization section), ADR-0056 note | R152 | Planned |
+| `editor-switcher` module: site default, per post type, switching + profile default, role lock, remember, row actions and post state, switch in both editors, block-content warning, classic-screen fixes | R146 | Done (1.21.0) |
+| Classic Editor / Disable Gutenberg detection: card note, dismissible notice, filters stand down | R147 | Done (1.21.0) |
+| `classic-widgets` module (admin + Customizer), Jalali widgets checked there | R148 | Done (1.21.0) |
+| `block-editor-cleanup` module (fullscreen/welcome guide, Block Directory, remote patterns, Openverse, Code editor for administrators) | R149 | Done (1.21.0) |
+| `remove-block-css` module (Performance; classic themes only) | R150 | Done (1.21.0) |
+| Translations, tests, browser check, docs, release | R151 | Done (1.21.0) |
+| International-first reaffirmed: neutral wording, readme pass (general modules first, one localization section), ADR-0056 note | R152 | Done (1.21.0) |
 | Editor Switcher: multisite network settings (network default editor, per-site override) | R147 | Planned (later; not requested for now) |
 
 ## Repository cleanup, no release (docs/repository-cleanup)

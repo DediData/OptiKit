@@ -452,6 +452,18 @@ final class EditorModulesTest extends Test_Case {
 		unset( $module );
 	}
 
+	public function test_switch_link_survives_the_save_redirect(): void {
+		$this->boot( 'editor-switcher', array( 'remember' => false ) );
+		$location = admin_url( 'post.php?post=5&action=edit&message=1' );
+		$this->assertSame( $location, apply_filters( 'redirect_post_location', $location, 5 ), 'nothing posted: unchanged' );
+		$_POST['optikit-editor'] = 'classic';
+		$this->assertStringContainsString( 'optikit-editor=classic', (string) apply_filters( 'redirect_post_location', $location, 5 ), 'back to the classic editor after saving' );
+		$_POST['optikit-editor'] = 'block';
+		$this->assertSame( $location, apply_filters( 'redirect_post_location', $location, 5 ), 'only the classic choice is carried' );
+		$_POST['optikit-editor'] = '<script>';
+		$this->assertSame( $location, apply_filters( 'redirect_post_location', $location, 5 ), 'junk ignored' );
+	}
+
 	public function test_classic_screen_fixes_by_version(): void {
 		$class = 'Optikit\\Modules\\Editor_Switcher';
 		$this->boot( 'editor-switcher' );
